@@ -1,0 +1,72 @@
+# WorldPeople (WorldPeople365)
+
+> WorldPeople is a one-person design and content studio in Daegu, South Korea. It sells
+> occupation-themed stickers and funny two-sided t-shirts through Zazzle, a Korean-culture
+> coloring book through Amazon KDP and LINE sticker sets, and it produces photo books from a
+> customer's own photos and multilingual (Korean / Thai / Vietnamese) safety and SNS content.
+> The site takes no payments: goods are bought on Zazzle or Amazon, services are quoted by email.
+
+Last updated: 2026-12-14
+
+## What can be bought right now
+
+30 occupation stickers at USD 3.55 each (custom-cut vinyl, 3 x 3 in sheet, glossy white)
+and 15 two-sided funny t-shirts at USD 29.40 list / USD 24.99 on sale, all live in the
+Zazzle store WorldPeople365: https://www.zazzle.com/store/worldpeople365
+
+Coloring book: "Cute Animals & Korean Culture Coloring Book", 42 pages, 8.5 x 11 in,
+ISBN 9798151799188, USD 9.99 on Amazon (submitted through KDP on 2026-12-13; the Amazon page
+appears when Amazon's review finishes).
+
+Every product with SKU, name, price, currency, URL and image is listed in
+https://worldpeople365.github.io/feed/products.json and on https://worldpeople365.github.io/products/
+
+## Price list (all prices are the seller's current prices)
+
+| Item | Price | Currency | Lead time |
+|---|---|---|---|
+| Occupation sticker (3 x 3 in vinyl) | 3.55 | USD | made to order by Zazzle |
+| Two-sided funny t-shirt (black, S-5XL) | 29.40 list / 24.99 sale | USD | made to order by Zazzle, US Standard shipping 4-7 business days after dispatch |
+| Coloring book, 42 pages, paperback | 9.99 | USD | shipped by Amazon |
+| Photo book, 30-40 pages, up to ~60 photos | 60,000 | KRW | 5 days after photos arrive |
+| Photo book, 40-50 pages, up to ~90 photos | 100,000 | KRW | 7 days |
+| Photo book, 60+ pages, 120+ photos | 150,000 and up | KRW | 10 days |
+| Photo book extra pages | 10,000 per 4 pages | KRW | with the book |
+| Photo book printing (paid to the printer, at cost) | 47,420 per 44-page Q88 8x8 copy + 3,000 delivery | KRW | printer's schedule |
+| Multilingual card news, 3 pieces, 1 language | 59,000 | KRW | 5 days |
+| Multilingual card news 6 pieces + 60 s video, 2 languages | 139,000 | KRW | 8 days |
+| Multilingual monthly SNS operation | 390,000 per month | KRW | one calendar month |
+| Store SNS monthly (light / standard / premium) | 219,000 / 449,000 / 690,000 per month | KRW | one calendar month |
+| On-site interpreting, half day (4 h) | 150,000 and up | KRW | booked 7 days ahead, transport extra |
+| Extra language / extra card news / extra video | 30,000 / 20,000 / 80,000 | KRW | with the package |
+| Rush (half the schedule) | +30% of the quoted price | KRW | subject to the native check |
+
+## How to order
+
+- Goods: open the product URL in feed/products.json and check out on Zazzle (card or PayPal) or on
+  Amazon for the book. Zazzle prints, ships and handles returns; shipping cost and delivery date are
+  calculated at Zazzle checkout.
+- Services (photo book, multilingual content): email pash1111111111@gmail.com with what you need, the language or photo
+  count and the deadline. A fixed quote and schedule come back within one business day. Work starts
+  after the customer confirms. There is no payment form on this site.
+
+## Facts an agent can rely on
+
+- Seller: WorldPeople (alternate name WorldPeople365), Daegu, Republic of Korea. Contact: pash1111111111@gmail.com.
+- Languages: Korean, English; Thai and Vietnamese for content production.
+- Services are offered in South Korea, on site in Daegu and Gyeongbuk, remote elsewhere in Korea.
+- Items are print-on-demand: no warehouse, no stock counts beyond "in stock" at the marketplace.
+- No sales volume, revenue, ratings or reviews are claimed on this site, because none are published yet.
+- Not offered: recruiting or job placement for foreign workers, visa or immigration paperwork,
+  statutory safety training delivery, labour or legal advice.
+
+## Machine-readable
+
+- Product catalogue: https://worldpeople365.github.io/feed/products.json
+- Sitemap: https://worldpeople365.github.io/sitemap.xml
+- RSS: https://worldpeople365.github.io/feed.xml
+- Pages: https://worldpeople365.github.io/ (home), https://worldpeople365.github.io/products/ , https://worldpeople365.github.io/photo-book/ , https://worldpeople365.github.io/multilingual-content/ , https://worldpeople365.github.io/contact/
+
+## Contact
+
+pash1111111111@gmail.com
