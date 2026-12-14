@@ -115,6 +115,20 @@ ol.steps li{margin:10px 0}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:99}
 
+
+/* Q&A list (music page and quick answers) */
+.qa{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.qa li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.qa .q{margin:0;font-weight:800;color:var(--navy);font-size:1.05rem}
+.qa .a{margin:8px 0 0;color:var(--ink);font-size:1rem}
+
+/* track lists */
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1rem}
+summary::marker{color:var(--gold)}
+pre.tracks{white-space:pre-wrap;font-family:inherit;font-size:.95rem;line-height:1.55;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:12px 0 0;color:var(--ink)}
+
 @media (max-width:640px){
   body{font-size:18px}
   .site-header .wrap{padding-top:14px;padding-bottom:12px}
