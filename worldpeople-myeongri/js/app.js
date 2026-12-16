@@ -11,9 +11,9 @@
     // 등록 승인 후 실제 주소를 넣으세요. 비어 있으면 '준비 중' 안내가 뜹니다.
     kmongStandard: '',
     kmongPremium: '',
-    payhipStandard: '',
-    payhipPremium: '',
-    payhipSubscribe: '',
+    payhipStandard: 'https://payhip.com/b/Jw8Rc',
+    payhipPremium: 'https://payhip.com/b/eIv6s',
+    payhipSubscribe: 'https://payhip.com/b/H73Mr',
     contact: 'worldpeople365@gmail.com'
   };
 
