@@ -122,6 +122,7 @@
         rights: '© 2026 World People Myeongri. All rights reserved.',
         contact: '문의',
         privacyLink: '개인정보처리방침',
+        guidesLink: '사주·명리 가이드',
         homeLink: 'WorldPeople 홈'
       },
       elements: { wood: '목(木)', fire: '화(火)', earth: '토(土)', metal: '금(金)', water: '수(水)' },
@@ -283,6 +284,7 @@
         rights: '© 2026 World People Myeongri. All rights reserved.',
         contact: 'Contact',
         privacyLink: 'Privacy Policy',
+        guidesLink: 'Saju & myeongri guides',
         homeLink: 'WorldPeople Home'
       },
       elements: { wood: 'Wood 木', fire: 'Fire 火', earth: 'Earth 土', metal: 'Metal 金', water: 'Water 水' },
@@ -444,6 +446,7 @@
         rights: '© 2026 World People Myeongri. สงวนลิขสิทธิ์',
         contact: 'ติดต่อ',
         privacyLink: 'นโยบายความเป็นส่วนตัว',
+        guidesLink: 'คู่มือซาจูและมยองรี',
         homeLink: 'หน้าแรก WorldPeople'
       },
       elements: { wood: 'ไม้ 木', fire: 'ไฟ 火', earth: 'ดิน 土', metal: 'ทอง 金', water: 'น้ำ 水' },
@@ -605,6 +608,7 @@
         rights: '© 2026 World People Myeongri. Bảo lưu mọi quyền.',
         contact: 'Liên hệ',
         privacyLink: 'Chính sách quyền riêng tư',
+        guidesLink: 'Hướng dẫn saju – myeongri',
         homeLink: 'Trang chủ WorldPeople'
       },
       elements: { wood: 'Mộc 木', fire: 'Hỏa 火', earth: 'Thổ 土', metal: 'Kim 金', water: 'Thủy 水' },
