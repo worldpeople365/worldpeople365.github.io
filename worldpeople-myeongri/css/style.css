@@ -701,6 +701,8 @@ body.lang-th { line-height: 1.9; }
 /* ------------------------------ 푸터 ------------------------------ */
 .footer { padding-block: 56px 46px; border-top: 1px solid var(--gold-faint); margin-top: 40px; }
 .footer .disclaimer { font-size: 12px; color: var(--text-dim); line-height: 1.85; max-width: 70em; margin: 0 0 10px; }
+.footer .foot-links a { color: var(--gold-lit); text-decoration: underline; text-underline-offset: 3px; }
+.footer .foot-links a:hover { color: #fff; }
 .footer .row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 24px; align-items: center; }
 .footer .copy { font-family: var(--latin); font-size: 10px; letter-spacing: 0.18em; color: rgba(148, 143, 131, 0.7); }
 

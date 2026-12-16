@@ -120,7 +120,9 @@
         minor: '만 19세 미만은 보호자의 동의 후 이용해 주세요.',
         privacy: '입력한 생년월일시는 서버에 저장되지 않습니다.',
         rights: '© 2026 World People Myeongri. All rights reserved.',
-        contact: '문의'
+        contact: '문의',
+        privacyLink: '개인정보처리방침',
+        homeLink: 'WorldPeople 홈'
       },
       elements: { wood: '목(木)', fire: '화(火)', earth: '토(土)', metal: '금(金)', water: '수(水)' },
       elementPlain: { wood: '목', fire: '화', earth: '토', metal: '금', water: '수' },
@@ -279,7 +281,9 @@
         minor: 'Under 19s should use this with a guardian\u2019s consent.',
         privacy: 'Your birth data is never stored on a server.',
         rights: '© 2026 World People Myeongri. All rights reserved.',
-        contact: 'Contact'
+        contact: 'Contact',
+        privacyLink: 'Privacy Policy',
+        homeLink: 'WorldPeople Home'
       },
       elements: { wood: 'Wood 木', fire: 'Fire 火', earth: 'Earth 土', metal: 'Metal 金', water: 'Water 水' },
       elementPlain: { wood: 'Wood', fire: 'Fire', earth: 'Earth', metal: 'Metal', water: 'Water' },
@@ -438,7 +442,9 @@
         minor: 'ผู้มีอายุต่ำกว่า 19 ปีควรใช้โดยได้รับความยินยอมจากผู้ปกครอง',
         privacy: 'ข้อมูลวันเวลาเกิดของคุณไม่ถูกเก็บไว้บนเซิร์ฟเวอร์',
         rights: '© 2026 World People Myeongri. สงวนลิขสิทธิ์',
-        contact: 'ติดต่อ'
+        contact: 'ติดต่อ',
+        privacyLink: 'นโยบายความเป็นส่วนตัว',
+        homeLink: 'หน้าแรก WorldPeople'
       },
       elements: { wood: 'ไม้ 木', fire: 'ไฟ 火', earth: 'ดิน 土', metal: 'ทอง 金', water: 'น้ำ 水' },
       elementPlain: { wood: 'ไม้', fire: 'ไฟ', earth: 'ดิน', metal: 'ทอง', water: 'น้ำ' },
@@ -597,7 +603,9 @@
         minor: 'Người dưới 19 tuổi nên dùng khi có sự đồng ý của người giám hộ.',
         privacy: 'Dữ liệu ngày giờ sinh của bạn không được lưu trên máy chủ.',
         rights: '© 2026 World People Myeongri. Bảo lưu mọi quyền.',
-        contact: 'Liên hệ'
+        contact: 'Liên hệ',
+        privacyLink: 'Chính sách quyền riêng tư',
+        homeLink: 'Trang chủ WorldPeople'
       },
       elements: { wood: 'Mộc 木', fire: 'Hỏa 火', earth: 'Thổ 土', metal: 'Kim 金', water: 'Thủy 水' },
       elementPlain: { wood: 'Mộc', fire: 'Hỏa', earth: 'Thổ', metal: 'Kim', water: 'Thủy' },
