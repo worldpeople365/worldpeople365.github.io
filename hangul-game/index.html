@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>한글 놀이 · WORLD PEOPLE 365</title>
+  <meta name="description" content="그림을 보고 흩어진 한글 음절을 순서대로 탭해 단어를 맞히는 한국어 놀이. ไทย · Tiếng Việt · English · 한국어.">
+  <meta name="theme-color" content="#04050a">
+  <link rel="canonical" href="https://worldpeople365.github.io/hangul-game/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorldPeople">
+  <meta property="og:title" content="한글 놀이 · 그림 보고 한글 단어 맞추기">
+  <meta property="og:description" content="그림을 보고 흩어진 한글 음절을 순서대로 탭해 단어를 맞히는 한국어 놀이. ไทย · Tiếng Việt · English · 한국어.">
+  <meta property="og:url" content="https://worldpeople365.github.io/hangul-game/">
+  <meta property="og:image" content="https://worldpeople365.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://worldpeople365.github.io/assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2094129828399748" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <span class="bg-ring"></span>
+    <span class="bg-glyph g1">한</span>
+    <span class="bg-glyph g2">글</span>
+    <span class="bg-glyph g3">ㅎ</span>
+    <span class="bg-glyph g4">놀</span>
+    <span class="bg-glyph g5">이</span>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="Home">
+        <span class="seal" aria-hidden="true">한</span>
+        <span class="brand-txt">
+          <strong>한글 놀이</strong>
+          <em>WORLD PEOPLE 365</em>
+        </span>
+      </button>
+      <nav class="langbar" id="langbar" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
+        <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false" lang="vi">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+      </nav>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Sound" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="screen-home" class="screen" aria-label="Home"></section>
+    <section id="screen-play" class="screen" aria-label="Game" hidden></section>
+    <section id="screen-result" class="screen" aria-label="Result" hidden></section>
+  </main>
+
+  <footer class="site-foot" id="siteFoot"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
