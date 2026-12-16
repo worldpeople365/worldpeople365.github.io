@@ -149,7 +149,7 @@
       brandAria: "Home",
       soundOff: "Mute sound",
       soundOn: "Unmute sound",
-      brandSub: "Hangul Play",
+      brandSub: "Build the Korean Word",
       eyebrow: "Korean word game · K-culture",
       title: 'See the picture.<br><span class="gold">Build the Korean word.</span>',
       lead: "Look at the picture and meaning, then tap the mixed-up syllables in order to build 36 useful words for real life in Korea.",
