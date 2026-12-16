@@ -105,7 +105,7 @@
           '1분 분량의 낭독 음성',
           '매달 새 행운 폰 배경화면 증정',
           '인쇄용 미니 기도 카드 (지갑·책상용)',
-          '언제든 해지 가능'
+          '한 달 30일 · 자동 결제 없음'
         ],
         subCta: '구독 시작',
         note: '크몽에서는 「2027 신년운세·사주 PDF 리포트」만 판매합니다. 배경화면·기도문 구독은 이 사이트와 Payhip에서 제공됩니다.',
@@ -264,7 +264,7 @@
           'One-minute spoken blessing',
           'A new lucky phone wallpaper every month',
           'Printable mini prayer cards for wallet or desk',
-          'Cancel any time'
+          '30 days · nothing auto-renews'
         ],
         subCta: 'Subscribe',
         note: 'On Kmong we sell only the 2027 New Year PDF report. Wallpapers and the prayer subscription are offered here and on Payhip.',
@@ -423,7 +423,7 @@
           'เสียงอ่านคำอวยพรหนึ่งนาที',
           'วอลเปเปอร์มือถืองดงามใหม่ทุกเดือน',
           'การ์ดคำอธิษฐานขนาดพกพา พิมพ์ได้',
-          'ยกเลิกได้ทุกเมื่อ'
+          '30 วัน · ไม่ตัดเงินอัตโนมัติ'
         ],
         subCta: 'สมัครสมาชิก',
         note: 'บน Kmong เราจำหน่ายเฉพาะรายงาน PDF ดวงปีใหม่ 2027 เท่านั้น ส่วนวอลเปเปอร์และสมาชิกคำอธิษฐานมีให้ที่นี่และบน Payhip',
@@ -582,7 +582,7 @@
           'Một phút giọng đọc chúc phúc',
           'Hình nền điện thoại may mắn mới mỗi tháng',
           'Thiệp nguyện nhỏ in được, để ví hoặc bàn làm việc',
-          'Hủy bất cứ lúc nào'
+          '30 ngày · không tự động trừ tiền'
         ],
         subCta: 'Đăng ký',
         note: 'Trên Kmong chúng tôi chỉ bán báo cáo PDF vận hạn 2027. Hình nền và gói lời nguyện có ở trang này và trên Payhip.',
