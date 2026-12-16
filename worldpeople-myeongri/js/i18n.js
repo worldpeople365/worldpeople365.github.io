@@ -91,7 +91,7 @@
             '평생 대운 흐름과 인생 전환점',
             '재물 그릇 · 적성 · 직업 심층 분석',
             '궁합(배우자·가족) 심층 해설',
-            '맞춤 개운 배경화면 (폰 · PC)',
+            '행운 배경화면 6종 (폰 · PC)',
             '2027 맞춤 기도문 카드 PDF',
             'PDF 파일, 72시간 내 이메일 발송'
           ],
@@ -250,7 +250,7 @@
             'Lifetime luck cycles and turning points',
             'Depth on wealth, aptitude and career',
             'Compatibility reading for partner and family',
-            'Personal lucky wallpapers (phone and desktop)',
+            'Six lucky wallpapers (phone and desktop)',
             '2027 prayer cards as a printable PDF',
             'PDF delivered by email within 72 hours'
           ],
@@ -409,7 +409,7 @@
             'รอบดวงใหญ่ตลอดชีวิตและจุดเปลี่ยนสำคัญ',
             'วิเคราะห์ทรัพย์สิน ความถนัด และอาชีพ',
             'วิเคราะห์ความเข้ากันกับคู่ครองและครอบครัว',
-            'วอลเปเปอร์เสริมดวงเฉพาะคุณ (มือถือและคอมพิวเตอร์)',
+            'วอลเปเปอร์มงคล 6 แบบ (มือถือและคอมพิวเตอร์)',
             'การ์ดคำอธิษฐานปี 2027 (PDF พิมพ์ได้)',
             'ส่งไฟล์ PDF ทางอีเมลภายใน 72 ชั่วโมง'
           ],
@@ -568,7 +568,7 @@
             'Vận lớn cả đời và các bước ngoặt',
             'Phân tích sâu tài lộc, sở trường, nghề nghiệp',
             'Luận hợp duyên với bạn đời và gia đình',
-            'Hình nền may mắn riêng (điện thoại và máy tính)',
+            '6 hình nền may mắn (điện thoại và máy tính)',
             'Thiệp lời nguyện 2027 (PDF in được)',
             'Gửi file PDF qua email trong 72 giờ'
           ],
