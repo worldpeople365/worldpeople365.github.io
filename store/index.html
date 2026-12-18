@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월드피플 스토어 — 한국 식료품 · 할랄 · 아시아마트 · 생활용품 · 방향·탈취 · 스킨케어 · 침구 · 주방 · 의류 | WorldPeople</title>
+<meta name="description" content="월드피플 스토어: 한국 식료품·할랄 식품·아시아마트 고향 식재료·생활용품(생수·티슈·휴지·세제)·방향·탈취·스킨케어·화장품·의류·신발·침구·주방·그릇·여행 숙소를 한곳에서 쇼핑하세요. 전 상품에 용량·규격(ml·L·매·롤·mm·사이즈)·모국어 검색명·할랄 구분 표기. 장바구니에 담아 한 번에 주문, 테마별 묶음과 가성비 필터 제공.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FDF6EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WorldPeople">
+<meta property="og:title" content="월드피플 스토어 — WorldPeople Store">
+<meta property="og:description" content="한국 추억 포토북·귀국 답례품·K-Food·할랄 식품·아시아마트 고향 식재료·생활용품·방향·탈취·스킨케어·화장품·의류·신발·침구·주방·그릇·여행 숙소 — 월드피플 스토어에서 한곳에서 쇼핑하세요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="https://worldpeople365.github.io/assets/img/favicon.png" type="image/png">
+<!-- 테스트(noindex) 배포용: 사이트 공통 assets/style.css는 아직 기존 테마라서,
+     이 스토어 초안이 의도한 디자인이 그대로 보이도록 store/style.css(같은 파일 사본)를 쓴다.
+     사이트 전체 리뉴얼을 배포할 때 이 줄을 다시 https://worldpeople365.github.io/assets/style.css 로 되돌린다. -->
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---- store page components (page-scoped, draft) ---------------- */
+.store-hero{padding:44px 0 8px}
+.store-hero h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;font-weight:800;letter-spacing:-.035em;margin:0 0 14px;max-width:28ch}
+.store-hero .lead{font-size:16px;color:var(--ink-2);max-width:60ch;margin:0 0 6px}
+.store-hero .lead.ko{font-size:14px;color:var(--muted)}
+.draft-chip{display:inline-flex;align-items:center;gap:8px;background:#FBF0D6;color:#8A6A1F;
+  border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;margin:0 0 14px}
+.slot-banner{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;
+  border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 22px;font-size:13px;color:var(--muted)}
+.slot-banner strong{color:var(--ink)}
+.store-cats{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:stretch}
+.store-cat{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.35s}
+.store-cat:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.store-cat .ph{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--cream-2)}
+.store-cat .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.store-cat:hover .ph img{transform:scale(1.04)}
+.store-cat > *:not(.ph){padding-left:22px;padding-right:22px}
+.store-cat h3{margin:22px 0 4px;font-size:20px}
+.store-cat .en-sub{color:var(--muted);font-size:12.5px;font-weight:500;margin:0 0 16px}
+.store-cat .go{margin-top:auto;padding-bottom:24px;font-weight:800;font-size:13px;color:var(--coral)}
+.store-cat .go::after{content:" →"}
+
+/* product grid (rendered from store-products.json) */
+#market .prod-grid{max-width:none}
+#market .chips{margin-top:4px}
+.prod-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));list-style:none;padding:0;margin:0}
+.prod{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 12px 30px -26px rgba(120,80,40,.6);transition:.3s}
+.prod:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.prod .thumb{background:var(--cream-2);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prod .thumb img{width:100%;height:100%;object-fit:cover}
+.prod .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h4{margin:0;font-size:14.5px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.prod .name-en{color:var(--muted);font-size:12px;line-height:1.55;margin:0}
+.prod .local-name{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--cream-2);
+  border-radius:10px;padding:6px 10px;line-height:1.5;word-break:normal;overflow-wrap:anywhere}
+.prod .local-name small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#A08F7C;text-transform:uppercase}
+.prod .spec-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:0;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5}
+.prod .spec-line b{font-size:10px;font-weight:800;letter-spacing:.03em;color:#8A6A1F;background:#FBF0D6;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.halal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted);margin:-4px 0 18px;line-height:1.6}
+.halal-legend .ptag{font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px}
+.halal-legend .ptag.halal-ok{background:#E9F3E6;color:#3C6B39}
+.halal-legend .ptag.halal-check{background:#FBF0D6;color:#8A6A1F}
+.halal-legend .sep{opacity:.4}
+.cat-cards{display:grid;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 22px}
+.cat-card{position:relative;display:block;padding:0;border:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;
+  background:var(--cream-2);box-shadow:var(--shadow);cursor:pointer;text-align:left;font:inherit;color:#fff;transition:.3s}
+.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat-card:hover img{transform:scale(1.05)}
+.cat-card .cap{position:absolute;inset:auto 0 0 0;padding:32px 13px 10px;background:linear-gradient(180deg,rgba(30,20,10,0) 0%,rgba(30,20,10,.78) 100%);display:flex;flex-direction:column;gap:1px}
+.cat-card .cname{font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.cat-card .ccount{font-size:11px;font-weight:700;opacity:.9}
+.cat-card[aria-pressed="true"]{outline:3px solid var(--coral);outline-offset:2px}
+#market .chips button .cnt{font-size:10.5px;font-weight:800;opacity:.5;margin-left:5px}
+#market .chips button.on .cnt{opacity:.8}
+@media (max-width:900px){.cat-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.cat-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat-card .cname{font-size:12px}}
+.prod .price{font-weight:800;color:var(--coral-d);font-size:15.5px;margin:2px 0 0}
+.prod .price small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.prod .tags-row{display:flex;flex-wrap:wrap;gap:5px}
+.prod .ptag{font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px;letter-spacing:.02em}
+.prod .ptag.halal-ok{background:#E9F3E6;color:#3C6B39}
+.prod .ptag.halal-check{background:#FBF0D6;color:#8A6A1F}
+.prod .ptag.spicy{background:#FDECE6;color:#B0432A}
+.prod .buy{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:10px}
+.prod .buy .cart-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  border:1.5px solid var(--coral);border-radius:999px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:800;
+  text-align:center;background:var(--coral);color:#fff;cursor:pointer;
+  box-shadow:0 12px 22px -16px rgba(196,85,47,.9);transition:background .2s,border-color .2s,transform .12s;
+  -webkit-tap-highlight-color:transparent}
+.prod .buy .cart-add:hover{background:var(--coral-d);border-color:var(--coral-d)}
+.prod .buy .cart-add:active{transform:scale(.98)}
+.prod .buy .cart-add .ci{font-size:13px;line-height:1}
+.prod .buy .cart-add .cq{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fff;color:var(--coral-d);
+  font-size:11px;font-weight:800;line-height:20px;text-align:center}
+.prod .buy .cart-add.in{background:#fff;color:var(--coral-d)}
+.prod .buy .cart-add.in .cq{display:inline-block}
+.prod .buy .cart-add.in .cq{background:var(--peach)}
+.prod .buy a,.prod .buy button.buy-alt,.prod .buy span.btn-soon{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;
+  border-radius:999px;padding:7px 12px;font:inherit;font-size:11.5px;font-weight:800;text-align:center}
+.prod .buy a,.prod .buy button.buy-alt{cursor:pointer;background:#fff;border:1px solid #EBD3BE;color:var(--ink-2);
+  transition:border-color .2s,color .2s}
+.prod .buy a:hover,.prod .buy button.buy-alt:hover{border-color:var(--coral);color:var(--coral-d);background:#fff}
+.prod .buy span.btn-soon{background:var(--cream-2);color:#A08F7C;cursor:default;border:0}
+.aff-disclosure{font-size:12px;color:#A08F7C;margin:14px 0 0;line-height:1.7}
+#market .empty{background:#fff;border:1px dashed #E4D3BE;border-radius:18px;padding:22px;color:var(--muted);font-size:14px}
+.order-note{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:26px}
+.order-note h3{margin:0 0 8px;font-size:17px}
+.order-note p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.order-note .order-legal{margin-top:8px;font-size:12px;line-height:1.7;color:var(--muted)}
+@media (max-width:520px){
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .prod .body{padding:12px 12px 14px}
+  .prod h4{font-size:13px}
+  .prod .buy .cart-add{padding:8px 6px;font-size:11.5px;gap:4px;white-space:nowrap}
+  .prod .buy .cart-add .ci{font-size:11px}
+  .prod .buy .cart-add .cq{min-width:17px;height:17px;line-height:17px;padding:0 4px;font-size:10px}
+  .prod .buy a,.prod .buy button.buy-alt,.prod .buy span.btn-soon{padding:6px 8px;font-size:11px;white-space:nowrap}
+}
+
+/* ---- living/scent/skincare/fashion/bedding/kitchen additions (draft) -------- */
+.prod[hidden]{display:none!important}
+.prod .ptag.badge-scent{background:#F3E9FA;color:#6B3E8C}
+.cat-card .cbadge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#6B3E8C;
+  font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 9px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.cat-cards{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.themes-head{margin:6px 0 12px}
+.themes-head h3{margin:2px 0 4px;font-size:20px;letter-spacing:-.02em}
+.themes-head .themes-sub{margin:0;font-size:13px;color:var(--muted)}
+.themes{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 22px}
+.theme-card{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px 16px 14px;cursor:pointer;
+  box-shadow:var(--shadow);transition:.25s}
+.theme-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#E7CDB4}
+.theme-card[aria-pressed="true"]{outline:3px solid var(--coral);outline-offset:2px;background:#FFF9F2}
+.theme-card .tk{font-size:10px;font-weight:800;letter-spacing:.08em;color:#A08F7C;text-transform:uppercase}
+.theme-card h4{margin:0;font-size:15px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
+.theme-card p{margin:0;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.theme-card .titems{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 0}
+.theme-card .titems span{font-size:10.5px;font-weight:700;background:var(--cream-2);color:var(--ink-2);
+  border-radius:999px;padding:2px 8px;line-height:1.6}
+.theme-card .tsum{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:800;color:var(--coral-d)}
+.theme-card .tsum small{font-weight:600;color:var(--muted);font-size:10.5px;margin-left:4px}
+#market .chips{display:flex;flex-wrap:wrap;gap:6px 7px;margin:0 0 12px;overflow:visible}
+#market .chips button{font-size:12.5px;padding:8px 13px}
+#market .chips-sub{margin:0 0 20px;padding-top:2px}
+#market .chips-sub button{background:#FFF7EC;border-color:#EED9BF}
+#market .chips-sub button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+@media (max-width:900px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.themes{grid-template-columns:1fr}.cat-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* ---- cart · 주문 신청 (장바구니 드로어) ---- */
+.store-cart-top-wrap{margin:14px 0 0}
+.store-cart-top{display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 14px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;
+  cursor:pointer;box-shadow:var(--shadow);transition:.2s;-webkit-tap-highlight-color:transparent}
+.store-cart-top:hover{border-color:var(--coral);color:var(--coral-d);transform:translateY(-2px)}
+.store-cart-top .ci{font-size:16px;line-height:1}
+.cart-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;
+  border-radius:999px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;line-height:1}
+.cart-badge[hidden]{display:none}
+.wpc-fab{position:fixed;left:20px;bottom:20px;z-index:2147482980;display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:11px 18px 11px 14px;
+  font-family:var(--sans);font-size:13.5px;font-weight:800;line-height:1.25;cursor:pointer;text-align:left;
+  box-shadow:0 18px 38px -18px rgba(120,80,40,.55),0 2px 0 rgba(255,255,255,.85) inset;
+  transition:transform .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.wpc-fab:hover{transform:translateY(-2px);border-color:var(--coral);box-shadow:0 22px 44px -18px rgba(120,80,40,.65)}
+.wpc-fab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wpc-fab .ci{font-size:18px;line-height:1}
+.wpc-fab .bt{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.wpc-fab .bl{display:flex;align-items:center;gap:6px}
+.wpc-fab .bs{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.wpc-fab.has .bs{color:var(--coral-d)}
+@media (max-width:600px){.wpc-fab{left:12px;bottom:12px;padding:10px 14px 10px 12px;font-size:13px}}
+.wpc-toast{position:fixed;left:20px;bottom:86px;z-index:2147482985;max-width:min(360px,calc(100vw - 40px));
+  background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;line-height:1.5;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}
+.wpc-toast.on{opacity:1;transform:none}
+@media (max-width:600px){.wpc-toast{left:12px;bottom:74px}}
+.wpc-veil{position:fixed;inset:0;z-index:2147483300;background:rgba(42,33,24,.5);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s}
+.wpc-veil[data-open="1"]{opacity:1;pointer-events:auto}
+.wpc-drawer{position:fixed;top:0;right:0;bottom:0;z-index:2147483400;width:min(430px,100vw);
+  display:flex;flex-direction:column;background:var(--cream);border-left:1px solid var(--line);
+  box-shadow:-30px 0 70px -30px rgba(60,35,15,.5);font-family:var(--sans);color:var(--ink);
+  transform:translateX(103%);visibility:hidden;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
+.wpc-drawer[data-open="1"]{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.wpc-head{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 14px 24px;border-bottom:1px solid var(--line);background:#fff}
+.wpc-head h2{margin:0;font-size:20px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.wpc-head p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.wpc-x{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:#6b5c4c;font-size:19px;line-height:1;cursor:pointer}
+.wpc-x:hover{background:var(--cream-2)}
+.wpc-body{flex:1;overflow-y:auto;padding:14px 20px 18px 24px;display:flex;flex-direction:column;gap:10px}
+.wpc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.wpc-item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px 10px 10px}
+.wpc-item img{width:64px;height:64px;flex:none;border-radius:12px;object-fit:cover;background:var(--cream-2)}
+.wpc-info{flex:1;min-width:0}
+.wpc-name{margin:0;font-size:13px;font-weight:800;line-height:1.45;color:var(--ink)}
+.wpc-spec{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+.wpc-unit{margin:3px 0 0;font-size:11.5px;color:var(--ink-2);font-weight:700}
+.wpc-ctrl{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.wpc-qty{display:inline-flex;align-items:center;border:1px solid #E4D3BE;border-radius:999px;background:#fff;overflow:hidden}
+.wpc-qty button{width:30px;height:30px;border:0;background:#fff;color:var(--ink);font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+.wpc-qty button:hover:not(:disabled){background:var(--cream-2);color:var(--coral-d)}
+.wpc-qty button:disabled{opacity:.35;cursor:default}
+.wpc-qty span{min-width:26px;text-align:center;font-size:13px;font-weight:800}
+.wpc-sub{margin-left:auto;font-size:13px;font-weight:800;color:var(--coral-d);white-space:nowrap}
+.wpc-del{border:0;background:none;padding:4px 6px;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--muted);cursor:pointer;
+  text-decoration:underline;text-underline-offset:2px}
+.wpc-del:hover{color:#B0432A}
+.wpc-empty{text-align:center;padding:38px 14px 30px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.wpc-empty .eic{font-size:34px;display:block;margin-bottom:8px}
+.wpc-empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.wpc-foot{border-top:1px solid var(--line);background:#fff;padding:14px 20px 18px 24px;display:flex;flex-direction:column;gap:8px}
+.wpc-foot[hidden]{display:none}
+.wpc-fee{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.wpc-fee strong{color:var(--ink-2)}
+.wpc-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wpc-total span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.wpc-total strong{font-size:19px;font-weight:800;color:var(--coral-d);letter-spacing:-.02em}
+.wpc-total-note{margin:-4px 0 0;font-size:11.5px;color:var(--muted)}
+.wpc-primary{width:100%;border:0;border-radius:999px;padding:14px 18px;background:var(--coral);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 16px 30px -18px rgba(224,112,74,.95);transition:.2s}
+.wpc-primary:hover{background:var(--coral-d)}
+.wpc-primary[disabled]{opacity:.5;cursor:default;box-shadow:none}
+.wpc-footrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}
+.wpc-ghost{border:0;background:none;padding:4px 2px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.wpc-ghost:hover{color:#B0432A}
+.wpc-link{font-weight:700;color:var(--coral-d)}
+.wpc-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.wpc-mveil{position:fixed;inset:0;z-index:2147483500;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(42,33,24,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s}
+.wpc-mveil[data-open="1"]{opacity:1;pointer-events:auto}
+.wpc-modal{width:100%;max-width:580px;max-height:92dvh;overflow-y:auto;background:var(--cream);border:1px solid var(--line);
+  border-radius:24px;padding:20px 22px 22px;box-shadow:0 40px 90px -30px rgba(60,35,15,.55);
+  font-family:var(--sans);color:var(--ink);transform:translateY(12px);transition:transform .22s}
+.wpc-mveil[data-open="1"] .wpc-modal{transform:none}
+.wpc-mhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.wpc-mhead h2{margin:0;font-size:20px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.wpc-mhead p{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.wpc-sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.wpc-sum h3{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wpc-sum h3 b{color:var(--coral-d)}
+.wpc-sum ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.wpc-sum li{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.wpc-sum li span:last-child{white-space:nowrap;font-weight:700}
+.wpc-sum .wpc-note{margin-top:6px}
+/* photo upload for order — 이름·전화번호·주소 사진만 올려도 주문 */
+.wpc-photo{background:#FFF7EC;border:1.5px solid #F0C9A8;border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.wpc-photo.has{background:#FFF1E3;border-color:#E39A6B}
+.wpc-photo-guides{margin:0 0 10px}
+.wpc-photo-guide{margin:0 0 4px;font-size:14px;font-weight:800;line-height:1.5;color:#8C3A22;word-break:keep-all}
+.wpc-photo-guide .em{font-size:16px}
+.wpc-photo-guide-en{margin:0 0 2px;font-size:11.5px;font-weight:600;line-height:1.6;color:#7A6A58}
+.wpc-photo-input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wpc-photo-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box;
+  padding:13px 14px;border-radius:14px;border:2px dashed var(--coral);background:#fff;color:var(--coral-d);
+  font-size:14.5px;font-weight:800;line-height:1.35;cursor:pointer;transition:background .2s,border-color .2s;
+  -webkit-tap-highlight-color:transparent}
+.wpc-photo-btn:hover{background:#FFEFE5}
+.wpc-photo-input:focus-visible + .wpc-photo-btn{outline:3px solid var(--ink);outline-offset:2px}
+.wpc-photo-hint{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.wpc-photo-hint b,.wpc-photo-hint strong{color:var(--coral-d);font-weight:800}
+.wpc-photo-err{margin:8px 0 0;font-size:12px;font-weight:700;line-height:1.5;color:#8C3A22}
+.wpc-photo-err:empty{display:none}
+.wpc-photo-list{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.wpc-photo-list[hidden]{display:none}
+.wpc-photo-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.wpc-photo-item img{width:46px;height:46px;flex:none;border-radius:8px;object-fit:cover;background:var(--cream-2)}
+.wpc-photo-meta{flex:1;min-width:0;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.wpc-photo-meta b{display:block;font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpc-photo-rm{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:#6b5c4c;font-size:13px;line-height:1;cursor:pointer}
+.wpc-photo-rm:hover{background:#FDECE6;color:#B0432A}
+.wpc-f label .req[hidden],.wpc-f label .opt[hidden]{display:none}
+.wpc-f{margin:0 0 10px;display:flex;flex-direction:column;gap:5px}
+.wpc-f label{font-size:12px;font-weight:800;color:#5d4f40;letter-spacing:.01em}
+.wpc-f label .req{color:var(--coral-d)}
+.wpc-f label .opt{color:var(--muted);font-weight:600}
+.wpc-f input,.wpc-f textarea{font:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid #E4D3BE;
+  border-radius:12px;padding:11px 13px;width:100%;box-sizing:border-box}
+.wpc-f textarea{min-height:74px;resize:vertical;line-height:1.6}
+.wpc-f input:focus,.wpc-f textarea:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
+.wpc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.wpc-row{grid-template-columns:1fr}}
+.wpc-consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 12px;font-size:12px;line-height:1.6;color:#6b5c4c}
+.wpc-consent input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--coral)}
+.wpc-consent a{color:var(--coral-d)}
+.wpc-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.wpc-send{font-family:inherit;font-size:14.5px;font-weight:800;line-height:1.2;flex:1 1 200px;padding:14px 20px;border:0;border-radius:999px;background:var(--coral);
+  color:#fff;cursor:pointer;box-shadow:0 14px 28px -16px rgba(224,112,74,.9)}
+.wpc-send:hover{background:var(--coral-d)}
+.wpc-send[disabled]{opacity:.6;cursor:progress}
+.wpc-mailto{display:none;flex:1 1 200px;text-align:center;justify-content:center;padding:13px 18px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-weight:800;line-height:1.2;text-decoration:none}
+.wpc-mailto.on{display:inline-flex}
+.wpc-mailto:hover{background:var(--cream-2);color:var(--ink)}
+.wpc-msg{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.65;white-space:pre-line;display:none}
+.wpc-msg[data-kind="ok"]{display:block;background:#EFF5EA;border:1px solid #D6E4CC;color:#3C5A32}
+.wpc-msg[data-kind="err"]{display:block;background:#FDECE6;border:1px solid #F2D2C6;color:#8C3A22}
+.wpc-msg[data-kind="info"]{display:block;background:#FBF6EE;border:1px solid #EEDFC9;color:#6b5c4c}
+.wpc-done{text-align:center;padding:12px 4px 4px}
+.wpc-done .dic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#E9F3E6;color:#3C6B39;
+  display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.wpc-done h3{margin:0 0 6px;font-size:21px}
+.wpc-done p{margin:0 0 14px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.wpc-done .wpc-primary{max-width:240px;margin:0 auto}
+body.wpc-lock{overflow:hidden}
+@media (max-width:560px){
+  .wpc-drawer{top:auto;left:0;right:0;bottom:0;width:100%;max-height:88dvh;border-left:0;border-top:1px solid var(--line);
+    border-radius:24px 24px 0 0;transform:translateY(103%)}
+  .wpc-drawer[data-open="1"]{transform:none}
+  .wpc-head{padding:16px 16px 12px 18px}
+  .wpc-body{padding:12px 16px 14px 18px}
+  .wpc-foot{padding:12px 16px 16px 18px}
+  .wpc-mveil{align-items:flex-end;padding:0}
+  .wpc-modal{max-width:none;max-height:94dvh;border-radius:24px 24px 0 0;padding:18px 18px 20px}
+  .wpc-sum li{font-size:11.5px}
+  .wpc-photo{padding:11px 12px}
+  .wpc-photo-guide{font-size:13.5px}
+  .wpc-photo-btn{font-size:13.5px;padding:12px 10px}
+}
+@media (prefers-reduced-motion:reduce){.wpc-drawer,.wpc-veil,.wpc-modal,.wpc-mveil,.wpc-toast,.wpc-fab{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://worldpeople365.github.io/index.html">WORLD<span>PEOPLE</span></a>
+    <nav class="site-nav" aria-label="Main">
+        <a href="https://worldpeople365.github.io/index.html">Home</a>
+        <a href="https://worldpeople365.github.io/life/">생활 대행</a>
+        <a href="https://worldpeople365.github.io/store/" aria-current="page">Store</a>
+        <a href="https://worldpeople365.github.io/products/">Products</a>
+        <a href="https://worldpeople365.github.io/photo-id/">Photo ID</a>
+        <a href="https://worldpeople365.github.io/photo-book/">Photo book</a>
+        <a href="https://worldpeople365.github.io/worldpeople-myeongri/">K-사주</a>
+        <a href="https://worldpeople365.github.io/guides/">Guides</a>
+        <a href="https://worldpeople365.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="hero store-hero">
+  <div class="wrap">
+    <p class="kicker">월드피플 스토어 · WorldPeople Store</p>
+    <h1>한국에서 사 갈 것, 여기서 다 <span class="mark">한 화면에</span>.</h1>
+    <p class="lead">Section 1 — 저희가 직접 만드는 것: 한국 추억 포토북, 귀국 답례품, 정장 증명사진과 사주.
+    Section 2 — 한국에서 사야 할 것: 한국 식료품, 할랄 식품, 아시아마트 고향 식재료, 생활·뷰티 — 장바구니에 담아 한 번에 주문하고, 집 앞까지 받아 보세요.</p>
+    <p class="lead ko">English: our own photo books and gifts, plus Korean groceries, halal foods, hometown Asian ingredients,
+    beauty and daily essentials — add them to your cart and check out in one go, delivered to your door.</p>
+    <p class="draft-chip">초안 (draft) · 검색 엔진에 노출되지 않는 미리보기 · 가격·링크는 아래 기준일 참고</p>
+    <p class="store-cart-top-wrap"><button type="button" class="store-cart-top" data-cart-open aria-haspopup="dialog" aria-controls="wpc-drawer"><span class="ci" aria-hidden="true">🛒</span> 장바구니 <span class="cart-badge" data-cart-badge hidden>0</span></button></p>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1 — our own products ==================== -->
+<section id="own">
+  <div class="wrap">
+    <p class="kicker">Section 1 · 우리가 만드는 것 — 100% our own</p>
+    <h2>우리 자체 맞춤 상품 — <span class="mark">저작권 걱정 0</span></h2>
+    <p class="sub">디자인과 편집 모두 저희가 하고, 사진은 손님 것만 씁니다. 상표권·저작권 문제가 생길 수 있는
+    상품은 이 페이지에 두지 않습니다.</p>
+    <div class="store-cats">
+
+      <article class="store-cat" id="own-photobook">
+        <div class="ph"><span class="tag">포토북 · Photo book</span><img src="../assets/img/store/cat-photobook.jpg" alt="한국 추억 포토북" width="1200" height="825" loading="lazy"></div>
+        <h3>한국 추억 포토북</h3>
+        <p class="en-sub">Korea memory photo book — made from your own photos</p>
+        <ul class="facts">
+          <li><span class="k">Concept</span><span>6종 컨셉 — 한국생활 · 가족성장기 · 커플 · 여행 · 동료/귀국기념 · 추모</span></li>
+          <li><span class="k">Size</span><span>22P부터 100P까지. «내가 살던 한국 동네» 스페셜 페이지로 동네 풍경·단골 가게를 한 챕터로</span></li>
+          <li><span class="k">Photo</span><span>고해상도 원본(구글 드라이브 공유)을 권장합니다. 압축된 채팅 사진은 인쇄 시 흐려질 수 있습니다.</span></li>
+          <li><span class="k">Price</span><span>제작비 60,000원부터 · 인쇄비는 인쇄소 실비 — <a href="https://worldpeople365.github.io/photo-book/">전체 가격표</a></span></li>
+        </ul>
+        <a class="go" href="https://worldpeople365.github.io/photo-book/">포토북 서비스 보기</a>
+      </article>
+
+      <article class="store-cat" id="own-gifts">
+        <div class="ph"><span class="tag">기념품 · Souvenirs</span><img src="../assets/img/store/cat-gifts.jpg" alt="기념품과 귀국 답례품" width="1200" height="825" loading="lazy"></div>
+        <h3>기념품 · 귀국 답례품</h3>
+        <p class="en-sub">Souvenirs &amp; return gifts — printed in Korea</p>
+        <ul class="facts">
+          <li><span class="k">What</span><span>티셔츠 · 머그컵 · 키링 · 자석 · 답례품 패키지 — 한국에서 사 갈 선물을 디자인부터 인쇄까지</span></li>
+          <li><span class="k">Qty</span><span>유학생 소량 <strong>1~5개</strong>부터, 직장인·단체 <strong>10~50개</strong> 옵션까지. 개수 견적은 문의로 드립니다.</span></li>
+          <li><span class="k">Design</span><span>남과 겹치지 않는 자체 디자인. 원하는 문구·얼굴 없는 일러스트도 가능합니다.</span></li>
+        </ul>
+        <div class="lc-cta" style="margin-top:auto;padding:0 0 24px;display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-primary" style="padding:12px 18px;font-size:13.5px" href="https://worldpeople365.github.io/contact/">답례품 견적 문의</a>
+        </div>
+      </article>
+
+      <article class="store-cat" id="own-documents">
+        <div class="ph"><span class="tag">증명사진 · 사주</span><img src="../assets/img/store/cat-documents.jpg" alt="AI 정장 증명사진과 K-사주" width="1200" height="825" loading="lazy"></div>
+        <h3>AI 정장 증명사진 · K-사주</h3>
+        <p class="en-sub">Suit ID photo &amp; Korean saju — digital, 48 hours</p>
+        <ul class="facts">
+          <li><span class="k">ID photo</span><span>셀카 한 장 → 비자·여권·이력서용 정장 증명사진. 디지털 $3.90 · 인화 8장 $16.99 — <a href="https://worldpeople365.github.io/photo-id/">규격·가격</a></span></li>
+          <li><span class="k">K-사주</span><span>생년월일(태어난 시간 선택)만으로 무료 사주 — 한국어·English·ไทย·Tiếng Việt</span></li>
+        </ul>
+        <div class="lc-cta" style="margin-top:auto;padding:0 0 24px;display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-ghost" style="padding:12px 18px;font-size:13.5px" href="https://worldpeople365.github.io/photo-id/">증명사진 신청</a>
+          <a class="btn btn-ghost" style="padding:12px 18px;font-size:13.5px" href="https://worldpeople365.github.io/worldpeople-myeongri/">무료로 사주 보기</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2 — buy Korean products now ==================== -->
+<section id="market">
+  <div class="wrap">
+    <p class="kicker">Section 2 · 한국 인기상품 — buy Korean products now</p>
+    <h2>한국 식료품 · 할랄 · 아시아마트 · 생활용품 · 스킨케어 · 침구 · 주방 — <span class="mark">한곳에서 쇼핑</span></h2>
+    <p class="sub">한국 카드와 본인인증이 없어도 걱정 없어요. 사고 싶은 상품을 <strong>장바구니</strong>에 담아
+    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다.
+    한국 식료품 41 · 할랄 식품 26 · 아시아마트 고향 식재료 38 · 건강식품·선물세트 11 · 생활용품 16 · 방향·탈취 6 · 남성 스킨케어 5 · 여성 화장품 8 ·
+    의류·신발 8 · 침구·겨울용품 12 · 주방·그릇 12 · 여행/숙소 2, <strong>총 185개 카드</strong>(2026-12-18 기준)에
+    <strong>용량·규격(ml·L·매·롤·입수·mm)</strong>과 모국어 검색명, 할랄 구분을 함께 적었습니다.</p>
+    <div class="slot-banner" id="slot-banner">
+      <span>📦 월드피플 스토어 · 오늘의 상품 목록</span>
+      <span id="slot-updated">기준일 확인 중…</span>
+      <span id="slot-status"></span>
+    </div>
+    <p class="halal-legend" id="halal-legend">
+      <span class="ptag halal-ok">할랄 인증 확인</span> MUI·JAKIM 등 할랄 인증 라인 확인 품목
+      <span class="sep">|</span>
+      <span class="ptag halal-check">인증 확인 필요</span> 주문 전 인증 표기 확인 안내 품목
+    </p>
+    <div class="themes-head">
+      <p class="kicker">테마별 묶음 · Shop by theme</p>
+      <h3>한 번에 골라 담는 <span class="mark">테마 세트</span></h3>
+      <p class="themes-sub">테마를 누르면 아래 상품이 그 세트만 보이도록 걸러집니다. 합계는 이 목록의 참고가 기준이에요.</p>
+    </div>
+    <div class="themes" id="themes" aria-label="테마별 묶음"></div>
+    <p class="kicker">카테고리 한눈에 보기 · Categories</p>
+    <div class="cat-cards" id="cat-cards" aria-label="카테고리 한눈에 보기"></div>
+    <div class="chips" id="market-chips" role="group" aria-label="카테고리 필터">
+      <button type="button" class="on" data-filter="all">전체</button>
+      <button type="button" data-filter="kfood">한국 식료품</button>
+      <button type="button" data-filter="halal">할랄 식품</button>
+      <button type="button" data-filter="asianmart">아시아마트</button>
+      <button type="button" data-filter="health">🌿 건강식품·선물세트</button>
+      <button type="button" data-filter="living">생활용품</button>
+      <button type="button" data-filter="scent">🌸 방향·탈취</button>
+      <button type="button" data-filter="men">남성 스킨케어</button>
+      <button type="button" data-filter="women">여성 화장품</button>
+      <button type="button" data-filter="fashion">의류·신발</button>
+      <button type="button" data-filter="bedding">침구·겨울용품</button>
+      <button type="button" data-filter="kitchen">주방·그릇</button>
+      <button type="button" data-filter="stay">여행·숙소</button>
+    </div>
+    <div class="chips chips-sub" id="price-chips" role="group" aria-label="가성비 필터와 가격 정렬">
+      <button type="button" data-budget="under10k">💸 가성비 · 1만원 이하</button>
+      <button type="button" data-sort="low">가격 낮은 순 ↑</button>
+    </div>
+    <ul class="prod-grid" id="prod-grid">
+      <li class="empty" id="prod-loading">상품 목록을 store-products.json에서 읽어 오는 중…</li>
+    </ul>
+    <p class="aff-disclosure" id="aff-disclosure" hidden></p>
+    <div class="order-note">
+      <h3>주문 · 배송 안내 — How ordering works</h3>
+      <p>장바구니에 담아 <strong>주문 신청</strong>을 보내 주시면, 내용을 확인한 뒤 연락드리고 주문·배송을 도와드립니다.
+      주문 수수료는 <strong>건당 2,000원</strong>(상품가 3만 원 이상이면 0원), 배송비는 실제 금액 그대로,
+      결제는 <strong>계좌이체</strong>입니다.</p>
+      <p class="order-legal">※ 일부 상품은 판매처의 제휴 링크(«바로 사기» 버튼)로 연결될 수 있으며, 제휴 링크가 없거나 구매대행이 필요한 상품은
+      월드피플이 판매처에서 대신 주문합니다(구매대행). <a href="https://worldpeople365.github.io/life/buy.html">구매대행 신청 안내</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="store-faq">
+  <div class="wrap">
+    <h2>알아 두실 점</h2>
+    <div class="note info">
+      <p>· <strong>가격 기준일</strong> — Section 2의 가격은 목록 위 배너의 기준일에 손으로 옮긴 참고값입니다.
+      실제 가격·재고·배송비는 판매처 화면이 항상 우선합니다. 기준일마다 자동으로 갱신되게 붙일 예정입니다.</p>
+      <p>· <strong>판매처 연결·제휴 링크 고지</strong> — 일부 상품은 판매처의 판매 페이지로 연결되며(카드의 «바로 사기» 버튼),
+      연결된 링크가 제휴 링크인 경우 «이 링크는 제휴 링크입니다. 구매 금액의 일부가 월드피플에 정산됩니다»라고 표시합니다.
+      구매해도 손님이 내는 금액이 더해지지는 않습니다. 제휴 링크가 없거나 구매대행이 필요한 상품은 장바구니의 «주문 신청»을 통해
+      월드피플이 판매처에서 대신 주문합니다(구매대행 수수료 건당 2,000원 · 상품가 3만 원 이상 0원 · 배송비 실비 · 계좌이체).</p>
+      <p>· <strong>할랄·알레르기</strong> — «할랄 인증 확인» 표시 상품은 MUI·JAKIM 등 할랄 인증 라인으로 확인된 품목이고,
+      «인증 확인 필요» 표시 상품은 주문 전에 인증 여부를 다시 확인해 안내합니다. 유통 중 라벨이 바뀔 수 있으니
+      주문 전에 인증 마크와 원재료를 한 번 더 확인해 주세요. 알레르기가 있으면 원재료를 확인해 알려 드립니다.</p>
+      <p>· <strong>상품 사진</strong> — 상업 이용이 허용된 무료 <strong>실사 사진</strong>(Wikimedia Commons의 CC0·CC BY·CC BY-SA, Pexels License, StockSnap.io CC0)과
+      월드피플이 직접 만든 <strong>자체 스튜디오 컷</strong>(로고·상표 없음)입니다. 브랜드 로고가 찍힌 포장 사진은 쓰지 않고, 상품에 맞는 사진을 골라
+      카드 비율로 잘라 노출·대비·색감·선명도를 보정(800×800·1200×825 업스케일)해 넣었습니다.
+      사진별 출처·작가·라이선스는 상품 데이터(<code>store/store-products.json</code>)의 <code>image_source</code>·<code>image_credit</code>에 적어 두었습니다.
+      실제 판매 상품의 포장·라벨과는 다를 수 있습니다.</p>
+      <p>· <strong>이 페이지는 초안입니다</strong> — 검색 엔진에 노출되지 않고(noindex), 게시 전에 확인을 받습니다.</p>
+      <details id="photo-credits" style="margin-top:14px;border-top:1px dashed #E4D3BE;padding-top:12px">
+        <summary style="cursor:pointer;font-weight:800;font-size:13.5px;color:#C4552F">상품 사진 출처 · 사진별 작가와 라이선스 보기</summary>
+        <ul id="photo-credits-list" style="margin:10px 0 0;padding-left:18px;font-size:12px;line-height:1.9;color:#7A6A59;max-height:320px;overflow:auto">
+          <li>불러오는 중…</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact-strip">
+  <div class="wrap">
+    <h2>사고 싶은데 목록에 없나요?</h2>
+    <p class="sub">물건 사진 한 장이면 됩니다. 찾아서 주문·배송까지 도와드려요 —
+    아래 «1초 문의»로 보내 주세요. <a href="https://worldpeople365.github.io/life/buy.html">구매대행 신청 안내</a></p>
+    <p style="margin:18px 0 0"><button class="btn btn-ghost" type="button" data-wpq-open data-wpq-type="proxy" style="background:#fff;color:#C4552F;border-color:transparent">1초 문의 열기 · Quick inquiry</button></p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>WorldPeople / 월드피플</h5>
+        <p>Design and content studio in Daegu, South Korea.<br>
+        Occupation &amp; language goods, photo books, multilingual content.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="https://worldpeople365.github.io/store/">월드피플 스토어 (WorldPeople Store)</a></li>
+          <li><a href="https://worldpeople365.github.io/products/">All products</a></li>
+          <li><a href="https://www.zazzle.com/store/worldpeople365" rel="noopener">Zazzle store WorldPeople365</a></li>
+          <li><a href="https://www.youtube.com/@worldpeopleinkorea1474" rel="noopener">YouTube: world people in korea</a></li>
+          <li><a href="https://www.facebook.com/Worldpeople365" rel="noopener">Facebook: Worldpeople365</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Work with us</h5>
+        <ul>
+          <li><a href="https://worldpeople365.github.io/life/">생활 대행 · 편의점 택배 · 구매대행</a></li>
+          <li><a href="https://worldpeople365.github.io/life/buy.html">구매대행 · 선불폰 충전 신청</a></li>
+          <li><a href="https://worldpeople365.github.io/photo-id/">AI suit ID photo</a></li>
+          <li><a href="https://worldpeople365.github.io/worldpeople-myeongri/">월드피플 명리원 · K-사주</a></li>
+          <li><a href="https://worldpeople365.github.io/photo-book/">Photo book service</a></li>
+          <li><a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a></li>
+          <li><a href="https://worldpeople365.github.io/guides/">Guides · 사주·한국생활 해설</a></li>
+          <li><a href="https://worldpeople365.github.io/contact/">Contact</a></li>
+          <li><a href="https://worldpeople365.github.io/privacy/">Privacy Policy · 개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 WorldPeople, Daegu, Republic of Korea. Section 2 prices are reference values
+    as of the date shown above and are set by each seller. Some products link to a seller's page (affiliate links
+    are disclosed on this page); other products are ordered on your behalf through our buying service (구매대행).
+    Goods in Section 1 are our own designs.</p>
+  </div>
+</footer>
+<script src="https://worldpeople365.github.io/assets/inquiry.js" defer></script>
+<script src="store-cart.js" defer></script>
+<script>
+/* ============================================================
+   WorldPeople Store — render Section 2 from store-products.json
+   (price/link data lives in the JSON only, so a daily auto
+   refresh can later rewrite one file, never the HTML)
+   ============================================================ */
+(function () {
+  'use strict';
+  var GRID = document.getElementById('prod-grid');
+  var BANNER_UPDATED = document.getElementById('slot-updated');
+  var BANNER_STATUS = document.getElementById('slot-status');
+  var DISCLOSURE = document.getElementById('aff-disclosure');
+  var CHIPS = document.getElementById('market-chips');
+  var PRICE_CHIPS = document.getElementById('price-chips');
+  var CAT_CARDS = document.getElementById('cat-cards');
+  var THEMES_EL = document.getElementById('themes');
+
+  var state = { cat: 'all', theme: null, under10k: false, sort: null };
+  var THEMES = [
+    { id: 'first-home', kicker: '테마 01', title: '외국인 첫 정착 세트',
+      desc: '한국 집에 처음 들어가서 바로 필요한 것들만.',
+      items: ['living-toaster','living-towel','living-dishcloth','living-cotton-swab','living-detergent','living-dishsoap','kitchen-mug','kitchen-chopsticks','kitchen-cuttingboard','fashion-indoor-slipper','bedding-pillow-cotton','bedding-pillow-cover'] },
+    { id: 'winter', kicker: '테마 02', title: '겨울나기 세트',
+      desc: '이불·전기장판·핫팩·방한용품까지 겨울 필수템.',
+      items: ['bedding-comforter-single','bedding-pillow-cover','bedding-electric-blanket','bedding-hotpack','bedding-earmuffs','bedding-gloves','fashion-winter-slipper','fashion-hoodie','scent-fabric-spray'] },
+    { id: 'student', kicker: '테마 03', title: '유학생 자취 시작 세트',
+      desc: '원룸 첫날 장 보고 주방까지 한 번에.',
+      items: ['kitchen-knife','kitchen-cuttingboard','kitchen-food-container','kitchen-plastic-bowls','kitchen-chopsticks','kitchen-mug','kitchen-fryingpan','kitchen-colander','kitchen-utensil-set','living-dishcloth','living-dishsoap','living-detergent','living-wipes-cap'] },
+    { id: 'asianmart', kicker: '테마 04', title: '아시아마트 장보기 세트',
+      desc: '모국어 이름으로 찾는 고향 양념·면·쌀.',
+      items: ['mart-fishsauce','mart-sriracha','mart-glutinous1','mart-ricepaper','mart-pho','mart-nuocmam','mart-lemongrass','mart-cilantro','mart-jasmine','mart-spices'] },
+    { id: 'halal', kicker: '테마 05', title: '할랄 식탁 세트',
+      desc: '할랄 인증 라면·스톡·코코넛밀크·소스.',
+      items: ['halal-indomie','halal-cupnoodle','halal-chicken-stock','halal-beef-stock','halal-coconut-milk','halal-curry-sauce','halal-rendang','halal-biscuit','halal-snack'] },
+    { id: 'scent-home', kicker: '테마 06', title: '집 냄새 싹 — 향·탈취 세트',
+      desc: '불 없이 쓰는 방향·탈취만 모았어요.',
+      items: ['scent-roomspray','scent-diffuser','scent-fabric-spray','scent-zeolite','scent-fridge','scent-dryer-sheet'] },
+    { id: 'daiso', kicker: '테마 07', title: '다이소 인기템 스타일 · 1,000~5,000원 알뜰 생활용품',
+      desc: '다이소 인기 아이템처럼 저렴한 생활용품만 골랐어요. (다이소 공식 상품이 아닙니다)',
+      items: ['living-cotton-swab','living-dishcloth','living-dishsoap','living-wipes-travel','kitchen-plastic-bowls','kitchen-colander','kitchen-utensil-set','kitchen-scissors','fashion-indoor-slipper','fashion-socks','scent-fridge','women-lip-balm','women-cleansing-foam'] }
+  ];
+  var PRICE = {};
+  var NAME_BY_ID = {};
+
+  function fmtKRW(n) { return n.toLocaleString('ko-KR') + '원'; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function halalInfo(p) {
+    if (p.halal === 'certified') return { cls: 'halal-ok', text: '할랄 인증 확인', tip: 'MUI·JAKIM 등 할랄 인증 라인으로 확인된 품목입니다. 주문 전 최신 인증 라벨을 다시 확인해 안내합니다.' };
+    if (p.halal === 'check') return { cls: 'halal-check', text: '인증 확인 필요', tip: '할랄 인증 여부를 아직 확인하지 못한 품목입니다. 주문 전에 확인해 안내합니다.' };
+    return null;
+  }
+  function tagChip(p) {
+    var row = el('div', 'tags-row');
+    if (p.badge) row.appendChild(el('span', 'ptag badge-scent', '🌸 ' + p.badge));
+    var h = halalInfo(p);
+    if (h) { var c = el('span', 'ptag ' + h.cls, h.text); c.title = h.tip; row.appendChild(c); }
+    if (p.spicy === 'hot') row.appendChild(el('span', 'ptag spicy', '🌶 매움 HOT'));
+    else if (p.spicy === 'medium') row.appendChild(el('span', 'ptag spicy', '🌶 약간 매움'));
+    else if (p.spicy === 'mild') row.appendChild(el('span', 'ptag', '순한맛'));
+    return row;
+  }
+  function themeItems(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i].items;
+    return [];
+  }
+  function render() {
+    var items = Array.prototype.slice.call(GRID.querySelectorAll('.prod'));
+    var themeSet = state.theme ? themeItems(state.theme) : null;
+    items.forEach(function (li) {
+      var catOk = state.cat === 'all' || li.getAttribute('data-cat') === state.cat;
+      var themeOk = !themeSet || themeSet.indexOf(li.getAttribute('data-id')) !== -1;
+      var price = Number(li.getAttribute('data-price') || 0);
+      var budgetOk = !state.under10k || (price > 0 && price <= 10000);
+      li.hidden = !(catOk && themeOk && budgetOk);
+    });
+    if (state.sort === 'low') {
+      items.sort(function (a, b) {
+        return (Number(a.getAttribute('data-price')) || 99999999) - (Number(b.getAttribute('data-price')) || 99999999);
+      });
+    } else {
+      items.sort(function (a, b) { return Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx')); });
+    }
+    items.forEach(function (li) { GRID.appendChild(li); });
+    CHIPS.querySelectorAll('button[data-filter]').forEach(function (b) {
+      b.classList.toggle('on', !state.theme && state.cat === b.getAttribute('data-filter'));
+    });
+    CAT_CARDS.querySelectorAll('.cat-card').forEach(function (c) {
+      c.setAttribute('aria-pressed', (!state.theme && c.getAttribute('data-filter') === state.cat) ? 'true' : 'false');
+    });
+    if (THEMES_EL) THEMES_EL.querySelectorAll('.theme-card').forEach(function (t) {
+      t.setAttribute('aria-pressed', t.getAttribute('data-theme') === state.theme ? 'true' : 'false');
+    });
+    if (PRICE_CHIPS) {
+      PRICE_CHIPS.querySelectorAll('button[data-budget]').forEach(function (b) { b.classList.toggle('on', state.under10k); });
+      PRICE_CHIPS.querySelectorAll('button[data-sort]').forEach(function (b) { b.classList.toggle('on', state.sort === b.getAttribute('data-sort')); });
+    }
+    var shown = items.filter(function (li) { return !li.hidden; });
+    var cnt = document.getElementById('grid-count');
+    if (cnt) cnt.textContent = '지금 보이는 상품 ' + shown.length + ' / 전체 ' + items.length + '개';
+    var empty = document.getElementById('grid-empty');
+    if (empty) empty.hidden = shown.length !== 0;
+  }
+
+  fetch('store-products.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var slots = {};
+      (data.slots || []).forEach(function (s) { slots[s.id] = s; });
+      var meta = data.meta || {};
+      BANNER_UPDATED.textContent = '기준: ' + (meta.updated_display || meta.updated || '기준일 미표기');
+      BANNER_UPDATED.title = meta.price_disclaimer || '';
+      BANNER_STATUS.innerHTML = '총 <strong>' + (data.slots || []).length + '</strong>개 상품 · 장바구니에 담아 한 번에 주문';
+      if (meta.affiliate_notice) { DISCLOSURE.textContent = meta.affiliate_notice; DISCLOSURE.hidden = false; }
+
+      var catImg = {
+        kfood: '../assets/img/store/cat-kfood.jpg', halal: '../assets/img/store/cat-halal.jpg',
+        asianmart: '../assets/img/store/cat-asianmart.jpg', living: '../assets/img/store/cat-living.jpg',
+        scent: '../assets/img/store/cat-scent.jpg', men: '../assets/img/store/cat-men.jpg',
+        women: '../assets/img/store/cat-women.jpg', fashion: '../assets/img/store/cat-fashion.jpg',
+        bedding: '../assets/img/store/cat-bedding.jpg', kitchen: '../assets/img/store/cat-kitchen.jpg',
+        stay: '../assets/img/store/cat-stay.jpg'
+      };
+
+      var cats = data.categories || [];
+      cats.forEach(function (cat) { (cat.products || []).forEach(function (p) {
+        PRICE[p.id] = (slots[p.slot] || {}).price;
+        NAME_BY_ID[p.id] = (p.name && p.name.ko) || p.id;
+      }); });
+
+      /* theme cards (curated bundles) — click filters the grid */
+      if (THEMES_EL) {
+        THEMES_EL.textContent = '';
+        THEMES.forEach(function (th) {
+          var b = el('button', 'theme-card');
+          b.type = 'button'; b.setAttribute('data-theme', th.id); b.setAttribute('aria-pressed', 'false');
+          b.appendChild(el('span', 'tk', th.kicker));
+          b.appendChild(el('h4', null, th.title));
+          b.appendChild(el('p', null, th.desc));
+          var chips = el('div', 'titems');
+          var sum = 0, n = 0;
+          th.items.forEach(function (id) {
+            if (NAME_BY_ID[id] === undefined) return;
+            n += 1;
+            if (typeof PRICE[id] === 'number') sum += PRICE[id];
+            var shortName = NAME_BY_ID[id].split(' (')[0].split(' — ')[0];
+            if (shortName.length > 14) shortName = shortName.slice(0, 13) + '…';
+            chips.appendChild(el('span', null, shortName));
+          });
+          b.appendChild(chips);
+          var sumEl = el('div', 'tsum', '예상 합계 ' + fmtKRW(sum) + ' · ' + n + '종');
+          sumEl.appendChild(el('small', null, '참고가 기준'));
+          b.appendChild(sumEl);
+          THEMES_EL.appendChild(b);
+        });
+      }
+
+      /* category cards — photo, name, count; click filters the grid */
+      CAT_CARDS.textContent = '';
+      cats.forEach(function (cat) {
+        var b = el('button', 'cat-card');
+        b.type = 'button'; b.setAttribute('data-filter', cat.id); b.setAttribute('aria-pressed', 'false');
+        var im = document.createElement('img');
+        im.src = cat.image || catImg[cat.id] || '';
+        im.alt = (cat.name && cat.name.ko) || '';
+        im.loading = 'lazy';
+        b.appendChild(im);
+        if (cat.badge) b.appendChild(el('span', 'cbadge', '🌸 ' + cat.badge));
+        var cap = el('span', 'cap');
+        cap.appendChild(el('span', 'cname', (cat.name && cat.name.ko) || cat.id));
+        cap.appendChild(el('span', 'ccount', (cat.products || []).length + '개 품목'));
+        b.appendChild(cap);
+        CAT_CARDS.appendChild(b);
+      });
+
+      /* counts on the filter chips */
+      CHIPS.querySelectorAll('button[data-filter]').forEach(function (b) {
+        var f = b.getAttribute('data-filter'); var n = 0;
+        cats.forEach(function (c) { if (f === 'all' || c.id === f) n += (c.products || []).length; });
+        b.appendChild(el('span', 'cnt', String(n)));
+      });
+
+      GRID.textContent = '';
+      var idx = 0;
+      cats.forEach(function (cat) {
+        (cat.products || []).forEach(function (p) {
+          var slot = slots[p.slot] || {};
+          var li = el('li', 'prod');
+          li.setAttribute('data-cat', cat.id);
+          li.setAttribute('data-id', p.id);
+          li.setAttribute('data-price', slot.price != null ? String(slot.price) : '');
+          li.setAttribute('data-idx', String(idx++));
+          li.hidden = cat.id !== 'all' && state.cat !== 'all' && cat.id !== state.cat;
+
+          var ph = el('div', 'thumb');
+          var img = document.createElement('img');
+          img.src = p.image || slot.image || catImg[cat.id] || cat.image || '';
+          img.alt = ((p.name && p.name.ko) || '') + ' 사진';
+          img.loading = 'lazy'; img.width = 800; img.height = 800;
+          ph.appendChild(img); li.appendChild(ph);
+
+          var body = el('div', 'body');
+          body.appendChild(el('h4', null, (p.name && p.name.ko) || ''));
+          if (p.name && p.name.en) body.appendChild(el('p', 'name-en', p.name.en));
+          if (p.local_name && p.local_name.text) {
+            var ln = el('p', 'local-name');
+            ln.setAttribute('lang', p.local_name.lang || '');
+            ln.appendChild(el('small', null, '모국어 검색명 · native name'));
+            ln.appendChild(document.createTextNode(p.local_name.text));
+            body.appendChild(ln);
+          }
+          if (p.spec) {
+            var sp = el('p', 'spec-line');
+            sp.appendChild(el('b', null, '용량·규격'));
+            sp.appendChild(document.createTextNode(p.spec));
+            body.appendChild(sp);
+          }
+          body.appendChild(tagChip(p));
+
+          if (slot.price != null) {
+            var price = el('p', 'price', fmtKRW(slot.price));
+            if (slot.price_checked) price.appendChild(el('small', null, slot.price_checked + ' 기준 참고가'));
+            body.appendChild(price);
+          } else {
+            var price2 = el('p', 'price');
+            price2.appendChild(document.createTextNode(p.price_label || '가격 확인 필요'));
+            price2.appendChild(el('small', null, p.price_sub || '주문 확인 후 안내합니다'));
+            body.appendChild(price2);
+          }
+
+          var buy = el('div', 'buy');
+          var pname = (p.name && p.name.ko) || p.id;
+          var cartData = function (btn) {
+            btn.setAttribute('data-id', p.id);
+            btn.setAttribute('data-name', pname);
+            btn.setAttribute('data-spec', p.spec || '');
+            btn.setAttribute('data-price', slot.price != null ? String(slot.price) : '');
+            btn.setAttribute('data-image', img.src || '');
+          };
+          if (p.proxy_fallback !== false) {
+            var addBtn = el('button', 'cart-add');
+            addBtn.type = 'button';
+            addBtn.setAttribute('data-cart-add', '');
+            cartData(addBtn);
+            addBtn.setAttribute('aria-label', '장바구니에 담기 — ' + pname);
+            var ci = el('span', 'ci', '🛒'); ci.setAttribute('aria-hidden', 'true');
+            addBtn.appendChild(ci);
+            addBtn.appendChild(el('span', 'cl', '장바구니 담기'));
+            addBtn.appendChild(el('span', 'cq', ''));
+            buy.appendChild(addBtn);
+
+            if (slot.url) {
+              var a = el('a', 'aff', '바로 사기 ↗');
+              a.href = slot.url; a.target = '_blank'; a.rel = 'sponsored noopener';
+              a.setAttribute('aria-label', '바로 사기 — ' + pname + ' (새 창)');
+              buy.appendChild(a);
+            } else {
+              var orderBtn = el('button', 'buy-alt', '주문하기');
+              orderBtn.type = 'button';
+              orderBtn.setAttribute('data-cart-buy', '');
+              cartData(orderBtn);
+              orderBtn.setAttribute('aria-label', '바로 주문하기 — ' + pname);
+              buy.appendChild(orderBtn);
+            }
+          } else if (slot.url) {
+            var a2 = el('a', 'aff', '예약처에서 보기 ↗');
+            a2.href = slot.url; a2.target = '_blank'; a2.rel = 'sponsored noopener';
+            buy.appendChild(a2);
+          } else {
+            var soon = el('span', 'btn-soon', '준비 중');
+            soon.setAttribute('aria-disabled', 'true');
+            buy.appendChild(soon);
+          }
+          body.appendChild(buy); li.appendChild(body); GRID.appendChild(li);
+        });
+      });
+
+      var empty = el('li', 'empty', '조건에 맞는 상품이 없습니다. 필터를 다시 골라 보세요.');
+      empty.id = 'grid-empty'; empty.hidden = true;
+      GRID.appendChild(empty);
+      var countBar = el('p', 'aff-disclosure', '');
+      countBar.id = 'grid-count';
+      countBar.style.margin = '0 0 12px';
+      GRID.parentNode.insertBefore(countBar, GRID);
+
+      CHIPS.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-filter]');
+        if (!btn) return;
+        state.theme = null;
+        state.cat = btn.getAttribute('data-filter');
+        render();
+      });
+      CAT_CARDS.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('.cat-card');
+        if (!btn) return;
+        state.theme = null;
+        state.cat = btn.getAttribute('data-filter');
+        render();
+      });
+      if (THEMES_EL) THEMES_EL.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('.theme-card');
+        if (!btn) return;
+        var id = btn.getAttribute('data-theme');
+        state.theme = (state.theme === id) ? null : id;
+        state.cat = 'all';
+        render();
+        if (state.theme) {
+          var t = document.getElementById('prod-grid');
+          if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      if (PRICE_CHIPS) PRICE_CHIPS.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button');
+        if (!b) return;
+        if (b.hasAttribute('data-budget')) state.under10k = !state.under10k;
+        if (b.hasAttribute('data-sort')) state.sort = (state.sort === 'low') ? null : 'low';
+        render();
+      });
+      render();
+    })
+    .catch(function (err) {
+      GRID.textContent = '';
+      var li = el('li', 'empty');
+      li.textContent = '상품 목록(store-products.json)을 읽지 못했습니다: ' + err.message + ' — 파일 위치와 JSON 형식을 확인해 주세요.';
+      GRID.appendChild(li);
+      BANNER_UPDATED.textContent = '기준일: 데이터 로드 실패';
+    });
+})();
+</script>
+<script>
+/* photo credits — filled from store-products.json (image_credit) */
+(function () {
+  'use strict';
+  var box = document.getElementById('photo-credits-list');
+  if (!box) return;
+  fetch('store-products.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      box.textContent = '';
+      (data.categories || []).forEach(function (cat) {
+        (cat.products || []).forEach(function (p) {
+          if (!p.image_credit) return;
+          var li = document.createElement('li');
+          var name = (p.name && p.name.ko) ? p.name.ko + ' — ' : '';
+          li.textContent = name + p.image_credit;
+          box.appendChild(li);
+        });
+      });
+      if (!box.children.length) {
+        var li = document.createElement('li');
+        li.textContent = '등록된 사진 출처가 없습니다.';
+        box.appendChild(li);
+      }
+    })
+    .catch(function () {
+      box.textContent = '';
+      var li = document.createElement('li');
+      li.textContent = '사진 출처를 불러오지 못했습니다.';
+      box.appendChild(li);
+    });
+})();
+</script>
+</body>
+</html>
