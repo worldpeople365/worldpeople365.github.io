@@ -705,6 +705,30 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     .route{padding:20px 18px 16px}
     .uni-guide .table-wrap table{min-width:640px}
   }
+
+  /* ---- v3: eligibility highlight (2026-12-19) ---- */
+  .elig{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:22px;
+    padding:22px 24px 18px;margin:4px 0 30px;box-shadow:var(--shadow)}
+  .elig::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,#7B9482 0%,#E0704A 100%)}
+  .elig .eb{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;line-height:1.5;
+    border-radius:999px;padding:5px 12px;background:#EFF4EC;color:#4E7350;margin:0 0 8px}
+  .elig h3{margin:0 0 4px;font-size:clamp(17px,2vw,21px);font-weight:800;letter-spacing:-.025em;line-height:1.5;color:var(--ink)}
+  .elig .eg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 12px}
+  .elig .ei{background:#FBF6EE;border:1px solid #EEDFC9;border-radius:16px;padding:13px 16px;
+    font-size:14.5px;line-height:1.78;color:var(--ink-2)}
+  .elig .ei b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--coral-d);margin:0 0 3px}
+  .elig p{margin:0;font-size:14px;line-height:1.8;color:var(--ink-2);max-width:88ch}
+  .elig p + p{margin-top:6px}
+  .elig strong{color:var(--ink)}
+  .lang-panel[lang="th"] .elig h3{line-height:1.65}
+  .lang-panel[lang="th"] .elig .ei{line-height:1.9}
+  .lang-panel[lang="th"] .elig p{line-height:1.95}
+  @media (max-width:700px){
+    .elig{padding:18px 16px 14px;margin-bottom:24px}
+    .elig .eg{grid-template-columns:1fr}
+    .elig .ei{padding:12px 14px;font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -781,6 +805,17 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     หรือมหาวิทยาลัย (D-2) และดูแลตั้งแต่วันสมัครจนถึงการตั้งถิ่นฐานในเกาหลี — เราไม่ใช่โรงเรียน มหาวิทยาลัย
     หรือหน่วยงานตรวจคนเข้าเมือง</p>
 
+    <!-- ===== eligibility highlight (th) ===== -->
+    <div class="elig" id="elig-th">
+      <span class="eb">คุณสมบัติผู้สมัคร · วุฒิการศึกษา</span>
+      <h3>จบหรือกำลังจะจบมัธยมปลาย หรือมีวุฒิเทียบเท่าตามกฎหมาย ก็สมัครเรียนได้</h3>
+      <div class="eg">
+        <div class="ei"><b>เรียนภาษาเกาหลี D-4-1</b>ผู้ที่จบหรือกำลังจะจบมัธยมปลาย หรือมีวุฒิเทียบเท่าตามกฎหมาย (วุฒิ ม.ปลาย) สมัครเรียนภาษาเกาหลี (D-4-1) ได้</div>
+        <div class="ei"><b>เรียนปริญญาตรี D-2</b>ต้องจบหรือกำลังจะจบมัธยมปลาย หรือมีวุฒิเทียบเท่าตามกฎหมาย — แต่มหาวิทยาลัยบางแห่งไม่รับวุฒิเทียบ (GED) การเรียนที่บ้าน (homeschooling) หรือการเรียนในระบบไซเบอร์ โปรดตรวจสอบระเบียบการของมหาวิทยาลัยที่สมัคร</div>
+      </div>
+      <p><strong>ประเทศที่ออกใบรับรองการสำเร็จการศึกษาล่าช้า</strong> เช่น เวียดนาม — อาจใช้ใบรับรองว่าจะสำเร็จการศึกษา หรือใบรับรองการสำเร็จการศึกษาชั่วคราวได้ภายใน 1 ปีหลังสำเร็จการศึกษา ควรตรวจสอบกับมหาวิทยาลัยและสถานทูตก่อน</p>
+    </div>
+
     <!-- ===== Daegu·Gyeongbuk university guides & routes (th) ===== -->
     <div class="uni-guide">
       <h2>ระเบียบการรับสมัครมหาวิทยาลัยในแทกู·คยองบุก และเส้นทางเข้าเรียนตามระดับ TOPIK ของคุณ</h2>
@@ -814,7 +849,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
         <div class="route r3">
           <span class="lvl">ไม่มี TOPIK · โรงเรียนภาษา (D-4)</span>
           <h4>เรียนที่โรงเรียนภาษาให้ถึงระดับ 3 แล้วต่อ D-2</h4>
-          <p>ถ้ายังไม่มี TOPIK หรือมีระดับ 2 ลงมา สามารถเรียนหลักสูตรละ 10 สัปดาห์ที่โรงเรียนภาษาเกาหลีของมหาวิทยาลัย แล้วจึงสมัครเรียนปริญญาตรี โรงเรียนภาษาส่วนใหญ่รับสมัครโดยไม่ต้องมี TOPIK (มหาวิทยาลัยแทกูฮันอีต้องมี TOPIK ระดับ 1 หรือใบจบหลักสูตรระดับต้นของ Sejong Institute)</p>
+          <p>ถ้ายังไม่มี TOPIK หรือมีระดับ 2 ลงมา สามารถเรียนหลักสูตรละ 10 สัปดาห์ที่โรงเรียนภาษาเกาหลีของมหาวิทยาลัย แล้วจึงสมัครเรียนปริญญาตรี โรงเรียนภาษาส่วนใหญ่รับสมัครโดยไม่ต้องมี TOPIK (มหาวิทยาลัยแทกูฮันอีต้องมี TOPIK ระดับ 1 หรือใบจบหลักสูตรระดับต้นของ Sejong Institute) ผู้สมัครต้องจบหรือกำลังจะจบมัธยมปลาย หรือมีวุฒิเทียบเท่าตามกฎหมาย (D-4-1)</p>
           <ul>
             <li><strong>ศูนย์การศึกษาทั่วไป มหาวิทยาลัยแห่งชาติคยองบุก</strong> — รับสมัครออนไลน์ภาคฤดูใบไม้ผลิ 2027 วันที่ 14–24 ธ.ค. 2026 เปิดเรียน 2 มี.ค. 2027</li>
             <li><strong>โรงเรียนภาษาเกาหลี มหาวิทยาลัยคเยมยอง</strong> — 10 สัปดาห์ 200 ชั่วโมง ปีละ 4 ภาคเรียน ภาคฤดูใบไม้ผลิ 2027 ปิดรับสมัครแล้ว (เปิดเรียน 8 มี.ค.) · ภาคฤดูร้อนรับสมัคร 8–19 มี.ค. 2027</li>
@@ -827,7 +862,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 
       <h3>ระเบียบการรับสมัครภาคฤดูใบไม้ผลิ 2027 — มหาวิทยาลัยสำคัญในแทกูและคยองบุก</h3>
       <div class="note info">
-        <p><strong>คุณสมบัติร่วมของผู้สมัครต่างชาติ</strong> — ทั้งบิดามารดาและผู้สมัครต้องมีสัญชาติต่างชาติทั้งหมด (มีสัญชาติเกาหลีซ้อนไม่ได้) และจบหรือกำลังจะจบมัธยมปลายขึ้นไป มหาวิทยาลัยหลายแห่งไม่รับวุฒิเทียบ (GED) หรือการเรียนที่บ้าน ตรวจสอบเกณฑ์ของแต่ละแห่งในระเบียบการทางการด้านล่าง</p>
+        <p><strong>คุณสมบัติร่วมของผู้สมัครต่างชาติ</strong> — ทั้งบิดามารดาและผู้สมัครต้องมีสัญชาติต่างชาติทั้งหมด (มีสัญชาติเกาหลีซ้อนไม่ได้) และจบหรือกำลังจะจบมัธยมปลาย หรือมีวุฒิเทียบเท่าตามกฎหมาย (วุฒิ ม.ปลาย) มหาวิทยาลัยบางแห่งไม่รับวุฒิเทียบ (GED) การเรียนที่บ้าน (homeschooling) หรือการเรียนในระบบไซเบอร์ ตรวจสอบเกณฑ์ของแต่ละแห่งในระเบียบการทางการด้านล่าง</p>
       </div>
 
       <div class="uni-grid">
@@ -1050,6 +1085,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 
     <h3>คำถามที่พบบ่อย</h3>
     <ul class="qa">
+      <li><p class="q">มีวุฒิมัธยมปลาย (จบ ม.6) ก็สมัครได้ไหม?</p><p class="a">ได้ ทั้งหลักสูตรภาษาเกาหลี (D-4-1) และปริญญาตรี (D-2) รับผู้ที่จบหรือกำลังจะจบมัธยมปลาย หรือมีวุฒิเทียบเท่าตามกฎหมาย (วุฒิ ม.ปลาย) แต่สำหรับปริญญาตรี (D-2) มหาวิทยาลัยบางแห่งไม่รับวุฒิเทียบ (GED) การเรียนที่บ้าน (homeschooling) หรือการเรียนในระบบไซเบอร์ โปรดตรวจสอบระเบียบการของมหาวิทยาลัยนั้น ส่วนประเทศที่ออกใบรับรองการสำเร็จการศึกษาล่าช้า เช่น เวียดนาม อาจใช้ใบรับรองว่าจะสำเร็จการศึกษาหรือใบรับรองชั่วคราวได้ภายใน 1 ปีหลังสำเร็จการศึกษา</p></li>
       <li><p class="q">ไม่มี TOPIK สมัครได้ไหม?</p><p class="a">โดยทั่วไปสมัครหลักสูตรภาษาเกาหลี (D-4) ได้โดยไม่ต้องมี TOPIK แต่แต่ละมหาวิทยาลัยมีข้อกำหนดต่างกัน บางแห่งอาจขอผลสอบหรือแบบทดสอบระดับภาษา ส่วน D-2 จะมีเงื่อนไขภาษาและวุฒิการศึกษาตามที่มหาวิทยาลัยกำหนด</p></li>
       <li><p class="q">รับประกันว่าติดไหม?</p><p class="a">ไม่ครับ เราไม่รับประกันผลการรับเข้าเรียนหรือวีซ่า เราเตรียมเอกสารและขั้นตอนให้ครบและถูกต้องที่สุด แต่ผลการพิจารณาเป็นของโรงเรียนและหน่วยงานราชการ</p></li>
       <li><p class="q">ค่าเล่าเรียนจ่ายยังไง?</p><p class="a">นักเรียนโอนเข้าบัญชีทางการของมหาวิทยาลัยหรือโรงเรียนภาษาโดยตรง เราไม่รับเงินค่าเล่าเรียนแทน</p></li>
@@ -1076,6 +1112,17 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     <p class="sub">WorldPeople is a private studio in Daegu, Korea. We help Thai students apply to Korean language
     schools (D-4) and universities (D-2), and settle in after arrival. We are not a school, a university,
     or an immigration agency.</p>
+
+    <!-- ===== eligibility highlight (en) ===== -->
+    <div class="elig" id="elig-en">
+      <span class="eb">Eligibility · Education</span>
+      <h3>You can apply if you have graduated (or will graduate) from high school or hold a legally equivalent qualification</h3>
+      <div class="eg">
+        <div class="ei"><b>Korean language course D-4-1</b>Open to applicants who have graduated or are due to graduate from high school, or who hold a legally equivalent qualification.</div>
+        <div class="ei"><b>University degree D-2</b>High school graduation (or expected graduation), or a legally equivalent qualification, is required. Some universities do not accept GED, homeschooling or cyber learning — check the official admissions guide of the university you are applying to.</div>
+      </div>
+      <p><strong>Where graduation certificates are issued late</strong> — for example in Vietnam, an expected-graduation certificate or a temporary graduation certificate may be accepted within one year of graduation. Confirm with the university and the embassy first.</p>
+    </div>
 
     <!-- ===== Daegu·Gyeongbuk university guides & routes (en) ===== -->
     <div class="uni-guide">
@@ -1110,7 +1157,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
         <div class="route r3">
           <span class="lvl">No TOPIK · Language school (D-4)</span>
           <h4>Build Level 3 at a language school, then move to D-2</h4>
-          <p>If you have no TOPIK or are at Level 2 or below, you can study in 10-week terms at a university-affiliated Korean language institute and then go on to an undergraduate degree. Most institutes accept applicants without TOPIK (Daegu Haany requires TOPIK Level 1 or a Sejong Institute beginner certificate).</p>
+          <p>If you have no TOPIK or are at Level 2 or below, you can study in 10-week terms at a university-affiliated Korean language institute and then go on to an undergraduate degree. Most institutes accept applicants without TOPIK (Daegu Haany requires TOPIK Level 1 or a Sejong Institute beginner certificate). Applicants need to have graduated or be due to graduate from high school, or hold a legally equivalent qualification (D-4-1).</p>
           <ul>
             <li><strong>Kyungpook National University Global Education Center</strong> — Spring 2027 online application 14–24 Dec 2026; classes start 2 Mar 2027.</li>
             <li><strong>Keimyung University Korean Language Institute</strong> — 10 weeks / 200 hours, four terms a year. Spring 2027 application closed (classes start 8 Mar) · Summer 2027 application 8–19 Mar.</li>
@@ -1123,7 +1170,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 
       <h3>2027 Spring intake guides — major universities in Daegu &amp; Gyeongbuk</h3>
       <div class="note info">
-        <p><strong>Common eligibility</strong> — both parents and the applicant must hold foreign nationality (dual Korean–foreign nationality cannot apply), and the applicant must have graduated or be due to graduate from high school. Many universities do not accept GED or homeschooling. Check each official guide below for the exact rules.</p>
+        <p><strong>Common eligibility</strong> — both parents and the applicant must hold foreign nationality (dual Korean–foreign nationality cannot apply), and the applicant must have graduated or be due to graduate from high school, or hold a legally equivalent qualification. Some universities do not accept GED, homeschooling or cyber learning. Check each official guide below for the exact rules.</p>
       </div>
 
       <div class="uni-grid">
@@ -1346,6 +1393,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 
     <h3>Frequently asked</h3>
     <ul class="qa">
+      <li><p class="q">Can I apply with a high school diploma?</p><p class="a">Yes. Both the Korean language course (D-4-1) and university programmes (D-2) accept applicants who have graduated or are due to graduate from high school, or who hold a legally equivalent qualification. For D-2 degree admission, some universities do not accept GED, homeschooling or cyber learning, so check the university's official admissions guide. Where graduation certificates are issued late (for example Vietnam), an expected-graduation or temporary graduation certificate may be accepted within one year of graduation.</p></li>
       <li><p class="q">Can I apply without TOPIK?</p><p class="a">In general you can apply to a Korean language course (D-4) without TOPIK, but each university sets its own rules and some ask for a test. D-2 degree courses have their own language and education requirements set by the university.</p></li>
       <li><p class="q">Do you guarantee admission?</p><p class="a">No. We prepare the documents and steps as completely and accurately as we can, but the school and the authorities decide.</p></li>
       <li><p class="q">How is tuition paid?</p><p class="a">You transfer directly to the university or language school's official account. We do not receive tuition on your behalf.</p></li>
@@ -1371,6 +1419,17 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     <h2>월드피클이 하는 일</h2>
     <p class="sub">대구에 있는 민간 스튜디오 월드피클이 태국 학생의 한국 어학당(D-4)·대학(D-2) 입학 지원과
     입국 후 정착을 돕습니다. 학교·대학·등록 대행기관이 아닙니다.</p>
+
+    <!-- ===== eligibility highlight (ko) ===== -->
+    <div class="elig" id="elig-ko">
+      <span class="eb">지원 자격 · 고졸 자격</span>
+      <h3>고등학교 졸업(예정)자 또는 법령상 동등한 학력(고졸 자격)이 있으면 지원할 수 있습니다</h3>
+      <div class="eg">
+        <div class="ei"><b>어학연수 D-4-1</b>고등학교 졸업(예정)자 또는 법령상 동등한 학력이 있는 분(고졸 자격)이 지원할 수 있습니다.</div>
+        <div class="ei"><b>대학 유학 D-2</b>고등학교 졸업(예정) 또는 법령상 동등한 학력이 필수입니다. 단, 검정고시·홈스쿨링·사이버학습은 인정하지 않는 대학이 있으므로 지원 대학의 모집요강을 꼭 확인하세요.</div>
+      </div>
+      <p><strong>졸업증명서 발급이 늦어지는 국가</strong> — 베트남 등은 졸업 후 1년 이내에 한해 졸업예정증명서·임시졸업증명서로 인정될 수 있습니다. 대학·공관에 먼저 확인하세요.</p>
+    </div>
 
     <!-- ===== Daegu·Gyeongbuk university guides & routes (ko) ===== -->
     <div class="uni-guide">
@@ -1405,7 +1464,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
         <div class="route r3">
           <span class="lvl">TOPIK 없음 · 어학당(D-4)</span>
           <h4>어학당에서 3급을 만든 뒤 D-2로</h4>
-          <p>TOPIK이 없거나 2급 이하라면 대학 부설 어학당에서 10주씩 공부하고 학부로 진학할 수 있습니다. 어학당은 대체로 TOPIK 없이 지원됩니다(대구한의대는 TOPIK 1급 또는 세종학당 초급 수료증 필요).</p>
+          <p>TOPIK이 없거나 2급 이하라면 대학 부설 어학당에서 10주씩 공부하고 학부로 진학할 수 있습니다. 어학당은 대체로 TOPIK 없이 지원됩니다(대구한의대는 TOPIK 1급 또는 세종학당 초급 수료증 필요). 지원 자격은 고등학교 졸업(예정)자 또는 법령상 동등한 학력(고졸 자격)입니다.</p>
           <ul>
             <li><strong>경북대 글로벌교육센터</strong> — 2027 봄 온라인 접수 2026.12.14~12.24, 개강 2027.3.2.</li>
             <li><strong>계명대 한국어학당</strong> — 10주 200시간, 연 4학기. 2027 봄학기 접수는 마감(개강 3.8) · 여름학기 접수 2027.3.8~3.19.</li>
@@ -1418,7 +1477,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 
       <h3>대구·경북 주요 대학 모집요강 (2027학년도 1학기)</h3>
       <div class="note info">
-        <p><strong>외국인 전형 공통 자격</strong> — 부모와 지원자 모두 외국 국적(한국과 복수국적자는 지원 불가), 고등학교 졸업(예정) 이상. 검정고시·홈스쿨링은 인정하지 않는 대학이 많으니 각 대학 공식 모집요강에서 확인하세요.</p>
+        <p><strong>외국인 전형 공통 자격</strong> — 부모와 지원자 모두 외국 국적(한국과 복수국적자는 지원 불가), 고등학교 졸업(예정)자 또는 법령상 동등한 학력(고졸 자격) 이상. 검정고시·홈스쿨링·사이버학습은 인정하지 않는 대학이 있으니 각 대학 공식 모집요강에서 확인하세요.</p>
       </div>
 
       <div class="uni-grid">
@@ -1639,6 +1698,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 
     <h3>자주 묻는 질문</h3>
     <ul class="qa">
+      <li><p class="q">고졸 자격(고등학교 졸업 이상)이 있으면 지원할 수 있나요?</p><p class="a">네. 어학연수(D-4-1)와 대학 유학(D-2)은 고등학교 졸업(예정)자 또는 법령상 동등한 학력이 있는 분(고졸 자격)이 지원할 수 있습니다. 다만 D-2 정규 대학 입학 때 검정고시·홈스쿨링·사이버학습을 인정하지 않는 대학이 있으니 지원 대학의 모집요강을 확인하세요. 베트남 등 졸업증명서 발급이 늦어지는 나라는 졸업 후 1년 이내에 한해 졸업예정증명서·임시졸업증명서로 인정될 수 있습니다.</p></li>
       <li><p class="q">TOPIK이 없어도 지원할 수 있나요?</p><p class="a">어학당(D-4)은 대체로 TOPIK 없이 지원할 수 있지만 학교마다 기준이 다르고 일부는 시험을 봅니다. D-2 정규 과정은 대학이 정한 어학·학력 요건이 있습니다.</p></li>
       <li><p class="q">합격을 보장하나요?</p><p class="a">아니요. 서류와 절차를 최대한 꼼꼼히 준비하지만 결정은 학교와 기관이 합니다.</p></li>
       <li><p class="q">등록금은 어떻게 내나요?</p><p class="a">대학·어학당 공식 계좌로 학생이 직접 송금합니다. 월드피클은 등록금을 대신 받지 않습니다.</p></li>
