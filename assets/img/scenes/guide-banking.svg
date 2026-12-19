@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 은행 계좌와 해외송금 — 은행 건물, 통장, 스마트폰 송금 화면과 동전">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EEF3FA"/>
+      <stop offset="1" stop-color="#E3EDF7"/>
+    </linearGradient>
+    <linearGradient id="bank" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22364F"/>
+      <stop offset="1" stop-color="#14263B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0CF8A"/>
+      <stop offset="1" stop-color="#C9A45B"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3F7FC"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#1f3650" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="722" cy="70" r="124" fill="#D6E4F5" opacity="0.75"/>
+  <circle cx="80" cy="462" r="108" fill="#F7E4B8" opacity="0.5"/>
+  <circle cx="430" cy="446" r="60" fill="#DDEBDD" opacity="0.9"/>
+
+  <!-- bank building -->
+  <g filter="url(#soft)">
+    <polygon points="92,178 262,92 432,178" fill="url(#bank)"/>
+    <rect x="92" y="178" width="340" height="24" rx="6" fill="#2E4764"/>
+    <rect x="108" y="202" width="308" height="190" rx="10" fill="#1B2E45"/>
+    <g fill="#F0CF8A" opacity="0.88">
+      <rect x="130" y="228" width="34" height="122" rx="6" opacity="0.95"/>
+      <rect x="182" y="228" width="34" height="122" rx="6" opacity="0.6"/>
+      <rect x="234" y="228" width="34" height="122" rx="6" opacity="0.95"/>
+      <rect x="286" y="228" width="34" height="122" rx="6" opacity="0.6"/>
+      <rect x="338" y="228" width="52" height="122" rx="6" opacity="0.95"/>
+    </g>
+    <rect x="92" y="392" width="340" height="18" rx="8" fill="#2E4764"/>
+    <text x="262" y="160" text-anchor="middle" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="19" font-weight="800" fill="#FFF6E4" letter-spacing="3">BANK · 은행</text>
+  </g>
+
+  <!-- passbook -->
+  <g transform="rotate(-8 240 350)" filter="url(#soft)">
+    <rect x="118" y="300" width="224" height="132" rx="14" fill="#3D7D6A"/>
+    <rect x="118" y="300" width="30" height="132" rx="10" fill="#2C5F50"/>
+    <rect x="164" y="326" width="140" height="12" rx="6" fill="#E9F3EC" opacity="0.9"/>
+    <rect x="164" y="352" width="96" height="9" rx="4" fill="#BFDCCF"/>
+    <text x="150" y="404" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="24" font-weight="800" fill="#E9F3EC">₩</text>
+    <text x="262" y="404" text-anchor="middle" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="13" font-weight="800" fill="#E9F3EC">통장 · ACCOUNT</text>
+  </g>
+
+  <!-- phone with remittance screen -->
+  <g filter="url(#soft)">
+    <rect x="470" y="96" width="206" height="330" rx="28" fill="#182B41"/>
+    <rect x="482" y="110" width="182" height="302" rx="20" fill="url(#phone)"/>
+    <rect x="546" y="118" width="54" height="8" rx="4" fill="#182B41"/>
+    <text x="573" y="158" text-anchor="middle" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="15" font-weight="800" fill="#22364F">해외송금</text>
+    <text x="573" y="176" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="10" font-weight="700" fill="#7E93AB" letter-spacing="1">SWIFT · REMIT</text>
+    <rect x="500" y="196" width="146" height="52" rx="12" fill="#E8F0FA"/>
+    <text x="514" y="218" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="11" font-weight="700" fill="#5B7A9C">받는 사람</text>
+    <rect x="514" y="226" width="88" height="8" rx="4" fill="#B9CDE3"/>
+    <rect x="500" y="260" width="146" height="52" rx="12" fill="#E8F0FA"/>
+    <text x="514" y="282" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="11" font-weight="700" fill="#5B7A9C">보내는 금액</text>
+    <text x="514" y="300" font-family="Manrope, Arial, sans-serif" font-size="15" font-weight="800" fill="#22364F">1,000,000 KRW</text>
+    <rect x="500" y="330" width="146" height="44" rx="22" fill="#E0704A"/>
+    <text x="573" y="357" text-anchor="middle" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="14" font-weight="800" fill="#FFF6EC">보내기 →</text>
+    <rect x="530" y="388" width="86" height="6" rx="3" fill="#C9D8E8"/>
+  </g>
+
+  <!-- coins -->
+  <g filter="url(#soft)">
+    <circle cx="452" cy="398" r="34" fill="url(#gold)"/>
+    <circle cx="452" cy="398" r="25" fill="none" stroke="#FFF6E4" stroke-width="2.5" opacity="0.7"/>
+    <text x="452" y="411" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800" fill="#3A2E23">₩</text>
+    <circle cx="406" cy="432" r="24" fill="#D9B46B"/>
+    <text x="406" y="443" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="800" fill="#3A2E23">₩</text>
+  </g>
+
+  <!-- legend -->
+  <g font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="14" font-weight="800">
+    <rect x="100" y="452" width="104" height="32" rx="16" fill="#3D7D6A"/>
+    <text x="152" y="473" text-anchor="middle" fill="#FFF6EC">첫 통장</text>
+    <rect x="214" y="452" width="104" height="32" rx="16" fill="#E0704A"/>
+    <text x="266" y="473" text-anchor="middle" fill="#FFF6EC">해외송금</text>
+    <rect x="328" y="452" width="120" height="32" rx="16" fill="#C9A45B"/>
+    <text x="388" y="473" text-anchor="middle" fill="#22364F">SWIFT 수취</text>
+  </g>
+</svg>
