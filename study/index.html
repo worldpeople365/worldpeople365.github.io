@@ -729,14 +729,70 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     .elig .eg{grid-template-columns:1fr}
     .elig .ei{padding:12px 14px;font-size:14px}
   }
+
+  /* ---- v4: one-language hero + hero language tabs (2026-12-19) ---- */
+  .hero .langbar{display:inline-flex;flex-wrap:nowrap;gap:3px;margin:0 0 20px;padding:4px;background:#fff;
+    border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 20px -16px rgba(120,80,40,.6)}
+  .hero .langbar .lang-btn{font-family:inherit;font-size:13px;font-weight:700;line-height:1.25;white-space:nowrap;
+    padding:8px 15px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer;transition:.2s}
+  .hero .langbar .lang-btn:hover{background:var(--peach);color:var(--ink)}
+  .hero .langbar .lang-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .hero .hero-lang[hidden]{display:none !important}
+  .hero .hero-lang[lang="ko"] h1{word-break:keep-all}
+  .hero .hero-note{margin:14px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:52ch}
+  .hero .tags{margin:16px 0 0}
+
+  /* ---- v4: mobile nav — brand + menu button, links open as a panel (2026-12-19) ---- */
+  .nav-toggle{display:none}
+  @media (max-width:860px){
+    html{scroll-padding-top:84px}
+    .site-header{padding:8px 0}
+    .site-header .wrap{position:relative;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;
+      padding:8px 10px 8px 18px;border-radius:999px}
+    .brand{font-size:14.5px}
+    .nav-toggle{display:inline-flex;align-items:center;gap:8px;flex:none;font-family:inherit;font-size:12.5px;
+      font-weight:800;line-height:1;color:var(--ink);background:var(--cream-2);border:1px solid var(--line);
+      border-radius:999px;padding:10px 14px;cursor:pointer}
+    .nav-toggle-ic{display:inline-flex;flex-direction:column;gap:3px;width:14px}
+    .nav-toggle-ic i{display:block;width:14px;height:2px;border-radius:2px;background:var(--coral);transition:transform .2s,opacity .2s}
+    .site-header.nav-open .nav-toggle{background:var(--ink);border-color:var(--ink);color:#fff}
+    .site-header.nav-open .nav-toggle-ic i{background:#fff}
+    .site-header.nav-open .nav-toggle-ic i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+    .site-header.nav-open .nav-toggle-ic i:nth-child(2){opacity:0}
+    .site-header.nav-open .nav-toggle-ic i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+    .site-nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:90;margin:0;padding:10px;
+      grid-template-columns:1fr 1fr;gap:4px;font-size:13px;overflow:auto;background:#fff;border:1px solid var(--line);
+      border-radius:22px;box-shadow:0 24px 50px -24px rgba(120,80,40,.45)}
+    .site-header.nav-open .site-nav{display:grid}
+    .site-nav a{padding:11px 12px;border-radius:12px;line-height:1.35;white-space:normal}
+    .site-nav a:hover{background:var(--cream-2)}
+    .site-nav a:last-child{grid-column:1 / -1;margin:4px 0 0;padding:12px 14px;border-radius:14px;font-size:13px}
+
+    .hero{padding:14px 0 14px}
+    .hero-split{gap:26px}
+    .hero .langbar{margin-bottom:16px}
+    .hero .langbar .lang-btn{font-size:12.5px;padding:8px 13px}
+    .hero .kicker{margin-bottom:14px;max-width:100%}
+    .hero h1{margin-bottom:12px}
+    .hero .lead{line-height:1.8}
+    .hero .tags{gap:7px;margin-top:14px}
+    .hero .tags span{padding:6px 12px}
+    .hero .cta{margin-top:20px;gap:10px}
+    .hero .cta .btn{padding:13px 19px;font-size:13.5px}
+    .hero .hero-note{font-size:12px;line-height:1.65;margin-top:12px}
+    .hero-art .visa-fig{margin-top:0}
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <div class="wrap">
     <a class="brand" href="https://worldpeople365.github.io/index.html">WORLD<span>PEOPLE</span></a>
-    <nav class="site-nav" aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t">เมนู</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="https://worldpeople365.github.io/index.html">Home</a>
         <a href="https://worldpeople365.github.io/life/">생활 대행</a>
         <a href="https://worldpeople365.github.io/products/">Products</a>
@@ -752,50 +808,73 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 </header>
 <main id="main">
 
-<!-- ======================= hero (trilingual) ======================= -->
+<!-- ======================= hero (one language at a time, 2026-12-19) ======================= -->
 <div class="hero">
   <div class="wrap">
     <div class="hero-split">
       <div class="hero-copy">
-        <p class="kicker">WorldPeople · เรียนต่อเกาหลี Study in Korea · 한국 유학·정착 지원</p>
-        <h1>มาเรียนต่อเกาหลี — <span class="mark">ตั้งแต่สมัครเรียนจนถึงวันแรกในเกาหลี</span></h1>
-        <p class="lead">From the application form to your first weeks in Korea. We help Thai students apply to
-        Korean language schools (D-4) and universities (D-2), then settle in after arrival — airport pickup guidance,
-        housing, SIM card, bank account and Alien Registration Card (ARC) accompaniment. We never guarantee admission
-        or a visa, and you always pay tuition directly to the school.</p>
-        <p class="lead ko" lang="ko">어학당(D-4)·대학(D-2) 입학 지원부터 입국 후 정착 동행까지 — 태국 학생을 위한 1:1 유학·정착
-        서비스. 합격·비자 보장은 하지 않으며, 등록금은 학생이 학교 공식 계좌로 직접 송금합니다.</p>
-        <div class="tags">
-          <span>D-4 어학당</span><span>D-2 대학·대학원</span><span>정착 동행</span>
-          <span>태국어 · English · 한국어</span><span>등록금 학교 직접 송금</span>
+        <div class="langbar" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="th" aria-pressed="true">ไทย</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
         </div>
-        <div class="cta">
-          <a class="btn btn-primary" href="#apply">1:1 상담 신청 · ปรึกษา/สมัคร</a>
-          <a class="btn btn-ghost" href="#details">แพ็กเกจ · ราคา · เงื่อนไข</a>
+
+        <!-- Thai -->
+        <div class="hero-lang" lang="th" data-hero="th">
+          <p class="kicker">WorldPeople · เรียนต่อเกาหลี</p>
+          <h1>มาเรียนต่อเกาหลี — <span class="mark">ตั้งแต่สมัครเรียนจนถึงวันแรกในเกาหลี</span></h1>
+          <p class="lead">ช่วยสมัครโรงเรียนภาษาเกาหลี (D-4) และมหาวิทยาลัย (D-2) ดูแลตั้งแต่วันแรกในเกาหลี</p>
+          <div class="tags">
+            <span>D-4 โรงเรียนภาษาเกาหลี</span><span>D-2 มหาวิทยาลัย</span><span>ตั้งถิ่นฐานในเกาหลี</span>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="#apply">ปรึกษา / สมัคร 1:1</a>
+            <a class="btn btn-ghost" href="#details">แพ็กเกจ · ราคา</a>
+          </div>
+          <p class="hero-note">ไม่รับประกันการรับเข้าเรียนหรือวีซ่า · ค่าเล่าเรียนโอนตรงให้โรงเรียน</p>
         </div>
-        <p class="small" style="margin-top:14px">ภาษา · Language:
-          <a href="#details" data-set-lang="th">ไทย</a> ·
-          <a href="#details" data-set-lang="en">English</a> ·
-          <a href="#details" data-set-lang="ko">한국어</a></p>
+
+        <!-- English -->
+        <div class="hero-lang" lang="en" data-hero="en" hidden>
+          <p class="kicker">WorldPeople · Study in Korea</p>
+          <h1>Study in Korea — <span class="mark">from application to your first day</span></h1>
+          <p class="lead">We help Thai students apply to Korean language schools (D-4) and universities (D-2), then settle in.</p>
+          <div class="tags">
+            <span>D-4 Language school</span><span>D-2 University</span><span>Settlement support</span>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="#apply">1:1 consultation</a>
+            <a class="btn btn-ghost" href="#details">Packages &amp; pricing</a>
+          </div>
+          <p class="hero-note">No guarantee of admission or a visa · Tuition is paid directly to the school</p>
+        </div>
+
+        <!-- Korean -->
+        <div class="hero-lang" lang="ko" data-hero="ko" hidden>
+          <p class="kicker">WorldPeople · 한국 유학·정착 지원</p>
+          <h1>한국 유학 — <span class="mark">입학 지원부터 정착까지</span></h1>
+          <p class="lead">어학당(D-4)·대학(D-2) 입학 지원부터 입국 후 정착 동행까지 — 태국 학생을 위한 1:1 유학·정착 서비스.</p>
+          <div class="tags">
+            <span>D-4 어학당</span><span>D-2 대학·대학원</span><span>정착 동행</span>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="#apply">1:1 상담 신청</a>
+            <a class="btn btn-ghost" href="#details">패키지 · 가격</a>
+          </div>
+          <p class="hero-note">합격·비자 보장 없음 · 등록금은 학생이 학교 공식 계좌로 직접 송금</p>
+        </div>
       </div>
       <div class="hero-art">
         <figure class="visa-fig" style="margin:0">
           <img src="guide-visa.svg" alt="여권, 비자 스탬프, 외국인등록증과 유학(D-2·D-4) 길을 그린 그림" width="800" height="500">
         </figure>
-        <p style="margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)">합격·비자 보장 없음 · 등록금은 학교 공식 계좌로 학생이 직접 · 서면 계약</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ======================= language bar ======================= -->
-<div class="wrap" id="details" style="padding-top:8px">
-  <div class="langbar" role="group" aria-label="Language">
-    <button type="button" class="lang-btn" data-lang="th" aria-pressed="true">ไทย</button>
-    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
-    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-  </div>
-</div>
+<!-- anchor for the "packages & pricing" button (language panels follow) -->
+<div id="details" aria-hidden="true"></div>
 
 <!-- ======================= THAI ======================= -->
 <section id="lang-th" class="lang-panel" lang="th">
@@ -1926,6 +2005,29 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     document.querySelectorAll('.langbar .lang-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
     });
+    document.querySelectorAll('.hero [data-hero]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-hero') !== l;
+    });
+    var nt = document.querySelector('.nav-toggle-t');
+    if (nt) nt.textContent = ({ th: 'เมนู', en: 'Menu', ko: '메뉴' })[l] || 'เมนู';
+  }
+
+  /* mobile menu (brand + เมนู button; links open as a panel) */
+  var hdr = document.getElementById('siteHeader');
+  var navBtn = hdr ? hdr.querySelector('.nav-toggle') : null;
+  if (hdr && navBtn) {
+    var navOpen = function (open) {
+      hdr.classList.toggle('nav-open', open);
+      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    navBtn.addEventListener('click', function () { navOpen(!hdr.classList.contains('nav-open')); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && hdr.classList.contains('nav-open')) { navOpen(false); navBtn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (hdr.classList.contains('nav-open') && !hdr.contains(e.target)) navOpen(false);
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth > 860) navOpen(false); });
   }
 
   function setLang(l, opts) {
@@ -1938,14 +2040,6 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 
   document.querySelectorAll('.langbar .lang-btn').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
-  });
-  document.querySelectorAll('[data-set-lang]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      setLang(a.getAttribute('data-set-lang'));
-      var bar = document.querySelector('.langbar');
-      if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
   });
 
   window.addEventListener('load', function () {
