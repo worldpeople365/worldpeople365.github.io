@@ -541,6 +541,15 @@ body.wpc-lock{overflow:hidden}
 @media (min-width:641px) and (max-width:900px){
   .prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
 }
+
+/* ---- 2026-12-20 1차 확장: BEST / 스테디셀러 배지 ---- */
+.prod .tags-row{display:flex;flex-wrap:wrap;gap:4px 5px}
+.prod .ptag.badge-best{background:linear-gradient(135deg,#FF5A1F,#E0241A);color:#fff;font-weight:900;letter-spacing:.02em;
+  box-shadow:0 6px 14px -8px rgba(224,36,26,.8);font-size:11px;padding:4px 9px}
+.prod .ptag.badge-steady{background:#E8F1FF;color:#1E4E9C;font-weight:900;letter-spacing:.02em;font-size:11px;padding:4px 9px;
+  border:1px solid #C7DBFB}
+.prod .ptag.badge-scent{background:#FDEFF6;color:#9C2B6B;font-weight:800}
+.prod .ptag{font-size:10.5px;border-radius:999px;padding:3px 8px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -608,7 +617,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       <p class="quick-sub">무엇을 찾으세요? 누르면 바로 그 상품 목록으로 내려가요.</p>
     </div>
     <div class="qgrid" id="quick-cats" role="group" aria-label="빠른 카테고리">
-      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 185개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">185개</span></button>
+      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 532개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">532개</span></button>
       <a class="qcat qown" href="#own" data-quick-own><span class="qic" aria-hidden="true">📚</span><span class="qname">포토북·굿즈</span><span class="qcnt">자체 제작</span></a>
     </div>
   </div>
@@ -620,14 +629,14 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     <p class="kicker">오늘의 상품 · Shop the store</p>
     <h2>사고 싶은 카테고리를 누르면 <span class="mark">바로 상품</span>이 열려요</h2>
     <p class="sub">한국 카드와 본인인증이 없어도 걱정 없어요. 사고 싶은 상품을 <strong>장바구니</strong>에 담아
-    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>185개 카드</strong>에
+    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>532개 카드</strong>에
     <strong>용량·규격(ml·L·매·롤·입수·mm)</strong>과 모국어 검색명, 할랄 구분을 함께 적었습니다.</p>
     <div class="slot-banner" id="slot-banner">
       <span>📦 월드피플 스토어 · 오늘의 상품 목록</span>
       <span id="slot-updated">기준일 확인 중…</span>
       <span id="slot-status"></span>
     </div>
-    <p class="draft-chip">가격·링크는 위 기준일 기준 · 실제 가격·재고·배송비는 판매처 화면이 우선</p>
+    <p class="draft-chip">가격·링크는 위 기준일 기준 (1차 확장 +347종 병합) · 실제 가격·재고·배송비는 판매처 화면이 우선</p>
     <span class="market-grid-anchor" id="market-grid" aria-hidden="true"></span>
     <div class="res-bar">
       <h3 class="res-title" id="res-title">전체 상품</h3>
@@ -737,7 +746,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       «인증 확인 필요» 표시 상품은 주문 전에 인증 여부를 다시 확인해 안내합니다. 유통 중 라벨이 바뀔 수 있으니
       주문 전에 인증 마크와 원재료를 한 번 더 확인해 주세요. 알레르기가 있으면 원재료를 확인해 알려 드립니다.</p>
       <p>· <strong>상품 사진</strong> — 상업 이용이 허용된 무료 <strong>실사 사진</strong>(Wikimedia Commons의 CC0·CC BY·CC BY-SA, Pexels License, StockSnap.io CC0)과
-      월드피플이 직접 만든 <strong>자체 스튜디오 컷</strong>(로고·상표 없음)입니다. 브랜드 로고가 찍힌 포장 사진은 쓰지 않고, 상품에 맞는 사진을 골라
+      월드피플이 직접 만든 <strong>자체 스튜디오 컷</strong>(AI 생성 후 보정, 로고·상표 없음)입니다. 브랜드 로고가 찍힌 포장 사진은 쓰지 않고, 상품에 맞는 사진을 골라
       카드 비율로 잘라 노출·대비·색감·선명도를 보정(800×800·1200×825 업스케일)해 넣었습니다.
       사진별 출처·작가·라이선스는 상품 데이터(<code>store/store-products.json</code>)의 <code>image_source</code>·<code>image_credit</code>에 적어 두었습니다.
       실제 판매 상품의 포장·라벨과는 다를 수 있습니다.</p>
@@ -829,8 +838,9 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   var RESET = document.getElementById('res-reset');
   /* short labels on the first-screen category tiles (counts come from the JSON) */
   var SHORT = { kfood: '한국 식료품', halal: '할랄 식품', asianmart: '아시아마트', health: '건강식품·선물',
-    living: '생활용품', scent: '방향·탈취', men: '남성 스킨케어', women: '여성 화장품',
-    fashion: '의류·신발', bedding: '침구·겨울', kitchen: '주방·그릇', stay: '여행·숙소' };
+    living: '생활용품', moving: '이사·수납·청소', kitchen: '주방·그릇', appliance: '가전·조명',
+    bedding: '침구·겨울', phone: '휴대폰 액세서리', transit: '교통·통신', stationery: '문구·소품',
+    scent: '방향·탈취', men: '남성 스킨케어', women: '여성 화장품', fashion: '의류·작업복', stay: '여행·숙소' };
   var CAT_TITLE = {};
 
   var state = { cat: 'all', theme: null, under10k: false, sort: 'popular' };
@@ -873,7 +883,19 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       items: ['scent-roomspray','scent-diffuser','scent-fabric-spray','scent-zeolite','scent-fridge','scent-dryer-sheet'] },
     { id: 'daiso', kicker: '테마 07', title: '다이소 인기템 스타일 · 1,000~5,000원 알뜰 생활용품',
       desc: '다이소 인기 아이템처럼 저렴한 생활용품만 골랐어요. (다이소 공식 상품이 아닙니다)',
-      items: ['living-cotton-swab','living-dishcloth','living-dishsoap','living-wipes-travel','kitchen-plastic-bowls','kitchen-colander','kitchen-utensil-set','kitchen-scissors','fashion-indoor-slipper','fashion-socks','scent-fridge','women-lip-balm','women-cleansing-foam'] }
+      items: ['living-cotton-swab','living-dishcloth','living-dishsoap','living-wipes-travel','kitchen-plastic-bowls','kitchen-colander','kitchen-utensil-set','kitchen-scissors','fashion-indoor-slipper','fashion-socks','scent-fridge','women-lip-balm','women-cleansing-foam'] },
+    { id: 'dorm-first', kicker: '테마 08', title: '기숙사 첫날 세트',
+      desc: '기숙사·원룸에 들어간 첫날 바로 필요한 조리·세탁·수면용품.',
+      items: ['appliance-multipot-1','appliance-mini-ricecooker-2','appliance-electric-pot-mini','appliance-hairdryer','appliance-multitap-3-15','moving-laundry-net-3','moving-clothes-hanger-20','moving-drying-rack-mini','bedding-earplugs-10','bedding-sleep-mask','living-toilet-scent-lavender-30','living-shampoo-1l','living-bodywash-1l','living-toothbrush-10','living-towel','moving-locker-lock'] },
+    { id: 'work-winter', kicker: '테마 09', title: '작업·방한 세트',
+      desc: '공장·농장·건설 현장 겨울 작업 준비물. 점퍼·발열내의·장갑·안전화.',
+      items: ['fashion-work-padding-jacket','fashion-work-quilted-vest','fashion-thermal-underwear','fashion-neck-warmer','fashion-beanie','fashion-winter-gloves-touch','fashion-work-socks-10','fashion-safety-shoes','fashion-insole-work','fashion-work-gloves-10','appliance-hand-warmer-usb','bedding-hotpack'] },
+    { id: 'phone-kit', kicker: '테마 10', title: '휴대폰 필수 세트',
+      desc: '충전기·케이블·보조배터리·필름·케이스까지 한 번에.',
+      items: ['phone-charger-pd25','phone-cable-cc-1m','phone-powerbank-10000','phone-screen-glass','phone-silicone-case','phone-earphones-bt','phone-car-holder','phone-waterproof-pouch','transit-tmoney-card','transit-usim-30d'] },
+    { id: 'cleaning-day', kicker: '테마 11', title: '대청소·이사 세트',
+      desc: '이사·대청소 날 필요한 청소·수납·세탁용품만.',
+      items: ['moving-mop-pad','moving-dust-pad-30','moving-rag-5','moving-duster','moving-sticky-roller','moving-compress-bag-4','moving-storage-box-3','moving-laundry-basket','moving-clothes-hanger-20','living-rubber-gloves-5','living-microfiber-cloth-10','living-laundry-liquid-3l'] }
   ];
   var PRICE = {};
   var NAME_BY_ID = {};
@@ -892,7 +914,10 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   }
   function tagChip(p) {
     var row = el('div', 'tags-row');
-    if (p.badge) row.appendChild(el('span', 'ptag badge-scent', '🌸 ' + p.badge));
+    if (p.badge) {
+      var btxt = String(p.badge);
+      if (btxt.indexOf('BEST') === -1 && btxt.indexOf('스테디셀러') === -1) row.appendChild(el('span', 'ptag badge-scent', '🌸 ' + btxt));
+    }
     var h = halalInfo(p);
     if (h) { var c = el('span', 'ptag ' + h.cls, h.text); c.title = h.tip; row.appendChild(c); }
     if (p.spicy === 'hot') row.appendChild(el('span', 'ptag spicy', '🌶 매움 HOT'));
@@ -979,6 +1004,9 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       var catImg = {
         kfood: '../assets/img/store/cat-kfood.jpg', halal: '../assets/img/store/cat-halal.jpg',
         asianmart: '../assets/img/store/cat-asianmart.jpg', living: '../assets/img/store/cat-living.jpg',
+        moving: '../assets/img/store/cat-moving.jpg', appliance: '../assets/img/store/cat-appliance.jpg',
+        phone: '../assets/img/store/cat-phone.jpg', transit: '../assets/img/store/cat-transit.jpg',
+        stationery: '../assets/img/store/cat-stationery.jpg',
         scent: '../assets/img/store/cat-scent.jpg', men: '../assets/img/store/cat-men.jpg',
         women: '../assets/img/store/cat-women.jpg', fashion: '../assets/img/store/cat-fashion.jpg',
         bedding: '../assets/img/store/cat-bedding.jpg', kitchen: '../assets/img/store/cat-kitchen.jpg',
@@ -1092,7 +1120,8 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
           img.alt = ((p.name && p.name.ko) || '') + ' 사진';
           img.loading = 'lazy'; img.width = 800; img.height = 800;
           ph.appendChild(img);
-          if (POP_TIER[p.id]) ph.appendChild(el('span', 'pbest' + (POP_TIER[p.id] === '스테디셀러' ? ' steady' : ''), POP_TIER[p.id]));
+          var tier = POP_TIER[p.id] || (p.badge && String(p.badge).indexOf('BEST') !== -1 ? 'BEST' : (p.badge && String(p.badge).indexOf('스테디셀러') !== -1 ? '스테디셀러' : ''));
+          if (tier) ph.appendChild(el('span', 'pbest' + (tier === '스테디셀러' ? ' steady' : ''), (tier === 'BEST' ? '🔥 BEST' : '⭐ 스테디셀러')));
           li.appendChild(ph);
 
           var body = el('div', 'body');
