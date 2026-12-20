@@ -930,6 +930,9 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 .hx-buy .hx-amt{color:#121615}
 .hx-parcel .hx-amt{color:var(--accent)}
 .hx-psub{font-size:15px;font-weight:700;line-height:1.5;opacity:.84;display:block}
+/* 편의점 택배: "상자 포장만 해서 사진 보내면 끝" 강조 문구 (2026-12-20) */
+.hx-promise{margin:0 0 16px;padding:13px 16px;border-radius:16px;background:var(--accent);color:#121615;
+  font-size:17px;font-weight:800;line-height:1.5;letter-spacing:-.01em;box-shadow:0 18px 34px -24px rgba(0,0,0,.6)}
 
 .hx-points{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
 .hx-points li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:16.5px;
@@ -1074,6 +1077,8 @@ body.hx-th .hx-tile-t,body.hx-km .hx-tile-t,body.hx-lo .hx-tile-t,body.hx-hi .hx
 body.hx-my .hx-h2,body.hx-my .hx-stt,body.hx-my .hx-tile-t{letter-spacing:0;line-height:1.68}
 body.hx-th .hx-points li,body.hx-km .hx-points li,body.hx-my .hx-points li,
 body.hx-lo .hx-points li,body.hx-hi .hx-points li{line-height:1.72}
+body.hx-th .hx-promise,body.hx-km .hx-promise,body.hx-my .hx-promise,
+body.hx-lo .hx-promise,body.hx-hi .hx-promise,body.hx-si .hx-promise{line-height:1.72}
 body.hx-km .hx-lang-btn,body.hx-my .hx-lang-btn,body.hx-lo .hx-lang-btn,body.hx-hi .hx-lang-btn{line-height:1.35}
 body.hx-km .hx-lang-btn,body.hx-my .hx-lang-btn,body.hx-lo .hx-lang-btn{font-size:15px;padding:8px 11px}
 
@@ -1111,6 +1116,7 @@ body.hx-km .hx-lang-btn,body.hx-my .hx-lang-btn,body.hx-lo .hx-lang-btn{font-siz
   .hx-card-title{font-size:clamp(30px,8.6vw,36px);margin:0 0 8px}
   .hx-amt{font-size:clamp(28px,8vw,34px)}
   .hx-psub{font-size:13.5px;line-height:1.45}
+  .hx-promise{font-size:15.5px;line-height:1.5;padding:12px 14px;border-radius:14px;margin:0 0 14px}
   .hx-price{margin:0 0 12px;gap:2px}
   .hx-points{gap:7px;margin:0 0 16px}
   .hx-points li{font-size:15.5px;line-height:1.45;grid-template-columns:22px 1fr;gap:8px}

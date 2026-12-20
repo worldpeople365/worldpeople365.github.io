@@ -329,9 +329,6 @@ body.lang-ru .hero h1,body.lang-uz .hero h1,body.lang-id .hero h1{font-size:clam
 html{scroll-padding-top:78px}
 body{color:var(--ink);background:var(--bg)}
 body a{color:var(--brand-d)}
-.wp365-bar{background:#151A18;color:#CFD8D4}
-.wp365-bar .lbl{color:#C9F24D}
-.wp365-bar .back{border-color:rgba(255,255,255,.3)}
 .draft-ribbon{background:var(--accent);color:#121615}
 section.alt{background:#F6F8F6}
 .site-header{background:#1C2321;border-bottom:3px solid var(--accent)}
@@ -500,7 +497,7 @@ body.lang-si{line-height:1.9;font-size:19px}
 .site-header .wrap{grid-template-columns:auto 1fr auto;grid-template-areas:"back brand lang" "nav nav nav"}
 .wp-back{grid-area:back;display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:38px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.86rem;font-weight:800;line-height:1.1;cursor:pointer;white-space:nowrap}
 .wp-back:hover,.wp-back:focus-visible{background:var(--gold,#C9F24D);color:#121615;border-color:var(--gold,#C9F24D)}
-@media (max-width:640px){.site-header .wrap{grid-template-columns:auto 1fr;grid-template-areas:"back brand" "lang lang" "nav nav";gap:6px 10px}}
+@media (max-width:640px){.site-header .wrap{grid-template-columns:auto 1fr auto;grid-template-areas:"back brand brand" "lang lang toggle";gap:8px 10px;padding:10px 12px}.brand{grid-area:brand}.lang-pick{grid-area:lang;justify-self:start}.nav-toggle{grid-area:toggle;justify-self:end}}
 </style>
 <!-- Google tag (gtag.js) — GA4 WorldPeople (G-848H20S2TC) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-848H20S2TC"></script>
@@ -508,19 +505,6 @@ body.lang-si{line-height:1.9;font-size:19px}
 </head>
 <body class="lang-th">
 
-<style>
-/* ---- WorldPeople site cross-bar (life pages) ---- */
-.wp365-bar{background:#151A18;color:#CFD8D4;font-size:13px;line-height:1.4}
-.wp365-bar .in{max-width:1080px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;
-  align-items:center;gap:6px 12px;font-family:"Noto Sans KR","Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.wp365-bar a{color:#fff;text-decoration:none;font-weight:700}
-.wp365-bar a:hover{text-decoration:underline}
-.wp365-bar .back{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);
-  border-radius:999px;padding:4px 12px}
-.wp365-bar .lbl{color:#C9F24D;font-weight:800;letter-spacing:.02em}
-@media (max-width:600px){.wp365-bar{font-size:12px}.wp365-bar .in{padding:7px 14px}}
-</style>
-<div class="wp365-bar"><div class="in"><a class="back" href="https://worldpeople365.github.io/">&larr; WorldPeople</a><span class="lbl">생활 대행 · Life services in Korea</span></div></div>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <div class="lang-banner" id="langBanner" hidden><span id="lbText"></span><button type="button" class="yes" id="lbYes"></button><button type="button" class="no" id="lbNo">English</button><button type="button" class="x" id="lbX" aria-label="close">×</button></div>
 <header class="site-header">
@@ -531,7 +515,7 @@ body.lang-si{line-height:1.9;font-size:19px}
       <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t">เมนู</span>
     </button>
     <div class="lang-pick"><label for="langSelect">Language</label><select id="langSelect" aria-label="Language"><option value="th" lang="th" selected>ไทย</option><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option><option value="id" lang="id">Bahasa Indonesia</option><option value="km" lang="km">ខ្មែរ</option><option value="my" lang="my">မြန်မာ</option><option value="lo" lang="lo">ລາວ</option><option value="si" lang="si">සිංහල</option><option value="hi" lang="hi">हिन्दी</option><option value="uz" lang="uz">O'zbekcha</option><option value="ru" lang="ru">Русский</option><option value="ko" lang="ko">한국어</option></select></div>
-    <nav class="site-nav" id="site-nav" aria-label="section"><a href="index.html" data-t="nav.life">구매대행 · 택배</a><a href="buy.html" data-t="nav.buyf">구매대행</a><a href="charge.html" data-t="nav.charge">선불폰 충전</a><a href="apply.html" data-t="nav.parcel">편의점 택배</a><a href="visit.html" data-t="nav.visit">출입국 방문예약</a><a href="transport.html" data-t="nav.transport" aria-current="page">교통·숙소 안내</a><a href="../store/" data-nav-key="store">🛒 마트 · 스토어</a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="section"><a href="buy.html" data-t="nav.buyf">구매대행</a><a href="charge.html" data-t="nav.charge">선불폰 충전</a><a href="apply.html" data-t="nav.parcel">편의점 택배</a><a href="visit.html" data-t="nav.visit">출입국 방문예약</a><a href="transport.html" data-t="nav.transport" aria-current="page">교통·숙소 안내</a><a href="../store/" data-nav-key="store">🛒 마트 · 스토어</a></nav>
   </div>
 </header>
 <style>.site-nav a[aria-current="page"]{color:#fff;border-bottom-color:var(--gold)}
@@ -637,7 +621,7 @@ body.lang-si{line-height:1.9;font-size:19px}
       </div>
       <div>
         <h4 data-t="foot.biz.h"></h4>
-        <ul><li>제이아이 (JI) · 대표 박종일</li><li>사업자등록번호 201-13-06650</li><li data-t="biz.addr">ที่อยู่: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea</li><li data-t="biz.tel">โทร: <a href="tel:+82-10-3938-6464">010-3938-6464</a> (+82-10-3938-6464)</li><li>이메일: pash1111111111@gmail.com</li><li>통신판매업 신고번호: 제 2026-대구달성-0714 호</li><li>신고기관: 대구광역시 달성군</li></ul>
+        <ul><li>월드피플 world people · 대표 박종일</li><li>사업자등록번호 201-13-06650</li><li data-t="biz.addr">ที่อยู่: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea</li><li data-t="biz.tel">โทร: <a href="tel:+82-10-3938-6464">010-3938-6464</a> (+82-10-3938-6464)</li><li>이메일: pash1111111111@gmail.com</li><li>통신판매업 신고번호: 제 2026-대구달성-0714 호</li><li>신고기관: 대구광역시 달성군</li></ul>
       </div>
     </div>
     <div class="legal" data-t="foot.legal">교통·숙소 공식 예약처 안내 · 여행업 미등록 · © 2026 WorldPeople</div>

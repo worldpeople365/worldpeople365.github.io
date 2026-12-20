@@ -409,6 +409,21 @@
       var t = lab(k, lang);
       if (t) a.textContent = t;
     });
+    /* 2026-12-20: top menu — drop the duplicated "🛒 쇼핑 · 📦 택배" hub link
+       (lifeLink) whenever the individual 🛒 쇼핑 / 택배 links are already there */
+    (function () {
+      var list = [].slice.call(document.querySelectorAll('.site-nav a'));
+      var hasDedicated = list.some(function (a) {
+        return /^\/life\/(buy|apply|charge)\.html$/.test(normPath(a));
+      });
+      if (!hasDedicated) return;
+      list.forEach(function (a) {
+        var p = normPath(a);
+        if (p === '/life/' || p === '/life') {
+          if (a.parentNode) a.parentNode.removeChild(a);
+        }
+      });
+    })();
     var btn = document.querySelector('.site-header .nav-toggle');
     if (btn) {
       var hdr = btn.closest('.site-header');

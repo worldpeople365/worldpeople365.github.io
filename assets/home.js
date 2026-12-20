@@ -238,6 +238,20 @@
     "ru": "Единая цена · Чеджу и острова 10 000 вон · доставка включена",
     "ko": "정찰제 · 제주·도서산간 10,000원 · 택배비 포함"
   },
+  "parcel.hook": {
+    "th": "📦 แค่แพ็คของใส่กล่องแล้วส่งรูปมาให้เรา เราจัดการทุกอย่างให้! เอาเลขจองไปที่ Emart24 · 7-Eleven กดเลขที่ตู้ก็จบ — คุณไม่ต้องทำอะไรเองเลย",
+    "vi": "📦 Chỉ cần đóng gói vào hộp rồi gửi ảnh, chúng tôi làm hết cho bạn! Chỉ cần cầm mã đặt chỗ đến Emart24 · 7-Eleven và bấm trên máy là xong — bạn không phải làm gì thêm nữa.",
+    "en": "📦 Just pack it in a box and send us a photo — we do everything else! Take the booking number to Emart24 · 7-Eleven, tap it on the machine, and you're done — you don't have to do anything yourself.",
+    "id": "📦 Cukup kemas barangnya di kardus lalu kirim foto — kami urus semuanya! Bawa nomor pemesanan ke Emart24 · 7-Eleven, tekan nomornya di mesin, selesai — Anda tidak perlu melakukan apa pun lagi.",
+    "km": "📦 គ្រាន់តែខ្ចប់ចូលប្រអប់ ហើយផ្ញើរូបថតមក យើងធ្វើអ្វីៗទាំងអស់ជូន! យកលេខកក់ទៅ Emart24 · 7-Eleven ហើយចុចលេខនៅម៉ាស៊ីនគ្រាន់តែចប់ — អ្នកមិនត្រូវធ្វើអ្វីបន្ថែមទៀតទេ",
+    "my": "📦 ပစ္စည်းကို သေတ္တာထဲ ထည့်ပြီး ဓာတ်ပုံပဲ ပို့ပေးပါ — ကျန်တာအားလုံး ကျွန်တော်တို့ လုပ်ပေးမယ်! ဘွတ်ကင်နံပါတ်ကို Emart24 · 7-Eleven မှာ ယူသွားပြီး စက်မှာ နံပါတ်နှိပ်လိုက်ရုံ — ခင်ဗျား ဘာမှ ထပ်လုပ်ဖို့ မလိုပါဘူး",
+    "lo": "📦 ພຽງແຕ່ໃສ່ຫີບແລ້ວສົ່ງຮູບມາໃຫ້ ພວກເຮົາຈັດການທຸກຢ່າງໃຫ້! ເອົາເລກຈອງໄປຮ້ານ Emart24 · 7-Eleven ແລ້ວກົດເລກຢູ່ຕູ້ກໍ່ຈົບ — ບໍ່ມີຫຍັງໃຫ້ເຈົ້າຕ້ອງເຮັດເອງອີກແລ້ວ",
+    "si": "📦 පෙට්ටියක දාලා ඡායාරූපය එවන්න විතරයි — අනිත් හැම දෙයක්ම අපි කරනවා! වෙන්කිරීමේ අංකය අරගෙන Emart24 · 7-Eleven එකට ගිහින් යන්ත්‍රයේ අංකය ඔබන්න විතරයි — ඔබ තව දෙයක් කරන්න ඕන නැහැ",
+    "hi": "📦 बस डिब्बे में पैक करके फ़ोटो भेज दीजिए — बाकी सब हम कर देंगे! बुकिंग नंबर लेकर Emart24 · 7-Eleven जाइए और मशीन पर नंबर दबाइए, बस — आपको ख़ुद कुछ नहीं करना है",
+    "uz": "📦 Faqat qutiga solib, rasmni yuboring — qolgan hamma narsani biz qilamiz! Band qilish raqamini olib Emart24 · 7-Eleven ga borib, qurilmada raqamni bossangiz bas — o'zingiz boshqa hech narsa qilishingiz shart emas",
+    "ru": "📦 Просто упакуйте в коробку и пришлите фото — всё остальное сделаем мы! Возьмите номер брони, придите в Emart24 · 7-Eleven и нажмите его на терминале — больше вам ничего делать не нужно",
+    "ko": "📦 상자 포장만 해서 사진 보내 주시면 저희가 다 해 드립니다! 예약번호만 들고 이마트24·세븐일레븐 가서 기계에 누르기만 하면 끝 — 따로 하실 건 하나도 없어요."
+  },
   "parcel.p1": {
     "th": "ส่งแค่รูปก็พอ — ชื่อผู้ส่ง-ผู้รับ เบอร์โทร และที่อยู่เกาหลี",
     "vi": "Chỉ cần gửi ảnh — tên người gửi, người nhận, số điện thoại và địa chỉ tại Hàn",
