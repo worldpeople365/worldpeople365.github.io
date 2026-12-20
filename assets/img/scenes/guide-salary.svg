@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 월급명세서와 4대보험·연말정산 — 급여명세서 종이, 공제 퍼센트, 동전과 달력">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F6F4"/>
+      <stop offset="1" stop-color="#EAF1E4"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A3330"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F7F9F6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EDF8CF"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#1C2321" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="724" cy="70" r="122" fill="#C9F24D" opacity="0.42"/>
+  <circle cx="84" cy="458" r="106" fill="#C9F24D" opacity="0.28"/>
+  <circle cx="446" cy="448" r="56" fill="#DDE5DA" opacity="0.9"/>
+
+  <!-- payslip paper -->
+  <g transform="rotate(-4 270 250)" filter="url(#soft)">
+    <rect x="108" y="86" width="300" height="356" rx="18" fill="url(#paper)"/>
+    <path d="M108 104a18 18 0 0 1 18-18h264a18 18 0 0 1 18 18v40H108z" fill="url(#ink)"/>
+    <text x="132" y="122" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="17" font-weight="800" fill="#C9F24D" letter-spacing="1">PAYSLIP</text>
+    <text x="132" y="141" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" opacity="0.86">월급명세서 · 2026.12</text>
+    <!-- earnings rows -->
+    <g font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="12" font-weight="700" fill="#333B39">
+      <text x="130" y="176">기본급</text>
+      <text x="386" y="176" text-anchor="end" fill="#121615">2,500,000</text>
+      <rect x="130" y="186" width="256" height="2" rx="1" fill="#DDE2E0"/>
+      <text x="130" y="208">식대 <tspan fill="#5E7A00">(비과세)</tspan></text>
+      <text x="386" y="208" text-anchor="end" fill="#121615">200,000</text>
+      <rect x="130" y="218" width="256" height="2" rx="1" fill="#DDE2E0"/>
+      <text x="130" y="242" fill="#57605D" letter-spacing="1">DEDUCTIONS · 공제</text>
+    </g>
+    <!-- deduction chips -->
+    <g font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="800">
+      <rect x="130" y="254" width="120" height="26" rx="13" fill="#EDF8CF"/>
+      <text x="190" y="271" text-anchor="middle" fill="#1C2321">연금 4.75%</text>
+      <rect x="260" y="254" width="126" height="26" rx="13" fill="#EDF8CF"/>
+      <text x="323" y="271" text-anchor="middle" fill="#1C2321">건강 3.595%</text>
+      <rect x="130" y="288" width="120" height="26" rx="13" fill="#EDF8CF"/>
+      <text x="190" y="305" text-anchor="middle" fill="#1C2321">장기요양 0.47%</text>
+      <rect x="260" y="288" width="126" height="26" rx="13" fill="#EDF8CF"/>
+      <text x="323" y="305" text-anchor="middle" fill="#1C2321">고용 0.9%</text>
+    </g>
+    <!-- total band -->
+    <rect x="130" y="330" width="256" height="52" rx="14" fill="url(#ink)"/>
+    <text x="146" y="352" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="11" font-weight="700" fill="#C9F24D">실수령액 · NET PAY</text>
+    <text x="146" y="372" font-family="Manrope, Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">₩ 2,457,065</text>
+    <text x="372" y="366" text-anchor="end" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="10" font-weight="700" fill="#A9B4B0">공제 242,935</text>
+    <!-- barcode-ish lines -->
+    <g fill="#DDE2E0">
+      <rect x="130" y="400" width="46" height="6" rx="3"/>
+      <rect x="184" y="400" width="22" height="6" rx="3"/>
+      <rect x="214" y="400" width="60" height="6" rx="3"/>
+      <rect x="282" y="400" width="34" height="6" rx="3"/>
+      <rect x="130" y="414" width="90" height="6" rx="3"/>
+    </g>
+  </g>
+
+  <!-- calendar card -->
+  <g filter="url(#soft)">
+    <rect x="440" y="104" width="212" height="196" rx="20" fill="#FFFFFF"/>
+    <rect x="440" y="104" width="212" height="46" rx="20" fill="#1C2321"/>
+    <rect x="440" y="130" width="212" height="20" fill="#1C2321"/>
+    <text x="546" y="134" text-anchor="middle" font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="14" font-weight="800" fill="#C9F24D">연말정산 · 12월 → 1월</text>
+    <g font-family="Manrope, Arial, sans-serif" font-size="10" font-weight="800" fill="#57605D">
+      <text x="462" y="170">DEC</text>
+      <text x="538" y="170">JAN</text>
+      <text x="614" y="170">FEB</text>
+    </g>
+    <g fill="#EAF1E4">
+      <rect x="456" y="180" width="60" height="42" rx="10"/>
+      <rect x="532" y="180" width="60" height="42" rx="10"/>
+      <rect x="608" y="180" width="32" height="42" rx="10"/>
+      <rect x="456" y="230" width="60" height="42" rx="10" fill="#EDF8CF"/>
+      <rect x="532" y="230" width="60" height="42" rx="10" fill="#EDF8CF"/>
+      <rect x="608" y="230" width="32" height="42" rx="10"/>
+    </g>
+    <g font-family="Manrope, Arial, sans-serif" font-size="17" font-weight="800" fill="#1C2321">
+      <text x="486" y="207" text-anchor="middle">15</text>
+      <text x="562" y="207" text-anchor="middle">20</text>
+      <text x="486" y="257" text-anchor="middle">19%</text>
+      <text x="562" y="257" text-anchor="middle">FAQ</text>
+    </g>
+  </g>
+
+  <!-- coin stack -->
+  <g filter="url(#soft)">
+    <ellipse cx="520" cy="420" rx="62" ry="20" fill="#5E7A00" opacity="0.9"/>
+    <rect x="458" y="392" width="124" height="28" rx="14" fill="#5E7A00"/>
+    <ellipse cx="520" cy="392" rx="62" ry="20" fill="#E4F6A8"/>
+    <ellipse cx="520" cy="384" rx="62" ry="20" fill="#5E7A00"/>
+    <rect x="458" y="358" width="124" height="26" rx="13" fill="#5E7A00"/>
+    <ellipse cx="520" cy="358" rx="62" ry="20" fill="url(#gold)"/>
+    <text x="520" y="366" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="24" font-weight="800" fill="#1C2321">₩</text>
+  </g>
+
+  <!-- small coins -->
+  <g filter="url(#soft)">
+    <circle cx="640" cy="392" r="28" fill="url(#gold)"/>
+    <circle cx="640" cy="392" r="20" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.7"/>
+    <text x="640" y="401" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="24" font-weight="800" fill="#1C2321">₩</text>
+    <circle cx="684" cy="428" r="18" fill="#EDF8CF"/>
+    <text x="684" y="435" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="800" fill="#1C2321">₩</text>
+  </g>
+
+  <!-- legend -->
+  <g font-family="Manrope, 'Noto Sans KR', Arial, sans-serif" font-size="14" font-weight="800">
+    <rect x="96" y="452" width="118" height="32" rx="16" fill="#1C2321"/>
+    <text x="155" y="473" text-anchor="middle" fill="#C9F24D">월급명세서</text>
+    <rect x="224" y="452" width="104" height="32" rx="16" fill="#5E7A00"/>
+    <text x="276" y="473" text-anchor="middle" fill="#FFFFFF">4대보험</text>
+    <rect x="338" y="452" width="118" height="32" rx="16" fill="#C9F24D"/>
+    <text x="397" y="473" text-anchor="middle" fill="#1C2321">연말정산</text>
+  </g>
+</svg>
