@@ -40,7 +40,7 @@
   },
   "email": "pash1111111111@gmail.com",
   "telephone": "+82-10-3938-6464",
-  "description": "WorldPeople (월드피플) is a life-service and design studio in Daegu, South Korea. It runs buy-for-me shopping and convenience-store parcel booking for foreigners living in Korea, a Korean goods store, study-abroad and settlement support, and produces photo books, ID photos and multilingual content.",
+  "description": "WorldPeople (월드피플) is a life-service and design studio in Daegu, South Korea. It runs buy-for-me shopping, prepaid phone top-up and convenience-store parcel booking for foreigners living in Korea, a Korean goods store, study-abroad and settlement support, and produces photo books, ID photos and multilingual content.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun",
@@ -74,9 +74,9 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://worldpeople365.github.io/life/buy.html#service",
-  "name": "구매대행 · 선불폰 충전 (Buy-for-me & prepaid phone top-up)",
-  "serviceType": "구매대행 · 선불폰 충전 대행",
-  "description": "사고 싶은 물건 사진, 받는 분 이름, 전화번호와 한국 주소만 보내면 대신 주문해 받는 분 집 앞까지 보내 드리는 구매대행. 건당 2,000원, 상품가 3만 원 이상이면 무료. 선불폰 충전은 정가만, 수수료 0원.",
+  "name": "구매대행 (Buy-for-me)",
+  "serviceType": "구매대행",
+  "description": "사고 싶은 물건 사진, 받는 분 이름, 전화번호와 한국 주소만 보내면 대신 주문해 받는 분 집 앞까지 보내 드리는 구매대행. 건당 2,000원, 상품가 3만 원 이상이면 무료.",
   "provider": {
     "@type": "Organization",
     "@id": "https://worldpeople365.github.io/#organization"
@@ -92,6 +92,37 @@
     "price": "2000",
     "priceCurrency": "KRW",
     "url": "https://worldpeople365.github.io/life/buy.html",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "@id": "https://worldpeople365.github.io/#organization"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://worldpeople365.github.io/life/charge.html#service",
+  "name": "선불폰 충전 (Prepaid phone top-up)",
+  "serviceType": "선불폰 충전 대행",
+  "description": "통신사(SKT·KT·LGU+), 충전 금액, 전화번호만 보내면 대신 충전해 드리는 선불폰 충전 대행. 정가 그대로, 수수료 0원. 1회 10건 이상은 본인 확인 후 진행합니다.",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://worldpeople365.github.io/#organization"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "South Korea"
+  },
+  "availableLanguage": ["ko", "en", "th", "vi", "id", "hi", "km", "my", "lo", "uz", "ru"],
+  "offers": {
+    "@type": "Offer",
+    "name": "선불폰 충전 대행 수수료",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "url": "https://worldpeople365.github.io/life/charge.html",
     "availability": "https://schema.org/InStock",
     "seller": {
       "@type": "Organization",
@@ -258,6 +289,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="/index.html" aria-current="page" data-hx="nav.home">홈</a>
       <a href="/life/buy.html" data-hx="nav.buy">구매대행</a>
+      <a href="/life/charge.html" data-hx="nav.charge">선불폰 충전</a>
       <a href="/life/apply.html" data-hx="nav.parcel">택배</a>
       <a href="/store/" data-hx="nav.store">스토어</a>
       <a href="/study/" data-hx="nav.study">유학</a>
@@ -302,7 +334,7 @@
         <span class="hx-wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></span>
         <div class="hx-card-top">
           <span class="hx-num" aria-hidden="true">1</span>
-          <span class="hx-tag" data-hx="buy.tag">온라인 쇼핑 · 선불폰 충전</span>
+          <span class="hx-tag" data-hx="buy.tag">온라인 쇼핑</span>
           <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></span>
         </div>
         <h2 class="hx-card-title" id="hx-buy-t" data-hx="buy.title">구매대행</h2>
@@ -313,7 +345,7 @@
         <ul class="hx-points">
           <li data-hx="buy.p1">사진만 보내면 OK — 사고 싶은 물건 사진, 받는 분 이름·전화번호·주소</li>
           <li data-hx="buy.p2">저희가 대신 주문하고, 받는 분 집 앞까지 보내 드려요</li>
-          <li data-hx="buy.p3">선불폰 충전도 정가 그대로 · 수수료 0원</li>
+          <li data-hx="buy.p3">결제가 안 되는 물건도 OK — 한국 계좌·본인인증 없이 주문 대행</li>
         </ul>
         <div class="hx-card-cta">
           <a class="hx-btn" href="/life/buy.html"><span data-hx="buy.cta">구매대행 신청하기</span><span aria-hidden="true">→</span></a>
@@ -346,7 +378,7 @@
 
     </div>
 
-    <p class="hx-note" data-hx="note">결제는 계좌이체만 · 접수 사진은 예약번호(주문 확인)를 보낸 뒤 7일 안에 파기 · 100만 원 이상 주문·10건 이상은 본인 확인 후 진행 · 11개 언어 지원 (한국어 · English · ไทย · Tiếng Việt 외 7개)</p>
+    <p class="hx-note" data-hx="note">결제는 계좌이체만 · 접수 사진은 예약번호(주문 확인)를 보낸 뒤 7일 안에 파기 · 100만 원 이상 주문은 본인 확인 후 진행 · 11개 언어 지원 (한국어 · English · ไทย · Tiếng Việt 외 7개)</p>
 
   </div>
 </section>
@@ -356,9 +388,19 @@
   <div class="wrap">
     <p class="hx-eyebrow" data-hx="svc.kicker">한국 생활 한곳에</p>
     <h2 class="hx-h2" id="hx-svcs-h" data-hx="svc.title">이것도 다 해 드려요</h2>
-    <p class="sub" data-hx="svc.sub">스토어, 유학·정착, 출입국 예약, 교통·숙소까지 — 필요할 때 바로 눌러 보세요.</p>
+    <p class="sub" data-hx="svc.sub">선불폰 충전, 스토어, 유학·정착, 출입국 예약, 교통·숙소까지 — 필요할 때 바로 눌러 보세요.</p>
 
     <div class="hx-tiles">
+
+      <a class="hx-tile" href="/life/charge.html">
+        <span class="hx-tile-ico hx-ic-charge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12 7v4M10 9h4"/></svg></span>
+        <span class="hx-tile-body">
+          <strong class="hx-tile-t" data-hx="svc.charge.t">선불폰 충전</strong>
+          <span class="hx-tile-d" data-hx="svc.charge.d">정가 그대로 · 수수료 0원 — 통신사·금액·전화번호만 보내면 충전 완료</span>
+          <span class="hx-tile-go" data-hx="svc.charge.go">충전 신청하기</span>
+        </span>
+      </a>
+
 
       <a class="hx-tile" href="/store/">
         <span class="hx-tile-ico hx-ic-store" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></span>
@@ -507,7 +549,8 @@
       <div>
         <h5 data-hx="foot.nav.h">바로가기</h5>
         <ul>
-          <li><a href="/life/buy.html" data-hx="foot.buy">구매대행 · 선불폰 충전</a></li>
+          <li><a href="/life/buy.html" data-hx="foot.buy">구매대행</a></li>
+          <li><a href="/life/charge.html" data-hx="foot.charge">선불폰 충전</a></li>
           <li><a href="/life/apply.html" data-hx="foot.parcel">편의점 택배 예약</a></li>
           <li><a href="/life/" data-hx="foot.life">생활 대행 안내</a></li>
           <li><a href="/store/" data-hx="foot.store">월드피플 스토어</a></li>

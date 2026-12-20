@@ -54,17 +54,17 @@
     "ko": "한국 쇼핑몰 구매대행과 편의점 택배 예약 — 한글 입력 없이 사진 몇 장이면 끝. 가격은 미리 숫자로 알려 드려요."
   },
   "buy.tag": {
-    "th": "ช้อปปิ้งออนไลน์ · เติมเงินมือถือ",
-    "vi": "Mua sắm · Nạp điện thoại",
-    "en": "Shopping · Phone top-up",
-    "id": "Belanja online · Isi pulsa",
-    "km": "ទិញទំនិញអនឡាញ · បញ្ចូលលុយទូរស័ព្ទ",
-    "my": "အွန်လိုင်းဈေးဝယ် · ဖုန်းငွေဖြည့်",
-    "lo": "ຊື້ຂອງອອນລາຍ · ເຕີມເງິນມືຖື",
-    "hi": "ऑनलाइन शॉपिंग · फ़ोन रीचार्ज",
-    "uz": "Onlayn xarid · Telefon hisobini to'ldirish",
-    "ru": "Онлайн-покупки · Пополнение телефона",
-    "ko": "온라인 쇼핑 · 선불폰 충전"
+    "th": "ช้อปปิ้งออนไลน์",
+    "vi": "Mua sắm online",
+    "en": "Online shopping",
+    "id": "Belanja online",
+    "km": "ទិញទំនិញអនឡាញ",
+    "my": "အွန်လိုင်းဈေးဝယ်",
+    "lo": "ຊື້ຂອງອອນລາຍ",
+    "hi": "ऑनलाइन शॉपिंग",
+    "uz": "Onlayn xarid",
+    "ru": "Онлайн-покупки",
+    "ko": "온라인 쇼핑"
   },
   "buy.title": {
     "th": "ฝากซื้อของ",
@@ -132,17 +132,17 @@
     "ko": "저희가 대신 주문하고, 받는 분 집 앞까지 보내 드려요"
   },
   "buy.p3": {
-    "th": "เติมเงินมือถือราคาตามจริง · ไม่มีค่าธรรมเนียม",
-    "vi": "Nạp tiền điện thoại trả trước đúng giá · phí 0 won",
-    "en": "Prepaid phone top-up at list price · 0 fee",
-    "id": "Isi pulsa prabayar sesuai harga asli · biaya 0",
-    "km": "បញ្ចូលលុយទូរស័ព្ទក៏តតម្លៃដើមដដែល · គ្មានថ្លៃសេវា",
-    "my": "ဖုန်းငွေဖြည့်လည်း မူရင်းစျေးအတိုင်း · ဝန်ဆောင်ခ ၀",
-    "lo": "ເຕີມເງິນມືຖືກໍ່ລາຄາເຕັມຄືເກົ່າ · ບໍ່ມີຄ່າບໍລິການ",
-    "hi": "प्रीपेड फ़ोन रीचार्ज भी असली कीमत पर · शुल्क 0",
-    "uz": "Oldindan to'lovli telefonni to'ldirish ham ortig'i bilan · xizmat haqi 0",
-    "ru": "Пополнение предоплатного телефона по номиналу · комиссия 0",
-    "ko": "선불폰 충전도 정가 그대로 · 수수료 0원"
+    "th": "สั่งซื้อของที่จ่ายเงินในเว็บเกาหลีไม่ได้ก็ได้ — ไม่ต้องมีบัญชีหรือยืนยันตัวตนเกาหลี",
+    "vi": "Hàng không tự thanh toán được ở web Hàn cũng mua được — không cần tài khoản hay xác minh Hàn Quốc",
+    "en": "Even items you cannot pay for in Korea — ordered for you, no Korean account or ID verification needed",
+    "id": "Barang yang tidak bisa Anda bayar di situs Korea pun bisa — tanpa akun atau verifikasi identitas Korea",
+    "km": "អាចទិញបាន ទោះមិនអាចបង់ប្រាក់នៅហាងកូរ៉េ — មិនត្រូវការគណនី ឬផ្ទៀងផ្ទាត់អត្តសញ្ញាណកូរ៉េ",
+    "my": "ကိုရီးယားဆိုဒ်မှာ ကိုယ်တိုင် မပေးချေနိုင်သော ပစ္စည်းများလည်း — ကိုရီးယားအကောင့် သို့မဟုတ် အတည်ပြုချက် မလိုဘဲ မှာယူပေးသည်",
+    "lo": "ແມ່ນສິນຄ້າທີ່ຈ່າຍເງິນໃນເວັບເກົາຫຼີບໍ່ໄດ້ກໍ່ສັ່ງໃຫ້ — ບໍ່ຕ້ອງມີບັນຊີ ຫຼື ຢືນຢັນຕົວຕົນເກົາຫຼີ",
+    "hi": "जिन सामानों का कोरियाई साइट पर भुगतान नहीं कर सकते, वे भी — कोरियाई अकाउंट या पहचान सत्यापन के बिना ऑर्डर",
+    "uz": "Koreya saytida to'lay olmaydigan narsalar ham — koreys hisobi yoki shaxs tasdig'isiz buyurtma qilamiz",
+    "ru": "Даже то, что не оплатить на корейском сайте — оформим заказ без корейского счёта и подтверждения личности",
+    "ko": "결제가 안 되는 물건도 OK — 한국 계좌·본인인증 없이 주문 대행"
   },
   "buy.cta": {
     "th": "สมัครฝากซื้อ",
@@ -288,17 +288,17 @@
     "ko": "가격과 매장 순서"
   },
   "note": {
-    "th": "ชำระโดยโอนเงินเท่านั้น · ลบรูปภายใน 7 วันหลังส่งเลขจอง/ยืนยันออเดอร์ · ออเดอร์เกิน 1,000,000 วอน หรือ 10 ชิ้นขึ้นไป ตรวจสอบตัวตนก่อนอนุมัติ · รองรับ 11 ภาษา",
-    "vi": "Chỉ thanh toán bằng chuyển khoản · Ảnh được xoá trong vòng 7 ngày sau khi gửi mã đặt chỗ/xác nhận đơn · Đơn trên 1.000.000 won hoặc từ 10 kiện được duyệt sau khi xác minh · 11 ngôn ngữ",
-    "en": "Bank transfer only · Photos deleted within 7 days after we send your booking number or order confirmation · Orders over ₩1,000,000 or 10+ parcels are approved after ID check · 11 languages supported",
-    "id": "Hanya pembayaran transfer bank · Foto dihapus dalam 7 hari setelah kami kirim nomor pemesanan/konfirmasi · Pesanan di atas ₩1.000.000 atau 10 paket ke atas diproses setelah verifikasi · Mendukung 11 bahasa",
-    "km": "បង់ប្រាក់តាមធនាគារតែប៉ុណ្ណោះ · រូបថតលុបចោលក្នុងរយៈពេល 7 ថ្ងៃក្រោយផ្ញើលេខកក់/បញ្ជាក់ការបញ្ជាទិញ · ការបញ្ជាទិញលើស 1,000,000 វ៉ុន ឬ 10 ដងឡើង ត្រូវផ្ទៀងផ្ទាត់អត្តសញ្ញាណមុន · គាំទ្រ 11 ភាសា",
-    "my": "ငွေလွှဲဖြင့်သာ ပေးချေရမည် · ဘွတ်ကင်နံပါတ်/အတည်ပြုချက် ပို့ပြီး ၇ ရက်အတွင်း ဓာတ်ပုံဖျက်ပစ်မည် · ဝမ် ၁,၀၀၀,၀၀၀ နှင့်အထက် သို့မဟုတ် ၁၀ ခုနှင့်အထက် မှာယူမှု အတည်ပြုပြီးမှ ဆောင်ရွက်မည် · ဘာသာစကား ၁၁ မျိုး ပံ့ပိုးသည်",
-    "lo": "ຈ່າຍທາງໂອນເງິນທະນາຄານຢ່າງດຽວ · ລຶບຮູບພາຍໃນ 7 ມື້ຫຼັງສົ່ງເລກຈອງ/ຢືນຢັນອໍເດີ້ · ອໍເດີ້ 1,000,000 ວອນຂຶ້ນໄປ ຫຼື 10 ລາຍການຂຶ້ນໄປ ກວດສອບຕົວຕົນກ່ອນ · ຮອງຮັບ 11 ພາສາ",
-    "hi": "भुगतान केवल बैंक ट्रांसफ़र से · बुकिंग नंबर/ऑर्डर पुष्टि भेजने के 7 दिन के भीतर फ़ोटो मिटा दी जाती हैं · 10,00,000 KRW से अधिक या 10+ ऑर्डर पहचान जाँच के बाद · 11 भाषाएँ उपलब्ध",
-    "uz": "To'lov faqat bank o'tkazmasi orqali · Band qilish raqami/buyurtma tasdig'i yuborilgach rasmlar 7 kun ichida o'chiriladi · 1 000 000 vondan yoki 10 tadan ko'p buyurtma shaxsni tekshirgandan keyin · 11 tilda",
-    "ru": "Оплата только банковским переводом · Фото удаляем в течение 7 дней после отправки номера брони/подтверждения заказа · Заказы от 1 000 000 вон или от 10 шт. — после проверки личности · Поддержка 11 языков",
-    "ko": "결제는 계좌이체만 · 접수 사진은 예약번호(주문 확인)를 보낸 뒤 7일 안에 파기 · 100만 원 이상 주문·10건 이상은 본인 확인 후 진행 · 11개 언어 지원 (한국어 · ไทย · Tiếng Việt · English 외 7개)"
+    "th": "ชำระโดยโอนเงินเท่านั้น · ลบรูปภายใน 7 วันหลังส่งเลขจอง/ยืนยันออเดอร์ · ออเดอร์ 1,000,000 วอนขึ้นไป ตรวจสอบตัวตนก่อนอนุมัติ · รองรับ 11 ภาษา",
+    "vi": "Chỉ thanh toán bằng chuyển khoản · Ảnh được xoá trong vòng 7 ngày sau khi gửi mã đặt chỗ/xác nhận đơn · Đơn từ 1.000.000 won trở lên được duyệt sau khi xác minh · 11 ngôn ngữ",
+    "en": "Bank transfer only · Photos deleted within 7 days after we send your booking number or order confirmation · Orders of ₩1,000,000 or more are approved after ID check · 11 languages supported",
+    "id": "Hanya pembayaran transfer bank · Foto dihapus dalam 7 hari setelah kami kirim nomor pemesanan/konfirmasi · Pesanan ₩1.000.000 ke atas diproses setelah verifikasi · Mendukung 11 bahasa",
+    "km": "បង់ប្រាក់តាមធនាគារតែប៉ុណ្ណោះ · រូបថតលុបចោលក្នុងរយៈពេល 7 ថ្ងៃក្រោយផ្ញើលេខកក់/បញ្ជាក់ការបញ្ជាទិញ · ការបញ្ជាទិញ 1,000,000 វ៉ុនឡើងទៅ ត្រូវផ្ទៀងផ្ទាត់អត្តសញ្ញាណមុន · គាំទ្រ 11 ភាសា",
+    "my": "ငွေလွှဲဖြင့်သာ ပေးချေရမည် · ဘွတ်ကင်နံပါတ်/အတည်ပြုချက် ပို့ပြီး ၇ ရက်အတွင်း ဓာတ်ပုံဖျက်ပစ်မည် · ဝမ် ၁,၀၀၀,၀၀၀ နှင့်အထက် မှာယူမှု အတည်ပြုပြီးမှ ဆောင်ရွက်မည် · ဘာသာစကား ၁၁ မျိုး ပံ့ပိုးသည်",
+    "lo": "ຈ່າຍທາງໂອນເງິນທະນາຄານຢ່າງດຽວ · ລຶບຮູບພາຍໃນ 7 ມື້ຫຼັງສົ່ງເລກຈອງ/ຢືນຢັນອໍເດີ້ · ອໍເດີ້ 1,000,000 ວອນຂຶ້ນໄປ ກວດສອບຕົວຕົນກ່ອນ · ຮອງຮັບ 11 ພາສາ",
+    "hi": "भुगतान केवल बैंक ट्रांसफ़र से · बुकिंग नंबर/ऑर्डर पुष्टि भेजने के 7 दिन के भीतर फ़ोटो मिटा दी जाती हैं · 10,00,000 KRW से अधिक ऑर्डर पहचान जाँच के बाद · 11 भाषाएँ उपलब्ध",
+    "uz": "To'lov faqat bank o'tkazmasi orqali · Band qilish raqami/buyurtma tasdig'i yuborilgach rasmlar 7 kun ichida o'chiriladi · 1 000 000 vondan ortiq buyurtma shaxsni tekshirgandan keyin · 11 tilda",
+    "ru": "Оплата только банковским переводом · Фото удаляем в течение 7 дней после отправки номера брони/подтверждения заказа · Заказы от 1 000 000 вон — после проверки личности · Поддержка 11 языков",
+    "ko": "결제는 계좌이체만 · 접수 사진은 예약번호(주문 확인)를 보낸 뒤 7일 안에 파기 · 100만 원 이상 주문은 본인 확인 후 진행 · 11개 언어 지원 (한국어 · ไทย · Tiếng Việt · English 외 7개)"
   },
   "svc.kicker": {
     "th": "รวมไว้ที่เดียว",
@@ -327,17 +327,17 @@
     "ko": "이것도 다 해 드려요"
   },
   "svc.sub": {
-    "th": "ร้านค้า เรียนต่อ-ตั้งถิ่นฐาน จองคิวตรวจคนเข้าเมือง เดินทาง-ที่พัก — แตะสิ่งที่ต้องการได้เลย",
-    "vi": "Cửa hàng, du học & định cư, đặt lịch xuất nhập cảnh, di chuyển & lưu trú — bấm vào thứ bạn cần.",
-    "en": "Store, study & settle, immigration visit booking and travel — tap what you need.",
-    "id": "Toko, kuliah & menetap, pendaftaran kunjungan imigrasi, tiket & penginapan — tinggal ketuk yang Anda butuhkan.",
-    "km": "ហាង សិក្សា-តាំងទីលំនៅ កក់ជួបអន្តោប្រវេសន៍ សំបុត្រ-កន្លែងស្នាក់នៅ — ចុចអ្វីដែលអ្នកត្រូវការ។",
-    "my": "ဆိုင်၊ ပညာသင်နှင့် အခြေချနေထိုင်ရေး၊ လူဝင်မှုကြီးကြပ်ရေး ချိန်းဆိုမှု၊ လက်မှတ်နှင့် တည်းခိုရာ — လိုတာကို နှိပ်လိုက်ပါ။",
-    "lo": "ຮ້ານ, ຮຽນຕໍ່-ຕັ້ງຖິ່ນຖານ, ຈອງຄິວກົມຄົນເຂົ້າເມືອງ, ປີ້-ບ່ອນພັກ — ກົດສິ່ງທີ່ຕ້ອງການໄດ້ເລີຍ.",
-    "hi": "स्टोर, पढ़ाई-बसना, विज़िट-बुकिंग सहायता और टिकट-ठहरने की जगह — जो चाहिए उसे दबाइए।",
-    "uz": "Do'kon, o'qish va joylashish, migratsiya idorasiga tashrif band qilish, transport va turar joy — kerakligini bosing.",
-    "ru": "Магазин, учёба и обустройство, запись на визит в миграционную службу, билеты и жильё — нажмите то, что нужно.",
-    "ko": "스토어, 유학·정착, 출입국 예약, 교통·숙소까지 — 필요할 때 바로 눌러 보세요."
+    "th": "เติมเงินมือถือ ร้านค้า เรียนต่อ-ตั้งถิ่นฐาน จองคิวตรวจคนเข้าเมือง เดินทาง-ที่พัก — แตะสิ่งที่ต้องการได้เลย",
+    "vi": "Nạp tiền điện thoại, cửa hàng, du học & định cư, đặt lịch xuất nhập cảnh, di chuyển & lưu trú — bấm vào thứ bạn cần.",
+    "en": "Phone top-up, store, study & settle, immigration visit booking and travel — tap what you need.",
+    "id": "Isi pulsa, toko, kuliah & menetap, pendaftaran kunjungan imigrasi, tiket & penginapan — tinggal ketuk yang Anda butuhkan.",
+    "km": "បញ្ចូលលុយទូរស័ព្ទ ហាង សិក្សា-តាំងទីលំនៅ កក់ជួបអន្តោប្រវេសន៍ សំបុត្រ-កន្លែងស្នាក់នៅ — ចុចអ្វីដែលអ្នកត្រូវការ។",
+    "my": "ဖုန်းငွေဖြည့်၊ ဆိုင်၊ ပညာသင်နှင့် အခြေချနေထိုင်ရေး၊ လူဝင်မှုကြီးကြပ်ရေး ချိန်းဆိုမှု၊ လက်မှတ်နှင့် တည်းခိုရာ — လိုတာကို နှိပ်လိုက်ပါ။",
+    "lo": "ເຕີມເງິນມືຖື, ຮ້ານ, ຮຽນຕໍ່-ຕັ້ງຖິ່ນຖານ, ຈອງຄິວກົມຄົນເຂົ້າເມືອງ, ປີ້-ບ່ອນພັກ — ກົດສິ່ງທີ່ຕ້ອງການໄດ້ເລີຍ.",
+    "hi": "फ़ोन रीचार्ज, स्टोर, पढ़ाई-बसना, विज़िट-बुकिंग सहायता और टिकट-ठहरने की जगह — जो चाहिए उसे दबाइए।",
+    "uz": "Telefon to'ldirish, do'kon, o'qish va joylashish, migratsiya idorasiga tashrif band qilish, transport va turar joy — kerakligini bosing.",
+    "ru": "Пополнение телефона, магазин, учёба и обустройство, запись на визит в миграционную службу, билеты и жильё — нажмите то, что нужно.",
+    "ko": "선불폰 충전, 스토어, 유학·정착, 출입국 예약, 교통·숙소까지 — 필요할 때 바로 눌러 보세요."
   },
   "svc.store.t": {
     "th": "ร้านค้า WorldPeople",
@@ -1081,17 +1081,17 @@
     "ko": "바로가기"
   },
   "foot.buy": {
-    "th": "ฝากซื้อ · เติมเงินมือถือ",
-    "vi": "Mua hộ · Nạp điện thoại",
-    "en": "Buy for me · Phone top-up",
-    "id": "Titip beli · Isi pulsa",
-    "km": "ទិញជំនួស · បញ្ចូលលុយទូរស័ព្ទ",
-    "my": "ဝယ်ပေးမှု · ဖုန်းငွေဖြည့်",
-    "lo": "ຝາກຊື້ · ເຕີມເງິນມືຖື",
-    "hi": "खरीद सहायता · फ़ोन रीचार्ज",
-    "uz": "Xarid yordami · Telefon to'ldirish",
-    "ru": "Покупка под заказ · Пополнение телефона",
-    "ko": "구매대행 · 선불폰 충전"
+    "th": "ฝากซื้อ",
+    "vi": "Mua hộ",
+    "en": "Buy for me",
+    "id": "Titip beli",
+    "km": "ទិញជំនួស",
+    "my": "ဝယ်ပေးမှု",
+    "lo": "ຝາກຊື້",
+    "hi": "खरीद सहायता",
+    "uz": "Xarid yordami",
+    "ru": "Покупка под заказ",
+    "ko": "구매대행"
   },
   "foot.parcel": {
     "th": "จองพัสดุร้านสะดวกซื้อ",
@@ -1300,6 +1300,71 @@
     "uz": "Maxfiylik siyosati",
     "ru": "Политика конфиденциальности",
     "ko": "개인정보처리방침"
+  },
+  "nav.charge": {
+    "th": "เติมเงินมือถือ",
+    "vi": "Nạp điện thoại",
+    "en": "Phone top-up",
+    "id": "Isi pulsa",
+    "km": "បញ្ចូលលុយទូរស័ព្ទ",
+    "my": "ဖုန်းငွေဖြည့်",
+    "lo": "ເຕີມເງິນມືຖື",
+    "hi": "फ़ोन रीचार्ज",
+    "uz": "Telefon to'ldirish",
+    "ru": "Пополнение телефона",
+    "ko": "선불폰 충전"
+  },
+  "foot.charge": {
+    "th": "เติมเงินมือถือ",
+    "vi": "Nạp tiền điện thoại",
+    "en": "Phone top-up",
+    "id": "Isi pulsa",
+    "km": "បញ្ចូលលុយទូរស័ព្ទ",
+    "my": "ဖုန်းငွေဖြည့်",
+    "lo": "ເຕີມເງິນມືຖື",
+    "hi": "फ़ोन रीचार्ज",
+    "uz": "Telefon to'ldirish",
+    "ru": "Пополнение телефона",
+    "ko": "선불폰 충전"
+  },
+  "svc.charge.t": {
+    "th": "เติมเงินมือถือ",
+    "vi": "Nạp tiền điện thoại",
+    "en": "Phone top-up",
+    "id": "Isi pulsa",
+    "km": "បញ្ចូលលុយទូរស័ព្ទ",
+    "my": "ဖုန်းငွေဖြည့်",
+    "lo": "ເຕີມເງິນມືຖື",
+    "hi": "फ़ोन रीचार्ज",
+    "uz": "Telefon to'ldirish",
+    "ru": "Пополнение телефона",
+    "ko": "선불폰 충전"
+  },
+  "svc.charge.d": {
+    "th": "ราคาเต็ม · ค่าบริการ 0 วอน — ส่งแค่เครือข่าย จำนวนเงิน เบอร์โทร",
+    "vi": "Đúng giá · phí 0 đồng — chỉ cần nhà mạng, số tiền và số điện thoại",
+    "en": "Face value · zero fee — just send carrier, amount and phone number",
+    "id": "Harga normal · biaya 0 — cukup kirim operator, jumlah, dan nomor telepon",
+    "km": "តម្លៃពិត · ថ្លៃសេវា 0 — ផ្ញើក្រុមហ៊ុន ចំនួនទឹកប្រាក់ លេខទូរស័ព្ទ",
+    "my": "တန်ဖိုးအတိုင်း · ဝန်ဆောင်ခ ၀ — ကုမ္ပဏီ၊ ငွေပမာဏ၊ ဖုန်းနံပါတ် ပို့ပါ",
+    "lo": "ລາຄາຈິງ · ຄ່າທຳນຽມ 0 — ສົ່ງເຄືອຂ່າຍ ຈຳນວນເງິນ ເບີໂທ",
+    "hi": "असली कीमत · शून्य शुल्क — कंपनी, राशि और फ़ोन नंबर भेजें",
+    "uz": "Haqiqiy narx · komissiya 0 — operator, summa va raqam yuboring",
+    "ru": "По номиналу · без комиссии — пришлите оператора, сумму и номер",
+    "ko": "정가 그대로 · 수수료 0원 — 통신사·금액·전화번호만 보내면 충전 완료"
+  },
+  "svc.charge.go": {
+    "th": "ฝากเติมเงิน",
+    "vi": "Gửi yêu cầu nạp tiền",
+    "en": "Request a top-up",
+    "id": "Ajukan isi pulsa",
+    "km": "ស្នើបញ្ចូលលុយ",
+    "my": "ငွေဖြည့်ရန် လျှောက်မည်",
+    "lo": "ສົ່ງຄຳຂໍເຕີມເງິນ",
+    "hi": "रीचार्ज अनुरोध भेजें",
+    "uz": "To'ldirish arizasini yuborish",
+    "ru": "Оставить заявку на пополнение",
+    "ko": "충전 신청하기"
   }
 };
 

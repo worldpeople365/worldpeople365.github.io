@@ -976,6 +976,8 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 .hx-ic-study{background:#2B4EA2;color:#fff}
 .hx-ic-visit{background:#F08A24;color:#fff}
 .hx-ic-travel{background:#0E7C6B;color:#fff}
+.hx-ic-charge{background:#6D4AD8;color:#fff}
+.hx-tile:last-child:nth-child(odd){grid-column:1 / -1}
 .hx-tile-body{display:flex;flex-direction:column;gap:6px;min-width:0}
 .hx-tile-t{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
 .hx-tile-d{font-size:15px;line-height:1.6;color:var(--muted);font-weight:500}

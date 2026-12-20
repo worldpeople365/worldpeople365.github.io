@@ -101,7 +101,7 @@ the current state is visible on the watch page.
 
 ## Korean-life services for foreigners (생활 대행) — /life/
 
-Four services for foreigners living in Korea, on their own pages under
+Five services for foreigners living in Korea, on their own pages under
 https://worldpeople365.github.io/life/ . The pages are in 11 languages (Korean, English, Thai,
 Vietnamese, Indonesian, Hindi, Khmer, Burmese, Lao, Uzbek, Russian) and are written for people who
 cannot use a Korean keyboard. Intake is by photo; there is no card payment. The pages are public
@@ -112,7 +112,8 @@ and indexed. E-commerce registration (통신판매업) number: 제 2026-대구�
 |---|---|---|
 | Convenience-store parcel booking (Emart24 · 7-Eleven, booking number only) | 7,000 KRW flat nationwide, 10,000 KRW Jeju/islands, up to 20 kg | https://worldpeople365.github.io/life/ |
 | Parcel request form | same | https://worldpeople365.github.io/life/apply.html |
-| Buying service (구매대행) + prepaid phone top-up (선불폰 충전) | buying 2,000 KRW per order (free from 30,000 KRW item value); top-up at face value, no fee | https://worldpeople365.github.io/life/buy.html |
+| Buying service (구매대행) | 2,000 KRW per order (free from 30,000 KRW item value) | https://worldpeople365.github.io/life/buy.html |
+| Prepaid phone top-up (선불폰 충전) | face value, no fee; SKT / KT / LGU+; 10+ at once need ID check and approval | https://worldpeople365.github.io/life/charge.html |
 | Free visit-booking input helper (HiKorea, jumin center, Government24) | free (ad-supported). Input help only — not an administrative agent, no document writing or eligibility advice | https://worldpeople365.github.io/life/visit.html |
 | Transport & stays — official booking links (Korail, SRT, buses, airlines, Booking, Agoda, Yanolja, Yeogi, MyRealTrip, Trip.com) | 0 KRW service fee; we do not book and hold no travel-agency registration | https://worldpeople365.github.io/life/transport.html |
 | Picture guide for the parcel machine (Emart24, 7-Eleven) | free | https://worldpeople365.github.io/life/guide/ |
