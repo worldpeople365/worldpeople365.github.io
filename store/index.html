@@ -593,6 +593,31 @@ body.wpc-lock{overflow:hidden}
   .set-total b{font-size:16px}
 }
 </style>
+
+<style id="store-real-photos-2026-12-21">
+/* ==== 2026-12-21 실물 포장 실사 · 대용량 묶음 · 초특가 ==== */
+.qcat.qbulk{background:linear-gradient(160deg,#FFF7DA 0%,#FFE8A3 100%);border-color:#F0B428}
+.qcat.qbulk .qcnt{color:#8A4B00}
+.qcat.qbulk:hover{border-color:#D99000}
+.qcat.qbulk[aria-pressed="true"]{background:#B45309;border-color:#B45309;color:#fff}
+.qcat.qbulk[aria-pressed="true"] .qcnt{color:#FFE9A8}
+.prod .pdeal{position:absolute;top:6px;right:6px;z-index:2;background:linear-gradient(135deg,#FF3B30 0%,#C2181A 100%);
+  color:#fff;font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(194,24,26,.45);border:1.5px solid #fff;white-space:nowrap;line-height:1.2}
+.prod .unitline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0}
+.prod .unitline .uc{display:inline-flex;align-items:center;background:#FFF3E0;color:#B84400;border:1.5px solid #FFB975;
+  font-size:12px;font-weight:900;border-radius:999px;padding:2px 8px;line-height:1.35;letter-spacing:-.01em;white-space:nowrap}
+.prod .unitline .uc.hot{background:#FFE4E0;color:#C2181A;border-color:#FF9B8F}
+.prod .unitline .uc small{font-size:10px;font-weight:800;opacity:.78;margin-left:3px}
+#price-chips button[data-deal]{background:#FFF0EE;border-color:#FFB3A8;color:#B3261E}
+#price-chips button[data-deal].on{background:#C2181A;border-color:#C2181A;color:#fff}
+@media (max-width:640px){
+  .prod .pdeal{font-size:10px;padding:2px 6px;top:4px;right:4px}
+  .prod .unitline .uc{font-size:11.5px;padding:1px 7px}
+  .prod .unitline .uc small{font-size:9.5px}
+  .qcat.qbulk .qname{font-weight:900}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -656,7 +681,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   <div class="wrap">
     <div class="quick-head">
       <h2 id="quick-cats-title">카테고리 <span class="mark">한눈에</span></h2>
-      <p class="quick-sub">무엇을 찾으세요? 누르면 바로 그 상품 목록으로 내려가요.</p>
+      <p class="quick-sub">무엇을 찾으세요? 누르면 바로 그 상품 목록으로 내려가요. <strong>📦 대용량 · 묶음</strong>과 <strong>🔥 초특가</strong>는 첫 줄에서 바로!</p>
     </div>
     <div class="qgrid" id="quick-cats" role="group" aria-label="빠른 카테고리">
       <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 3,000개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">3,000개</span></button>
@@ -678,14 +703,15 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       <span id="slot-updated">기준일 확인 중…</span>
       <span id="slot-status"></span>
     </div>
-    <p class="draft-chip">2026-12-21 3,000종 확장 (참고가·검수 전) · 이미지는 실제 상품과 다를 수 있습니다 · 실제 가격·재고·배송비는 판매처 화면이 우선</p>
+    <p class="draft-chip">2026-12-21 · 인기 베스트셀러 390종 실물 포장 실사 교체 · 📦 대용량·묶음 436종 한곳에 · 🔥 초특가 개당 가격 표시 · 참고가·검수 전 · 실제 가격·재고·배송비는 판매처 화면이 우선</p>
     <span class="market-grid-anchor" id="market-grid" aria-hidden="true"></span>
     <div class="res-bar">
       <h3 class="res-title" id="res-title">전체 상품</h3>
       <p class="res-count" id="grid-count" aria-live="polite">지금 보이는 상품 …</p>
       <button type="button" class="res-reset" id="res-reset" hidden>전체 보기</button>
     </div>
-    <div class="chips chips-sub" id="price-chips" role="group" aria-label="가성비 필터와 가격 정렬">
+    <div class="chips chips-sub" id="price-chips" role="group" aria-label="초특가·가성비 필터와 가격 정렬">
+      <button type="button" data-deal="1">🔥 초특가만 보기</button>
       <button type="button" data-budget="under10k">💸 가성비 · 1만원 이하</button>
       <button type="button" data-sort="popular" class="on">🔥 인기순</button>
       <button type="button" data-sort="low">가격 낮은 순 ↑</button>
@@ -788,11 +814,11 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       <p>· <strong>할랄·알레르기</strong> — «할랄 인증 확인» 표시 상품은 MUI·JAKIM 등 할랄 인증 라인으로 확인된 품목이고,
       «인증 확인 필요» 표시 상품은 주문 전에 인증 여부를 다시 확인해 안내합니다. 유통 중 라벨이 바뀔 수 있으니
       주문 전에 인증 마크와 원재료를 한 번 더 확인해 주세요. 알레르기가 있으면 원재료를 확인해 알려 드립니다.</p>
-      <p>· <strong>상품 사진</strong> — 상업 이용이 허용된 무료 <strong>실사 사진</strong>(Wikimedia Commons의 CC0·CC BY·CC BY-SA, Pexels License, StockSnap.io CC0)과
-      월드피플이 직접 만든 <strong>자체 스튜디오 컷</strong>(AI 생성 후 보정, 로고·상표 없음)입니다. 브랜드 로고가 찍힌 포장 사진은 쓰지 않고, 상품에 맞는 사진을 골라
-      카드 비율로 잘라 노출·대비·색감·선명도를 보정(800×800·1200×825 업스케일)해 넣었습니다.
-      사진별 출처·작가·라이선스는 상품 데이터(<code>store/store-products.json</code>)의 <code>image_source</code>·<code>image_credit</code>에 적어 두었습니다.
-      실제 판매 상품의 포장·라벨과는 다를 수 있습니다.</p>
+      <p>· <strong>상품 사진</strong> — 인기 베스트셀러 <strong>390종</strong>은 상업 이용이 허용된 <strong>실물 포장 실사 사진</strong>(Open Food Facts CC BY-SA 3.0 · Wikimedia Commons CC BY-SA 2.0)으로
+      실제 제품 포장을 보여 드립니다. 나머지 품목은 상업 이용이 허용된 무료 <strong>실사 사진</strong>(Wikimedia Commons의 CC0·CC BY·CC BY-SA, Pexels License, StockSnap.io CC0)과
+      월드피플이 직접 만든 <strong>자체 스튜디오 컷</strong>(AI 생성 후 보정)입니다. 사진은 카드 비율로 잘라 노출·대비·색감·선명도를 보정(800×800)해 넣었습니다.
+      실사 사진은 같은 브랜드·제품군의 대표 포장이라 맛·용량이 실제 주문 상품과 다를 수 있습니다.
+      사진별 출처·작가·라이선스는 상품 데이터(<code>store/store-products.json</code>)의 <code>image_source</code>·<code>image_credit</code>에 적어 두었습니다.</p>
       <details id="photo-credits" style="margin-top:14px;border-top:1px dashed #DDE2E0;padding-top:12px">
         <summary style="cursor:pointer;font-weight:800;font-size:13.5px;color:#1C2321">상품 사진 출처 · 사진별 작가와 라이선스 보기</summary>
         <ul id="photo-credits-list" style="margin:10px 0 0;padding-left:18px;font-size:12px;line-height:1.9;color:#6E7773;max-height:320px;overflow:auto">
@@ -910,13 +936,13 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     cornerBuiltFor = cid;
   }
   /* short labels on the first-screen category tiles (counts come from the JSON) */
-  var SHORT = { set: '첫 살림 세트', kfood: '한국 식료품', halal: '할랄 식품', asianmart: '아시아마트', health: '건강식품·선물',
+  var SHORT = { set: '첫 살림 세트', bulk: '대용량 · 묶음', kfood: '한국 식료품', halal: '할랄 식품', asianmart: '아시아마트', health: '건강식품·선물',
     living: '생활용품', moving: '이사·수납·청소', kitchen: '주방·그릇', appliance: '가전·조명',
     bedding: '침구·겨울', phone: '휴대폰 액세서리', transit: '교통카드·소품', stationery: '문구·소품',
     scent: '방향·탈취', men: '남성 스킨케어', women: '여성 화장품', fashion: '의류·작업복', stay: '여행·숙소' };
   var CAT_TITLE = {};
 
-  var state = { cat: 'all', theme: null, under10k: false, sort: 'popular', corner: null };
+  var state = { cat: 'all', theme: null, under10k: false, sort: 'popular', corner: null, dealsOnly: false };
   /* 인기순: BEST/스테디셀러 배지 상품 → 대표 인기 생필품 → 나머지 기본 순서.
      한국 식료품(kfood)·아시아마트(asianmart)는 store-products.json의 배열 순서(인기순)와 badge로 정렬합니다. */
   var POPULAR = ['halal-indomie','halal-cupnoodle','halal-coconut-milk','living-water-2l','living-tissue-box','living-wipes-cap',
@@ -1013,12 +1039,13 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     var cInfo = (!state.theme && state.cat !== 'all' && CORNER_CATS[state.cat]) ? CORNER_CATS[state.cat] : null;
     var cornerSet = (cInfo && state.corner) ? state.corner : null;
     items.forEach(function (li) {
-      var catOk = state.cat === 'all' || li.getAttribute('data-cat') === state.cat;
+      var catOk = state.cat === 'all' || li.getAttribute('data-cat') === state.cat || (state.cat === 'bulk' && li.getAttribute('data-bulk') === '1');
       var themeOk = !themeSet || themeSet.indexOf(li.getAttribute('data-id')) !== -1;
       var price = Number(li.getAttribute('data-price') || 0);
       var budgetOk = !state.under10k || (price > 0 && price <= 10000);
       var cornerOk = !cornerSet || li.getAttribute('data-corner') === cornerSet;
-      li.hidden = !(catOk && themeOk && budgetOk && cornerOk);
+      var dealOk = !state.dealsOnly || li.getAttribute('data-deal') === '1';
+      li.hidden = !(catOk && themeOk && budgetOk && cornerOk && dealOk);
     });
     if (KF_CORNERS_EL) {
       if (cInfo) {
@@ -1058,6 +1085,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     if (PRICE_CHIPS) {
       PRICE_CHIPS.querySelectorAll('button[data-budget]').forEach(function (b) { b.classList.toggle('on', state.under10k); });
       PRICE_CHIPS.querySelectorAll('button[data-sort]').forEach(function (b) { b.classList.toggle('on', state.sort === b.getAttribute('data-sort')); });
+      PRICE_CHIPS.querySelectorAll('button[data-deal]').forEach(function (b) { b.classList.toggle('on', state.dealsOnly); });
     }
     if (KF_CORNERS_EL) {
       var kfOn = state.cat === 'kfood' && !state.theme;
@@ -1078,7 +1106,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       }
       RES_TITLE.textContent = tt;
     }
-    if (RESET) RESET.hidden = !(state.theme || state.cat !== 'all' || state.under10k || state.corner);
+    if (RESET) RESET.hidden = !(state.theme || state.cat !== 'all' || state.under10k || state.corner || state.dealsOnly);
     var shown = items.filter(function (li) { return !li.hidden; });
     var cnt = document.getElementById('grid-count');
     if (cnt) cnt.textContent = '지금 보이는 상품 ' + shown.length + ' / 전체 ' + items.length + '개';
@@ -1116,18 +1144,22 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       }); });
 
       /* quick category tiles — first screen: icon + short name + count; tap = filter + scroll */
+      var BULK_TOTAL = 0;
+      cats.forEach(function (c) { (c.products || []).forEach(function (p) { if (p.bulk) BULK_TOTAL += 1; }); });
       if (QUICK) {
         var ownTile = QUICK.querySelector('[data-quick-own]');
         var total = 0;
         cats.forEach(function (cat) {
           var n = (cat.products || []).length;
           total += n;
+          if (cat.id === 'bulk') n = BULK_TOTAL;
           var nm = SHORT[cat.id] || ((cat.name && cat.name.ko) || cat.id).split(' — ')[0].split(' · ')[0];
           CAT_TITLE[cat.id] = nm;
           var qb = el('button', 'qcat');
           qb.type = 'button';
           qb.setAttribute('data-quick-filter', cat.id);
           qb.setAttribute('aria-pressed', 'false');
+          if (cat.id === 'bulk') qb.classList.add('qbulk');
           qb.setAttribute('aria-label', nm + ' ' + n + '개 상품 보기');
           var qic = el('span', 'qic', cat.icon || '🛍️');
           qic.setAttribute('aria-hidden', 'true');
@@ -1215,6 +1247,8 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
           li.setAttribute('data-cat', cat.id);
           li.setAttribute('data-id', p.id);
           if (p.corner) li.setAttribute('data-corner', p.corner);
+          if (p.bulk) li.setAttribute('data-bulk', '1');
+          if (p.deal) li.setAttribute('data-deal', '1');
           var _badgePop = (p.badge && /BEST|스테디|인기/i.test(p.badge)) || (cat.badge && /BEST|스테디|인기/i.test(cat.badge)) || p.pin === true;
           li.setAttribute('data-pop', _badgePop ? '-1' : (POP_RANK[p.id] !== undefined ? String(POP_RANK[p.id]) : '9999'));
           li.setAttribute('data-price', slot.price != null ? String(slot.price) : '');
@@ -1232,6 +1266,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
           if (p.photo_pending) { var ppend = el('span', 'ppend', '📷 사진 준비 중'); ppend.title = '스튜디오 사진 준비 중 — 카테고리 대표 이미지로 표시합니다'; ph.appendChild(ppend); }
           var tier = POP_TIER[p.id] || (p.badge && String(p.badge).indexOf('BEST') !== -1 ? 'BEST' : (p.badge && String(p.badge).indexOf('스테디셀러') !== -1 ? '스테디셀러' : ''));
           if (tier) ph.appendChild(el('span', 'pbest' + (tier === '스테디셀러' ? ' steady' : ''), (tier === 'BEST' ? '🔥 BEST' : '⭐ 스테디셀러')));
+          if (p.deal) ph.appendChild(el('span', 'pdeal', '🔥 초특가'));
           li.appendChild(ph);
 
           var body = el('div', 'body');
@@ -1280,6 +1315,12 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
             var price = el('p', 'price', fmtKRW(slot.price));
             if (slot.price_checked) price.appendChild(el('small', null, slot.price_checked + ' 기준 참고가'));
             body.appendChild(price);
+            if (p.unit_price && p.unit_count >= 2 && (p.deal || p.bulk)) {
+              var _ul = el('p', 'unitline');
+              var _uc = el('span', 'uc' + (p.deal ? ' hot' : ''), '개당 ' + fmtKRW(p.unit_price));
+              if (p.unit_label) _uc.appendChild(el('small', null, '×' + p.unit_count + p.unit_label));
+              _ul.appendChild(_uc); body.appendChild(_ul);
+            }
           } else {
             var price2 = el('p', 'price');
             price2.appendChild(document.createTextNode(p.price_label || '가격 확인 필요'));
@@ -1343,6 +1384,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         if (!btn) return; /* the 포토북·굿즈 link scrolls to #own by itself */
         state.theme = null;
         state.corner = null;
+        state.dealsOnly = false;
         state.cat = btn.getAttribute('data-quick-filter');
         render();
         goGrid();
@@ -1352,6 +1394,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         state.theme = null;
         state.corner = null;
         state.under10k = false;
+        state.dealsOnly = false;
         render();
         goGrid();
       });
@@ -1360,6 +1403,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         if (!btn) return;
         state.theme = null;
         state.corner = null;
+        state.dealsOnly = false;
         state.cat = btn.getAttribute('data-filter');
         render();
         goGrid();
@@ -1380,6 +1424,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         state.theme = (state.theme === id) ? null : id;
         state.cat = 'all';
         state.corner = null;
+        state.dealsOnly = false;
         render();
         goGrid();
       });
@@ -1387,6 +1432,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         var b = ev.target.closest('button');
         if (!b) return;
         if (b.hasAttribute('data-budget')) state.under10k = !state.under10k;
+        if (b.hasAttribute('data-deal')) state.dealsOnly = !state.dealsOnly;
         if (b.hasAttribute('data-sort')) { var sv = b.getAttribute('data-sort'); state.sort = (state.sort === sv && sv !== 'popular') ? 'popular' : sv; }
         render();
       });
