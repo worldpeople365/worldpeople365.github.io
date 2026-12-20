@@ -551,6 +551,9 @@ body.wpc-lock{overflow:hidden}
 .prod .ptag.badge-scent{background:#FDEFF6;color:#9C2B6B;font-weight:800}
 .prod .ptag{font-size:10.5px;border-radius:999px;padding:3px 8px;line-height:1.3}
 </style>
+<!-- Google tag (gtag.js) — GA4 WorldPeople (G-848H20S2TC) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-848H20S2TC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-848H20S2TC');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -563,7 +566,7 @@ body.wpc-lock{overflow:hidden}
     <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="https://worldpeople365.github.io/index.html">Home</a>
         <a href="https://worldpeople365.github.io/life/">구매대행 · 택배</a>
-        <a href="https://worldpeople365.github.io/store/" aria-current="page">Store</a>
+        <a href="https://worldpeople365.github.io/store/" aria-current="page" data-nav-key="store">🛒 Mart · Store</a>
         <a href="https://worldpeople365.github.io/products/">Products</a>
         <a href="https://worldpeople365.github.io/photo-id/">Photo ID</a>
         <a href="https://worldpeople365.github.io/photo-book/">Photo book</a>
@@ -617,7 +620,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       <p class="quick-sub">무엇을 찾으세요? 누르면 바로 그 상품 목록으로 내려가요.</p>
     </div>
     <div class="qgrid" id="quick-cats" role="group" aria-label="빠른 카테고리">
-      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 532개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">532개</span></button>
+      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 528개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">528개</span></button>
       <a class="qcat qown" href="#own" data-quick-own><span class="qic" aria-hidden="true">📚</span><span class="qname">포토북·굿즈</span><span class="qcnt">자체 제작</span></a>
     </div>
   </div>
@@ -629,7 +632,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     <p class="kicker">오늘의 상품 · Shop the store</p>
     <h2>사고 싶은 카테고리를 누르면 <span class="mark">바로 상품</span>이 열려요</h2>
     <p class="sub">한국 카드와 본인인증이 없어도 걱정 없어요. 사고 싶은 상품을 <strong>장바구니</strong>에 담아
-    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>532개 카드</strong>에
+    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>528개 카드</strong>에
     <strong>용량·규격(ml·L·매·롤·입수·mm)</strong>과 모국어 검색명, 할랄 구분을 함께 적었습니다.</p>
     <div class="slot-banner" id="slot-banner">
       <span>📦 월드피플 스토어 · 오늘의 상품 목록</span>
@@ -770,6 +773,8 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
 </section>
 
 </main>
+<section id="wp-review-promo" data-wp-review aria-label="Honest review event"></section>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
@@ -817,6 +822,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
 </footer>
 <script src="https://worldpeople365.github.io/assets/inquiry.js" defer></script>
 <script src="store-cart.js" defer></script>
+<script src="../assets/review.js" defer></script>
 <script>
 /* ============================================================
    WorldPeople Store — render Section 2 from store-products.json
@@ -839,7 +845,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   /* short labels on the first-screen category tiles (counts come from the JSON) */
   var SHORT = { kfood: '한국 식료품', halal: '할랄 식품', asianmart: '아시아마트', health: '건강식품·선물',
     living: '생활용품', moving: '이사·수납·청소', kitchen: '주방·그릇', appliance: '가전·조명',
-    bedding: '침구·겨울', phone: '휴대폰 액세서리', transit: '교통·통신', stationery: '문구·소품',
+    bedding: '침구·겨울', phone: '휴대폰 액세서리', transit: '교통카드·소품', stationery: '문구·소품',
     scent: '방향·탈취', men: '남성 스킨케어', women: '여성 화장품', fashion: '의류·작업복', stay: '여행·숙소' };
   var CAT_TITLE = {};
 
@@ -892,7 +898,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       items: ['fashion-work-padding-jacket','fashion-work-quilted-vest','fashion-thermal-underwear','fashion-neck-warmer','fashion-beanie','fashion-winter-gloves-touch','fashion-work-socks-10','fashion-safety-shoes','fashion-insole-work','fashion-work-gloves-10','appliance-hand-warmer-usb','bedding-hotpack'] },
     { id: 'phone-kit', kicker: '테마 10', title: '휴대폰 필수 세트',
       desc: '충전기·케이블·보조배터리·필름·케이스까지 한 번에.',
-      items: ['phone-charger-pd25','phone-cable-cc-1m','phone-powerbank-10000','phone-screen-glass','phone-silicone-case','phone-earphones-bt','phone-car-holder','phone-waterproof-pouch','transit-tmoney-card','transit-usim-30d'] },
+      items: ['phone-charger-pd25','phone-cable-cc-1m','phone-powerbank-10000','phone-screen-glass','phone-silicone-case','phone-earphones-bt','phone-car-holder','phone-waterproof-pouch','transit-tmoney-card','transit-tmoney-keyring'] },
     { id: 'cleaning-day', kicker: '테마 11', title: '대청소·이사 세트',
       desc: '이사·대청소 날 필요한 청소·수납·세탁용품만.',
       items: ['moving-mop-pad','moving-dust-pad-30','moving-rag-5','moving-duster','moving-sticky-roller','moving-compress-bag-4','moving-storage-box-3','moving-laundry-basket','moving-clothes-hanger-20','living-rubber-gloves-5','living-microfiber-cloth-10','living-laundry-liquid-3l'] }

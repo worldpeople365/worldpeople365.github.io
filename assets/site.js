@@ -9,6 +9,22 @@
 (function () {
   'use strict';
 
+  /* ---------- 0) GA4 (gtag.js) — loaded on every page that includes site.js.
+     Pages with the snippet already in <head> (index, store, study, life/*) skip this. ---------- */
+  (function () {
+    try {
+      if (window.gtag || document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-848H20S2TC';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-848H20S2TC');
+    } catch (e) {}
+  })();
+
   var LANGS = ["th", "vi", "en", "id", "km", "my", "lo", "si", "hi", "uz", "ru", "ko"];
   var MAP = { ko: 'ko', en: 'en', th: 'th', vi: 'vi', id: 'id', in: 'id', hi: 'hi', km: 'km', my: 'my', lo: 'lo', si: 'si', uz: 'uz', ru: 'ru' };
   var YT_URL = 'https://www.youtube.com/@worldpeopleinkorea1474';
@@ -112,18 +128,18 @@
     "ko": "교통·숙소 안내"
   },
   "store": {
-    "th": "ร้านค้า",
-    "vi": "Cửa hàng",
-    "en": "Store",
-    "id": "Toko",
-    "km": "ហាង",
-    "my": "ဆိုင်",
-    "lo": "ຮ້ານ",
-    "si": "ස්ටෝර්",
-    "hi": "स्टोर",
-    "uz": "Do'kon",
-    "ru": "Магазин",
-    "ko": "스토어"
+    "th": "🛒 มาร์ต · ร้านค้า",
+    "vi": "🛒 Siêu thị · Cửa hàng",
+    "en": "🛒 Mart · Store",
+    "id": "🛒 Mart · Toko",
+    "km": "🛒 ម៉ាត · ហាង",
+    "my": "🛒 စူပါမားကတ် · စတိုး",
+    "lo": "🛒 ມາດ · ຮ້ານ",
+    "si": "🛒 මාර්ට් · ස්ටෝර්",
+    "hi": "🛒 मार्ट · स्टोर",
+    "uz": "🛒 Mart · Do'kon",
+    "ru": "🛒 Маркет · Магазин",
+    "ko": "🛒 마트 · 스토어"
   },
   "study": {
     "th": "เรียนต่อ",
@@ -369,9 +385,23 @@
     });
   }
 
+  function ensureMartLink() {
+    var links = document.querySelectorAll('.site-nav a');
+    var hasStore = false;
+    links.forEach(function (a) { if (/^\/store(\/|$)/.test(normPath(a))) hasStore = true; });
+    if (hasStore) return;
+    links.forEach(function (a) {
+      if (/^\/products(\/|$)/.test(normPath(a))) {
+        a.setAttribute('href', '/store/');
+        a.setAttribute('data-nav-key', 'store');
+      }
+    });
+  }
+
   function applyNav(lang) {
     if (LANGS.indexOf(lang) < 0) lang = detectLang();
     swapYouTube();
+    ensureMartLink();
     document.querySelectorAll('.site-nav a').forEach(function (a) {
       var k = a.getAttribute('data-nav-key');
       if (!k) { k = keyFor(normPath(a)); if (k) a.setAttribute('data-nav-key', k); }
