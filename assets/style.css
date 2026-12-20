@@ -972,6 +972,8 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
 .hx-food .hx-btn:hover{background:#000;color:#fff}
 .hx-food .hx-btn span:last-child{color:#FFC46B}
 .hx-food .hx-more{color:#1A1206}
+.hx-food .hx-meat{margin:0 0 18px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.74);color:#3A1E00;font-size:14.5px;line-height:1.5;font-weight:800;letter-spacing:-.01em}
+
 /* 📦 편의점 택배 sits full-width on the row below (2-column desktop grid) */
 .hx-cards > .hx-parcel{grid-column:1 / -1}
 .hx-parcel .hx-promise,.hx-parcel .hx-points{max-width:820px}

@@ -700,6 +700,21 @@
     "ru": "Цены и как заказать",
     "ko": "가격과 주문 순서"
   },
+  "food.meat": {
+    "th": "🥩 เนื้อสัตว์และไก่ สั่งผ่าน Coupang ส่งวันถัดไป — ไม่ใช่ส่งด่วน/วันเดียวกัน",
+    "vi": "🥩 Thịt và gà đặt qua Coupang, nhận hôm sau — không phải giao nhanh/trong ngày",
+    "en": "🥩 Meat & chicken ordered on Coupang — arrives the next day (not quick/same-day)",
+    "id": "🥩 Daging & ayam dipesan via Coupang — tiba besok (bukan kilat/hari sama)",
+    "km": "🥩 សាច់ និងមាន់ កម្ម៉ង់តាម Coupang — ដល់ថ្ងៃបន្ទាប់ (មិនមែនដឹកបន្ទាន់/ថ្ងៃតែមួយ)",
+    "my": "🥩 အသားနှင့် ကြက် Coupang မှာယူ — နောက်တစ်နေ့ရောက် (အမြန်ပို့/ထိုနေ့ပို့ မဟုတ်)",
+    "lo": "🥩 ຊີ້ນ ແລະ ໄກ່ ສັ່ງຜ່ານ Coupang — ຮອດມື້ຖັດໄປ (ບໍ່ແມ່ນສົ່ງດ່ວນ/ມື້ດຽວກັນ)",
+    "si": "🥩 මස් සහ චිකන් Coupang හරහා — පසුදින පැමිණේ (ඉක්මන්/එදිනම නොවේ)",
+    "hi": "🥩 मांस और चिकन Coupang से — अगले दिन आता है (क्विक/उसी दिन नहीं)",
+    "uz": "🥩 Go'sht va tovuq Coupang orqali — ertasi kuni keladi (tezkor/shu kuni emas)",
+    "ru": "🥩 Мясо и курица через Coupang — приходит на следующий день (не курьер/не в тот же день)",
+    "ko": "🥩 정육·닭은 쿠팡 다음 날 배달 대행 — 주문 후 다음 날 도착 (퀵·당일배달 아님)"
+  },
+
   "studio.title": {
     "th": "บริการของสตูดิโอ",
     "vi": "Dịch vụ studio",
