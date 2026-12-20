@@ -449,6 +449,18 @@
     refresh: refresh
   };
 
+  /* ---------- highlight the Mart · Store link so the mart stands out in the top menu ---------- */
+  (function () {
+    try {
+      if (document.getElementById('wp-mart-nav-style')) return;
+      var st = document.createElement('style');
+      st.id = 'wp-mart-nav-style';
+      st.textContent = '.site-nav a[data-nav-key="store"]{font-weight:800!important;background:#C9F24D!important;color:#121615!important;border-radius:999px!important;padding-left:14px!important;padding-right:14px!important;box-shadow:0 6px 14px -10px rgba(12,18,16,.6)}'
+        + '.site-nav a[data-nav-key="store"]:hover{background:#B7E53A!important;color:#121615!important}';
+      document.head.appendChild(st);
+    } catch (e) {}
+  })();
+
   /* ---------- 1) mobile menu toggle ---------- */
   function setupNav() {
     var hdr = document.querySelector('.site-header');
