@@ -1749,18 +1749,24 @@ body.lang-si .fm-hero h1{font-size:21px;line-height:1.45}
   });
   window.addEventListener('pageshow', syncDm);
 
-  // ?type=food → 🍗 음식 배달 미리 선택 + 안내 섹션으로 이동
+  // ?type=food → 🍗 음식 배달 / ?type=today → ⚡ 편의점 당일배달 미리 선택 + 안내 섹션으로 이동
   try {
     var tp = new URLSearchParams(location.search).get('type');
     if(tp === 'food'){
       var fr = document.querySelector('input[name="delivery_speed"][value="food"]');
       if(fr){ fr.checked = true; }
+    } else if(tp === 'today'){
+      var tr = document.querySelector('input[name="delivery_speed"][value="today"]');
+      if(tr){ tr.checked = true; }
     }
   } catch(e) {}
   syncDm();
   try {
-    if((new URLSearchParams(location.search)).get('type') === 'food'){
+    var tpScroll = (new URLSearchParams(location.search)).get('type');
+    if(tpScroll === 'food'){
       setTimeout(function(){ var d = document.getElementById('delivery'); if(d) d.scrollIntoView(); }, 120);
+    } else if(tpScroll === 'today'){
+      setTimeout(function(){ var t = document.querySelector('.dm-opt-fast'); if(t) t.scrollIntoView({block:'center'}); }, 120);
     }
   } catch(e) {}
 

@@ -306,7 +306,7 @@
 
 <main id="main">
 
-<!-- ============ 1. HERO : 스토어 · 음식 배달 · 편의점 택배 ============ -->
+<!-- ============ 1. HERO : 스토어 · 음식 배달 · 편의점 당일배달 · 편의점 택배 ============ -->
 <section class="hx-hero" aria-labelledby="hx-title">
   <div class="wrap">
 
@@ -329,7 +329,7 @@
     </div>
 
     <h1 id="hx-title"><span data-hx="h1">사진만 보내면, <span class="hl">다 해 드려요.</span></span></h1>
-    <p class="hx-sub" data-hx="sub">🛒 마트 · 쇼핑, 🍗 음식 배달, 📦 편의점 택배 — 한글 입력 없이 사진 몇 장이면 끝. 가격은 미리 숫자로 알려 드려요.</p>
+    <p class="hx-sub" data-hx="sub">🛒 마트 · 쇼핑, 🍗 음식 배달, ⚡ 편의점 당일배달, 📦 편의점 택배 — 한글 입력 없이 사진 몇 장이면 끝. 가격은 미리 숫자로 알려 드려요.</p>
 
     <div class="hx-cards">
 
@@ -381,10 +381,34 @@
         </div>
       </article>
 
+      <article class="hx-card hx-today" aria-labelledby="hx-today-t">
+        <span class="hx-wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2Z"/></svg></span>
+        <div class="hx-card-top">
+          <span class="hx-num" aria-hidden="true">3</span>
+          <span class="hx-tag" data-hx="today.tag">이마트24 · GS25 · CU</span>
+          <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2Z"/></svg></span>
+        </div>
+        <h2 class="hx-card-title" id="hx-today-t" data-hx="today.title">⚡ 편의점 당일배달</h2>
+        <p class="hx-price">
+          <strong class="hx-amt" data-hx="today.price">최소 주문 10,000원</strong>
+          <span class="hx-psub" data-hx="today.priceSub">상품 10,000원 이상 · 1시간 내 도착</span>
+        </p>
+        <p class="hx-promise" data-hx="today.hook">⚡ 집 근처 편의점(이마트24·GS25·CU 등) 재고·가격·배달비를 확인한 뒤 바로 배달 주문합니다 — 사진 한 장이면 OK!</p>
+        <ul class="hx-points">
+          <li data-hx="today.p1">사진 한 장만 보내면 OK — 상품·배달 주소·연락처</li>
+          <li data-hx="today.p2">수수료 건당 2,000원 + 실제 배달비 실비</li>
+          <li data-hx="today.p3">도시락·김밥 등 신선식품은 품절 시 같은 가격대의 비슷한 상품으로 대체될 수 있어요</li>
+        </ul>
+        <div class="hx-card-cta">
+          <a class="hx-btn" href="/life/buy.html?type=today"><span data-hx="today.cta">편의점 당일배달 주문하기</span><span aria-hidden="true">→</span></a>
+          <a class="hx-more" href="/life/buy.html?type=today" data-hx="today.more">가격과 주문 순서</a>
+        </div>
+      </article>
+
       <article class="hx-card hx-parcel" aria-labelledby="hx-parcel-t">
         <span class="hx-wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.2 6.9v10.2L12 21.2l7.8-4.1V6.9L12 2.8Z"/><path d="M4.2 6.9 12 11l7.8-4.1"/><path d="M12 11v10.2"/></svg></span>
         <div class="hx-card-top">
-          <span class="hx-num" aria-hidden="true">3</span>
+          <span class="hx-num" aria-hidden="true">4</span>
           <span class="hx-tag" data-hx="parcel.tag">이마트24 · 세븐일레븐</span>
           <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.2 6.9v10.2L12 21.2l7.8-4.1V6.9L12 2.8Z"/><path d="M4.2 6.9 12 11l7.8-4.1"/><path d="M12 11v10.2"/></svg></span>
         </div>
@@ -583,7 +607,7 @@
     <div class="cols">
       <div>
         <h5 data-hx="foot.about">WorldPeople · 월드피플</h5>
-        <p data-hx="foot.aboutText">한국 마트·쇼핑몰 쇼핑, 🍗 음식 배달, 📦 편의점 택배, 스토어, 유학·정착, 생활 대행을 한곳에서.</p>
+        <p data-hx="foot.aboutText">한국 마트·쇼핑몰 쇼핑, 🍗 음식 배달, ⚡ 편의점 당일배달, 📦 편의점 택배, 스토어, 유학·정착, 생활 대행을 한곳에서.</p>
       </div>
       <div>
         <h5 data-hx="foot.nav.h">바로가기</h5>
