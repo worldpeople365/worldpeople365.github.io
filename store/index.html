@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>월드피플 스토어 — 한국 식료품 · 할랄 · 아시아마트 · 생활용품 · 방향·탈취 · 스킨케어 · 침구 · 주방 · 의류 | WorldPeople</title>
 <meta name="description" content="월드피플 스토어: 한국 식료품·할랄 식품·아시아마트 고향 식재료·생활용품(생수·티슈·휴지·세제)·방향·탈취·스킨케어·화장품·의류·신발·침구·주방·그릇·여행 숙소를 한곳에서 쇼핑하세요. 전 상품에 용량·규격(ml·L·매·롤·mm·사이즈)·모국어 검색명·할랄 구분 표기. 장바구니에 담아 한 번에 주문, 테마별 묶음과 가성비 필터 제공.">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FDF6EE">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WorldPeople">
 <meta property="og:title" content="월드피플 스토어 — WorldPeople Store">
@@ -14,9 +13,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <link rel="icon" href="https://worldpeople365.github.io/assets/img/favicon.png" type="image/png">
-<!-- 테스트(noindex) 배포용: 사이트 공통 assets/style.css는 아직 기존 테마라서,
-     이 스토어 초안이 의도한 디자인이 그대로 보이도록 store/style.css(같은 파일 사본)를 쓴다.
-     사이트 전체 리뉴얼을 배포할 때 이 줄을 다시 https://worldpeople365.github.io/assets/style.css 로 되돌린다. -->
+<!-- store/style.css는 사이트 공통 assets/style.css와 같은 내용의 사본이다. -->
 <link rel="stylesheet" href="style.css">
 <style>
 /* ---- store page components (page-scoped, draft) ---------------- */
@@ -24,7 +21,7 @@
 .store-hero h1{font-size:clamp(26px,3.2vw,38px);line-height:1.3;font-weight:800;letter-spacing:-.035em;margin:0 0 14px;max-width:28ch}
 .store-hero .lead{font-size:16px;color:var(--ink-2);max-width:60ch;margin:0 0 6px}
 .store-hero .lead.ko{font-size:14px;color:var(--muted)}
-.draft-chip{display:inline-flex;align-items:center;gap:8px;background:#FBF0D6;color:#8A6A1F;
+.draft-chip{display:inline-flex;align-items:center;gap:8px;background:#EDF8CF;color:#3F5600;
   border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;margin:0 0 14px}
 .slot-banner{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;
   border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 22px;font-size:13px;color:var(--muted)}
@@ -47,7 +44,7 @@
 #market .chips{margin-top:4px}
 .prod-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));list-style:none;padding:0;margin:0}
 .prod{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
-  box-shadow:0 12px 30px -26px rgba(120,80,40,.6);transition:.3s}
+  box-shadow:0 12px 30px -26px rgba(12,18,16,.6);transition:.3s}
 .prod:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .prod .thumb{background:var(--cream-2);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .prod .thumb img{width:100%;height:100%;object-fit:cover}
@@ -56,13 +53,13 @@
 .prod .name-en{color:var(--muted);font-size:12px;line-height:1.55;margin:0}
 .prod .local-name{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--cream-2);
   border-radius:10px;padding:6px 10px;line-height:1.5;word-break:normal;overflow-wrap:anywhere}
-.prod .local-name small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#A08F7C;text-transform:uppercase}
+.prod .local-name small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#737C78;text-transform:uppercase}
 .prod .spec-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:0;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5}
-.prod .spec-line b{font-size:10px;font-weight:800;letter-spacing:.03em;color:#8A6A1F;background:#FBF0D6;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.prod .spec-line b{font-size:10px;font-weight:800;letter-spacing:.03em;color:#3F5600;background:#EDF8CF;border-radius:6px;padding:2px 6px;white-space:nowrap}
 .halal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted);margin:-4px 0 18px;line-height:1.6}
 .halal-legend .ptag{font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px}
 .halal-legend .ptag.halal-ok{background:#E9F3E6;color:#3C6B39}
-.halal-legend .ptag.halal-check{background:#FBF0D6;color:#8A6A1F}
+.halal-legend .ptag.halal-check{background:#EDF8CF;color:#3F5600}
 .halal-legend .sep{opacity:.4}
 .cat-cards{display:grid;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 22px}
 .cat-card{position:relative;display:block;padding:0;border:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;
@@ -70,7 +67,7 @@
 .cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .cat-card:hover img{transform:scale(1.05)}
-.cat-card .cap{position:absolute;inset:auto 0 0 0;padding:32px 13px 10px;background:linear-gradient(180deg,rgba(30,20,10,0) 0%,rgba(30,20,10,.78) 100%);display:flex;flex-direction:column;gap:1px}
+.cat-card .cap{position:absolute;inset:auto 0 0 0;padding:32px 13px 10px;background:linear-gradient(180deg,rgba(10,13,12,0) 0%,rgba(10,13,12,.78) 100%);display:flex;flex-direction:column;gap:1px}
 .cat-card .cname{font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .cat-card .ccount{font-size:11px;font-weight:700;opacity:.9}
 .cat-card[aria-pressed="true"]{outline:3px solid var(--coral);outline-offset:2px}
@@ -83,13 +80,13 @@
 .prod .tags-row{display:flex;flex-wrap:wrap;gap:5px}
 .prod .ptag{font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px;letter-spacing:.02em}
 .prod .ptag.halal-ok{background:#E9F3E6;color:#3C6B39}
-.prod .ptag.halal-check{background:#FBF0D6;color:#8A6A1F}
-.prod .ptag.spicy{background:#FDECE6;color:#B0432A}
+.prod .ptag.halal-check{background:#EDF8CF;color:#3F5600}
+.prod .ptag.spicy{background:#FCEDEA;color:#C2453A}
 .prod .buy{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:10px}
 .prod .buy .cart-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
   border:1.5px solid var(--coral);border-radius:999px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:800;
   text-align:center;background:var(--coral);color:#fff;cursor:pointer;
-  box-shadow:0 12px 22px -16px rgba(196,85,47,.9);transition:background .2s,border-color .2s,transform .12s;
+  box-shadow:0 12px 22px -16px rgba(28,35,33,.9);transition:background .2s,border-color .2s,transform .12s;
   -webkit-tap-highlight-color:transparent}
 .prod .buy .cart-add:hover{background:var(--coral-d);border-color:var(--coral-d)}
 .prod .buy .cart-add:active{transform:scale(.98)}
@@ -101,12 +98,12 @@
 .prod .buy .cart-add.in .cq{background:var(--peach)}
 .prod .buy a,.prod .buy button.buy-alt,.prod .buy span.btn-soon{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;
   border-radius:999px;padding:7px 12px;font:inherit;font-size:11.5px;font-weight:800;text-align:center}
-.prod .buy a,.prod .buy button.buy-alt{cursor:pointer;background:#fff;border:1px solid #EBD3BE;color:var(--ink-2);
+.prod .buy a,.prod .buy button.buy-alt{cursor:pointer;background:#fff;border:1px solid #DDE2E0;color:var(--ink-2);
   transition:border-color .2s,color .2s}
 .prod .buy a:hover,.prod .buy button.buy-alt:hover{border-color:var(--coral);color:var(--coral-d);background:#fff}
-.prod .buy span.btn-soon{background:var(--cream-2);color:#A08F7C;cursor:default;border:0}
-.aff-disclosure{font-size:12px;color:#A08F7C;margin:14px 0 0;line-height:1.7}
-#market .empty{background:#fff;border:1px dashed #E4D3BE;border-radius:18px;padding:22px;color:var(--muted);font-size:14px}
+.prod .buy span.btn-soon{background:var(--cream-2);color:#737C78;cursor:default;border:0}
+.aff-disclosure{font-size:12px;color:#737C78;margin:14px 0 0;line-height:1.7}
+#market .empty{background:#fff;border:1px dashed #DDE2E0;border-radius:18px;padding:22px;color:var(--muted);font-size:14px}
 .order-note{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:26px}
 .order-note h3{margin:0 0 8px;font-size:17px}
 .order-note p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
@@ -134,9 +131,9 @@
 .theme-card{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);
   background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px 16px 14px;cursor:pointer;
   box-shadow:var(--shadow);transition:.25s}
-.theme-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#E7CDB4}
-.theme-card[aria-pressed="true"]{outline:3px solid var(--coral);outline-offset:2px;background:#FFF9F2}
-.theme-card .tk{font-size:10px;font-weight:800;letter-spacing:.08em;color:#A08F7C;text-transform:uppercase}
+.theme-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#B9C4BF}
+.theme-card[aria-pressed="true"]{outline:3px solid var(--coral);outline-offset:2px;background:#F6F8F4}
+.theme-card .tk{font-size:10px;font-weight:800;letter-spacing:.08em;color:#737C78;text-transform:uppercase}
 .theme-card h4{margin:0;font-size:15px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
 .theme-card p{margin:0;font-size:12px;line-height:1.6;color:var(--ink-2)}
 .theme-card .titems{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 0}
@@ -147,7 +144,7 @@
 #market .chips{display:flex;flex-wrap:wrap;gap:6px 7px;margin:0 0 12px;overflow:visible}
 #market .chips button{font-size:12.5px;padding:8px 13px}
 #market .chips-sub{margin:0 0 20px;padding-top:2px}
-#market .chips-sub button{background:#FFF7EC;border-color:#EED9BF}
+#market .chips-sub button{background:#F4F6F4;border-color:#DDE2E0}
 #market .chips-sub button.on{background:var(--coral);border-color:var(--coral);color:#fff}
 @media (max-width:900px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.themes{grid-template-columns:1fr}.cat-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
@@ -165,9 +162,9 @@
 .wpc-fab{position:fixed;left:20px;bottom:20px;z-index:2147482980;display:inline-flex;align-items:center;gap:10px;
   border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:11px 18px 11px 14px;
   font-family:var(--sans);font-size:13.5px;font-weight:800;line-height:1.25;cursor:pointer;text-align:left;
-  box-shadow:0 18px 38px -18px rgba(120,80,40,.55),0 2px 0 rgba(255,255,255,.85) inset;
+  box-shadow:0 18px 38px -18px rgba(12,18,16,.55),0 2px 0 rgba(255,255,255,.85) inset;
   transition:transform .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
-.wpc-fab:hover{transform:translateY(-2px);border-color:var(--coral);box-shadow:0 22px 44px -18px rgba(120,80,40,.65)}
+.wpc-fab:hover{transform:translateY(-2px);border-color:var(--coral);box-shadow:0 22px 44px -18px rgba(12,18,16,.65)}
 .wpc-fab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .wpc-fab .ci{font-size:18px;line-height:1}
 .wpc-fab .bt{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
@@ -180,12 +177,12 @@
   box-shadow:0 18px 40px -18px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}
 .wpc-toast.on{opacity:1;transform:none}
 @media (max-width:600px){.wpc-toast{left:12px;bottom:74px}}
-.wpc-veil{position:fixed;inset:0;z-index:2147483300;background:rgba(42,33,24,.5);
+.wpc-veil{position:fixed;inset:0;z-index:2147483300;background:rgba(12,16,15,.5);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s}
 .wpc-veil[data-open="1"]{opacity:1;pointer-events:auto}
 .wpc-drawer{position:fixed;top:0;right:0;bottom:0;z-index:2147483400;width:min(430px,100vw);
   display:flex;flex-direction:column;background:var(--cream);border-left:1px solid var(--line);
-  box-shadow:-30px 0 70px -30px rgba(60,35,15,.5);font-family:var(--sans);color:var(--ink);
+  box-shadow:-30px 0 70px -30px rgba(12,18,16,.5);font-family:var(--sans);color:var(--ink);
   transform:translateX(103%);visibility:hidden;
   transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
 .wpc-drawer[data-open="1"]{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -193,7 +190,7 @@
 .wpc-head h2{margin:0;font-size:20px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
 .wpc-head p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
 .wpc-x{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;
-  color:#6b5c4c;font-size:19px;line-height:1;cursor:pointer}
+  color:#4B5551;font-size:19px;line-height:1;cursor:pointer}
 .wpc-x:hover{background:var(--cream-2)}
 .wpc-body{flex:1;overflow-y:auto;padding:14px 20px 18px 24px;display:flex;flex-direction:column;gap:10px}
 .wpc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -204,7 +201,7 @@
 .wpc-spec{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
 .wpc-unit{margin:3px 0 0;font-size:11.5px;color:var(--ink-2);font-weight:700}
 .wpc-ctrl{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
-.wpc-qty{display:inline-flex;align-items:center;border:1px solid #E4D3BE;border-radius:999px;background:#fff;overflow:hidden}
+.wpc-qty{display:inline-flex;align-items:center;border:1px solid #DDE2E0;border-radius:999px;background:#fff;overflow:hidden}
 .wpc-qty button{width:30px;height:30px;border:0;background:#fff;color:var(--ink);font-size:17px;font-weight:800;line-height:1;cursor:pointer}
 .wpc-qty button:hover:not(:disabled){background:var(--cream-2);color:var(--coral-d)}
 .wpc-qty button:disabled{opacity:.35;cursor:default}
@@ -212,7 +209,7 @@
 .wpc-sub{margin-left:auto;font-size:13px;font-weight:800;color:var(--coral-d);white-space:nowrap}
 .wpc-del{border:0;background:none;padding:4px 6px;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.2;color:var(--muted);cursor:pointer;
   text-decoration:underline;text-underline-offset:2px}
-.wpc-del:hover{color:#B0432A}
+.wpc-del:hover{color:#C2453A}
 .wpc-empty{text-align:center;padding:38px 14px 30px;color:var(--muted);font-size:13.5px;line-height:1.7}
 .wpc-empty .eic{font-size:34px;display:block;margin-bottom:8px}
 .wpc-empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
@@ -225,19 +222,19 @@
 .wpc-total strong{font-size:19px;font-weight:800;color:var(--coral-d);letter-spacing:-.02em}
 .wpc-total-note{margin:-4px 0 0;font-size:11.5px;color:var(--muted)}
 .wpc-primary{width:100%;border:0;border-radius:999px;padding:14px 18px;background:var(--coral);color:#fff;
-  font-family:inherit;font-size:15px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 16px 30px -18px rgba(224,112,74,.95);transition:.2s}
+  font-family:inherit;font-size:15px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 16px 30px -18px rgba(28,35,33,.95);transition:.2s}
 .wpc-primary:hover{background:var(--coral-d)}
 .wpc-primary[disabled]{opacity:.5;cursor:default;box-shadow:none}
 .wpc-footrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}
 .wpc-ghost{border:0;background:none;padding:4px 2px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.wpc-ghost:hover{color:#B0432A}
+.wpc-ghost:hover{color:#C2453A}
 .wpc-link{font-weight:700;color:var(--coral-d)}
 .wpc-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
 .wpc-mveil{position:fixed;inset:0;z-index:2147483500;display:flex;align-items:center;justify-content:center;padding:20px;
-  background:rgba(42,33,24,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s}
+  background:rgba(12,16,15,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s}
 .wpc-mveil[data-open="1"]{opacity:1;pointer-events:auto}
 .wpc-modal{width:100%;max-width:580px;max-height:92dvh;overflow-y:auto;background:var(--cream);border:1px solid var(--line);
-  border-radius:24px;padding:20px 22px 22px;box-shadow:0 40px 90px -30px rgba(60,35,15,.55);
+  border-radius:24px;padding:20px 22px 22px;box-shadow:0 40px 90px -30px rgba(12,18,16,.55);
   font-family:var(--sans);color:var(--ink);transform:translateY(12px);transition:transform .22s}
 .wpc-mveil[data-open="1"] .wpc-modal{transform:none}
 .wpc-mhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
@@ -251,22 +248,22 @@
 .wpc-sum li span:last-child{white-space:nowrap;font-weight:700}
 .wpc-sum .wpc-note{margin-top:6px}
 /* photo upload for order — 이름·전화번호·주소 사진만 올려도 주문 */
-.wpc-photo{background:#FFF7EC;border:1.5px solid #F0C9A8;border-radius:16px;padding:12px 14px;margin:0 0 14px}
-.wpc-photo.has{background:#FFF1E3;border-color:#E39A6B}
+.wpc-photo{background:#F4F6F4;border:1.5px solid #C6D99A;border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.wpc-photo.has{background:#EDF8CF;border-color:#B7CE7A}
 .wpc-photo-guides{margin:0 0 10px}
-.wpc-photo-guide{margin:0 0 4px;font-size:14px;font-weight:800;line-height:1.5;color:#8C3A22;word-break:keep-all}
+.wpc-photo-guide{margin:0 0 4px;font-size:14px;font-weight:800;line-height:1.5;color:#9A3427;word-break:keep-all}
 .wpc-photo-guide .em{font-size:16px}
-.wpc-photo-guide-en{margin:0 0 2px;font-size:11.5px;font-weight:600;line-height:1.6;color:#7A6A58}
+.wpc-photo-guide-en{margin:0 0 2px;font-size:11.5px;font-weight:600;line-height:1.6;color:#6E7773}
 .wpc-photo-input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wpc-photo-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box;
   padding:13px 14px;border-radius:14px;border:2px dashed var(--coral);background:#fff;color:var(--coral-d);
   font-size:14.5px;font-weight:800;line-height:1.35;cursor:pointer;transition:background .2s,border-color .2s;
   -webkit-tap-highlight-color:transparent}
-.wpc-photo-btn:hover{background:#FFEFE5}
+.wpc-photo-btn:hover{background:#F3FAE0}
 .wpc-photo-input:focus-visible + .wpc-photo-btn{outline:3px solid var(--ink);outline-offset:2px}
 .wpc-photo-hint{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
 .wpc-photo-hint b,.wpc-photo-hint strong{color:var(--coral-d);font-weight:800}
-.wpc-photo-err{margin:8px 0 0;font-size:12px;font-weight:700;line-height:1.5;color:#8C3A22}
+.wpc-photo-err{margin:8px 0 0;font-size:12px;font-weight:700;line-height:1.5;color:#9A3427}
 .wpc-photo-err:empty{display:none}
 .wpc-photo-list{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
 .wpc-photo-list[hidden]{display:none}
@@ -275,25 +272,25 @@
 .wpc-photo-meta{flex:1;min-width:0;font-size:11.5px;line-height:1.45;color:var(--muted)}
 .wpc-photo-meta b{display:block;font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpc-photo-rm{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
-  color:#6b5c4c;font-size:13px;line-height:1;cursor:pointer}
-.wpc-photo-rm:hover{background:#FDECE6;color:#B0432A}
+  color:#4B5551;font-size:13px;line-height:1;cursor:pointer}
+.wpc-photo-rm:hover{background:#FCEDEA;color:#C2453A}
 .wpc-f label .req[hidden],.wpc-f label .opt[hidden]{display:none}
 .wpc-f{margin:0 0 10px;display:flex;flex-direction:column;gap:5px}
-.wpc-f label{font-size:12px;font-weight:800;color:#5d4f40;letter-spacing:.01em}
+.wpc-f label{font-size:12px;font-weight:800;color:#3B4541;letter-spacing:.01em}
 .wpc-f label .req{color:var(--coral-d)}
 .wpc-f label .opt{color:var(--muted);font-weight:600}
-.wpc-f input,.wpc-f textarea{font:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid #E4D3BE;
+.wpc-f input,.wpc-f textarea{font:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid #DDE2E0;
   border-radius:12px;padding:11px 13px;width:100%;box-sizing:border-box}
 .wpc-f textarea{min-height:74px;resize:vertical;line-height:1.6}
 .wpc-f input:focus,.wpc-f textarea:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
 .wpc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.wpc-row{grid-template-columns:1fr}}
-.wpc-consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 12px;font-size:12px;line-height:1.6;color:#6b5c4c}
+.wpc-consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 12px;font-size:12px;line-height:1.6;color:#4B5551}
 .wpc-consent input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--coral)}
 .wpc-consent a{color:var(--coral-d)}
 .wpc-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .wpc-send{font-family:inherit;font-size:14.5px;font-weight:800;line-height:1.2;flex:1 1 200px;padding:14px 20px;border:0;border-radius:999px;background:var(--coral);
-  color:#fff;cursor:pointer;box-shadow:0 14px 28px -16px rgba(224,112,74,.9)}
+  color:#fff;cursor:pointer;box-shadow:0 14px 28px -16px rgba(28,35,33,.9)}
 .wpc-send:hover{background:var(--coral-d)}
 .wpc-send[disabled]{opacity:.6;cursor:progress}
 .wpc-mailto{display:none;flex:1 1 200px;text-align:center;justify-content:center;padding:13px 18px;border-radius:999px;
@@ -301,9 +298,9 @@
 .wpc-mailto.on{display:inline-flex}
 .wpc-mailto:hover{background:var(--cream-2);color:var(--ink)}
 .wpc-msg{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.65;white-space:pre-line;display:none}
-.wpc-msg[data-kind="ok"]{display:block;background:#EFF5EA;border:1px solid #D6E4CC;color:#3C5A32}
-.wpc-msg[data-kind="err"]{display:block;background:#FDECE6;border:1px solid #F2D2C6;color:#8C3A22}
-.wpc-msg[data-kind="info"]{display:block;background:#FBF6EE;border:1px solid #EEDFC9;color:#6b5c4c}
+.wpc-msg[data-kind="ok"]{display:block;background:#F1F6EA;border:1px solid #D5E1C6;color:#3F5600}
+.wpc-msg[data-kind="err"]{display:block;background:#FCEDEA;border:1px solid #F0D0CA;color:#9A3427}
+.wpc-msg[data-kind="info"]{display:block;background:#F6F8F4;border:1px solid #DDE2E0;color:#4B5551}
 .wpc-done{text-align:center;padding:12px 4px 4px}
 .wpc-done .dic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#E9F3E6;color:#3C6B39;
   display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
@@ -326,6 +323,98 @@ body.wpc-lock{overflow:hidden}
   .wpc-photo-btn{font-size:13.5px;padding:12px 10px}
 }
 @media (prefers-reduced-motion:reduce){.wpc-drawer,.wpc-veil,.wpc-modal,.wpc-mveil,.wpc-toast,.wpc-fab{transition:none!important}}
+
+/* ==== MOBILE + PALETTE PASS 2026-12-20 (store) ============================= */
+@media (max-width:768px){
+  .store-hero{padding:22px 0 6px}
+  .store-hero h1{font-size:clamp(29px,8vw,34px);line-height:1.26}
+  .store-hero .lead{font-size:18px;line-height:1.68}
+  .store-hero .lead.ko{font-size:17px;line-height:1.7}
+  .draft-chip{font-size:13.5px;padding:8px 15px;line-height:1.5}
+  .slot-banner{font-size:15px;padding:14px 16px;border-radius:16px;line-height:1.6}
+  .store-cart-top{font-size:16px;min-height:48px;padding:12px 20px 12px 16px}
+  .store-cats{gap:18px}
+  .store-cat h3{font-size:22px}
+  .store-cat .en-sub{font-size:15px;margin-bottom:14px}
+  .store-cat .go{font-size:16px;min-height:44px;display:flex;align-items:center;padding-bottom:20px}
+  .cat-cards{grid-template-columns:1fr 1fr!important;gap:10px}
+  .cat-card{border-radius:16px}
+  .cat-card .cap{padding:26px 12px 10px}
+  .cat-card .cname{font-size:15px}
+  .cat-card .ccount{font-size:12.5px}
+  .themes-head h3{font-size:22px}
+  .themes-head .themes-sub{font-size:15px}
+  .themes{grid-template-columns:1fr;gap:12px}
+  .theme-card{padding:16px 16px 14px}
+  .theme-card .tk{font-size:12px}
+  .theme-card h4{font-size:18px}
+  .theme-card p{font-size:15px}
+  .theme-card .titems span{font-size:12.5px;padding:3px 10px}
+  .theme-card .tsum{font-size:15px}
+  .theme-card .tsum small{font-size:12.5px}
+  #market .chips button{font-size:15px;padding:10px 16px;min-height:44px}
+  #market .chips button .cnt{font-size:12px}
+  .halal-legend{font-size:14px}
+  .halal-legend .ptag{font-size:11.5px;padding:4px 10px}
+  /* product list — one column, compact row card (image left) */
+  .prod-grid{grid-template-columns:1fr;gap:12px}
+  .prod{flex-direction:row;border-radius:18px}
+  .prod .thumb{flex:0 0 118px;width:118px;aspect-ratio:auto;align-self:stretch;min-height:118px}
+  .prod .body{padding:12px 14px 14px;gap:5px;min-width:0}
+  .prod h4{font-size:17px;line-height:1.35}
+  .prod .name-en{font-size:14.5px}
+  .prod .local-name{font-size:15px}
+  .prod .local-name small{font-size:12.5px}
+  .prod .spec-line{font-size:14.5px}
+  .prod .spec-line b{font-size:12.5px;padding:3px 7px}
+  .prod .price{font-size:19px}
+  .prod .price small{font-size:13px}
+  .prod .ptag{font-size:12px;padding:4px 10px}
+  .prod .buy{gap:6px;padding-top:8px}
+  .prod .buy .cart-add{min-height:48px;font-size:16px;padding:10px 14px}
+  .prod .buy .cart-add .ci{font-size:15px}
+  .prod .buy a,.prod .buy button.buy-alt,.prod .buy span.btn-soon{min-height:44px;font-size:14.5px;padding:10px 12px}
+  .aff-disclosure{font-size:14px}
+  .order-note{padding:20px 18px;border-radius:20px}
+  .order-note h3{font-size:19px}
+  .order-note p{font-size:16px}
+  .order-note .order-legal{font-size:13.5px}
+  .wpc-fab{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px 15px 10px 12px;font-size:14.5px;min-height:48px}
+  .wpc-fab .bs{font-size:12px}
+  .wpc-toast{left:12px;bottom:calc(78px + env(safe-area-inset-bottom));font-size:14px}
+  .wpc-drawer{border-radius:22px 22px 0 0}
+  .wpc-name{font-size:16px}
+  .wpc-spec,.wpc-unit{font-size:13.5px}
+  .wpc-qty button{width:40px;height:40px;font-size:20px}
+  .wpc-qty span{min-width:32px;font-size:16px}
+  .wpc-sub{font-size:16px}
+  .wpc-del{font-size:13.5px;padding:10px 8px;min-height:44px}
+  .wpc-empty{font-size:15.5px}
+  .wpc-empty strong{font-size:17px}
+  .wpc-foot{padding:12px 16px calc(16px + env(safe-area-inset-bottom)) 18px}
+  .wpc-fee,.wpc-total-note,.wpc-footrow,.wpc-ghost{font-size:13.5px}
+  .wpc-total span{font-size:16px}
+  .wpc-total strong{font-size:24px}
+  .wpc-primary{min-height:52px;font-size:17.5px;padding:15px 20px}
+  .wpc-modal{padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+  .wpc-mhead h2{font-size:22px}
+  .wpc-mhead p{font-size:14px}
+  .wpc-sum h3{font-size:14.5px}
+  .wpc-sum li{font-size:14.5px}
+  .wpc-photo-guide{font-size:16px}
+  .wpc-photo-guide-en{font-size:13px}
+  .wpc-photo-btn{min-height:50px;font-size:16px}
+  .wpc-photo-hint{font-size:13.5px}
+  .wpc-f label{font-size:14.5px}
+  .wpc-f input,.wpc-f textarea{font-size:17px;min-height:48px}
+  .wpc-consent{font-size:14px}
+  .wpc-send{min-height:52px;font-size:17px}
+  .wpc-mailto{font-size:15px;min-height:48px}
+  .wpc-done h3{font-size:22px}
+  .wpc-done p{font-size:16px}
+  .wpc-msg{font-size:15px}
+  .store-cart-top .ci{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -333,7 +422,10 @@ body.wpc-lock{overflow:hidden}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="https://worldpeople365.github.io/index.html">WORLD<span>PEOPLE</span></a>
-    <nav class="site-nav" aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="https://worldpeople365.github.io/index.html">Home</a>
         <a href="https://worldpeople365.github.io/life/">생활 대행</a>
         <a href="https://worldpeople365.github.io/store/" aria-current="page">Store</a>
@@ -356,7 +448,7 @@ body.wpc-lock{overflow:hidden}
     Section 2 — 한국에서 사야 할 것: 한국 식료품, 할랄 식품, 아시아마트 고향 식재료, 생활·뷰티 — 장바구니에 담아 한 번에 주문하고, 집 앞까지 받아 보세요.</p>
     <p class="lead ko">English: our own photo books and gifts, plus Korean groceries, halal foods, hometown Asian ingredients,
     beauty and daily essentials — add them to your cart and check out in one go, delivered to your door.</p>
-    <p class="draft-chip">초안 (draft) · 검색 엔진에 노출되지 않는 미리보기 · 가격·링크는 아래 기준일 참고</p>
+    <p class="draft-chip">가격·링크는 아래 기준일 기준 · 실제 가격·재고·배송비는 판매처 화면이 우선</p>
     <p class="store-cart-top-wrap"><button type="button" class="store-cart-top" data-cart-open aria-haspopup="dialog" aria-controls="wpc-drawer"><span class="ci" aria-hidden="true">🛒</span> 장바구니 <span class="cart-badge" data-cart-badge hidden>0</span></button></p>
   </div>
 </div>
@@ -495,10 +587,9 @@ body.wpc-lock{overflow:hidden}
       카드 비율로 잘라 노출·대비·색감·선명도를 보정(800×800·1200×825 업스케일)해 넣었습니다.
       사진별 출처·작가·라이선스는 상품 데이터(<code>store/store-products.json</code>)의 <code>image_source</code>·<code>image_credit</code>에 적어 두었습니다.
       실제 판매 상품의 포장·라벨과는 다를 수 있습니다.</p>
-      <p>· <strong>이 페이지는 초안입니다</strong> — 검색 엔진에 노출되지 않고(noindex), 게시 전에 확인을 받습니다.</p>
-      <details id="photo-credits" style="margin-top:14px;border-top:1px dashed #E4D3BE;padding-top:12px">
-        <summary style="cursor:pointer;font-weight:800;font-size:13.5px;color:#C4552F">상품 사진 출처 · 사진별 작가와 라이선스 보기</summary>
-        <ul id="photo-credits-list" style="margin:10px 0 0;padding-left:18px;font-size:12px;line-height:1.9;color:#7A6A59;max-height:320px;overflow:auto">
+      <details id="photo-credits" style="margin-top:14px;border-top:1px dashed #DDE2E0;padding-top:12px">
+        <summary style="cursor:pointer;font-weight:800;font-size:13.5px;color:#1C2321">상품 사진 출처 · 사진별 작가와 라이선스 보기</summary>
+        <ul id="photo-credits-list" style="margin:10px 0 0;padding-left:18px;font-size:12px;line-height:1.9;color:#6E7773;max-height:320px;overflow:auto">
           <li>불러오는 중…</li>
         </ul>
       </details>
@@ -511,7 +602,7 @@ body.wpc-lock{overflow:hidden}
     <h2>사고 싶은데 목록에 없나요?</h2>
     <p class="sub">물건 사진 한 장이면 됩니다. 찾아서 주문·배송까지 도와드려요 —
     아래 «1초 문의»로 보내 주세요. <a href="https://worldpeople365.github.io/life/buy.html">구매대행 신청 안내</a></p>
-    <p style="margin:18px 0 0"><button class="btn btn-ghost" type="button" data-wpq-open data-wpq-type="proxy" style="background:#fff;color:#C4552F;border-color:transparent">1초 문의 열기 · Quick inquiry</button></p>
+    <p style="margin:18px 0 0"><button class="btn btn-ghost" type="button" data-wpq-open data-wpq-type="proxy" style="background:#fff;color:#1C2321;border-color:transparent">1초 문의 열기 · Quick inquiry</button></p>
   </div>
 </section>
 
@@ -923,5 +1014,6 @@ body.wpc-lock{overflow:hidden}
     });
 })();
 </script>
+<script src="https://worldpeople365.github.io/assets/site.js" defer></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
       name: '한국어',
       htmlLang: 'ko',
       brand: { ko: '월드피플 명리원', en: 'WORLD PEOPLE · MYEONGRI', seal: '命理' },
-      nav: { free: '무료 사주', report: '정밀 리포트', sub: '기도문 구독' },
+      nav: { free: '무료 사주', report: '정밀 리포트', sub: '기도문 구독', dream: '꿈 해몽', guides: '사주 가이드' },
       hero: {
         eyebrow: '2027 정미년(丁未年) · K-사주',
         title: '운세를 보면, 나의 1년이 보인다',
@@ -123,7 +123,14 @@
         contact: '문의',
         privacyLink: '개인정보처리방침',
         guidesLink: '사주·명리 가이드',
+        dreamLink: '꿈 해몽',
         homeLink: 'WorldPeople 홈'
+      },
+      dreampromo: {
+        kicker: '꿈 해몽 · 꿈풀이',
+        title: '어젯밤 꿈, 무슨 뜻일까요?',
+        text: '흰 고양이 꿈, 뱀 꿈, 이빨 빠지는 꿈, 태몽까지 — 전통 꿈 해몽과 현대 심리학으로 꿈 상징을 풀어 보았습니다. 같은 꿈도 사주의 일간과 오행에 따라 다르게 읽히기도 합니다.',
+        cta: '꿈 해몽도 보기'
       },
       elements: { wood: '목(木)', fire: '화(火)', earth: '토(土)', metal: '금(金)', water: '수(水)' },
       elementPlain: { wood: '목', fire: '화', earth: '토', metal: '금', water: '수' },
@@ -177,7 +184,7 @@
       name: 'English',
       htmlLang: 'en',
       brand: { ko: 'World People Myeongri', en: 'K-SAJO · KOREAN FOUR PILLARS', seal: '命理' },
-      nav: { free: 'Free reading', report: 'Full report', sub: 'Daily prayer' },
+      nav: { free: 'Free reading', report: 'Full report', sub: 'Daily prayer', dream: 'Dreams', guides: 'Saju guides' },
       hero: {
         eyebrow: '2027 Jeongmi (丁未) · K-Saju',
         title: 'Read your chart. See your year.',
@@ -285,7 +292,14 @@
         contact: 'Contact',
         privacyLink: 'Privacy Policy',
         guidesLink: 'Saju & myeongri guides',
+        dreamLink: 'Dream interpretation',
         homeLink: 'WorldPeople Home'
+      },
+      dreampromo: {
+        kicker: 'DREAM INTERPRETATION',
+        title: 'What did last night\u2019s dream mean?',
+        text: 'From a white cat and a snake to losing teeth and baby dreams — 36 dream symbols read through Korean folk dream-lore and modern psychology. The same dream can read differently against your saju elements.',
+        cta: 'See dream readings'
       },
       elements: { wood: 'Wood 木', fire: 'Fire 火', earth: 'Earth 土', metal: 'Metal 金', water: 'Water 水' },
       elementPlain: { wood: 'Wood', fire: 'Fire', earth: 'Earth', metal: 'Metal', water: 'Water' },
@@ -339,7 +353,7 @@
       name: 'ไทย',
       htmlLang: 'th',
       brand: { ko: 'เวิลด์พีเพิล มยองรี', en: 'K-SAJO · ดวงจีนเกาหลี', seal: '命理' },
-      nav: { free: 'ดูดวงฟรี', report: 'รายงานฉบับเต็ม', sub: 'คำอธิษฐานรายวัน' },
+      nav: { free: 'ดูดวงฟรี', report: 'รายงานฉบับเต็ม', sub: 'คำอธิษฐานรายวัน', dream: 'ทำนายฝัน', guides: 'คู่มือซาจู' },
       hero: {
         eyebrow: 'ปี 2027 ปีมะแม (丁未) · K-Saju',
         title: 'ดูดวงชะตา แล้วเห็นปีของคุณ',
@@ -447,7 +461,14 @@
         contact: 'ติดต่อ',
         privacyLink: 'นโยบายความเป็นส่วนตัว',
         guidesLink: 'คู่มือซาจูและมยองรี',
+        dreamLink: 'ทำนายฝัน',
         homeLink: 'หน้าแรก WorldPeople'
+      },
+      dreampromo: {
+        kicker: 'ทำนายฝัน',
+        title: 'ฝันเมื่อคืนหมายถึงอะไร?',
+        text: 'แมวขาว งู ฟันหลุด ไปจนถึงฝันตั้งครรภ์ — อ่านสัญลักษณ์ความฝัน 36 แบบด้วยตำนานความฝันเกาหลีและจิตวิทยาสมัยใหม่ และเชื่อมกับธาตุในดวงชะตา',
+        cta: 'ดูคำทำนายฝัน'
       },
       elements: { wood: 'ไม้ 木', fire: 'ไฟ 火', earth: 'ดิน 土', metal: 'ทอง 金', water: 'น้ำ 水' },
       elementPlain: { wood: 'ไม้', fire: 'ไฟ', earth: 'ดิน', metal: 'ทอง', water: 'น้ำ' },
@@ -501,7 +522,7 @@
       name: 'Tiếng Việt',
       htmlLang: 'vi',
       brand: { ko: 'World People Mệnh Lý', en: 'K-SAJO · TỨ TRỤ HÀN QUỐC', seal: '命理' },
-      nav: { free: 'Xem miễn phí', report: 'Bản đầy đủ', sub: 'Lời nguyện hằng ngày' },
+      nav: { free: 'Xem miễn phí', report: 'Bản đầy đủ', sub: 'Lời nguyện hằng ngày', dream: 'Giải mộng', guides: 'Hướng dẫn saju' },
       hero: {
         eyebrow: '2027 Đinh Mùi (丁未) · K-Saju',
         title: 'Xem lá số, thấy cả một năm',
@@ -609,7 +630,14 @@
         contact: 'Liên hệ',
         privacyLink: 'Chính sách quyền riêng tư',
         guidesLink: 'Hướng dẫn saju – myeongri',
+        dreamLink: 'Giải mộng',
         homeLink: 'Trang chủ WorldPeople'
+      },
+      dreampromo: {
+        kicker: 'GIẢI MỘNG',
+        title: 'Giấc mơ đêm qua có ý nghĩa gì?',
+        text: 'Từ mèo trắng, rắn, rụng răng đến giấc mơ thai nghén — 36 biểu tượng giấc mơ được giải thích bằng truyền thống Hàn Quốc và tâm lý học hiện đại, gắn với ngũ hành trong saju.',
+        cta: 'Xem giải mộng'
       },
       elements: { wood: 'Mộc 木', fire: 'Hỏa 火', earth: 'Thổ 土', metal: 'Kim 金', water: 'Thủy 水' },
       elementPlain: { wood: 'Mộc', fire: 'Hỏa', earth: 'Thổ', metal: 'Kim', water: 'Thủy' },

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 비자·입국 절차 가이드 — 유학(D-2·D-4) · 고용허가(E-9) · 전문인력(E-7) | WorldPeople</title>
+<meta name="description" content="외국인 유학생(D-2·D-4), 고용허가제 근로자(E-9), 전문·기능 인력(E-7)이 한국에 들어오는 절차를 단계별로 정리했습니다. 표준입학허가서·재정능력, EPS-TOPIK·구직자 명부·표준근로계약, 사증발급인정서(CCVI), 입국 후 90일 외국인등록과 시간제취업 허가까지 — 법무부·교육부·고용노동부 공식 안내 기준(2026년 12월).">
+<link rel="canonical" href="https://worldpeople365.github.io/guides/korea-visa-flow/">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WorldPeople">
+<meta property="og:title" content="한국 비자·입국 절차 가이드 — 유학(D-2·D-4) · 고용허가(E-9) · 전문인력(E-7)">
+<meta property="og:description" content="학교 입학부터 외국인등록증까지, 한국에 들어오는 세 갈래 길을 단계 카드로 한눈에. 공식 절차·서류·기간·주의점 정리.">
+<meta property="og:url" content="https://worldpeople365.github.io/guides/korea-visa-flow/">
+<meta property="og:image" content="https://worldpeople365.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://worldpeople365.github.io/assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://worldpeople365.github.io/assets/style.css">
+<style>
+  .article-meta{color:var(--muted);font-size:.94rem;margin:16px 0 0}
+  .hero-figure{margin:26px 0 0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .hero-figure img{width:100%;height:auto;display:block}
+  .hero-figure figcaption{font-size:12.5px;color:var(--muted);padding:11px 16px;border-top:1px solid var(--line)}
+
+  /* ---- 공통 5단계 흐름 ---- */
+  .stagebar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 6px;counter-reset:stage}
+  .stagebar .s{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 15px 15px;position:relative;box-shadow:0 12px 26px -26px rgba(12,18,16,.45)}
+  .stagebar .s::before{counter-increment:stage;content:"0" counter(stage);font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--coral);display:block;margin-bottom:6px}
+  .stagebar .s b{display:block;font-size:14.5px;line-height:1.45;letter-spacing:-.02em}
+  .stagebar .s span{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px}
+
+  /* ---- 세 갈래 카드 ---- */
+  .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 8px}
+  .route{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 22px 20px;box-shadow:var(--shadow);color:inherit}
+  .route:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);color:inherit}
+  .route .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--coral);border-radius:999px;padding:5px 11px;align-self:flex-start}
+  .route.e9 .k{background:#3A4642}
+  .route.e7 .k{background:#4F6A1E}
+  .route h3{margin:2px 0 0;font-size:18px}
+  .route p{margin:0;font-size:13.5px;line-height:1.75;color:var(--muted)}
+  .route .go{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:800;color:var(--coral)}
+  .route .go::after{content:" →"}
+
+  /* ---- 트랙 ---- */
+  .track{border:1px solid var(--line);border-radius:26px;background:#fff;padding:28px 28px 18px;margin:24px 0;box-shadow:var(--shadow);--acc:var(--brand);--acc-soft:#EAF1E4}
+  .track.e9{--acc:#3A4642;--acc-soft:#EEF3EC}
+  .track.e7{--acc:#4F6A1E;--acc-soft:#EDF8CF}
+  .track .thead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+  .track .thead .badge{font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--acc);border-radius:999px;padding:6px 13px}
+  .track h3{margin:2px 0 2px;font-size:21px}
+  .track .tlead{margin:2px 0 4px;font-size:14px;color:var(--muted);line-height:1.75}
+  .track .factsline{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+  .track .factsline span{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--acc-soft);border-radius:999px;padding:6px 12px}
+
+  .vflow{counter-reset:vstep;list-style:none;margin:20px 0 12px;padding:0}
+  .vflow>li{counter-increment:vstep;position:relative;padding:0 0 22px 58px;margin-left:19px;border-left:2px dashed var(--line)}
+  .vflow>li:last-child{border-left-color:transparent;padding-bottom:4px}
+  .vflow>li::before{content:counter(vstep);position:absolute;left:-20px;top:-3px;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;box-shadow:0 10px 20px -12px rgba(12,18,16,.5)}
+  .vflow h4{margin:5px 0 4px;font-size:16px;line-height:1.45}
+  .vflow .who{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--acc);margin:0 0 2px}
+  .vflow p{margin:0 0 6px;font-size:14.5px;line-height:1.8;color:var(--ink-2)}
+  .vflow .need{font-size:12.5px;line-height:1.75;color:var(--muted)}
+  .vflow .need b{color:var(--ink-2)}
+
+  .enbox{background:#F4F6F4;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:22px 0}
+  .enbox h2{font-size:15px;letter-spacing:.01em;margin:0 0 8px}
+  .enbox h2::before{display:none}
+  .enbox p{font-size:14px;line-height:1.85;color:var(--ink-2);margin:0 0 10px;max-width:80ch}
+  .enbox p:last-child{margin-bottom:0}
+  .enbox .tags{margin-top:12px}
+
+  .track table td:first-child{white-space:nowrap}
+  .mini{font-size:12.5px;color:var(--muted);line-height:1.8}
+  .track table{font-size:13.5px}
+  .track .table-wrap{margin:16px 0 8px}
+  .track h4.blk{font-size:15.5px;margin:24px 0 6px;color:var(--ink)}
+  .track ul:not([class]){padding-left:0;list-style:none;margin:10px 0}
+  .track ul:not([class])>li{position:relative;padding-left:20px;margin:9px 0;font-size:14.5px;line-height:1.8;color:var(--ink-2)}
+  .track ul:not([class])>li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--acc);opacity:.75}
+  .track .note{margin:18px 0}
+
+  .srcs a{color:var(--coral-d);text-decoration:underline;text-underline-offset:2px}
+  .srcs a:hover{color:var(--coral)}
+  .scrollhint{display:none}
+
+  .srcs{font-size:13px;line-height:1.95;color:var(--ink-2);word-break:break-all}
+  .srcs li{margin:7px 0}
+
+  @media (max-width:1080px){
+    .stagebar{grid-template-columns:repeat(3,1fr)}
+    .routes{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .scrollhint{display:block;margin:-2px 0 14px}
+    .stagebar{grid-template-columns:1fr 1fr;gap:8px}
+    .stagebar .s{padding:13px 13px 12px}
+    .stagebar .s b{font-size:13.5px}
+    .track{padding:22px 18px 14px;border-radius:22px}
+    .track h3{font-size:19px}
+    .vflow>li{padding-left:48px}
+    .vflow>li::before{width:32px;height:32px;left:-17px;font-size:13.5px}
+    .vflow h4{font-size:15px}
+    .track .table-wrap table{min-width:540px}
+  }
+  @media (max-width:420px){
+    .stagebar{grid-template-columns:1fr}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "한국 비자·입국 절차 — 유학·고용허가·전문인력 세 갈래 한눈에",
+  "alternativeHeadline": "Korea visa and entry flow: study (D-2·D-4), EPS workers (E-9), professionals (E-7)",
+  "inLanguage": ["ko", "en"],
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "WorldPeople", "url": "https://worldpeople365.github.io/" },
+  "publisher": { "@id": "https://worldpeople365.github.io/#organization" },
+  "mainEntityOfPage": "https://worldpeople365.github.io/guides/korea-visa-flow/",
+  "about": ["한국 비자", "유학 D-2", "어학연수 D-4", "고용허가제 E-9", "특정활동 E-7", "외국인등록", "사증발급인정서"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://worldpeople365.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://worldpeople365.github.io/guides/" },
+    { "@type": "ListItem", "position": 3, "name": "한국 비자·입국 절차 가이드", "item": "https://worldpeople365.github.io/guides/korea-visa-flow/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "D-2와 D-4는 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "D-2는 전문대학 이상에서 정규 학위과정(전문학사·학사·석사·박사 등)을 밟는 유학 자격이고, D-4는 학위가 아닌 연수 과정입니다. 대학 부설 한국어연수원에서 90일을 넘겨 공부하려면 D-4-1을 받습니다. 90일 이하 짧은 어학연수는 D-4가 아니라 단기방문(C-3) 쪽으로 안내됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "표준입학허가서는 무엇이고 유효기간이 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "표준입학허가서는 대학 총장·학장이 발행하는 서류로, 수학능력과 재정능력 심사 결과가 담깁니다. 재외공관은 이 서류를 보고 유학·연수 사증을 심사하므로, 학교가 재정서류를 확인한 뒤 발급합니다. 공관 안내 기준으로 발급일부터 3개월이 지나면 다시 발급받아야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입국 후 외국인등록은 언제까지 해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "90일을 초과해 체류하려면 입국일부터 90일 이내에 체류지 관할 출입국·외국인청(사무소·출장소)에 외국인등록을 해야 합니다. 하이코리아에서 방문예약을 하고, 여권·통합신청서·사진(3.5×4.5cm)·체류지 입증서류·수수료 35,000원을 준비합니다. 기간을 넘기면 과태료가 나오고, 등록증이 없으면 은행 계좌·휴대폰 개통이 막힙니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "유학생은 언제부터 아르바이트를 할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "학교 확인과 출입국 허가를 먼저 받아야 합니다. D-2는 신청일 기준 직전학기 평균 C학점(2.0) 이상과 TOPIK 등 한국어 요건을 함께 봅니다. D-4-1은 2개 학기(6개월)를 이수하고 출석률 90% 이상, TOPIK 2급 이상이 기준입니다. 허가 없이 일하면 3,000만 원 이하 과태료와 강제퇴거 등 불이익이 있을 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "E-9 비자는 개인이 직접 신청할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. E-9은 한국 사업주가 받은 사증발급인정서(CCVI)로만 발급되고, 사증 신청은 송출기관을 통한 단체 신청만 가능합니다. 그래서 개인이 대사관에 직접 가서 내는 방식이 아니라, EPS-TOPIK 응시부터 구직자 명부 등록까지 정해진 절차를 거쳐야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "E-7 전문인력의 2026년 연봉 기준은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "법무부 공고 제2025-406호에 따라 2026년 2월 1일부터 12월 31일까지 E-7-1(전문인력)은 연 3,112만 원 이상입니다. 같은 기간 E-7-2·E-7-3은 각 2,589만 원, E-7-4는 2,600만 원 이상입니다. 직종별로 따로 정한 임금기준이 있으면 그 기준을 따르므로 신청 전에 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "사증발급인정서(CCVI)는 유효기간이 얼마나 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "발급일부터 3개월이고, 한 번 사증을 발급받으면 효력이 없어집니다. 그래서 인정서를 받은 뒤에는 공관에 사증을 신청할 시점을 미루지 않는 편이 좋습니다. 인정서는 한국에 있는 초청인(사업주·학교·가족)이 신청하고, 처리기간은 일반 10일·조사가 필요하면 60일입니다." }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2094129828399748" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://worldpeople365.github.io/index.html">WORLD<span>PEOPLE</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="https://worldpeople365.github.io/index.html">Home</a>
+        <a href="https://worldpeople365.github.io/life/">생활 대행</a>
+        <a href="https://worldpeople365.github.io/products/">Products</a>
+        <a href="https://worldpeople365.github.io/photo-id/">Photo ID</a>
+        <a href="https://worldpeople365.github.io/showcase/">Showcase</a>
+        <a href="https://worldpeople365.github.io/photo-book/">Photo book</a>
+        <a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a>
+        <a href="https://worldpeople365.github.io/music/">10시간 음악</a>
+        <a href="https://worldpeople365.github.io/guides/" aria-current="page">Guides</a>
+        <a href="https://worldpeople365.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Guides · 비자·입국 절차 (D-2·D-4 / E-9 / E-7)</p>
+    <h1>한국 비자·입국 절차 — 유학·고용허가·전문인력 세 갈래 한눈에</h1>
+    <p class="lead">한국에 오는 길은 한 가지가 아닙니다. 학교에 입학해 오는 길, 고용허가제로 일하러 오는 길,
+    전문직으로 채용되어 오는 길 — 각각 서류를 내는 곳도, 기다리는 기간도, 입국한 뒤 해야 할 일도 다릅니다.
+    이 글은 법무부·교육부·고용노동부가 공개한 안내를 기준으로 <strong>세 갈래 길을 단계 카드로</strong> 정리했습니다.</p>
+    <p class="article-meta">WorldPeople · 2026-12-18 기준 · 한국어 본문 · English summary · 약 22분</p>
+    <figure class="hero-figure">
+      <img src="https://worldpeople365.github.io/assets/img/scenes/guide-visa.svg" alt="여권과 비자 스탬프, 외국인등록증, 그리고 유학·고용허가·전문인력 세 갈래 길을 그린 그림" width="800" height="500">
+      <figcaption>세 갈래 길의 공통 도착점은 하나입니다 — 입국 후 90일 이내 외국인등록(외국인등록증, ARC).</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="intro">
+  <div class="wrap">
+    <div class="note info">
+      <p><strong>기준일 2026년 12월 18일.</strong> 법무부 출입국·외국인정책본부(하이코리아), 한국산업인력공단 EPS,
+      한국유학종합시스템(스터디인코리아)이 공개한 절차와 2026년 공고를 따랐습니다. 다만 비자 심사는
+      <strong>신청인의 국적·지역·학교·직종</strong>에 따라 요구서류도 금액도 달라지고, 공관 재량으로 서류를 더하거나 줄일 수 있습니다.
+      이 글은 길을 잡기 위한 지도이고, <strong>최종 요건은 반드시 해당 국가의 한국 대사관·영사관, 관할 출입국·외국인청,
+      외국인종합안내센터(국번 없이 1345)</strong>에서 확인하세요.</p>
+    </div>
+
+    <h2 id="common">먼저, 세 갈래에 공통으로 흐르는 다섯 단계</h2>
+    <p>어느 길이든 큰 흐름은 같습니다. <strong>준비(요건·서류) → 초청(입학·계약) → 사전심사(사증발급인정서, 필요한 경우) →
+    재외공관 비자 → 입국·외국인등록</strong>. 아래 단계 카드에서 내 경우에 해당하는 칸만 따라가면 됩니다.</p>
+    <div class="stagebar">
+      <div class="s"><b>요건·서류 준비</b><span>학력·재정·경력, 시험 성적, 건강검진</span></div>
+      <div class="s"><b>초청 확정</b><span>입학허가(표준입학허가서) · 고용허가서·근로계약</span></div>
+      <div class="s"><b>사증발급인정서</b><span>한국 초청인이 출입국에 사전심사 신청 (필요 시)</span></div>
+      <div class="s"><b>재외공관 비자</b><span>대사관·영사관에 사증 신청·발급</span></div>
+      <div class="s"><b>입국·외국인등록</b><span>90일 이내 ARC, 시간제취업·취업교육</span></div>
+    </div>
+
+    <div class="toc">
+      <h2>이 글에서 다루는 것</h2>
+      <ol>
+        <li><a href="#routes">세 갈래 한눈에 — 누가, 무엇으로, 얼마나</a></li>
+        <li><a href="#d2">① 유학·어학연수 (D-2 / D-4) — 7단계</a></li>
+        <li><a href="#e9">② 고용허가제 근로자 (E-9) — 7단계</a></li>
+        <li><a href="#e7">③ 전문·기능 인력 (E-7) — 6단계</a></li>
+        <li><a href="#after">입국 후 공통 — 외국인등록·변경신고·체류연장</a></li>
+        <li><a href="#pitfalls">여기서 많이 막힙니다 — 실수 8가지</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">출처·기준일</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="wrap">
+    <h2>세 갈래 한눈에 — 누가, 무엇으로, 얼마나</h2>
+    <p class="sub">같은 "취업"이라도 E-9과 E-7은 문이 다릅니다. E-9은 사업주가 고용허가를 받아 정해진 절차로 데려오는 제도이고,
+    E-7은 기업이 필요한 전문인력을 직접 채용해 출입국 심사를 받는 제도입니다.</p>
+
+    <div class="routes">
+      <a class="route" href="#d2">
+        <span class="k">D-2 · D-4</span>
+        <h3>유학생·어학연수</h3>
+        <p>학교에 먼저 합격해야 길이 열립니다. 재정능력 서류와 표준입학허가서가 심사의 중심이고, 입국 뒤에는 90일 안에 외국인등록을 합니다.</p>
+        <span class="go">7단계 보기</span>
+      </a>
+      <a class="route e9" href="#e9">
+        <span class="k">E-9</span>
+        <h3>고용허가제 근로자</h3>
+        <p>EPS-TOPIK 합격 → 구직자 명부 → 사업장 알선 → 표준근로계약 → 사증발급인정서 → 단체 비자 → 취업교육. 개인이 따로 신청할 수 없습니다.</p>
+        <span class="go">7단계 보기</span>
+      </a>
+      <a class="route e7" href="#e7">
+        <span class="k">E-7</span>
+        <h3>전문·기능 인력</h3>
+        <p>직종 코드와 학력·경력·연봉 요건을 먼저 맞춰야 합니다. 고용추천서가 필요한 직종이 있고, 사증발급인정서는 회사가 냅니다.</p>
+        <span class="go">6단계 보기</span>
+      </a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>세 갈래 비교 — 2026년 12월 공식 안내 기준. 처리기간은 관서·공관 사정에 따라 달라집니다.</caption>
+        <thead>
+          <tr><th>구분</th><th>유학 (D-2)</th><th>어학연수 (D-4-1)</th><th>고용허가 (E-9)</th><th>전문인력 (E-7-1)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>먼저 필요한 것</strong></td><td>대학 입학허가, 재정능력</td><td>어학원 등록, 재정능력</td><td>EPS-TOPIK 합격, 건강검진</td><td>직종 요건(학력·경력), 연봉 기준</td></tr>
+          <tr><td><strong>한국 쪽에서 하는 일</strong></td><td>대학이 표준입학허가서 발급</td><td>어학원이 표준입학허가서 발급</td><td>사업주가 고용허가서·사증발급인정서 신청</td><td>회사가 고용계약·사증발급인정서 신청</td></tr>
+          <tr><td><strong>신청하는 곳</strong></td><td>재외공관(대사관·영사관)</td><td>재외공관</td><td>송출기관을 통한 단체 신청만</td><td>재외공관(인정번호 지참)</td></tr>
+          <tr><td><strong>사증발급인정서</strong></td><td>학교 인증 여부에 따라 필요할 수 있음</td><td>인증대학은 비자 직접, 일반·하위대는 인정서</td><td>필수 — 없으면 사증 발급 불가</td><td>필수 — 회사가 신청</td></tr>
+          <tr><td><strong>1회 체류기간</strong></td><td>2년(과정별 연장 한도)</td><td>2년</td><td>3년 (재고용 1년 10개월, 최장 4년 10개월)</td><td>3년 (일부 5년)</td></tr>
+          <tr><td><strong>입국 후</strong></td><td>90일 내 외국인등록, 시간제취업은 허가 후</td><td>90일 내 등록, 6개월 뒤 시간제취업 가능</td><td>취업교육(16시간) 후 사업장 배치, 90일 내 등록</td><td>90일 내 등록, 사업장에서 바로 근무</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mini scrollhint">↔ 표는 옆으로 밀면 전체가 보입니다.</p>
+    <p class="mini">* D-2·D-4는 체류자격 세부약호가 나뉩니다(D-2-1~D-2-8, D-4-1·D-4-2 등). 학교가 어느 과정으로 초청했는지가 약호를 정합니다.</p>
+  </div>
+</section>
+
+<section id="d2">
+  <div class="wrap">
+    <div class="track">
+      <div class="thead"><span class="badge">D-2 · D-4</span><span class="mini">유학 · 일반연수</span></div>
+      <h3>① 유학생·어학연수 — 학교에서 외국인등록증까지 7단계</h3>
+      <p class="tlead">핵심은 하나입니다. <strong>학교가 학생의 재정능력을 확인하고 표준입학허가서를 내주면, 그때부터 비자 심사가 시작됩니다.</strong>
+      서류가 늦으면 개강일에 맞춰 입국하지 못하고, 인증대학이 아닌 경우 사증발급인정서 단계가 하나 더 붙습니다.</p>
+      <div class="factsline">
+        <span>D-2 체류 상한 2년</span><span>D-4-1 체류 상한 2년</span><span>표준입학허가서 유효 3개월</span><span>사증 수수료 약 $60(91일 이상 단수)</span>
+      </div>
+
+      <ol class="vflow">
+        <li>
+          <span class="who">학생 · 학교</span>
+          <h4>학교 지원 → 입학허가</h4>
+          <p>모집 시기는 보통 학기 시작 2~3개월 전입니다. 지원서, 여권 사본, 최종학력 증명, 재정능력 입증서류를 학교에 냅니다.
+          D-2는 전문대학 이상 정규과정, D-4-1은 대학 부설 한국어연수원처럼 <strong>유학 자격 대상 교육기관의 연수과정</strong>이어야 합니다.
+          사설학원·평생교육시설은 D-4 대상이 아닙니다.</p>
+          <p class="need"><b>확인:</b> 90일 이하 어학연수는 D-4가 아니라 단기방문(C-3) 계열로 안내됩니다. 과정 기간을 먼저 정하세요.</p>
+        </li>
+        <li>
+          <span class="who">학생 · 학교</span>
+          <h4>재정능력 서류 → 표준입학허가서</h4>
+          <p>학교가 재정서류 원본을 확인한 뒤 <strong>표준입학허가서</strong>를 발급합니다. 이 서류에는 수학능력과 재정능력 심사 결과가 담기고,
+          공관은 이 한 장을 중심으로 심사합니다. 잔고증명은 보통 신청일 기준 30일 이내 발급분이 인정되고, 부모 명의면 가족관계 증명을 함께 냅니다.</p>
+          <p class="need"><b>재정능력 범위:</b> 1년치(어학연수는 6개월치) 등록금 + 체재비. 금액 기준은 공관·학교마다 달라서, 학교 국제처가 안내하는 금액과 해당 공관 기준을 함께 확인해야 합니다.</p>
+        </li>
+        <li>
+          <span class="who">학생</span>
+          <h4>재외공관에 사증 신청</h4>
+          <p>거주국(또는 최종학교 소재국)의 한국 대사관·영사관에 사증발급신청서, 여권, 사진, 교육기관 사업자등록증 사본, 표준입학허가서,
+          최종학력 입증서류, 재정능력 입증서류를 냅니다. 결핵 고위험 국가 국민은 공관 지정병원의 결핵진단서가 추가됩니다.</p>
+          <p class="need"><b>수수료(공관 기준):</b> 90일 이하 단수 약 $40 · 91일 이상 단수 약 $60 · 복수 약 $70~$90.</p>
+        </li>
+        <li>
+          <span class="who">학교 · 출입국</span>
+          <h4>사증발급인정서가 필요한 경우</h4>
+          <p>학교의 유학생 유치·관리 역량 인증 여부에 따라 갈립니다. 인증대학은 표준입학허가서만으로 심사되는 경우가 많지만,
+          일반대·비자정밀심사대학은 학교가 출입국에 <strong>사증발급인정서(CCVI)</strong>를 신청하고 그 인정번호로 비자를 받습니다.
+          어학연수(D-4-1)도 인증대는 공관 직접, 일반·하위대는 인정서 발급으로 갈립니다.</p>
+          <p class="need"><b>물어볼 것:</b> "우리 학교는 인증대학인가요? 제 경우 사증발급인정서가 필요한가요?" — 국제처에 한 번에 확인됩니다.</p>
+        </li>
+        <li>
+          <span class="who">학생</span>
+          <h4>입국</h4>
+          <p>사증은 입국의 전제조건일 뿐이고, 최종 허가는 입국심사에서 납니다. 입학 시기(개강일)를 넘겨 입국하면 사증이 취소될 수 있으므로
+          항공권은 개강일과 등록 일정을 보고 잡습니다.</p>
+        </li>
+        <li>
+          <span class="who">학생</span>
+          <h4>입국 후 90일 이내 — 외국인등록(ARC)</h4>
+          <p>여권, 통합신청서, 사진(3.5×4.5cm), 재학증명서, 체류지 입증서류(기숙사 확인서·임대차계약서 등)를 가지고
+          하이코리아에서 방문예약 후 체류지 관할 출입국·외국인청에 갑니다. 수수료 35,000원, 17세 이상은 지문과 얼굴 정보를 등록합니다.</p>
+          <p class="need"><b>이 카드가 없으면:</b> 은행 계좌·휴대폰 개통·본인인증이 막힙니다. 학교 단체접수를 쓰면 훨씬 빠릅니다.</p>
+        </li>
+        <li>
+          <span class="who">학생 · 학교 · 출입국</span>
+          <h4>시간제취업(아르바이트)은 '허가 후'</h4>
+          <p>표준근로계약서를 쓰고 <strong>학교 유학생 담당자의 확인서</strong>를 받은 뒤, 하이코리아 또는 관할 출입국에 시간제취업 허가를 신청합니다.
+          허가를 받기 전에 일하면 3,000만 원 이하 과태료·강제퇴거 등 불이익이 있을 수 있습니다.</p>
+          <p class="need"><b>기본 요건:</b> D-2는 직전학기 평균 C학점(2.0) 이상 + TOPIK 등 한국어 요건, D-4-1은 2개 학기(6개월) 이수·출석률 90% 이상 + TOPIK 2급 이상.</p>
+        </li>
+      </ol>
+
+      <h4 class="blk">제출 서류 — 유학(D-2)과 일반연수(D-4)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>공통</th><th>추가</th></tr></thead>
+          <tbody>
+            <tr><td><strong>유학 (D-2)</strong></td><td>여권 사본 · 사진 1매(6개월 이내) · 교육기관 사업자등록증(고유번호증) 사본 · 표준입학허가서</td><td>결핵진단서(해당자) · 가족관계 입증서류(부모 잔고증명 제출 시) · 최종학력 입증서류 · 재정능력 입증서류</td></tr>
+            <tr><td><strong>일반연수 (D-4)</strong></td><td>여권 사본 · 사진 1매 · 교육기관 사업자등록증 사본 · 표준입학허가서</td><td>재학증명서 또는 최종학력 입증서류 · 재정 입증서류 · 연수계획서(강의시간표·강사 구성 등)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini">국가·과정에 따라 추가 서류가 붙습니다. 접수 전 해당 공관 홈페이지의 '구비서류'를 최신 날짜로 확인하세요.</p>
+
+      <h4 class="blk">시간제취업 허용 시간 — 학기 중 기준</h4>
+      <div class="table-wrap">
+        <table>
+          <caption>한국어 요건 충족 여부와 과정·학년에 따라 다릅니다. 인증대학·성적우수·한국어우수자는 주중 허용시간이 더 늘어납니다(예: 학사 30시간).</caption>
+          <thead><tr><th>과정</th><th>한국어 요건</th><th>주중</th><th>주말·방학</th></tr></thead>
+          <tbody>
+            <tr><td>어학연수(D-4-1)</td><td>TOPIK 2급 이상 (6개월 이수 후)</td><td>20시간</td><td>제한 없음</td></tr>
+            <tr><td>어학연수(D-4-1)</td><td>요건 미충족</td><td>10시간</td><td>제한 없음</td></tr>
+            <tr><td>전문학사 · 학사 1~2학년</td><td>TOPIK 3급 이상</td><td>25시간</td><td>제한 없음</td></tr>
+            <tr><td>학사 3~4학년 · 석·박사</td><td>TOPIK 4급 이상</td><td>25시간(석·박사 30시간)</td><td>제한 없음</td></tr>
+            <tr><td>위 과정 공통</td><td>요건 미충족</td><td>10시간(석·박사 15시간)</td><td>제한 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>장소는 2곳까지, 기간은 체류기간 안에서 최대 1년.</strong> 고용주가 바뀌면 새로 허가를 받아야 합니다.</li>
+        <li><strong>제한 업종:</strong> 제조업·건설업(사업자등록증 기준), 미성년 대상 외국어 교육 시설(영어유치원·키즈카페 등), 유흥·숙박·마사지 등.</li>
+        <li><strong>제한 형태:</strong> 배달대행 라이더처럼 직접 고용계약이 없는 일, 파견·도급·알선, 통학이 어려운 원거리 근무.</li>
+      </ul>
+
+      <div class="note warn">
+        <p><strong>유학생이 가장 자주 놓치는 세 가지</strong> — ① 외국인등록 90일(넘기면 과태료), ② 주소·여권·학교가 바뀌면 14일 이내 변경신고,
+        ③ 방학에 일을 시작하기 전 허가. 방학 전에 미리 허가를 받아 두면 개강 후 바로 이어서 일할 수 있습니다.</p>
+      </div>
+
+      <div class="note tip">
+        <p><strong>유학·어학연수 지원이 필요할 때</strong> — 월드피클은 학교 매칭 상담, 원서·서류 체크리스트, 태국어↔한국어 번역, 입국 후 정착 동행을 돕습니다. 합격·비자를 보장하지 않으며, 등록금은 대학교·어학당 공식 계좌로 학생이 직접 송금하고, 비자·체류 신청은 학생 본인이 합니다.
+        <a href="https://worldpeople365.github.io/study/">유학·정착 지원 대행 페이지 →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="e9">
+  <div class="wrap">
+    <div class="track e9">
+      <div class="thead"><span class="badge">E-9</span><span class="mini">비전문취업 · 고용허가제(EPS)</span></div>
+      <h3>② 고용허가제 근로자 — 시험부터 사업장 배치까지 7단계</h3>
+      <p class="tlead">E-9은 <strong>내가 지원해서 되는 제도가 아니라, 시험을 통과해 명부에 올라 사업주에게 선택되는 제도</strong>입니다.
+      순서를 바꿀 수 없고, 개인이 대사관에 직접 사증을 신청할 수도 없습니다. 대신 절차가 공개되어 있어 준비만 정확하면 됩니다.</p>
+      <div class="factsline">
+        <span>응시 만 18~39세</span><span>200점 만점 80점 이상</span><span>합격 유효 2년</span><span>체류 최장 4년 10개월</span>
+      </div>
+
+      <ol class="vflow">
+        <li>
+          <span class="who">구직자</span>
+          <h4>EPS-TOPIK 준비·응시</h4>
+          <p>한국산업인력공단이 송출기관과 함께 실시하는 한국어능력시험입니다. 시험 공고·접수는 송출기관을 통해 이뤄지고,
+          시험은 한국 생활 의사소통, 산업안전 기초지식, 한국 문화 이해를 봅니다. 200점 만점에 <strong>80점 이상</strong>을 받은 사람 중 고득점 순으로 선발되며,
+          합격은 발표일부터 <strong>2년간</strong> 유효합니다.</p>
+          <p class="need"><b>응시 자격:</b> 만 18~39세(필리핀은 만 18~38세) · 금고형 이상 범죄경력 없음 · 강제퇴거·출국 경력 없음 · 출국 제한 없음 · E-9·E-10 체류 합산 5년 미만.</p>
+        </li>
+        <li>
+          <span class="who">구직자 · 송출기관</span>
+          <h4>건강검진 → 구직자 명부 등록</h4>
+          <p>합격자는 송출기관이 지정한 기관에서 건강검진을 받습니다. 합격자 중 검진을 통과한 사람이 구직신청서를 내면
+          송출기관이 <strong>구직자 명부</strong>를 만들어 한국산업인력공단에 보내고, 공단이 한국어로 전환해 요건 충족을 확인한 뒤 관리합니다.</p>
+          <p class="need"><b>주의:</b> 입국 전 검진을 통과했어도 입국 후 검진에서 불합격하면 본국으로 송환될 수 있습니다.</p>
+        </li>
+        <li>
+          <span class="who">사업주 · 고용센터</span>
+          <h4>사업장 알선 → 표준근로계약 체결</h4>
+          <p>사업주는 내국인 구인노력(원칙 14일, 농축산·어업 7일)을 한 뒤 고용허가를 신청하고, 고용센터는 구직자를 <strong>3배수</strong>로 알선합니다.
+          사업주가 한 사람을 선택하면 고용허가서가 나오고, 표준근로계약서가 한국산업인력공단 → 송출기관 → 구직자 순으로 오가며
+          본인 동의로 계약이 확정됩니다. 임금·근로시간·휴일·근무 장소가 계약서에 적힙니다.</p>
+          <p class="need"><b>수습:</b> 최대 3개월. 수습 중에도 근로기준법상 근로조건은 같고, 3개월 이내 수습자는 최저임금의 90%까지 적용될 수 있습니다.</p>
+        </li>
+        <li>
+          <span class="who">사업주 · 출입국</span>
+          <h4>사증발급인정서(CCVI) 신청·발급</h4>
+          <p>근로계약이 체결되면 사업주(또는 대행기관)가 관할 출입국·외국인청에 사증발급인정서를 신청합니다.
+          사증발급인정신청서, 고용허가서 사본, 표준근로계약서 사본, 사업자등록증 등 사업장 입증서류, 신원보증서가 기본입니다.
+          처리기간은 일반 10일, 조사가 필요하면 60일이고, 인정서 유효기간은 <strong>3개월</strong>입니다.</p>
+          <p class="need"><b>전자사증 국가:</b> 태국·필리핀·베트남·인도네시아·스리랑카·파키스탄·중국은 인정서가 발급 즉시 해당국 한국 공관으로 자동 송부됩니다.</p>
+        </li>
+        <li>
+          <span class="who">송출기관 · 공관</span>
+          <h4>대사관 사증 신청 — 단체로만</h4>
+          <p>E-9 사증은 사증발급인정서로만 발급되고, 신청은 <strong>송출기관을 통한 단체 신청</strong>만 가능합니다.
+          개별 발급은 되지 않으므로 "내가 대사관에 가서 내면 된다"는 방식이 아닙니다. 사증발급신청서, 사증발급인정서, 여권, 사진이 기본 서류입니다.
+          출국 전에는 송출국에서 <strong>사전취업교육(1~2.5주)</strong>을 받습니다.</p>
+        </li>
+        <li>
+          <span class="who">근로자 · 취업교육기관</span>
+          <h4>입국 → 취업교육 16시간(2박 3일)</h4>
+          <p>입국심사를 마치면 공항에서 한국산업인력공단을 거쳐 국가별·업종별 취업교육기관으로 인계됩니다. 교육은 한국어, 한국 문화,
+          관계법령, 산업안전보건, 기초기능으로 <strong>16시간 이상(2박 3일)</strong>. 사업주는 근로자가 <strong>입국 후 15일 이내</strong>에 교육을 받도록 해야 합니다.
+          교육비는 사업주 부담(제조·서비스업 기준 234,000원, 업종별 차이)이고, 교육기간도 근로기간으로 봅니다.</p>
+          <p class="need"><b>근로계약 효력:</b> 입국한 날부터 발생합니다. 교육 중 건강진단, 출국만기보험·임금체불 보증보험 가입도 함께 진행됩니다.</p>
+        </li>
+        <li>
+          <span class="who">사업주 · 근로자</span>
+          <h4>사업장 배치 → 외국인등록</h4>
+          <p>사업주가 취업교육기관에서 근로자를 인수해 사업장에 배치하면 근무가 시작됩니다. 이후 90일 이내에 외국인등록을 하고,
+          E-9은 사업자등록증 사본과 건강진단서·마약검사 확인서 등 체류자격별 서류가 더해질 수 있습니다(관서·국적별 확인).
+          최초 근무지는 원칙적으로 바뀌지 않고, 휴·폐업·임금체불·인권침해 같은 사유가 있을 때만 사업장 변경이 허용됩니다(최대 3회).</p>
+          <p class="need"><b>다음 단계:</b> 요건을 갖추면 숙련기능인력(E-7-4)로 전환할 수 있습니다. 한국어 능력과 근속이 점수로 평가됩니다.</p>
+        </li>
+      </ol>
+
+      <div class="table-wrap">
+        <table>
+          <caption>E-9 체류·변경 핵심 숫자</caption>
+          <thead><tr><th>항목</th><th>기준</th></tr></thead>
+          <tbody>
+            <tr><td>1회 체류기간</td><td>최대 3년 (사증·체류허가 기준)</td></tr>
+            <tr><td>재고용 연장</td><td>1년 10개월 → 취업 허용 최장 4년 10개월</td></tr>
+            <tr><td>사업장 변경 신청</td><td>근로관계 종료 후 1개월 이내 고용센터 신청, 3개월 이내 근무처 변경 허가</td></tr>
+            <tr><td>사업장 변경 횟수</td><td>원칙적으로 최대 3회 (휴·폐업 등 근로자 책임 없는 사유는 별도)</td></tr>
+            <tr><td>가족 초청</td><td>원칙적으로 불가 (동반 F-3 대상 아님)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>돈을 먼저 요구하는 곳은 의심하세요.</strong> 고용허가제의 시험·알선·계약은 정해진 공공 절차로 돌아갑니다.
+        고용센터 이외의 사람이 선발·알선·채용에 개입하면 법으로 처벌됩니다(외국인고용법 제29조). 브로커에게 "비자 알선비"를 달라는 요구는
+        공식 창구(고용노동부 1350, 외국인종합안내센터 1345, 한국산업인력공단)에 먼저 확인하세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="e7">
+  <div class="wrap">
+    <div class="track e7">
+      <div class="thead"><span class="badge">E-7</span><span class="mini">특정활동 · 전문·기능 인력</span></div>
+      <h3>③ 전문·기능 인력 — 직종 확인부터 외국인등록까지 6단계</h3>
+      <p class="tlead">E-7은 회사가 외국인을 <strong>직접 채용</strong>하고 출입국이 자격을 심사하는 방식입니다.
+      사업주·근로자 모두 준비할 것이 많고, 무엇보다 <strong>실제 업무가 어느 직종 코드에 해당하는지</strong>가 첫 관문입니다.
+      명함의 직함이 아니라 고용계약서의 업무 내용으로 판단합니다.</p>
+      <div class="factsline">
+        <span>도입직종 94개 (E-7-1 67개)</span><span>E-7-1 연 3,112만 원 이상</span><span>1회 체류 3년</span><span>인정서 유효 3개월</span>
+      </div>
+
+      <ol class="vflow">
+        <li>
+          <span class="who">회사 · 근로자</span>
+          <h4>직종·요건 확인 — 학력·경력·임금</h4>
+          <p>법무부가 지정한 도입직종(2026년 8월 기준 94개) 안에서만 취업할 수 있습니다. 전문인력(E-7-1)은 67개 직종으로,
+          학력·경력은 ① 관련 분야 <strong>석사 이상</strong> ② 관련 <strong>학사 + 해당 분야 1년 이상 경력</strong> ③ 관련 분야 <strong>5년 이상 경력</strong> 중 하나를 충족해야 합니다.
+          직종별로 별도 요건이 있으면 그 기준을 따릅니다.</p>
+          <p class="need"><b>2026년 임금요건(법무부 공고 제2025-406호, 2026.2.1~12.31):</b> E-7-1 연 3,112만 원 · E-7-2 2,589만 원 · E-7-3 2,589만 원 · E-7-4 2,600만 원 이상.</p>
+        </li>
+        <li>
+          <span class="who">회사 · 근로자</span>
+          <h4>고용계약 → (필요 직종) 고용추천서</h4>
+          <p>고용계약서에 연봉과 1일·월 근로시간을 명시해야 하고, 최저임금도 충족해야 합니다. 직종별 심사기준이 <strong>"필수"</strong>로 정한 직종은
+          주무부처의 <strong>고용추천서</strong>를 먼저 받아야 합니다. 전자고용추천은 비자포털(visa.go.kr)에서 이뤄지고,
+          대학·공공기관이 고용하거나 대기업 관리자를 채용하는 경우 등은 면제됩니다.</p>
+          <p class="need"><b>추천서가 없는 직종:</b> 대신 초청사유서·외국인 활용계획서로 고용 필요성을 설명합니다. 추천서를 받아도 출입국 심사를 대체하지는 않습니다.</p>
+        </li>
+        <li>
+          <span class="who">회사 · 출입국</span>
+          <h4>출입국에 사증발급인정서 신청</h4>
+          <p>회사가 주소지 관할 출입국·외국인청에 사증발급인정신청서(별지 제21호), 법인 설립 서류, 고용계약서 사본, 납세증명서,
+          고용 필요성 입증서류·고용추천서, 근로자의 여권 사본과 학위·경력 증명을 냅니다. 처리기간은 일반 10일, 조사가 필요하면 60일이며
+          인정서 유효기간은 <strong>3개월</strong>입니다.</p>
+          <p class="need"><b>해외 서류:</b> 학위·경력증명은 아포스티유 확인 또는 영사확인과 국문·영문 번역본을 준비합니다. 발급일 3개월 이내 서류가 원칙입니다.</p>
+        </li>
+        <li>
+          <span class="who">근로자 · 공관</span>
+          <h4>대사관·영사관에서 사증 발급</h4>
+          <p>사증발급인정번호를 받은 근로자가 재외공관에 사증발급신청서와 인정번호를 내면, 공관은 인정서 내용에 따라 사증을 발급합니다.
+          공관별로 요구서류와 수수료가 다르므로 접수 전에 해당 공관 안내를 확인합니다.</p>
+        </li>
+        <li>
+          <span class="who">근로자</span>
+          <h4>입국</h4>
+          <p>1회 체류기간 상한은 3년(주무부처 추천 우수인재 등 일부는 5년)입니다. 입국 후에는 계약서상 근무처와 실제 근무처가 같아야 하고,
+          근무처를 바꾸려면 사전에 근무처 변경 허가를 받아야 합니다.</p>
+        </li>
+        <li>
+          <span class="who">근로자</span>
+          <h4>90일 이내 외국인등록</h4>
+          <p>입국일부터 90일 이내에 체류지 관할 출입국·외국인청에서 외국인등록을 합니다. 여권, 통합신청서, 사진, 체류지 입증서류,
+          사업자등록증 사본 등이 필요하고 수수료는 35,000원입니다. 이후 체류기간 연장은 만료 전에 신청해야 하며,
+          세무서 발행 소득금액증명 등 임금요건 충족 자료를 요구받는 경우가 많습니다.</p>
+        </li>
+      </ol>
+
+      <div class="note" style="background:#EDF8CF;border-color:#D5E2B0;border-left-color:#4F6A1E">
+        <p><strong>회사도 심사 대상입니다.</strong> 국세·지방세 체납이 없어야 하고, 직종별 사업 요건과 매출·고용 실태를 봅니다.
+        국민고용 보호기준은 전문인력에는 원칙적으로 적용되지 않지만, 기계공학 기술자·제도사·여행상품 개발자·해외영업원·통번역가 등
+        일부 직종에는 예외적으로 적용됩니다(내국인 5명 미만 내수 업체 제한, 외국인 20% 범위 등).</p>
+      </div>
+
+      <h4 class="blk">E-7 세부 자격 — 같은 E-7이라도 기준이 다릅니다</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>세부 자격</th><th>대상</th><th>직종 수</th><th>2026년 임금요건</th></tr></thead>
+          <tbody>
+            <tr><td><strong>E-7-1</strong> 전문인력</td><td>관리자·전문가</td><td>67개</td><td>연 3,112만 원 이상</td></tr>
+            <tr><td><strong>E-7-2</strong> 준전문인력</td><td>사무·서비스 (호텔 접수, 관광통역안내, 조리사 등)</td><td>10개</td><td>연 2,589만 원 이상</td></tr>
+            <tr><td><strong>E-7-3</strong> 일반기능인력</td><td>용접·선박·항공기 정비 등 기능직</td><td>14개</td><td>연 2,589만 원 이상</td></tr>
+            <tr><td><strong>E-7-4</strong> 숙련기능인력</td><td>점수제 — E-9 등에서 전환하는 숙련 기능공</td><td>3개</td><td>연 2,600만 원 이상</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini">임금요건은 법무부 공고 제2025-406호(2026.2.1~12.31 적용) 기준입니다. 별도 임금기준을 정한 직종은 그 기준을 따르고,
+      중소·벤처·비수도권 중견기업 등은 GNI 완화 특례가 적용될 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="after">
+  <div class="wrap">
+    <h2>입국 후 공통 — 외국인등록·변경신고·체류연장</h2>
+    <p class="sub">세 갈래 모두 입국 뒤에 같은 관문을 지납니다. 여기서 미루면 다음 단계(계좌·휴대폰·보험·연장)가 전부 막힙니다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>외국인등록 — 입국일부터 90일 이내 (출입국관리법 제31조)</caption>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>대상</td><td>90일을 초과해 체류하려는 외국인. 체류자격 부여·변경을 받은 경우는 그때 바로 등록</td></tr>
+          <tr><td>신청처</td><td>체류지 관할 출입국·외국인청·사무소·출장소 (하이코리아 방문예약 필요)</td></tr>
+          <tr><td>서류</td><td>여권 · 통합신청서(별지 제34호) · 사진 3.5×4.5cm 1장(관서에 따라 매수 확인) · 체류지 입증서류 · 체류자격별 추가 서류 · 수수료 35,000원</td></tr>
+          <tr><td>유학(D-2·D-4)</td><td>입국 후 발급된 재학(연구생)증명서, 결핵검진 확인서(해당자)</td></tr>
+          <tr><td>E-9</td><td>사업자등록증 사본, 건강진단서·마약검사 확인서 등(관서·국적별 확인)</td></tr>
+          <tr><td>E-7</td><td>사업자등록증 사본, 체류지 입증서류</td></tr>
+          <tr><td>본인 확인</td><td>17세 이상은 지문(열 손가락)과 얼굴 정보 제공. 거부하면 체류 허가가 제한될 수 있음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>바뀌면 14일 안에 신고</h3>
+    <ul style="max-width:76ch;list-style:none;padding-left:0;margin:10px 0 6px">
+      <li>이름·성별·생년월일·국적, 여권번호·발급일·유효기간, 학교(명칭 변경 포함), 주소가 바뀌면 <strong>14일 이내</strong> 변경신고. 주소 변경은 주민센터에서도 됩니다.</li>
+      <li>신고를 미루면 과태료가 나오고, 다음 체류기간 연장 심사에서 불리하게 작용할 수 있습니다.</li>
+    </ul>
+
+    <h3>체류기간 연장은 '만료 전에'</h3>
+    <p>D-2·D-4는 재학·출석·성적 요건과 재정능력을 봅니다. E-9은 고용허가 연장과 근로계약 갱신이 먼저이고,
+    E-7은 고용 유지와 임금요건(전년도 소득금액증명) 확인이 붙습니다. 어느 쪽이든 <strong>만료일이 지나면 불법체류</strong>가 되므로
+    하이코리아에서 전자민원 또는 방문예약으로 미리 접수하세요.</p>
+
+    <div class="note tip">
+      <p><strong>전화 한 통으로 해결되는 경우가 많습니다.</strong> 외국인종합안내센터 <strong>1345</strong>(외국에서는 82-1345)는
+      다국어로 체류·비자·등록을 안내합니다. 고용허가제는 고용노동부 <strong>1350</strong>, EPS 시험·교육은 한국산업인력공단에서 안내합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pitfalls">
+  <div class="wrap">
+    <h2>여기서 많이 막힙니다 — 실수 8가지</h2>
+    <ol class="steps">
+      <li><strong>서류 발급일이 오래된 경우.</strong> 잔고증명·표준입학허가서·학위증명은 발급일 기준 3개월(잔고는 30일) 이내가 원칙인 경우가 많습니다.</li>
+      <li><strong>표준입학허가서와 사증 신청 시점의 불일치.</strong> 허가서 유효기간이 3개월이라, 개강이 미뤄지면 다시 발급받아야 합니다.</li>
+      <li><strong>사증발급인정서를 기다리다 유효기간을 넘김.</strong> 인정서는 3개월·1회용입니다. 받은 뒤에는 공관 일정을 미루지 마세요.</li>
+      <li><strong>E-9을 개인이 신청하려는 경우.</strong> E-9은 송출기관 단체 신청만 됩니다. 시험·명부·알선 절차를 건너뛴 "지름길"은 없습니다.</li>
+      <li><strong>D-4로 어학연수 중 바로 아르바이트.</strong> 6개월 이수·출석률 90%·TOPIK 2급 요건과 허가가 먼저입니다.</li>
+      <li><strong>E-7 직종 코드 불일치.</strong> 직함이 아니라 실제 업무로 판단합니다. 채용 전에 직무기술서와 직종 설명을 대조하세요.</li>
+      <li><strong>외국인등록 90일 초과.</strong> 과태료가 나오고 금융·통신·본인인증이 막힙니다. 입국 직후 예약을 잡는 편이 안전합니다.</li>
+      <li><strong>근무처·주소 변경 신고 누락.</strong> E-9·E-7은 근무처 변경 허가가 별도로 필요합니다. 신고만으로 끝나지 않습니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>자주 묻는 질문</h2>
+    <ul class="qa">
+      <li>
+        <p class="q">D-2와 D-4는 무엇이 다른가요?</p>
+        <p class="a">D-2는 전문대학 이상에서 정규 학위과정(전문학사·학사·석사·박사 등)을 밟는 유학 자격이고, D-4는 학위가 아닌 연수 과정입니다.
+        대학 부설 한국어연수원에서 90일을 넘겨 공부하려면 D-4-1을 받습니다. 90일 이하 짧은 어학연수는 D-4가 아니라 단기방문(C-3) 쪽으로 안내됩니다.</p>
+      </li>
+      <li>
+        <p class="q">표준입학허가서는 무엇이고 유효기간이 있나요?</p>
+        <p class="a">대학 총장·학장이 발행하는 서류로, 수학능력과 재정능력 심사 결과가 담깁니다. 공관은 이 서류를 중심으로 유학·연수 사증을 심사하고,
+        발급일부터 3개월이 지나면 다시 발급받아야 합니다.</p>
+      </li>
+      <li>
+        <p class="q">입국 후 외국인등록은 언제까지 해야 하나요?</p>
+        <p class="a">90일을 초과해 체류하려면 입국일부터 90일 이내에 체류지 관할 출입국·외국인청에 등록해야 합니다. 수수료는 35,000원이고,
+        등록증이 없으면 은행 계좌·휴대폰 개통이 막힙니다.</p>
+      </li>
+      <li>
+        <p class="q">유학생은 언제부터 아르바이트를 할 수 있나요?</p>
+        <p class="a">학교 확인과 출입국 허가를 먼저 받아야 합니다. D-2는 직전학기 평균 C학점(2.0) 이상과 TOPIK 등 한국어 요건,
+        D-4-1은 2개 학기(6개월) 이수·출석률 90% 이상·TOPIK 2급 이상이 기준입니다.</p>
+      </li>
+      <li>
+        <p class="q">E-9 비자는 개인이 직접 신청할 수 있나요?</p>
+        <p class="a">아닙니다. 사증발급인정서로만 발급되고, 사증 신청은 송출기관을 통한 단체 신청만 가능합니다. 시험·명부·알선·계약 절차를 거쳐야 합니다.</p>
+      </li>
+      <li>
+        <p class="q">E-7 전문인력의 2026년 연봉 기준은 얼마인가요?</p>
+        <p class="a">2026년 2월 1일부터 12월 31일까지 E-7-1은 연 3,112만 원 이상입니다. E-7-2·E-7-3은 각 2,589만 원, E-7-4는 2,600만 원 이상입니다.
+        직종별 별도 기준이 있으면 그 기준을 따릅니다.</p>
+      </li>
+      <li>
+        <p class="q">사증발급인정서(CCVI)는 유효기간이 얼마나 되나요?</p>
+        <p class="a">발급일부터 3개월이고 한 번 사증을 발급받으면 효력이 없어집니다. 신청은 한국에 있는 초청인(사업주·학교·가족)이 하고,
+        처리기간은 일반 10일·조사 필요 시 60일입니다.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="enbox-section" style="padding:10px 0 0">
+  <div class="wrap">
+    <div class="enbox" lang="en">
+      <h2>English summary — the three roads into Korea</h2>
+      <p><strong>Study (D-2 / D-4).</strong> Apply to a school, show proof of funds (one year of tuition plus living costs; six months for a language course), and receive a
+      Standard Admission Letter issued by the school. Apply for the visa at a Korean embassy or consulate. Whether the school must also obtain a
+      Certificate of Visa Eligibility (CCVI) depends on the school's certification status. After entry, register as a foreigner within 90 days at the local
+      immigration office (fee KRW 35,000) and get permission before any part-time work.</p>
+      <p><strong>EPS workers (E-9).</strong> Pass EPS-TOPIK (200 points; 80 to pass, valid for two years), pass the medical check, and join the job-seeker roster through
+      the sending agency. A Korean employer is matched through the Employment Permit System, a standard labour contract is concluded, and the employer
+      obtains the CCVI. The visa is issued only through a group application by the sending agency. On arrival, workers complete 16 hours of employment
+      training and are then assigned to the workplace.</p>
+      <p><strong>Professionals (E-7).</strong> Confirm your occupation code and meet the education/experience requirement (master's degree, or bachelor's plus one year,
+      or five years of experience). The 2026 wage floor for E-7-1 is KRW 31.12 million per year. Some occupations require a recommendation letter from the
+      relevant ministry. The employer files the CCVI, you obtain the visa at the embassy, and you register within 90 days of entry.</p>
+      <p class="mini" style="margin-top:12px">Figures are based on Korean government sources as of 18 December 2026. Requirements differ by nationality, school,
+      occupation and consulate. Always confirm with the embassy, the local immigration office, or the Foreigner Information Centre (1345).</p>
+      <div class="tags"><span>D-2 · D-4</span><span>E-9 · EPS</span><span>E-7 · Professionals</span><span>ARC within 90 days</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <h2>출처·기준일</h2>
+    <p class="sub">이 글에 적힌 절차·서류·금액은 아래 공식 안내를 2026년 12월 18일에 확인해 정리했습니다. 제도는 개정됩니다 — 신청 직전에 한 번 더 확인하세요.</p>
+    <ul class="srcs">
+      <li>법무부 출입국·외국인정책본부 하이코리아 — <a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">hikorea.go.kr</a> (체류자격별 안내, 외국인등록, 사증발급인정서)</li>
+      <li>법무부 — 2026년 특정활동(E-7) 체류자격 임금요건 기준 공고(공고 제2025-406호, 2025.12.29) — <a href="https://www.moj.go.kr/bbs/moj/184/601893/artclView.do" target="_blank" rel="noopener">moj.go.kr 공고</a></li>
+      <li>법무부 출입국·외국인정책본부 — 취업비자(E-7·E-7-4) 안내 길잡이 — <a href="https://www.immigration.go.kr/sites/immigration/file/e7guide.html" target="_blank" rel="noopener">immigration.go.kr</a></li>
+      <li>대한민국 비자포털 — <a href="https://www.visa.go.kr" target="_blank" rel="noopener">visa.go.kr</a> (사증발급인정서 신청·결과 조회, 전자고용추천)</li>
+      <li>한국유학종합시스템(스터디인코리아) — 학생비자 및 체류자격 — <a href="https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do" target="_blank" rel="noopener">studyinkorea.go.kr</a></li>
+      <li>한국산업인력공단 EPS — 외국인 취업절차 — <a href="https://eps.go.kr/eo/EmployJobProc.eo?tabGb=06" target="_blank" rel="noopener">eps.go.kr</a> · <a href="https://eps.hrdkorea.or.kr" target="_blank" rel="noopener">eps.hrdkorea.or.kr</a></li>
+      <li>정부24 — 외국인등록 — <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000025" target="_blank" rel="noopener">gov.kr 민원안내</a></li>
+      <li>정부24 — 사증발급인정서발급신청 — <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000104" target="_blank" rel="noopener">gov.kr 민원안내</a></li>
+      <li>법제처 찾기 쉬운 생활법령정보 — 외국인유학생(2026.11.15 기준) — <a href="https://www.easylaw.go.kr" target="_blank" rel="noopener">easylaw.go.kr</a></li>
+    </ul>
+    <div class="note info">
+      <p><strong>안내</strong> — 이 글은 절차를 이해하기 위한 안내이며, 비자 발급이나 체류 허가를 보장하지 않습니다.
+      심사 결과는 관할 재외공관과 출입국·외국인관서가 결정합니다. 개별 사안은 외국인종합안내센터(1345) 또는 행정사·변호사 상담을 권합니다.</p>
+    </div>
+    <p class="btn-row" style="margin-top:22px">
+      <a class="btn btn-primary" href="https://worldpeople365.github.io/study/">유학·정착 지원 대행 (태국 학생)</a>
+      <a class="btn btn-ghost" href="https://worldpeople365.github.io/life/visit.html">출입국 방문예약 도우미 (무료)</a>
+      <a class="btn btn-ghost" href="https://worldpeople365.github.io/guides/korea-hospital-insurance/">병원·건강보험 가이드</a>
+      <a class="btn btn-ghost" href="https://worldpeople365.github.io/guides/">가이드 전체 보기</a>
+    </p>
+    <p class="mini" style="margin-top:18px"><a href="#main">↑ 맨 위로</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>WorldPeople / 월드피플</h5>
+        <p>Design and content studio in Daegu, South Korea.<br>
+        Occupation &amp; language goods, photo books, multilingual content.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="https://worldpeople365.github.io/products/">All products</a></li>
+          <li><a href="https://www.zazzle.com/store/worldpeople365" rel="noopener">Zazzle store WorldPeople365</a></li>
+          <li><a href="https://www.youtube.com/@worldpeopleinkorea1474" rel="noopener">YouTube: world people in korea</a></li>
+          <li><a href="https://www.facebook.com/Worldpeople365" rel="noopener">Facebook: Worldpeople365</a></li>
+          <li><a href="https://worldpeople365.github.io/music/">10시간 BGM 카탈로그 (10-hour music)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Work with us</h5>
+        <ul>
+          <li><a href="https://worldpeople365.github.io/study/">유학·정착 지원 대행 (태국 학생)</a></li>
+          <li><a href="https://worldpeople365.github.io/life/">생활 대행 · 편의점 택배 · 구매대행</a></li>
+          <li><a href="https://worldpeople365.github.io/life/visit.html">출입국 방문예약 도우미 (무료)</a></li>
+          <li><a href="https://worldpeople365.github.io/life/transport.html">교통·숙소 공식 예약처</a></li>
+          <li><a href="https://worldpeople365.github.io/photo-id/">AI suit ID photo</a></li>
+          <li><a href="https://worldpeople365.github.io/showcase/">Showcase · 쇼츠·책·굿즈</a></li>
+          <li><a href="https://worldpeople365.github.io/photo-book/">Photo book service</a></li>
+          <li><a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a></li>
+          <li><a href="https://worldpeople365.github.io/guides/">Guides · 사주·한국생활 해설</a></li>
+          <li><a href="https://worldpeople365.github.io/contact/">Contact</a></li>
+          <li><a href="https://worldpeople365.github.io/privacy/">Privacy Policy · 개인정보처리방침</a></li>
+          <li><a href="https://worldpeople365.github.io/llms.txt">llms.txt (for AI agents)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 WorldPeople, Daegu, Republic of Korea. Prices in USD for goods
+    (set by Zazzle / Amazon and subject to their promotions) and in KRW for services.
+    Goods are produced and shipped by Zazzle; WorldPeople is the designer and seller of the artwork.</p>
+  </div>
+</footer>
+<script src="https://worldpeople365.github.io/assets/inquiry.js" defer></script>
+<script src="https://worldpeople365.github.io/assets/site.js" defer></script>
+</body>
+</html>

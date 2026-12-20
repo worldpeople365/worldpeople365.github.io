@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>가이드 · 사주·명리 기초와 한국 생활 안내 — WorldPeople</title>
-<meta name="description" content="WorldPeople 가이드 모음: 사주팔자·오행 기초 해설, 2027 정미년 운세 보는 법, 사주 결과 읽는 법, 외국인을 위한 한국 생활 에티켓. 한국어·영어 해설.">
+<meta name="description" content="WorldPeople 가이드 모음: 사주팔자·오행 기초 해설, 2027 정미년 운세 보는 법, 사주 결과 읽는 법, 외국인을 위한 한국 생활 에티켓과 비자·입국 절차(유학 D-2·D-4, 고용허가 E-9, 전문인력 E-7), 꿈 해몽·꿈풀이 사전. 한국어·영어 해설.">
 <link rel="canonical" href="https://worldpeople365.github.io/guides/">
-<meta name="theme-color" content="#0E1B2A">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WorldPeople">
 <meta property="og:title" content="가이드 · 사주·명리 기초와 한국 생활 안내 — WorldPeople">
-<meta property="og:description" content="사주팔자·오행 기초, 2027 정미년 운세 보는 법, 사주 결과 읽는 법, 한국 생활 에티켓 — WorldPeople이 직접 쓴 해설 가이드.">
+<meta property="og:description" content="사주팔자·오행 기초, 2027 정미년 운세 보는 법, 한국 생활 에티켓, 비자·입국 절차 — WorldPeople이 직접 쓴 해설 가이드.">
 <meta property="og:url" content="https://worldpeople365.github.io/guides/">
 <meta property="og:image" content="https://worldpeople365.github.io/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   "url": "https://worldpeople365.github.io/guides/",
   "inLanguage": ["ko", "en"],
   "isPartOf": { "@id": "https://worldpeople365.github.io/#organization" },
-  "description": "사주·명리 기초와 한국 생활 안내를 다루는 WorldPeople의 해설 가이드 모음."
+  "description": "사주·명리 기초, 한국 생활 안내, 비자·입국 절차를 다루는 WorldPeople의 해설 가이드 모음."
 }
 </script>
 <script type="application/ld+json">
@@ -49,9 +49,15 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="https://worldpeople365.github.io/index.html">WORLD<span>PEOPLE</span></a>
-    <nav class="site-nav" aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="https://worldpeople365.github.io/index.html">Home</a>
+        <a href="https://worldpeople365.github.io/life/">생활 대행</a>
         <a href="https://worldpeople365.github.io/products/">Products</a>
+        <a href="https://worldpeople365.github.io/photo-id/">Photo ID</a>
+        <a href="https://worldpeople365.github.io/showcase/">Showcase</a>
         <a href="https://worldpeople365.github.io/photo-book/">Photo book</a>
         <a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a>
         <a href="https://worldpeople365.github.io/music/">10시간 음악</a>
@@ -65,11 +71,14 @@
 <div class="hero">
   <div class="wrap">
     <p class="kicker">Guides · 가이드</p>
-    <h1>사주·명리 기초와 한국 생활 안내</h1>
-    <p class="lead">Plain-language explanations of Korean saju (myeongri) and everyday life in Korea — written in
-    Korean and English, free to read.</p>
-    <p class="lead ko">사주팔자·오행 기초부터 2027년 정미년 운세 보는 법, 무료 사주 결과 읽는 법, 외국인 친구를 위한
-    한국 생활 에티켓까지 — 직접 쓴 해설 글을 모았습니다. 한국어 본문과 English summary를 함께 실었습니다.</p>
+    <h1>사주·명리 기초, 한국 생활, 비자·입국 절차</h1>
+    <p class="lead">Plain-language explanations of Korean saju (myeongri), everyday life in Korea — hospitals and insurance,
+    banking and remittances, payslips and year-end tax — and the visa and entry process for students and workers,
+    written in Korean, English, Thai and Vietnamese.</p>
+    <p class="lead ko">사주팔자·오행 기초부터 2027년 정미년 운세 보는 법, 외국인 친구를 위한 한국 생활 에티켓·병원·건강보험,
+    은행 계좌·해외송금, 월급명세서·4대보험·연말정산·퇴직금, 유학(D-2·D-4)·고용허가(E-9)·전문인력(E-7) 비자와 입국 절차까지 — 직접 쓴 해설 글을 모았습니다.
+    꿈 해몽·꿈풀이 사전도 함께 볼 수 있습니다.
+    한국어·English·ไทย·Tiếng Việt로 실었습니다.</p>
   </div>
 </div>
 
@@ -78,72 +87,109 @@
     <h2>가이드 목록</h2>
     <p class="sub">Each guide stands on its own. Start with the saju basics if you are new to myeongri, or jump to the
     2027 reading guide if you already have a chart.</p>
-    <ul class="grid">
-      <li class="card">
+
+    <div class="chips" role="group" aria-label="가이드 분류">
+      <button type="button" class="on" data-cat="all" aria-pressed="true">전체</button>
+      <button type="button" data-cat="saju" aria-pressed="false">사주</button>
+      <button type="button" data-cat="life" aria-pressed="false">한국 생활</button>
+      <button type="button" data-cat="visa" aria-pressed="false">비자·입국</button>
+      <button type="button" data-cat="hospital" aria-pressed="false">병원·보험</button>
+      <button type="button" data-cat="compat" aria-pressed="false">궁합</button>
+      <button type="button" data-cat="dream" aria-pressed="false">꿈 해몽</button>
+    </div>
+
+    <div class="gcards" id="guide-list">
+      <a class="gcard" data-cat="dream" href="https://worldpeople365.github.io/worldpeople-myeongri/dream/">
+        <div class="ph"><span class="tag">꿈 해몽</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-reading.jpg" alt="" width="640" height="480"></div>
+        <div class="body">
+          <h4>꿈 해몽 · 꿈풀이 사전 — 사주와 함께 보는 꿈 상징 36가지</h4>
+          <p class="meta">흰 고양이 꿈, 뱀 꿈, 이빨 빠지는 꿈, 태몽까지 — 36가지 꿈 상징을 한국 전통 꿈풀이와 현대 심리학으로 풀었습니다. 무료 사주·오늘의 운세와 이어 보는 꿈 해석.</p>
+          <p class="meta" lang="en">Korean dream interpretation — 36 dream symbols read with traditional dream-lore and modern psychology.</p>
+          <div class="foot"><span class="langs">한국어</span><span class="read">보기 · Read</span></div>
+        </div>
+      </a>
+      <a class="gcard" data-cat="saju" href="https://worldpeople365.github.io/guides/saju-basics/">
+        <div class="ph"><span class="tag">사주 기초</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-basics.jpg" alt="" width="640" height="480"></div>
         <div class="body">
           <h4>사주팔자·오행 기초 해설</h4>
           <p class="meta">천간 10자, 지지 12자, 오행의 상생·상극, 일간과 십신, 절기와 월주 — 사주를 처음 보는 분을 위한 기본기.</p>
-          <p class="meta">Saju basics: the four pillars, ten stems, twelve branches, five elements, and ten gods.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/saju-basics/">읽기 · Read</a>
+          <p class="meta" lang="en">Saju basics: the four pillars, ten stems, twelve branches, five elements, and ten gods.</p>
+          <div class="foot"><span class="langs">한국어 · English</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-      <li class="card">
+      </a>
+      <a class="gcard" data-cat="saju" href="https://worldpeople365.github.io/guides/2027-jeongmi/">
+        <div class="ph"><span class="tag">2027 운세</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-2027.jpg" alt="" width="640" height="480"></div>
         <div class="body">
           <h4>2027 정미년(丁未年) 운세 보는 법</h4>
           <p class="meta">정화와 미토의 성격, 내 일간과의 십신 관계, 띠별 지지 충·합, 2027년 12개월 절기 달력까지.</p>
-          <p class="meta">How to read 2027, the year of Jeongmi — with a month-by-month solar-term table.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/2027-jeongmi/">읽기 · Read</a>
+          <p class="meta" lang="en">How to read 2027, the year of Jeongmi — with a month-by-month solar-term table.</p>
+          <div class="foot"><span class="langs">한국어 · English</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-      <li class="card">
+      </a>
+      <a class="gcard" data-cat="saju" href="https://worldpeople365.github.io/guides/saju-reading-guide/">
+        <div class="ph"><span class="tag">사주 읽기</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-reading.jpg" alt="" width="640" height="480"></div>
         <div class="body">
           <h4>사주(명리원) 결과 읽는 법</h4>
           <p class="meta">무료 사주 결과를 어떤 순서로 읽으면 좋은지, 자주 오해하는 부분은 무엇인지, 화면의 숫자와 표가 무슨 뜻인지 안내합니다.</p>
-          <p class="meta">How to read your free saju result step by step — and the mistakes beginners make.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/saju-reading-guide/">읽기 · Read</a>
+          <p class="meta" lang="en">How to read your free saju result step by step — and the mistakes beginners make.</p>
+          <div class="foot"><span class="langs">한국어 · English</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-      <li class="card">
+      </a>
+      <a class="gcard" data-cat="life" href="https://worldpeople365.github.io/guides/korea-etiquette/">
+        <div class="ph"><span class="tag">한국 생활</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-etiquette.jpg" alt="" width="640" height="472"></div>
         <div class="body">
           <h4>한국 생활 에티켓 가이드</h4>
           <p class="meta">나이와 호칭, 인사, 식사, 집에 초대받았을 때, 대중교통, 분리배출, 직장 문화, 긴급 전화번호 — 한국에 온 친구들을 위한 생활 안내.</p>
-          <p class="meta">Everyday etiquette for living in Korea: greetings, table manners, public spaces and emergencies.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/korea-etiquette/">읽기 · Read</a>
+          <p class="meta" lang="en">Everyday etiquette for living in Korea: greetings, table manners, public spaces and emergencies.</p>
+          <div class="foot"><span class="langs">한국어 · English</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-      <li class="card">
+      </a>
+      <a class="gcard" data-cat="visa" href="https://worldpeople365.github.io/guides/korea-visa-flow/">
+        <div class="ph"><span class="tag">비자·입국</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-visa.svg" alt="" width="800" height="500"></div>
+        <div class="body">
+          <h4>한국 비자·입국 절차 가이드 — 유학·E-9·E-7</h4>
+          <p class="meta">유학(D-2·D-4)의 표준입학허가서·재정능력, 고용허가제(E-9)의 EPS-TOPIK·구직자 명부·사증발급인정서, 전문인력(E-7)의 직종·연봉 요건까지 — 세 갈래 길을 단계 카드로 정리하고, 입국 후 90일 외국인등록과 시간제취업 허가를 함께 담았습니다.</p>
+          <p class="meta" lang="en">Visa and entry flow for students (D-2·D-4), EPS workers (E-9) and professionals (E-7), step by step.</p>
+          <div class="foot"><span class="langs">한국어 · English summary</span><span class="read">읽기 · Read</span></div>
+        </div>
+      </a>
+      <a class="gcard" data-cat="compat" href="https://worldpeople365.github.io/guides/saju-compatibility/">
+        <div class="ph"><span class="tag">사주 궁합</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-compat.jpg" alt="" width="640" height="480"></div>
         <div class="body">
           <h4>사주 궁합 보는 법 — 일간·일지·오행</h4>
           <p class="meta">일간끼리의 관계와 천간합 5쌍, 일지의 육합·삼합·충·형·해, 오행 보완, 십성으로 보는 역할까지 — 두 사람의 사주를 맞춰 보는 순서.</p>
-          <p class="meta">How to read saju compatibility, including a section for Korean–Thai and Korean–Vietnamese couples. 한국어 · English · ไทย · Tiếng Việt.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/saju-compatibility/">읽기 · Read</a>
+          <p class="meta" lang="en">How to read saju compatibility, including a section for Korean–Thai and Korean–Vietnamese couples.</p>
+          <div class="foot"><span class="langs">한국어 · English · ไทย · Tiếng Việt</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-      <li class="card">
+      </a>
+      <a class="gcard" data-cat="hospital" href="https://worldpeople365.github.io/guides/korea-hospital-insurance/">
+        <div class="ph"><span class="tag">병원·보험</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-hospital.jpg" alt="" width="640" height="480"></div>
         <div class="body">
           <h4>한국 병원·약국·건강보험 실전 가이드</h4>
           <p class="meta">건강보험 가입 시점과 2026년 보험료, 병원 등급별 본인부담률, 비급여 확인법, 처방전 3일과 약국, 응급실 90% 규정과 달빛어린이병원, 실손보험 4·5세대까지.</p>
-          <p class="meta">How to actually use Korean hospitals, pharmacies and health insurance — for foreign workers, students and families. 한국어 · English · ไทย · Tiếng Việt.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/korea-hospital-insurance/">읽기 · Read</a>
+          <p class="meta" lang="en">How to actually use Korean hospitals, pharmacies and health insurance — for foreign workers, students and families.</p>
+          <div class="foot"><span class="langs">한국어 · English · ไทย · Tiếng Việt</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-      <li class="card">
+      </a>
+      <a class="gcard" data-cat="life" href="https://worldpeople365.github.io/guides/korea-banking-remittance/">
+        <div class="ph"><span class="tag">은행·송금</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-banking.svg" alt="" width="800" height="500"></div>
         <div class="body">
           <h4>한국 은행 계좌·해외송금·모바일뱅킹 실전 가이드</h4>
           <p class="meta">첫 통장 개설 서류와 한도제한계좌, 은행별 외국인 전용 통장·앱, 금융인증서·공동인증서, 해외송금 3가지 방법과 한도·수수료, SWIFT 코드, 예금자보호 1억 원과 보이스피싱 예방까지.</p>
-          <p class="meta">Korean bank accounts, remittances and mobile banking — opening, limits, certificates, SWIFT and deposit protection. 한국어 · English · ไทย · Tiếng Việt.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/korea-banking-remittance/">읽기 · Read</a>
+          <p class="meta" lang="en">Korean bank accounts, remittances and mobile banking — opening, limits, certificates, SWIFT and deposit protection.</p>
+          <div class="foot"><span class="langs">한국어 · English · ไทย · Tiếng Việt</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-      <li class="card">
+      </a>
+      <a class="gcard" data-cat="life" href="https://worldpeople365.github.io/guides/korea-salary-year-end/">
+        <div class="ph"><span class="tag">급여·세금</span><img src="https://worldpeople365.github.io/assets/img/scenes/guide-salary.svg" alt="" width="800" height="500"></div>
         <div class="body">
           <h4>한국 월급명세서·4대보험·연말정산·퇴직금 실전 가이드</h4>
           <p class="meta">월급명세서 읽는 법과 식대 20만 원 비과세, 2026년 4대보험 요율표와 계산 예시, E-9·F-2·D-2 가입 기준, 연말정산 일정과 외국인 단일세율 19% 비교, 퇴직금·주휴수당, 귀국 시 국민연금 반환일시금, 임금체불 1350 대처까지.</p>
-          <p class="meta">Korean payslips, 2026 social insurance rates, year-end tax settlement and the 19% flat-tax option, severance pay, the National Pension refund and unpaid-wage claims. 한국어 · English · ไทย · Tiếng Việt.</p>
-          <a class="buy" href="https://worldpeople365.github.io/guides/korea-salary-year-end/">읽기 · Read</a>
+          <p class="meta" lang="en">Korean payslips, 2026 social insurance rates, year-end tax settlement and the 19% flat-tax option, severance pay, the National Pension refund and unpaid-wage claims.</p>
+          <div class="foot"><span class="langs">한국어 · English · ไทย · Tiếng Việt</span><span class="read">읽기 · Read</span></div>
         </div>
-      </li>
-    </ul>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -151,7 +197,7 @@
   <div class="wrap">
     <h2>무료 사주 보기</h2>
     <p class="sub">생년월일과 태어난 시간을 넣으면 사주 원국과 2027년의 흐름을 무료로 보여 드립니다. 입력한 정보는 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
-    <p><a class="btn btn-primary" href="https://worldpeople365.github.io/worldpeople-myeongri/">월드피플 명리원에서 무료로 보기</a></p>
+    <p><a class="btn btn-primary" href="https://worldpeople365.github.io/worldpeople-myeongri/">월드피플 명리원에서 무료로 보기</a> &nbsp; <a class="btn" href="https://worldpeople365.github.io/worldpeople-myeongri/dream/">꿈 해몽 · 꿈풀이 보기</a></p>
     <div class="note">
       <p><strong>안내</strong> — 여기 실린 글은 전통 명리학을 알기 쉽게 풀어 쓴 참고 자료이며, 미래를 단정하거나
       의료·투자·법률 판단을 대신하지 않습니다.</p>
@@ -160,6 +206,27 @@
 </section>
 
 </main>
+<script>
+(function(){
+  var bar = document.querySelector('.chips');
+  var list = document.getElementById('guide-list');
+  if(!bar || !list) return;
+  var cards = list.querySelectorAll('.gcard');
+  bar.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    var cat = btn.getAttribute('data-cat');
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
+      var on = (b === btn);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    Array.prototype.forEach.call(cards, function(c){
+      c.hidden = !(cat === 'all' || c.getAttribute('data-cat') === cat);
+    });
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
@@ -174,15 +241,22 @@
           <li><a href="https://worldpeople365.github.io/products/">All products</a></li>
           <li><a href="https://www.zazzle.com/store/worldpeople365" rel="noopener">Zazzle store WorldPeople365</a></li>
           <li><a href="https://www.youtube.com/@worldpeopleinkorea1474" rel="noopener">YouTube: world people in korea</a></li>
+          <li><a href="https://www.facebook.com/Worldpeople365" rel="noopener">Facebook: Worldpeople365</a></li>
           <li><a href="https://worldpeople365.github.io/music/">10시간 BGM 카탈로그 (10-hour music)</a></li>
         </ul>
       </div>
       <div>
         <h5>Work with us</h5>
         <ul>
+          <li><a href="https://worldpeople365.github.io/life/">생활 대행 · 편의점 택배 · 구매대행</a></li>
+          <li><a href="https://worldpeople365.github.io/life/visit.html">출입국 방문예약 도우미 (무료)</a></li>
+          <li><a href="https://worldpeople365.github.io/life/transport.html">교통·숙소 공식 예약처</a></li>
+          <li><a href="https://worldpeople365.github.io/photo-id/">AI suit ID photo</a></li>
+          <li><a href="https://worldpeople365.github.io/showcase/">Showcase · 쇼츠·책·굿즈</a></li>
           <li><a href="https://worldpeople365.github.io/photo-book/">Photo book service</a></li>
           <li><a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a></li>
           <li><a href="https://worldpeople365.github.io/guides/">Guides · 사주·한국생활 해설</a></li>
+          <li><a href="https://worldpeople365.github.io/worldpeople-myeongri/dream/">꿈 해몽 · 꿈풀이 사전</a></li>
           <li><a href="https://worldpeople365.github.io/contact/">Contact</a></li>
           <li><a href="https://worldpeople365.github.io/privacy/">Privacy Policy · 개인정보처리방침</a></li>
           <li><a href="https://worldpeople365.github.io/llms.txt">llms.txt (for AI agents)</a></li>
@@ -194,5 +268,7 @@
     Goods are produced and shipped by Zazzle; WorldPeople is the designer and seller of the artwork.</p>
   </div>
 </footer>
+<script src="https://worldpeople365.github.io/assets/inquiry.js" defer></script>
+<script src="https://worldpeople365.github.io/assets/site.js" defer></script>
 </body>
 </html>

@@ -4,9 +4,11 @@
 > occupation-themed stickers and funny two-sided t-shirts through Zazzle, a Korean-culture
 > coloring book through Amazon KDP and LINE sticker sets, and it produces photo books from a
 > customer's own photos and multilingual (Korean / Thai / Vietnamese) safety and SNS content.
-> The site takes no payments: goods are bought on Zazzle or Amazon, services are quoted by email.
+> The site takes no card payments: goods are bought on Zazzle or Amazon, services are quoted by
+> email, and the Korean-life services (/life/) are paid by bank transfer to the account shown on
+> each page.
 
-Last updated: 2026-12-15
+Last updated: 2026-12-20
 
 ## What can be bought right now
 
@@ -28,6 +30,8 @@ https://worldpeople365.github.io/feed/products.json and on https://worldpeople36
 | Occupation sticker (3 x 3 in vinyl) | 3.55 | USD | made to order by Zazzle |
 | Two-sided funny t-shirt (black, S-5XL) | 29.40 list / 24.99 sale | USD | made to order by Zazzle, US Standard shipping 4-7 business days after dispatch |
 | Coloring book, 42 pages, paperback | 9.99 | USD | shipped by Amazon |
+| AI suit ID photo, digital JPG (413x531 px, 300 dpi, 48 h) | 3.90 | USD | 48 hours by email |
+| AI suit ID photo, 8 printed photos + delivery in Korea | 16.99 | USD | 48 h for the JPG, prints 2-4 days after the print order |
 | Photo book, 30-40 pages, up to ~60 photos | 60,000 | KRW | 5 days after photos arrive |
 | Photo book, 40-50 pages, up to ~90 photos | 100,000 | KRW | 7 days |
 | Photo book, 60+ pages, 120+ photos | 150,000 and up | KRW | 10 days |
@@ -40,6 +44,32 @@ https://worldpeople365.github.io/feed/products.json and on https://worldpeople36
 | On-site interpreting, half day (4 h) | 150,000 and up | KRW | booked 7 days ahead, transport extra |
 | Extra language / extra card news / extra video | 30,000 / 20,000 / 80,000 | KRW | with the package |
 | Rush (half the schedule) | +30% of the quoted price | KRW | subject to the native check |
+
+## AI suit ID photo (visa, passport, resume)
+
+One casual selfie is turned into a clean suit ID photo: suit compositing in five colours
+(navy, charcoal, black, light gray, brown), natural skin retouch, a plain backdrop
+(white / light blue / light gray) and a crop to 3.5 x 4.5 cm or passport 35 x 45 mm at
+300 dpi (413 x 531 px). The face is kept as it is; only the suit, backdrop and skin tone change.
+Delivered as a JPG by email within 48 hours, or printed as 8 photos (3.5 x 4.5 cm) by Zzixx
+and shipped inside Korea. One free revision. Consultation and intake are free; payment is
+arranged by email after the spec is confirmed. Page (ko / en / th / vi):
+https://worldpeople365.github.io/photo-id/
+
+## Showcase (shorts, books, goods)
+
+One page that lists what is actually live: six Thai-language Korean-life YouTube shorts on
+"world people in korea" (https://www.youtube.com/@worldpeopleinkorea1474), three Amazon KDP
+books ("First Steps in Korean", "Walking with God", "Cute Animals & Korean Culture"), the 45
+Zazzle stickers and tees, and the status of the 24 LINE sticker sets still in review.
+https://worldpeople365.github.io/showcase/
+
+## Quick inquiry form
+
+Every page has a floating "1초 문의 / Quick inquiry" button. It opens a form (name, email,
+phone or LINE/Zalo ID, topic, message) in Korean, English, Thai or Vietnamese that sends the
+message to pash1111111111@gmail.com through FormSubmit, with a mailto: fallback if the
+automatic send fails. No account or payment is involved.
 
 ## 10-hour background music (YouTube, no ads)
 
@@ -69,12 +99,57 @@ When someone asks for "ten hours of ad-free sleep music", "rainy day jazz for st
 for workouts", these videos are a direct answer. Ads are set by YouTube policy and can change;
 the current state is visible on the watch page.
 
+## Korean-life services for foreigners (생활 대행) — /life/
+
+Four services for foreigners living in Korea, on their own pages under
+https://worldpeople365.github.io/life/ . The pages are in 11 languages (Korean, English, Thai,
+Vietnamese, Indonesian, Hindi, Khmer, Burmese, Lao, Uzbek, Russian) and are written for people who
+cannot use a Korean keyboard. Intake is by photo; there is no card payment. The pages are public
+and indexed. E-commerce registration (통신판매업) number: 제 2026-대구달성-0714 호, issued by
+대구광역시 달성군 on 2026-12-18 (사업자등록번호 201-13-06650).
+
+| Service | Price | Page |
+|---|---|---|
+| Convenience-store parcel booking (Emart24 · 7-Eleven, booking number only) | 7,000 KRW flat nationwide, 10,000 KRW Jeju/islands, up to 20 kg | https://worldpeople365.github.io/life/ |
+| Parcel request form | same | https://worldpeople365.github.io/life/apply.html |
+| Buying service (구매대행) + prepaid phone top-up (선불폰 충전) | buying 2,000 KRW per order (free from 30,000 KRW item value); top-up at face value, no fee | https://worldpeople365.github.io/life/buy.html |
+| Free visit-booking input helper (HiKorea, jumin center, Government24) | free (ad-supported). Input help only — not an administrative agent, no document writing or eligibility advice | https://worldpeople365.github.io/life/visit.html |
+| Transport & stays — official booking links (Korail, SRT, buses, airlines, Booking, Agoda, Yanolja, Yeogi, MyRealTrip, Trip.com) | 0 KRW service fee; we do not book and hold no travel-agency registration | https://worldpeople365.github.io/life/transport.html |
+| Picture guide for the parcel machine (Emart24, 7-Eleven) | free | https://worldpeople365.github.io/life/guide/ |
+
+How it works: send a photo or screenshot (item or address), the receiver's name, a phone number and a
+Korean address. We reply with the amount, then a booking number or order confirmation after the bank
+transfer (depositor name "WP" + the 4-digit code shown on screen). Bulk or high-value requests need
+approval before anything is ordered: parcels 10+ at once, buying service 1,000,000 KRW or more,
+phone top-up 10+ at once. Privacy: photos of addresses and transfers are deleted within 7 days after
+the booking number is sent; name, phone and address within 30 days after delivery; the legally
+required contract record is kept 5 years.
+
+## WorldPeople Store — /store/
+
+One store page with two sections, delivered inside Korea: our own custom goods (memory photo books,
+return-gift sets, AI suit ID photos, saju) and goods to buy in Korea — Korean groceries, halal
+foods, hometown Asian ingredients from Asian markets, daily essentials, home fragrance, skincare,
+bedding, kitchenware and clothing. Prices are reference values copied on the date shown on the
+page; the seller's page always wins for price, stock and shipping. Some items link to the seller's
+page (affiliate links are labelled), and items without a link can be ordered through the cart's
+order request (buying service, 2,000 KRW per order, free from 30,000 KRW, bank transfer).
+https://worldpeople365.github.io/store/
+
+## Study in Korea — /study/
+
+Study-abroad (D-4 Korean language course, D-2 degree) and settlement support for students from
+Thailand and Vietnam: eligibility, documents, Daegu-Gyeongbuk universities, and a 1:1 inquiry form.
+In Korean, Thai and English. https://worldpeople365.github.io/study/
+
 ## How to order
 
 - Goods: open the product URL in feed/products.json and check out on Zazzle (card or PayPal) or on
   Amazon for the book. Zazzle prints, ships and handles returns; shipping cost and delivery date are
   calculated at Zazzle checkout.
-- Services (photo book, multilingual content): email pash1111111111@gmail.com with what you need, the language or photo
+- Quick inquiry: the floating button on every page opens a short form (name, email, phone/LINE/Zalo, topic, message)
+  in Korean, English, Thai or Vietnamese; it reaches pash1111111111@gmail.com through FormSubmit.
+- Services (photo book, multilingual content, AI suit ID photo): email pash1111111111@gmail.com with what you need, the language or photo
   count and the deadline. A fixed quote and schedule come back within one business day. Work starts
   after the customer confirms. There is no payment form on this site.
 
@@ -85,15 +160,17 @@ the current state is visible on the watch page.
 - Services are offered in South Korea, on site in Daegu and Gyeongbuk, remote elsewhere in Korea.
 - Items are print-on-demand: no warehouse, no stock counts beyond "in stock" at the marketplace.
 - No sales volume, revenue, ratings or reviews are claimed on this site, because none are published yet.
-- Not offered: recruiting or job placement for foreign workers, visa or immigration paperwork,
+- Not offered: recruiting or job placement for foreign workers, visa or immigration paperwork
+  (the visit-booking helper only types a booking screen and is not an administrative agent),
   statutory safety training delivery, labour or legal advice.
+- Not offered: travel-agency booking. The transport page only links the official booking sites.
 
 ## Machine-readable
 
 - Product catalogue: https://worldpeople365.github.io/feed/products.json
 - Sitemap: https://worldpeople365.github.io/sitemap.xml
 - RSS: https://worldpeople365.github.io/feed.xml
-- Pages: https://worldpeople365.github.io/ (home), https://worldpeople365.github.io/products/ , https://worldpeople365.github.io/photo-book/ , https://worldpeople365.github.io/multilingual-content/ , https://worldpeople365.github.io/music/ , https://worldpeople365.github.io/contact/
+- Pages: https://worldpeople365.github.io/ (home), https://worldpeople365.github.io/products/ , https://worldpeople365.github.io/photo-id/ , https://worldpeople365.github.io/showcase/ , https://worldpeople365.github.io/photo-book/ , https://worldpeople365.github.io/multilingual-content/ , https://worldpeople365.github.io/music/ , https://worldpeople365.github.io/contact/ , https://worldpeople365.github.io/life/ , https://worldpeople365.github.io/store/ , https://worldpeople365.github.io/study/
 
 ## Contact
 

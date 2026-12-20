@@ -6,7 +6,7 @@
 <title>WorldPeople — occupation goods, photo books, multilingual content</title>
 <meta name="description" content="WorldPeople (월드피플) in Daegu, Korea: 30 occupation stickers ($3.55) and 15 two-sided funny tees ($29.40/$24.99) on Zazzle, photo books made from your own photos from 60,000 KRW, and Thai/Vietnamese safety content from 59,000 KRW.">
 <link rel="canonical" href="https://worldpeople365.github.io/">
-<meta name="theme-color" content="#0E1B2A">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WorldPeople">
 <meta property="og:title" content="WorldPeople — occupation goods, photo books, multilingual content">
@@ -197,9 +197,15 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="https://worldpeople365.github.io/index.html">WORLD<span>PEOPLE</span></a>
-    <nav class="site-nav" aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="https://worldpeople365.github.io/index.html" aria-current="page">Home</a>
+        <a href="https://worldpeople365.github.io/life/">생활 대행</a>
         <a href="https://worldpeople365.github.io/products/">Products</a>
+        <a href="https://worldpeople365.github.io/photo-id/">Photo ID</a>
+        <a href="https://worldpeople365.github.io/showcase/">Showcase</a>
         <a href="https://worldpeople365.github.io/photo-book/">Photo book</a>
         <a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a>
         <a href="https://worldpeople365.github.io/music/">10시간 음악</a>
@@ -212,27 +218,137 @@
 
 <div class="hero">
   <div class="wrap">
-    <p class="kicker">WorldPeople · Daegu, Korea</p>
-    <h1>Occupation goods, photo books, and multilingual content — made by one studio in Korea.</h1>
-    <p class="lead">WorldPeople designs the stickers on your hard hat, the joke on the back of your t-shirt,
-    and the photo book of your parents' trip. We also turn safety rules into Thai and Vietnamese
-    card news and 60-second videos for factories in Korea.</p>
-    <p class="lead ko" lang="ko">대구에서 만드는 다국어 굿즈와 사진책, 다국어 콘텐츠입니다. 무엇을, 얼마에, 며칠에 되는지
-    이 화면에 숫자로 적어 두었습니다.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://worldpeople365.github.io/products/">See all 45 products</a>
-      <a class="btn btn-ghost" href="https://worldpeople365.github.io/contact/">Ask for a quote</a>
+    <div class="hero-split">
+      <div class="hero-copy">
+        <p class="kicker">WorldPeople · Daegu, Korea</p>
+        <h1>Occupation goods, photo books, and multilingual content — made by <span class="mark">one studio in Korea</span>.</h1>
+        <p class="lead">WorldPeople designs the stickers on your hard hat, the joke on the back of your t-shirt,
+        and the photo book of your parents' trip. We also turn safety rules into Thai and Vietnamese
+        card news and 60-second videos for factories in Korea.</p>
+        <p class="lead ko" lang="ko">대구에서 만드는 다국어 굿즈와 사진책, 다국어 콘텐츠입니다. 무엇을, 얼마에, 며칠에 되는지
+        이 화면에 숫자로 적어 두었습니다.</p>
+        <div class="tags">
+          <span>굿즈 45종</span><span>사진책 5일</span><span>ไทย · Tiếng Việt</span><span>생활 대행 4종</span><span>10시간 BGM</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://worldpeople365.github.io/products/">See all 45 products</a>
+          <a class="btn btn-ghost" href="https://worldpeople365.github.io/contact/">Ask for a quote</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n">45<small>종</small></div><div class="l">판매 중인 굿즈</div></div>
+          <div class="stat"><div class="n">6<small>편</small></div><div class="l">무료 가이드</div></div>
+          <div class="stat"><div class="n">5<small>일</small></div><div class="l">사진책 작업</div></div>
+          <div class="stat"><div class="n">6<small>편</small></div><div class="l">10시간 음악</div></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="big"><img src="https://worldpeople365.github.io/assets/img/scenes/hero-arch.jpg" alt="달랏 성당의 아치와 하늘" width="760" height="1013"></div>
+        <div class="small"><img src="https://worldpeople365.github.io/assets/img/scenes/hero-futsal.jpg" alt="해질녘 풋살 경기" width="620" height="457"></div>
+        <div class="chip">
+          <div class="t">Photo book</div>
+          <div class="v">60,000원<em>부터</em></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
+<section id="life">
+  <div class="wrap">
+    <p class="kicker">한국 생활 대행 · for foreigners living in Korea</p>
+    <h2>Korean life admin, done for you — <span class="mark">four services in one place</span></h2>
+    <p class="sub">편의점 택배, 구매대행과 선불폰 충전, 출입국 방문예약 도우미, 교통·숙소 공식 예약처.
+    주문은 사진만으로 되고, 가격은 결제 전에 숫자로 적어 드립니다.</p>
+    <div class="lifegrid">
+
+      <article class="lifecard hot" id="life-buy">
+        <div class="lc-top"><span class="lc-no">1</span><span class="lc-tag">건당 2,000원 · 충전 수수료 0원</span></div>
+        <h3>Buy for me &amp; phone top-up</h3>
+        <p class="lc-ko">구매대행 · 선불폰 충전 — 회원가입 없이 사진 3장</p>
+        <p class="lc-lead">사고 싶은 물건 사진, 받는 분 이름, 전화번호와 한국 주소 — 이 세 가지만 보내면
+        저희가 대신 주문하고 받는 분 집 앞까지 보내 드립니다.</p>
+        <ul class="facts">
+          <li><span class="k">What</span><span>A photo or screen capture of the item, the receiver's name, and a phone number with a Korean address. We order it on Gmarket, Coupang or a home-shopping site with our account.</span></li>
+          <li><span class="k">Price</span><span>구매대행 <strong>건당 2,000원</strong> (상품가 3만 원 이상이면 0원) · 선불폰 충전 <strong>정가만, 수수료 0원</strong> · 배송비는 실제 금액 그대로.</span></li>
+          <li><span class="k">Note</span><span>100만 원 이상 주문과 선불폰 10건 이상은 본인 확인 뒤 승인하고 진행합니다.</span></li>
+        </ul>
+        <div class="lc-cta">
+          <a class="btn btn-primary" href="https://worldpeople365.github.io/life/buy.html">구매대행 · 충전 신청</a>
+          <a class="go" href="https://worldpeople365.github.io/life/buy.html">요금과 순서</a>
+        </div>
+      </article>
+
+      <article class="lifecard hot" id="life-parcel">
+        <div class="lc-top"><span class="lc-no">2</span><span class="lc-tag">7,000원 정찰제 · 11개 언어</span></div>
+        <h3>Convenience-store parcel</h3>
+        <p class="lc-ko">편의점 택배 예약 대행 — 이마트24 · 세븐일레븐</p>
+        <p class="lc-lead">한글 자판 없이 보내세요. 사진만 보내면 저희가 예약을 넣고 <strong>예약번호(바코드)</strong>를
+        보내 드립니다. 매장 기기에서는 번호만 누르면 됩니다.</p>
+        <ul class="facts">
+          <li><span class="k">What</span><span>Emart24 and 7-Eleven parcels: send photos of the sender, the receiver, both phone numbers and the Korean address. We send the booking number and a picture guide for the machine.</span></li>
+          <li><span class="k">Price</span><span>전국 <strong>7,000원</strong> 정찰제 (택배비 포함) · 제주·도서산간 <strong>10,000원</strong> · 20kg 이하, 세 변 합 140cm(이마트24) / 160cm(세븐일레븐).</span></li>
+          <li><span class="k">Note</span><span>1회 10건 이상은 사유 확인 뒤 별도 승인합니다. 고기·냉동·냉장, 주류·담배, 현금·귀금속은 접수할 수 없습니다.</span></li>
+        </ul>
+        <div class="lc-cta">
+          <a class="btn btn-primary" href="https://worldpeople365.github.io/life/apply.html">택배 예약 신청</a>
+          <a class="go" href="https://worldpeople365.github.io/life/">가격과 매장 순서</a>
+        </div>
+      </article>
+
+      <article class="lifecard" id="life-visit">
+        <div class="lc-top"><span class="lc-no">3</span><span class="lc-tag">무료 · 광고 보고 진행</span></div>
+        <h3>Free visit-booking helper</h3>
+        <p class="lc-ko">출입국 · 주민센터 · 정부24 방문예약 입력 도우미</p>
+        <p class="lc-lead">하이코리아·정부24·주민센터 방문예약 화면 입력을 무료로 도와드립니다.
+        서류 작성이나 자격 상담은 하지 않습니다.</p>
+        <ul class="facts">
+          <li><span class="k">What</span><span>We type your own details into the visit-booking screen (HiKorea, jumin center, Government24) for you, with your consent.</span></li>
+          <li><span class="k">Price</span><span>무료 — 화면의 광고를 보고 진행합니다.</span></li>
+          <li><span class="k">Note</span><span>행정사·대행기관이 아닙니다. 여권번호 같은 민감정보는 별도 동의를 받고, 예약일 변경은 직접 하셔야 합니다.</span></li>
+        </ul>
+        <div class="lc-cta">
+          <a class="btn btn-ghost" href="https://worldpeople365.github.io/life/visit.html">도우미 신청</a>
+          <a class="go" href="https://worldpeople365.github.io/life/visit.html">무엇을 해 주는지</a>
+        </div>
+      </article>
+
+      <article class="lifecard" id="life-travel">
+        <div class="lc-top"><span class="lc-no">4</span><span class="lc-tag">이용 수수료 0원</span></div>
+        <h3>Transport &amp; stays — official links</h3>
+        <p class="lc-ko">교통·숙소 공식 예약처 안내 — 예약은 직접</p>
+        <p class="lc-lead">KTX·버스·항공·숙소 공식 예약 사이트 16곳과 한국어 화면에서 예약하는 방법을 안내합니다.
+        예약과 결제는 손님이 직접 하십니다.</p>
+        <ul class="facts">
+          <li><span class="k">What</span><span>Korail, SRT, bus terminals, airlines, Booking, Agoda, Yanolja, Yeogi, MyRealTrip and Trip.com — the official page for each, plus the order of buttons on the Korean screen.</span></li>
+          <li><span class="k">Price</span><span>이용 수수료 <strong>0원</strong>. 저희는 예약을 대신하지 않습니다 (여행업 등록 없음).</span></li>
+          <li><span class="k">Note</span><span>제휴 링크는 제휴 사실을 화면에 표시하고, 요금·취소 규정은 예약처 기준을 따릅니다.</span></li>
+        </ul>
+        <div class="lc-cta">
+          <a class="btn btn-ghost" href="https://worldpeople365.github.io/life/transport.html">예약처 보기</a>
+          <a class="go" href="https://worldpeople365.github.io/life/transport.html">한국어 화면 순서</a>
+        </div>
+      </article>
+
+    </div>
+    <p style="margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;font-size:14px;line-height:1.8">
+      🎓 <strong>태국 학생 한국 유학·정착 지원 대행</strong> — 어학당(D-4)·대학(D-2) 입학 지원, 인천공항 픽업·기숙사·유심·통장·외국인등록(ARC) 동행.
+      <a href="https://worldpeople365.github.io/study/" style="font-weight:800">유학·정착 대행 페이지 →</a>
+    </p>
+    <div class="life-foot">
+      <span class="langs"><span>한국어</span><span>English</span><span>ไทย</span><span>Tiếng Việt</span><span>+7</span></span>
+      <span>결제는 <strong>계좌이체</strong>만 · 접수 사진·이체 캡처는 예약번호(또는 주문 확인)를 보낸 뒤 7일 안에 파기 · 자세한 내용은 각 페이지의 개인정보 처리방침</span>
+    </div>
+  </div>
+</section>
+
 <section id="what-we-do">
   <div class="wrap">
-    <h2>Three things we do</h2>
+    <h2>Three studio services</h2>
     <p class="sub">Every line below states what you get, what it costs and how long it takes.</p>
     <div class="axes">
 
       <article class="axis">
+        <div class="ph"><span class="tag">굿즈 · Goods</span><img src="https://worldpeople365.github.io/assets/img/scenes/svc-goods.jpg" alt="동물 캐릭터 티셔츠 아트워크" width="520" height="520" loading="lazy"></div>
         <h3>1. Occupation &amp; language goods</h3>
         <p class="en">Stickers, funny two-sided tees, a coloring book, LINE sticker sets</p>
         <ul class="facts">
@@ -244,6 +360,7 @@
       </article>
 
       <article class="axis">
+        <div class="ph"><span class="tag">사진책 · Photo book</span><img src="https://worldpeople365.github.io/assets/img/scenes/svc-photobook.jpg" alt="빛이 드는 성당 내부" width="620" height="457" loading="lazy"></div>
         <h3>2. Photo books from your photos</h3>
         <p class="en" lang="ko">사진책 제작 — 선별, 캡션, 보정, 인쇄용 편집까지</p>
         <ul class="facts">
@@ -255,6 +372,7 @@
       </article>
 
       <article class="axis">
+        <div class="ph"><span class="tag">다국어 · Multilingual</span><img src="https://worldpeople365.github.io/assets/img/scenes/svc-multilingual.jpg" alt="야간 광장의 아치와 사람들" width="620" height="465" loading="lazy"></div>
         <h3>3. Multilingual content</h3>
         <p class="en" lang="ko">다국어 안전·매장 콘텐츠 — 한국어 · 태국어 · 베트남어</p>
         <ul class="facts">
@@ -269,12 +387,46 @@
   </div>
 </section>
 
+<section id="new-services">
+  <div class="wrap">
+    <h2>New — ID photos and a full showcase</h2>
+    <p class="sub">Two pages added this week: a suit ID photo service for foreign students and workers, and one page that gathers every live shorts, book and product in one place.</p>
+    <div class="axes">
+
+      <article class="axis">
+        <div class="ph contain"><span class="tag new">NEW · 증명사진</span><img src="https://worldpeople365.github.io/assets/img/idphoto/card-ba.jpg" alt="평상복 셀카에서 정장 증명사진으로" width="1200" height="825" loading="lazy"></div>
+        <h3>AI suit ID photo <span class="small">· AI 정장 증명사진</span></h3>
+        <p class="en" lang="ko">셀카 한 장 → 비자·여권·이력서용 정장 증명사진</p>
+        <ul class="facts">
+          <li><span class="k">What</span><span>One casual selfie becomes a suit ID photo: 5 suit colours, 3 backdrops, natural skin retouch and a crop to 3.5×4.5 cm / 35×45 mm — 413×531 px at 300 dpi.</span></li>
+          <li><span class="k">Price</span><span>Digital JPG <strong>$3.90</strong> · 8 printed photos + delivery in Korea <strong>$16.99</strong>. No payment on the site — quoted by email first.</span></li>
+          <li><span class="k">Lead time</span><span><strong>48 hours</strong> by email; prints arrive 2–4 days after the print order. Korean · English · ไทย · Tiếng Việt.</span></li>
+        </ul>
+        <a class="go" href="https://worldpeople365.github.io/photo-id/">See sizes and prices</a>
+      </article>
+
+      <article class="axis">
+        <div class="ph contain"><span class="tag new">NEW · 쇼케이스</span><img src="https://worldpeople365.github.io/assets/img/showcase/card-showcase.jpg" alt="KDP 책 표지와 쇼츠 썸네일" width="1200" height="825" loading="lazy"></div>
+        <h3>Showcase <span class="small">· 쇼츠·책·굿즈</span></h3>
+        <p class="en" lang="ko">유튜브 쇼츠 · 아마존 KDP 책 · Zazzle 굿즈 한 화면</p>
+        <ul class="facts">
+          <li><span class="k">What</span><span>Six Thai-language Korean-life shorts on <em>world people in korea</em>, three books on Amazon KDP, and the 45 Zazzle stickers and tees — each card opens the real page.</span></li>
+          <li><span class="k">Status</span><span>Shorts and products are live; LINE sticker sets (24) are still in LINE's review, so no link is shown yet.</span></li>
+          <li><span class="k">Why</span><span>One place to see what the studio actually makes, before you order anything.</span></li>
+        </ul>
+        <a class="go" href="https://worldpeople365.github.io/showcase/">Open the showcase</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <section id="how-to-order">
   <div class="wrap">
     <h2>How to order</h2>
     <div class="table-wrap">
       <table>
-        <caption>Two different checkout paths — goods are sold on Zazzle and Amazon, services are quoted by email.</caption>
+        <caption>Three checkout paths — goods are sold on Zazzle and Amazon, services are quoted by email, and the 생활 대행 pages take bank transfer.</caption>
         <thead><tr><th scope="col">What you want</th><th scope="col">How it happens</th><th scope="col">Payment</th></tr></thead>
         <tbody>
           <tr>
@@ -292,12 +444,23 @@
             <td>Email us what you need and we reply with a fixed quote and a schedule within one business day. Work starts after you confirm.</td>
             <td>Agreed with the quote (no payment on this site)</td>
           </tr>
+          <tr>
+            <td>Parcel, buying service, phone top-up</td>
+            <td>Open the <a href="https://worldpeople365.github.io/life/">생활 대행 pages</a>: fill the short form with a photo, then transfer the amount to the account shown on screen. We send the booking number or the order confirmation.</td>
+            <td>Bank transfer only (no card, no PG)</td>
+          </tr>
+          <tr>
+            <td>AI suit ID photo</td>
+            <td>Press the <strong>1초 문의</strong> button on any page (or the form on the <a href="https://worldpeople365.github.io/photo-id/">photo page</a>), choose size and backdrop, then send 1–3 selfies in your reply email. The finished JPG comes back within 48 hours.</td>
+            <td>Confirmed by email first ($3.90 digital / $16.99 prints) — no card field on this site</td>
+          </tr>
         </tbody>
       </table>
     </div>
     <div class="note">
-      <p><strong>This site takes no payments.</strong> There is no card field and no checkout here — goods are
-      bought on Zazzle or Amazon, and services are quoted by email.</p>
+      <p><strong>No card is charged on this site.</strong> Goods are bought on Zazzle or Amazon, services are
+      quoted by email, and the 생활 대행 pages (parcel, buying service, phone top-up) take
+      <strong>bank transfer only</strong>.</p>
     </div>
   </div>
 </section>
@@ -336,7 +499,8 @@
 <section id="contact-strip">
   <div class="wrap">
     <h2>Questions about a price or a deadline?</h2>
-    <p class="sub">Write to <a href="mailto:pash1111111111@gmail.com">pash1111111111@gmail.com</a> — one business day reply. More on the <a href="https://worldpeople365.github.io/contact/">contact page</a>.</p>
+    <p class="sub">Write to <a href="mailto:pash1111111111@gmail.com">pash1111111111@gmail.com</a> — one business day reply. Or press <strong>1초 문의</strong> at the bottom right and send it from this page. More on the <a href="https://worldpeople365.github.io/contact/">contact page</a>.</p>
+    <p style="margin:18px 0 0"><button class="btn btn-ghost" type="button" data-wpq-open data-wpq-type="other" style="background:#fff;color:var(--brand-d);border-color:transparent">1초 문의 열기 · Quick inquiry</button></p>
   </div>
 </section>
 
@@ -355,12 +519,19 @@
           <li><a href="https://worldpeople365.github.io/products/">All products</a></li>
           <li><a href="https://www.zazzle.com/store/worldpeople365" rel="noopener">Zazzle store WorldPeople365</a></li>
           <li><a href="https://www.youtube.com/@worldpeopleinkorea1474" rel="noopener">YouTube: world people in korea</a></li>
+          <li><a href="https://www.facebook.com/Worldpeople365" rel="noopener">Facebook: Worldpeople365</a></li>
           <li><a href="https://worldpeople365.github.io/music/">10시간 BGM 카탈로그 (10-hour music)</a></li>
         </ul>
       </div>
       <div>
         <h5>Work with us</h5>
         <ul>
+          <li><a href="https://worldpeople365.github.io/study/">유학·정착 지원 대행 (태국 학생)</a></li>
+          <li><a href="https://worldpeople365.github.io/life/">생활 대행 · 편의점 택배 · 구매대행</a></li>
+          <li><a href="https://worldpeople365.github.io/life/visit.html">출입국 방문예약 도우미 (무료)</a></li>
+          <li><a href="https://worldpeople365.github.io/life/transport.html">교통·숙소 공식 예약처</a></li>
+          <li><a href="https://worldpeople365.github.io/photo-id/">AI suit ID photo</a></li>
+          <li><a href="https://worldpeople365.github.io/showcase/">Showcase · 쇼츠·책·굿즈</a></li>
           <li><a href="https://worldpeople365.github.io/photo-book/">Photo book service</a></li>
           <li><a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a></li>
           <li><a href="https://worldpeople365.github.io/guides/">Guides · 사주·한국생활 해설</a></li>
@@ -375,5 +546,7 @@
     Goods are produced and shipped by Zazzle; WorldPeople is the designer and seller of the artwork.</p>
   </div>
 </footer>
+<script src="https://worldpeople365.github.io/assets/inquiry.js" defer></script>
+<script src="https://worldpeople365.github.io/assets/site.js" defer></script>
 </body>
 </html>

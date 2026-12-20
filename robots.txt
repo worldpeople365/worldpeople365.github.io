@@ -3,6 +3,10 @@
 
 User-agent: *
 Allow: /
+Allow: /worldpeople-myeongri/dream/
+
+# 월드피플 명리원 — 꿈 해몽(꿈풀이) 코너: /worldpeople-myeongri/dream/ 및 하위 36개 상세 페이지
+# 전체 URL 목록은 sitemap.xml 참조
 
 User-agent: Googlebot
 Allow: /
