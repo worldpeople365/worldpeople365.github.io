@@ -497,6 +497,51 @@ body.wpc-lock{overflow:hidden}
   .qcat .qname{font-size:13px}
 }
 </style>
+<style id="store-compact-css">
+/* ==== 콤팩트 상품 카드 + 큰 글씨 (2026-12-20) ==== */
+.prod-grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))!important;gap:12px!important}
+.prod{border-radius:16px!important;box-shadow:0 8px 20px -18px rgba(12,18,16,.5)!important}
+.prod:hover{transform:none!important}
+.prod .thumb{position:relative;aspect-ratio:4/3!important;overflow:hidden}
+.prod .body{padding:9px 10px 10px!important;gap:3px!important}
+.prod h4{font-size:15px!important;line-height:1.32!important;font-weight:800!important;letter-spacing:-.02em;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
+.prod .name-en,.prod .local-name{display:none!important}
+.prod .spec-line{display:block!important;font-size:11px!important;font-weight:600!important;color:var(--muted)!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3!important;margin:0!important}
+.prod .spec-line b{display:none!important}
+.prod .tags-row{gap:3px!important;flex-wrap:nowrap;overflow:hidden;max-height:20px}
+.prod .ptag{font-size:9.5px!important;padding:2px 6px!important;white-space:nowrap}
+.prod .price{font-size:16.5px!important;font-weight:900!important;color:var(--coral-d,#B3261E)!important;line-height:1.2!important;margin:1px 0 0!important;letter-spacing:-.02em}
+.prod .price small{display:none!important}
+.prod .buy{padding-top:5px!important;gap:4px!important}
+.prod .buy .cart-add{min-height:34px!important;font-size:12.5px!important;padding:5px 6px!important;gap:4px!important;white-space:nowrap;line-height:1.1}
+.prod .buy a,.prod .buy button.buy-alt,.prod .buy span.btn-soon{min-height:28px!important;font-size:11px!important;padding:4px 6px!important;white-space:nowrap}
+.prod .pbest{position:absolute;top:6px;left:6px;z-index:2;background:#1C2321;color:#C9F24D;font-size:10px;font-weight:900;
+  padding:2px 7px;border-radius:999px;letter-spacing:.02em;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.prod .pbest.steady{background:#fff;color:#1C2321;border:1px solid #1C2321}
+@media (max-width:640px){
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .prod{flex-direction:column!important;border-radius:14px!important}
+  .prod .thumb{width:100%!important;flex:none!important;aspect-ratio:16/10!important;min-height:0!important;height:auto!important;align-self:auto!important}
+  .prod .body{padding:7px 8px 8px!important;gap:2px!important}
+  .prod h4{font-size:14.5px!important;line-height:1.3!important;-webkit-line-clamp:2!important}
+  .prod .spec-line,.prod .tags-row{display:none!important}
+  .prod .price{font-size:16.5px!important;margin-top:0!important}
+  .prod .buy{padding-top:4px!important;flex-direction:row!important;gap:4px!important}
+  .prod .buy > :not(.cart-add){display:none!important}
+  .prod .buy .cart-add{min-height:32px!important;font-size:12px!important;padding:4px 4px!important;width:100%!important}
+  .prod .buy .cart-add .ci{font-size:11px!important}
+  .prod .pbest{font-size:9px;padding:2px 5px;top:4px;left:4px}
+}
+@media (min-width:641px){
+  .prod .buy{flex-direction:row!important;gap:5px!important}
+  .prod .buy > *{flex:1 1 0;min-width:0}
+}
+@media (min-width:641px) and (max-width:900px){
+  .prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -591,6 +636,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     </div>
     <div class="chips chips-sub" id="price-chips" role="group" aria-label="가성비 필터와 가격 정렬">
       <button type="button" data-budget="under10k">💸 가성비 · 1만원 이하</button>
+      <button type="button" data-sort="popular" class="on">🔥 인기순</button>
       <button type="button" data-sort="low">가격 낮은 순 ↑</button>
     </div>
     <p class="halal-legend" id="halal-legend">
@@ -787,7 +833,25 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     fashion: '의류·신발', bedding: '침구·겨울', kitchen: '주방·그릇', stay: '여행·숙소' };
   var CAT_TITLE = {};
 
-  var state = { cat: 'all', theme: null, under10k: false, sort: null };
+  var state = { cat: 'all', theme: null, under10k: false, sort: 'popular' };
+  /* 인기순: BEST/스테디셀러 배지 상품 → 대표 인기 생필품 → 나머지 기본 순서 */
+  var POPULAR = ['kfood-shin','kfood-buldak','kfood-gim-set','kfood-banana-milk','kfood-instant-rice','kfood-sesame-oil',
+    'halal-indomie','halal-cupnoodle','halal-coconut-milk','living-water-2l','living-tissue-box','living-wipes-cap',
+    'living-detergent','living-dishsoap','mart-mama5','mart-sriracha','mart-pho','kitchen-knife','kitchen-food-container',
+    'fashion-socks','fashion-indoor-slipper','women-lip-balm','women-sheet-mask','life-sunscreen','men-allinone',
+    'bedding-hotpack','bedding-pillow-cotton','bedding-comforter-single','scent-roomspray','scent-fridge',
+    'kfood-milk','kfood-tofu','kfood-kimchi','kfood-gochujang','kfood-doenjang','kfood-ssamjang','kfood-tuna-can',
+    'kfood-dangmyeon','kfood-mandu','kfood-eomuk','kfood-rice-10k','kfood-honeybutter','kfood-coffee','kfood-yuja',
+    'halal-chicken-stock','halal-beef-stock','halal-curry-sauce','halal-rendang','halal-snack','halal-biscuit',
+    'mart-mama30','mart-glutinous1','mart-fishsauce','mart-nuocmam','mart-g7','mart-ricepaper','mart-sambal',
+    'living-water-500','living-water-1l','living-tissue-facial','living-toilet-30','living-kitchen-towel','living-wipes-travel',
+    'living-trashbag','living-towel','living-cotton-swab','living-dishcloth','fashion-winter-slipper','fashion-tshirt',
+    'kitchen-cuttingboard','kitchen-chopsticks','kitchen-plastic-bowls','kitchen-fryingpan','kitchen-mug','kitchen-scissors',
+    'kitchen-utensil-set','kitchen-colander','health-vitamin-c','health-hongsam-stick','health-omega3','scent-fabric-spray',
+    'scent-diffuser','women-toner','women-essence','women-cleansing-foam','men-shaving','men-toner','men-lotion',
+    'bedding-hotpack','bedding-pillow-cover','bedding-earmuffs','bedding-gloves','stay-trip','stay-ktx'];
+  var POP_RANK = {}; POPULAR.forEach(function (id, i) { if (POP_RANK[id] === undefined) POP_RANK[id] = i; });
+  var POP_TIER = {}; POPULAR.slice(0, 6).forEach(function (id) { POP_TIER[id] = 'BEST'; }); POPULAR.slice(6, 16).forEach(function (id) { POP_TIER[id] = '스테디셀러'; });
   var THEMES = [
     { id: 'first-home', kicker: '테마 01', title: '외국인 첫 정착 세트',
       desc: '한국 집에 처음 들어가서 바로 필요한 것들만.',
@@ -861,7 +925,11 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         return (Number(a.getAttribute('data-price')) || 99999999) - (Number(b.getAttribute('data-price')) || 99999999);
       });
     } else {
-      items.sort(function (a, b) { return Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx')); });
+      items.sort(function (a, b) {
+        var pa = Number(a.getAttribute('data-pop') || 9999), pb = Number(b.getAttribute('data-pop') || 9999);
+        if (pa !== pb) return pa - pb;
+        return Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx'));
+      });
     }
     items.forEach(function (li) { GRID.appendChild(li); });
     if (CHIPS) CHIPS.querySelectorAll('button[data-filter]').forEach(function (b) {
@@ -1012,6 +1080,8 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
           var li = el('li', 'prod');
           li.setAttribute('data-cat', cat.id);
           li.setAttribute('data-id', p.id);
+          var _badgePop = (p.badge && /BEST|스테디|인기/i.test(p.badge)) || (cat.badge && /BEST|스테디|인기/i.test(cat.badge));
+          li.setAttribute('data-pop', _badgePop ? '-1' : (POP_RANK[p.id] !== undefined ? String(POP_RANK[p.id]) : '9999'));
           li.setAttribute('data-price', slot.price != null ? String(slot.price) : '');
           li.setAttribute('data-idx', String(idx++));
           li.hidden = cat.id !== 'all' && state.cat !== 'all' && cat.id !== state.cat;
@@ -1021,7 +1091,9 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
           img.src = p.image || slot.image || catImg[cat.id] || cat.image || '';
           img.alt = ((p.name && p.name.ko) || '') + ' 사진';
           img.loading = 'lazy'; img.width = 800; img.height = 800;
-          ph.appendChild(img); li.appendChild(ph);
+          ph.appendChild(img);
+          if (POP_TIER[p.id]) ph.appendChild(el('span', 'pbest' + (POP_TIER[p.id] === '스테디셀러' ? ' steady' : ''), POP_TIER[p.id]));
+          li.appendChild(ph);
 
           var body = el('div', 'body');
           body.appendChild(el('h4', null, (p.name && p.name.ko) || ''));
@@ -1147,7 +1219,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         var b = ev.target.closest('button');
         if (!b) return;
         if (b.hasAttribute('data-budget')) state.under10k = !state.under10k;
-        if (b.hasAttribute('data-sort')) state.sort = (state.sort === 'low') ? null : 'low';
+        if (b.hasAttribute('data-sort')) { var sv = b.getAttribute('data-sort'); state.sort = (state.sort === sv && sv !== 'popular') ? 'popular' : sv; }
         render();
       });
       render();
