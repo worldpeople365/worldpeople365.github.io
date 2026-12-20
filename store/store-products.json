@@ -30736,17 +30736,17 @@
      "slot": "slot-coupang-002",
      "image": "../assets/img/store/s-kfood-buldak.jpg",
      "name": {
-      "ko": "불닭볶음면 오리지널 5입 (매운맛)",
-      "en": "Buldak original hot chicken noodles ×5 (HOT)"
+      "ko": "삼양 불닭볶음면 오리지널 5입 (매운맛)",
+      "en": "Samyang Buldak original hot chicken noodles ×5 (HOT)"
      },
      "spec": "140 g × 5입 (700 g)",
      "local_name": {
       "lang": "en",
-      "text": "Buldak — original hot chicken stir-fried noodles ×5"
+      "text": "Samyang Buldak — original hot chicken stir-fried noodles ×5"
      },
      "keywords": {
-      "ko": "불닭볶음면 오리지널",
-      "en": "buldak hot chicken ramen"
+      "ko": "삼양 불닭볶음면 오리지널",
+      "en": "samyang buldak hot chicken ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -30768,18 +30768,18 @@
      "slot": "slot-coupang-528",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 까르보나라 4입",
-      "en": "Buldak Carbonara hot chicken noodles ×4"
+      "ko": "삼양 불닭볶음면 까르보나라 4입",
+      "en": "Samyang Buldak Carbonara hot chicken noodles ×4"
      },
      "spec": "130 g × 4입 (520 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak Carbonara — creamy hot chicken noodles ×4"
+      "text": "Samyang Buldak Carbonara — creamy hot chicken noodles ×4"
      },
      "keywords": {
-      "ko": "불닭볶음면 까르보나라",
-      "en": "buldak carbonara ramen"
+      "ko": "삼양 불닭볶음면 까르보나라",
+      "en": "samyang buldak carbonara ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -30815,18 +30815,18 @@
      "slot": "slot-coupang-128",
      "image": "../assets/img/store/s-kfood-banana-milk.jpg",
      "name": {
-      "ko": "바나나맛우유 240 ml × 6개",
-      "en": "Banana milk (Korean style) 240 ml × 6"
+      "ko": "빙그레 바나나맛우유 240 ml × 6개",
+      "en": "Binggrae Banana milk (Korean style) 240 ml × 6"
      },
      "spec": "240 ml × 6개",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Banana milk — Korean banana-flavored milk, 240 ml × 6"
+      "text": "Binggrae Banana milk — Korean banana-flavored milk, 240 ml × 6"
      },
      "keywords": {
-      "ko": "바나나맛우유",
-      "en": "korean banana milk"
+      "ko": "빙그레 바나나맛우유",
+      "en": "binggrae korean banana milk"
      },
      "halal": "check",
      "affiliate": {
@@ -30858,18 +30858,18 @@
      "slot": "slot-coupang-442",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 커피믹스 100개입",
-      "en": "Maxim Mocha Gold coffee mix — 100 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 100개입",
+      "en": "Dongsuh Maxim Mocha Gold coffee mix — 100 sticks"
      },
      "spec": "12 g × 100개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold instant coffee mix (100 sticks)"
+      "text": "Dongsuh Maxim Mocha Gold instant coffee mix (100 sticks)"
      },
      "keywords": {
-      "ko": "맥심 모카골드 커피믹스",
-      "en": "maxim mocha gold coffee mix"
+      "ko": "동서 맥심 모카골드 커피믹스",
+      "en": "dongsuh maxim mocha gold coffee mix"
      },
      "halal": "check",
      "affiliate": {
@@ -30895,18 +30895,18 @@
      "slot": "slot-coupang-529",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "초코파이 12개입",
-      "en": "Choco Pie — chocolate marshmallow cakes ×12"
+      "ko": "오리온 초코파이 12개입",
+      "en": "Orion Choco Pie — chocolate marshmallow cakes ×12"
      },
      "spec": "34 g × 12개 (408 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco Pie — Korean chocolate marshmallow pie ×12"
+      "text": "Orion Choco Pie — Korean chocolate marshmallow pie ×12"
      },
      "keywords": {
-      "ko": "초코파이",
-      "en": "choco pie korean snack"
+      "ko": "오리온 초코파이",
+      "en": "orion choco pie korean snack"
      },
      "halal": "check",
      "affiliate": {
@@ -30941,18 +30941,18 @@
      "slot": "slot-coupang-443",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 클래식 200 g × 3개",
-      "en": "Spam Classic canned ham 200 g × 3"
+      "ko": "CJ 스팸 클래식 200 g × 3개",
+      "en": "CJ Spam Classic canned ham 200 g × 3"
      },
      "spec": "200 g × 3캔",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam — canned ham 200 g × 3"
+      "text": "CJ Spam — canned ham 200 g × 3"
      },
      "keywords": {
-      "ko": "스팸 햄 통조림",
-      "en": "spam canned ham"
+      "ko": "CJ 스팸 햄 통조림",
+      "en": "cj spam canned ham"
      },
      "halal": "check",
      "affiliate": {
@@ -31025,18 +31025,18 @@
      "slot": "slot-coupang-121",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 238 ml × 6캔",
-      "en": "Vilac Sikhye — sweet rice punch 238 ml × 6 cans"
+      "ko": "팔도 비락식혜 238 ml × 6캔",
+      "en": "Paldo Birak Sikhye — sweet rice punch 238 ml × 6 cans"
      },
      "spec": "238 ml × 6캔",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sikhye — sweet rice drink ×6 cans"
+      "text": "Paldo Birak Sikhye — sweet rice drink ×6 cans"
      },
      "keywords": {
-      "ko": "비락식혜 식혜",
-      "en": "sikhye sweet rice punch"
+      "ko": "팔도 비락식혜",
+      "en": "paldo birak sikhye"
      },
      "halal": "certified",
      "affiliate": {
@@ -31068,18 +31068,18 @@
      "slot": "slot-coupang-530",
      "image": "../assets/img/store/s-kfood-saewookang.jpg",
      "name": {
-      "ko": "새우깡 90 g × 3봉",
-      "en": "Saewookkang shrimp crackers ×3"
+      "ko": "농심 새우깡 90 g × 3봉",
+      "en": "Nongshim Saewookkang shrimp crackers ×3"
      },
      "spec": "90 g × 3봉 (270 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Saewookkang — Korean shrimp crackers ×3"
+      "text": "Nongshim Saewookkang — Korean shrimp crackers ×3"
      },
      "keywords": {
-      "ko": "새우깡",
-      "en": "shrimp crackers korean snack"
+      "ko": "농심 새우깡",
+      "en": "nongshim shrimp crackers korean snack"
      },
      "halal": "check",
      "affiliate": {
@@ -31113,18 +31113,18 @@
      "slot": "slot-coupang-531",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 오리지널 60 g × 3봉",
-      "en": "Pocachip original potato chips ×3"
+      "ko": "오리온 포카칩 오리지널 60 g × 3봉",
+      "en": "Orion Pocachip original potato chips ×3"
      },
      "spec": "60 g × 3봉 (180 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pocachip — Korean original potato chips ×3"
+      "text": "Orion Pocachip — Korean original potato chips ×3"
      },
      "keywords": {
-      "ko": "포카칩",
-      "en": "pocachip potato chips"
+      "ko": "오리온 포카칩",
+      "en": "orion pocachip potato chips"
      },
      "halal": "check",
      "affiliate": {
@@ -31360,18 +31360,18 @@
      "slot": "slot-coupang-532",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 아몬드 54 g × 4갑",
-      "en": "Pepero almond chocolate sticks ×4"
+      "ko": "롯데 빼빼로 아몬드 54 g × 4갑",
+      "en": "Lotte Pepero almond chocolate sticks ×4"
      },
      "spec": "54 g × 4갑 (216 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero — Korean almond chocolate biscuit sticks ×4"
+      "text": "Lotte Pepero — Korean almond chocolate biscuit sticks ×4"
      },
      "keywords": {
-      "ko": "빼빼로 아몬드",
-      "en": "pepero chocolate sticks"
+      "ko": "롯데 빼빼로 아몬드",
+      "en": "lotte pepero chocolate sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -31406,18 +31406,18 @@
      "slot": "slot-coupang-533",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "짜파게티 4입",
-      "en": "Chapagetti black bean noodles ×4"
+      "ko": "농심 짜파게티 4입",
+      "en": "Nongshim Chapagetti black bean noodles ×4"
      },
      "spec": "140 g × 4입 (560 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Chapagetti — jjajang black bean noodles ×4"
+      "text": "Nongshim Chapagetti — jjajang black bean noodles ×4"
      },
      "keywords": {
-      "ko": "짜파게티 짜장라면",
-      "en": "chapagetti black bean ramen"
+      "ko": "농심 짜파게티 짜장라면",
+      "en": "nongshim chapagetti black bean ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -31492,18 +31492,18 @@
      "slot": "slot-coupang-534",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 매운맛 5입",
-      "en": "Jin Ramen (spicy) ×5"
+      "ko": "오뚜기 진라면 매운맛 5입",
+      "en": "Ottogi Jin Ramen (spicy) ×5"
      },
      "spec": "120 g × 5입 (600 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen — Korean spicy ramen ×5"
+      "text": "Ottogi Jin Ramen — Korean spicy ramen ×5"
      },
      "keywords": {
-      "ko": "진라면 매운맛",
-      "en": "jin ramen spicy"
+      "ko": "오뚜기 진라면 매운맛",
+      "en": "ottogi jin ramen spicy"
      },
      "halal": "check",
      "affiliate": {
@@ -31536,18 +31536,18 @@
      "slot": "slot-coupang-535",
      "image": "../assets/img/store/s-kfood-shin-cup.jpg",
      "name": {
-      "ko": "신라면 컵 6입",
-      "en": "Shin Ramyun cup ×6"
+      "ko": "농심 신라면 컵 6입",
+      "en": "Nongshim Shin Ramyun cup ×6"
      },
      "spec": "65 g × 6개 (390 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shin Ramyun cup noodles ×6"
+      "text": "Nongshim Shin Ramyun cup noodles ×6"
      },
      "keywords": {
-      "ko": "신라면 컵라면",
-      "en": "shin ramyun cup"
+      "ko": "농심 신라면 컵라면",
+      "en": "nongshim shin ramyun cup"
      },
      "halal": "check",
      "affiliate": {
@@ -31581,18 +31581,18 @@
      "slot": "slot-coupang-536",
      "image": "../assets/img/store/s-kfood-yukgaejang-cup.jpg",
      "name": {
-      "ko": "육개장 사발면 6입",
-      "en": "Yukgaejang bowl noodles ×6"
+      "ko": "농심 육개장 사발면 6입",
+      "en": "Nongshim Yukgaejang bowl noodles ×6"
      },
      "spec": "86 g × 6개 (516 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Yukgaejang cup noodles — spicy beef soup ×6"
+      "text": "Nongshim Yukgaejang cup noodles — spicy beef soup ×6"
      },
      "keywords": {
-      "ko": "육개장 사발면 컵라면",
-      "en": "yukgaejang cup noodle"
+      "ko": "농심 육개장 사발면 컵라면",
+      "en": "nongshim yukgaejang cup noodle"
      },
      "halal": "check",
      "affiliate": {
@@ -31626,18 +31626,18 @@
      "slot": "slot-coupang-537",
      "image": "../assets/img/store/s-kfood-bibim-myeon.jpg",
      "name": {
-      "ko": "비빔면 4입",
-      "en": "Bibimmyeon — spicy cold noodles ×4"
+      "ko": "팔도 비빔면 4입",
+      "en": "Paldo Bibimmyeon — spicy cold noodles ×4"
      },
      "spec": "130 g × 4입 (520 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Bibimmyeon — spicy cold mixed noodles ×4"
+      "text": "Paldo Bibimmyeon — spicy cold mixed noodles ×4"
      },
      "keywords": {
-      "ko": "비빔면",
-      "en": "bibim noodles cold spicy"
+      "ko": "팔도 비빔면",
+      "en": "paldo bibim noodles cold spicy"
      },
      "halal": "check",
      "affiliate": {
@@ -31991,18 +31991,18 @@
      "slot": "slot-coupang-540",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 초코 40 g × 3봉",
-      "en": "Homerun Ball chocolate cream puffs ×3"
+      "ko": "해태 홈런볼 초코 40 g × 3봉",
+      "en": "Haitai Homerun Ball chocolate cream puffs ×3"
      },
      "spec": "40 g × 3봉 (120 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerun Ball — chocolate cream puff snack ×3"
+      "text": "Haitai Homerun Ball — chocolate cream puff snack ×3"
      },
      "keywords": {
-      "ko": "홈런볼",
-      "en": "homerun ball chocolate snack"
+      "ko": "해태 홈런볼",
+      "en": "haitai homerun ball chocolate snack"
      },
      "halal": "check",
      "affiliate": {
@@ -32036,18 +32036,18 @@
      "slot": "slot-coupang-541",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 고소한맛 66 g × 3봉",
-      "en": "Kkokalcone corn cone snack ×3"
+      "ko": "롯데 꼬깔콘 고소한맛 66 g × 3봉",
+      "en": "Lotte Kkokalcone corn cone snack ×3"
      },
      "spec": "66 g × 3봉 (198 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone — Korean corn cone snack ×3"
+      "text": "Lotte Kkokalcone — Korean corn cone snack ×3"
      },
      "keywords": {
-      "ko": "꼬깔콘",
-      "en": "corn cone snack korean"
+      "ko": "롯데 꼬깔콘",
+      "en": "lotte corn cone snack korean"
      },
      "halal": "check",
      "affiliate": {
@@ -32080,18 +32080,18 @@
      "slot": "slot-coupang-542",
      "image": "../assets/img/store/s-kfood-mongshell.jpg",
      "name": {
-      "ko": "몽쉘 12개입",
-      "en": "Mongshell chocolate cream cake ×12"
+      "ko": "롯데 몽쉘 12개입",
+      "en": "Lotte Mongshell chocolate cream cake ×12"
      },
      "spec": "28 g × 12개 (336 g)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Mongshell — Korean chocolate cream cakes ×12"
+      "text": "Lotte Mongshell — Korean chocolate cream cakes ×12"
      },
      "keywords": {
-      "ko": "몽쉘",
-      "en": "mongshell chocolate cake"
+      "ko": "롯데 몽쉘",
+      "en": "lotte mongshell chocolate cake"
      },
      "halal": "check",
      "affiliate": {
@@ -32425,18 +32425,18 @@
      "slot": "slot-coupang-0548",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "신라면",
-      "en": "Shin Ramyun"
+      "ko": "농심 신라면",
+      "en": "Nongshim Shin Ramyun"
      },
      "spec": "120 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shin Ramyun"
+      "text": "Nongshim Shin Ramyun"
      },
      "keywords": {
-      "ko": "신라면",
-      "en": "shin ramyun"
+      "ko": "농심 신라면",
+      "en": "nongshim shin ramyun"
      },
      "halal": "check",
      "affiliate": {
@@ -32458,18 +32458,18 @@
      "slot": "slot-coupang-0549",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "신라면 3입",
-      "en": "Shin Ramyun 3-pack"
+      "ko": "농심 신라면 3입",
+      "en": "Nongshim Shin Ramyun 3-pack"
      },
      "spec": "120 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shin Ramyun 3-pack"
+      "text": "Nongshim Shin Ramyun 3-pack"
      },
      "keywords": {
-      "ko": "신라면 3입",
-      "en": "shin ramyun 3-pack"
+      "ko": "농심 신라면 3입",
+      "en": "nongshim shin ramyun 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32491,18 +32491,18 @@
      "slot": "slot-coupang-0550",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "신라면 5입",
-      "en": "Shin Ramyun 5-pack"
+      "ko": "농심 신라면 5입",
+      "en": "Nongshim Shin Ramyun 5-pack"
      },
      "spec": "120 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shin Ramyun 5-pack"
+      "text": "Nongshim Shin Ramyun 5-pack"
      },
      "keywords": {
-      "ko": "신라면 5입",
-      "en": "shin ramyun 5-pack"
+      "ko": "농심 신라면 5입",
+      "en": "nongshim shin ramyun 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32524,18 +32524,18 @@
      "slot": "slot-coupang-0552",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 매운맛",
-      "en": "Jin Ramen spicy"
+      "ko": "오뚜기 진라면 매운맛",
+      "en": "Ottogi Jin Ramen spicy"
      },
      "spec": "120 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen spicy"
+      "text": "Ottogi Jin Ramen spicy"
      },
      "keywords": {
-      "ko": "진라면 매운맛",
-      "en": "jin ramen spicy"
+      "ko": "오뚜기 진라면 매운맛",
+      "en": "ottogi jin ramen spicy"
      },
      "halal": "check",
      "affiliate": {
@@ -32557,18 +32557,18 @@
      "slot": "slot-coupang-0553",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 매운맛 3입",
-      "en": "Jin Ramen spicy 3-pack"
+      "ko": "오뚜기 진라면 매운맛 3입",
+      "en": "Ottogi Jin Ramen spicy 3-pack"
      },
      "spec": "120 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen spicy 3-pack"
+      "text": "Ottogi Jin Ramen spicy 3-pack"
      },
      "keywords": {
-      "ko": "진라면 매운맛 3입",
-      "en": "jin ramen spicy 3-pack"
+      "ko": "오뚜기 진라면 매운맛 3입",
+      "en": "ottogi jin ramen spicy 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32590,18 +32590,18 @@
      "slot": "slot-coupang-0556",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 순한맛",
-      "en": "Jin Ramen mild"
+      "ko": "오뚜기 진라면 순한맛",
+      "en": "Ottogi Jin Ramen mild"
      },
      "spec": "120 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen mild"
+      "text": "Ottogi Jin Ramen mild"
      },
      "keywords": {
-      "ko": "진라면 순한맛",
-      "en": "jin ramen mild"
+      "ko": "오뚜기 진라면 순한맛",
+      "en": "ottogi jin ramen mild"
      },
      "halal": "check",
      "affiliate": {
@@ -32623,18 +32623,18 @@
      "slot": "slot-coupang-0557",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 순한맛 3입",
-      "en": "Jin Ramen mild 3-pack"
+      "ko": "오뚜기 진라면 순한맛 3입",
+      "en": "Ottogi Jin Ramen mild 3-pack"
      },
      "spec": "120 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen mild 3-pack"
+      "text": "Ottogi Jin Ramen mild 3-pack"
      },
      "keywords": {
-      "ko": "진라면 순한맛 3입",
-      "en": "jin ramen mild 3-pack"
+      "ko": "오뚜기 진라면 순한맛 3입",
+      "en": "ottogi jin ramen mild 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32656,18 +32656,18 @@
      "slot": "slot-coupang-0558",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 순한맛 5입",
-      "en": "Jin Ramen mild 5-pack"
+      "ko": "오뚜기 진라면 순한맛 5입",
+      "en": "Ottogi Jin Ramen mild 5-pack"
      },
      "spec": "120 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen mild 5-pack"
+      "text": "Ottogi Jin Ramen mild 5-pack"
      },
      "keywords": {
-      "ko": "진라면 순한맛 5입",
-      "en": "jin ramen mild 5-pack"
+      "ko": "오뚜기 진라면 순한맛 5입",
+      "en": "ottogi jin ramen mild 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32689,18 +32689,18 @@
      "slot": "slot-coupang-0560",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "안성탕면",
-      "en": "Ansungtangmyun"
+      "ko": "농심 안성탕면",
+      "en": "Nongshim Ansungtangmyun"
      },
      "spec": "125 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Ansungtangmyun"
+      "text": "Nongshim Ansungtangmyun"
      },
      "keywords": {
-      "ko": "안성탕면",
-      "en": "ansungtangmyun"
+      "ko": "농심 안성탕면",
+      "en": "nongshim ansungtangmyun"
      },
      "halal": "check",
      "affiliate": {
@@ -32722,18 +32722,18 @@
      "slot": "slot-coupang-0561",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "안성탕면 3입",
-      "en": "Ansungtangmyun 3-pack"
+      "ko": "농심 안성탕면 3입",
+      "en": "Nongshim Ansungtangmyun 3-pack"
      },
      "spec": "125 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Ansungtangmyun 3-pack"
+      "text": "Nongshim Ansungtangmyun 3-pack"
      },
      "keywords": {
-      "ko": "안성탕면 3입",
-      "en": "ansungtangmyun 3-pack"
+      "ko": "농심 안성탕면 3입",
+      "en": "nongshim ansungtangmyun 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32755,18 +32755,18 @@
      "slot": "slot-coupang-0562",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "안성탕면 5입",
-      "en": "Ansungtangmyun 5-pack"
+      "ko": "농심 안성탕면 5입",
+      "en": "Nongshim Ansungtangmyun 5-pack"
      },
      "spec": "125 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Ansungtangmyun 5-pack"
+      "text": "Nongshim Ansungtangmyun 5-pack"
      },
      "keywords": {
-      "ko": "안성탕면 5입",
-      "en": "ansungtangmyun 5-pack"
+      "ko": "농심 안성탕면 5입",
+      "en": "nongshim ansungtangmyun 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32788,18 +32788,18 @@
      "slot": "slot-coupang-0564",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "오징어짬뽕",
-      "en": "Squid Jjamppong ramen"
+      "ko": "농심 오징어짬뽕",
+      "en": "Nongshim Squid Jjamppong ramen"
      },
      "spec": "124 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Squid Jjamppong ramen"
+      "text": "Nongshim Squid Jjamppong ramen"
      },
      "keywords": {
-      "ko": "오징어짬뽕",
-      "en": "squid jjamppong ramen"
+      "ko": "농심 오징어짬뽕",
+      "en": "nongshim squid jjamppong ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -32821,18 +32821,18 @@
      "slot": "slot-coupang-0565",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "오징어짬뽕 3입",
-      "en": "Squid Jjamppong ramen 3-pack"
+      "ko": "농심 오징어짬뽕 3입",
+      "en": "Nongshim Squid Jjamppong ramen 3-pack"
      },
      "spec": "124 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Squid Jjamppong ramen 3-pack"
+      "text": "Nongshim Squid Jjamppong ramen 3-pack"
      },
      "keywords": {
-      "ko": "오징어짬뽕 3입",
-      "en": "squid jjamppong ramen 3-pack"
+      "ko": "농심 오징어짬뽕 3입",
+      "en": "nongshim squid jjamppong ramen 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32854,18 +32854,18 @@
      "slot": "slot-coupang-0566",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "오징어짬뽕 5입",
-      "en": "Squid Jjamppong ramen 5-pack"
+      "ko": "농심 오징어짬뽕 5입",
+      "en": "Nongshim Squid Jjamppong ramen 5-pack"
      },
      "spec": "124 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Squid Jjamppong ramen 5-pack"
+      "text": "Nongshim Squid Jjamppong ramen 5-pack"
      },
      "keywords": {
-      "ko": "오징어짬뽕 5입",
-      "en": "squid jjamppong ramen 5-pack"
+      "ko": "농심 오징어짬뽕 5입",
+      "en": "nongshim squid jjamppong ramen 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -32986,18 +32986,18 @@
      "slot": "slot-coupang-0572",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "너구리",
-      "en": "Neoguri seafood ramen"
+      "ko": "농심 너구리",
+      "en": "Nongshim Neoguri seafood ramen"
      },
      "spec": "120 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Neoguri seafood ramen"
+      "text": "Nongshim Neoguri seafood ramen"
      },
      "keywords": {
-      "ko": "너구리",
-      "en": "neoguri seafood ramen"
+      "ko": "농심 너구리",
+      "en": "nongshim neoguri seafood ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -33019,18 +33019,18 @@
      "slot": "slot-coupang-0573",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "너구리 3입",
-      "en": "Neoguri seafood ramen 3-pack"
+      "ko": "농심 너구리 3입",
+      "en": "Nongshim Neoguri seafood ramen 3-pack"
      },
      "spec": "120 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Neoguri seafood ramen 3-pack"
+      "text": "Nongshim Neoguri seafood ramen 3-pack"
      },
      "keywords": {
-      "ko": "너구리 3입",
-      "en": "neoguri seafood ramen 3-pack"
+      "ko": "농심 너구리 3입",
+      "en": "nongshim neoguri seafood ramen 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33052,18 +33052,18 @@
      "slot": "slot-coupang-0574",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "너구리 5입",
-      "en": "Neoguri seafood ramen 5-pack"
+      "ko": "농심 너구리 5입",
+      "en": "Nongshim Neoguri seafood ramen 5-pack"
      },
      "spec": "120 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Neoguri seafood ramen 5-pack"
+      "text": "Nongshim Neoguri seafood ramen 5-pack"
      },
      "keywords": {
-      "ko": "너구리 5입",
-      "en": "neoguri seafood ramen 5-pack"
+      "ko": "농심 너구리 5입",
+      "en": "nongshim neoguri seafood ramen 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33085,18 +33085,18 @@
      "slot": "slot-coupang-0576",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "짜파게티",
-      "en": "Chapagetti black bean noodles"
+      "ko": "농심 짜파게티",
+      "en": "Nongshim Chapagetti black bean noodles"
      },
      "spec": "140 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Chapagetti black bean noodles"
+      "text": "Nongshim Chapagetti black bean noodles"
      },
      "keywords": {
-      "ko": "짜파게티",
-      "en": "chapagetti black bean noodles"
+      "ko": "농심 짜파게티",
+      "en": "nongshim chapagetti black bean noodles"
      },
      "halal": "check",
      "affiliate": {
@@ -33118,18 +33118,18 @@
      "slot": "slot-coupang-0577",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "짜파게티 3입",
-      "en": "Chapagetti black bean noodles 3-pack"
+      "ko": "농심 짜파게티 3입",
+      "en": "Nongshim Chapagetti black bean noodles 3-pack"
      },
      "spec": "140 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Chapagetti black bean noodles 3-pack"
+      "text": "Nongshim Chapagetti black bean noodles 3-pack"
      },
      "keywords": {
-      "ko": "짜파게티 3입",
-      "en": "chapagetti black bean noodles 3-pack"
+      "ko": "농심 짜파게티 3입",
+      "en": "nongshim chapagetti black bean noodles 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33151,18 +33151,18 @@
      "slot": "slot-coupang-0578",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "짜파게티 5입",
-      "en": "Chapagetti black bean noodles 5-pack"
+      "ko": "농심 짜파게티 5입",
+      "en": "Nongshim Chapagetti black bean noodles 5-pack"
      },
      "spec": "140 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Chapagetti black bean noodles 5-pack"
+      "text": "Nongshim Chapagetti black bean noodles 5-pack"
      },
      "keywords": {
-      "ko": "짜파게티 5입",
-      "en": "chapagetti black bean noodles 5-pack"
+      "ko": "농심 짜파게티 5입",
+      "en": "nongshim chapagetti black bean noodles 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33184,18 +33184,18 @@
      "slot": "slot-coupang-0580",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "올리브 짜파게티",
-      "en": "Olive Chapagetti"
+      "ko": "농심 올리브 짜파게티",
+      "en": "Nongshim Olive Chapagetti"
      },
      "spec": "140 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Olive Chapagetti"
+      "text": "Nongshim Olive Chapagetti"
      },
      "keywords": {
-      "ko": "올리브 짜파게티",
-      "en": "olive chapagetti"
+      "ko": "농심 올리브 짜파게티",
+      "en": "nongshim olive chapagetti"
      },
      "halal": "check",
      "affiliate": {
@@ -33217,18 +33217,18 @@
      "slot": "slot-coupang-0581",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "올리브 짜파게티 3입",
-      "en": "Olive Chapagetti 3-pack"
+      "ko": "농심 올리브 짜파게티 3입",
+      "en": "Nongshim Olive Chapagetti 3-pack"
      },
      "spec": "140 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Olive Chapagetti 3-pack"
+      "text": "Nongshim Olive Chapagetti 3-pack"
      },
      "keywords": {
-      "ko": "올리브 짜파게티 3입",
-      "en": "olive chapagetti 3-pack"
+      "ko": "농심 올리브 짜파게티 3입",
+      "en": "nongshim olive chapagetti 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33250,18 +33250,18 @@
      "slot": "slot-coupang-0582",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "올리브 짜파게티 5입",
-      "en": "Olive Chapagetti 5-pack"
+      "ko": "농심 올리브 짜파게티 5입",
+      "en": "Nongshim Olive Chapagetti 5-pack"
      },
      "spec": "140 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Olive Chapagetti 5-pack"
+      "text": "Nongshim Olive Chapagetti 5-pack"
      },
      "keywords": {
-      "ko": "올리브 짜파게티 5입",
-      "en": "olive chapagetti 5-pack"
+      "ko": "농심 올리브 짜파게티 5입",
+      "en": "nongshim olive chapagetti 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33283,18 +33283,18 @@
      "slot": "slot-coupang-0584",
      "image": "../assets/img/store/s-kfood-buldak.jpg",
      "name": {
-      "ko": "불닭볶음면",
-      "en": "Buldak hot chicken noodles"
+      "ko": "삼양 불닭볶음면",
+      "en": "Samyang Buldak hot chicken noodles"
      },
      "spec": "140 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak hot chicken noodles"
+      "text": "Samyang Buldak hot chicken noodles"
      },
      "keywords": {
-      "ko": "불닭볶음면",
-      "en": "buldak hot chicken noodles"
+      "ko": "삼양 불닭볶음면",
+      "en": "samyang buldak hot chicken noodles"
      },
      "halal": "check",
      "affiliate": {
@@ -33316,18 +33316,18 @@
      "slot": "slot-coupang-0585",
      "image": "../assets/img/store/s-kfood-buldak.jpg",
      "name": {
-      "ko": "불닭볶음면 3입",
-      "en": "Buldak hot chicken noodles 3-pack"
+      "ko": "삼양 불닭볶음면 3입",
+      "en": "Samyang Buldak hot chicken noodles 3-pack"
      },
      "spec": "140 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak hot chicken noodles 3-pack"
+      "text": "Samyang Buldak hot chicken noodles 3-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 3입",
-      "en": "buldak hot chicken noodles 3-pack"
+      "ko": "삼양 불닭볶음면 3입",
+      "en": "samyang buldak hot chicken noodles 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33349,18 +33349,18 @@
      "slot": "slot-coupang-0586",
      "image": "../assets/img/store/s-kfood-buldak.jpg",
      "name": {
-      "ko": "불닭볶음면 5입",
-      "en": "Buldak hot chicken noodles 5-pack"
+      "ko": "삼양 불닭볶음면 5입",
+      "en": "Samyang Buldak hot chicken noodles 5-pack"
      },
      "spec": "140 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak hot chicken noodles 5-pack"
+      "text": "Samyang Buldak hot chicken noodles 5-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 5입",
-      "en": "buldak hot chicken noodles 5-pack"
+      "ko": "삼양 불닭볶음면 5입",
+      "en": "samyang buldak hot chicken noodles 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33382,18 +33382,18 @@
      "slot": "slot-coupang-0588",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 까르보나라",
-      "en": "Buldak carbonara"
+      "ko": "삼양 불닭볶음면 까르보나라",
+      "en": "Samyang Buldak carbonara"
      },
      "spec": "130 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak carbonara"
+      "text": "Samyang Buldak carbonara"
      },
      "keywords": {
-      "ko": "불닭볶음면 까르보나라",
-      "en": "buldak carbonara"
+      "ko": "삼양 불닭볶음면 까르보나라",
+      "en": "samyang buldak carbonara"
      },
      "halal": "check",
      "affiliate": {
@@ -33415,18 +33415,18 @@
      "slot": "slot-coupang-0589",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 까르보나라 3입",
-      "en": "Buldak carbonara 3-pack"
+      "ko": "삼양 불닭볶음면 까르보나라 3입",
+      "en": "Samyang Buldak carbonara 3-pack"
      },
      "spec": "130 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak carbonara 3-pack"
+      "text": "Samyang Buldak carbonara 3-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 까르보나라 3입",
-      "en": "buldak carbonara 3-pack"
+      "ko": "삼양 불닭볶음면 까르보나라 3입",
+      "en": "samyang buldak carbonara 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33448,18 +33448,18 @@
      "slot": "slot-coupang-0592",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 치즈",
-      "en": "Buldak cheese"
+      "ko": "삼양 불닭볶음면 치즈",
+      "en": "Samyang Buldak cheese"
      },
      "spec": "130 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak cheese"
+      "text": "Samyang Buldak cheese"
      },
      "keywords": {
-      "ko": "불닭볶음면 치즈",
-      "en": "buldak cheese"
+      "ko": "삼양 불닭볶음면 치즈",
+      "en": "samyang buldak cheese"
      },
      "halal": "check",
      "affiliate": {
@@ -33481,18 +33481,18 @@
      "slot": "slot-coupang-0593",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 치즈 3입",
-      "en": "Buldak cheese 3-pack"
+      "ko": "삼양 불닭볶음면 치즈 3입",
+      "en": "Samyang Buldak cheese 3-pack"
      },
      "spec": "130 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak cheese 3-pack"
+      "text": "Samyang Buldak cheese 3-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 치즈 3입",
-      "en": "buldak cheese 3-pack"
+      "ko": "삼양 불닭볶음면 치즈 3입",
+      "en": "samyang buldak cheese 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33514,18 +33514,18 @@
      "slot": "slot-coupang-0596",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "김치라면",
-      "en": "Kimchi ramen"
+      "ko": "오뚜기 김치라면",
+      "en": "Ottogi Kimchi ramen"
      },
      "spec": "120 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kimchi ramen"
+      "text": "Ottogi Kimchi ramen"
      },
      "keywords": {
-      "ko": "김치라면",
-      "en": "kimchi ramen"
+      "ko": "오뚜기 김치라면",
+      "en": "ottogi kimchi ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -33547,18 +33547,18 @@
      "slot": "slot-coupang-0597",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "김치라면 3입",
-      "en": "Kimchi ramen 3-pack"
+      "ko": "오뚜기 김치라면 3입",
+      "en": "Ottogi Kimchi ramen 3-pack"
      },
      "spec": "120 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kimchi ramen 3-pack"
+      "text": "Ottogi Kimchi ramen 3-pack"
      },
      "keywords": {
-      "ko": "김치라면 3입",
-      "en": "kimchi ramen 3-pack"
+      "ko": "오뚜기 김치라면 3입",
+      "en": "ottogi kimchi ramen 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33580,18 +33580,18 @@
      "slot": "slot-coupang-0598",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "김치라면 5입",
-      "en": "Kimchi ramen 5-pack"
+      "ko": "오뚜기 김치라면 5입",
+      "en": "Ottogi Kimchi ramen 5-pack"
      },
      "spec": "120 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kimchi ramen 5-pack"
+      "text": "Ottogi Kimchi ramen 5-pack"
      },
      "keywords": {
-      "ko": "김치라면 5입",
-      "en": "kimchi ramen 5-pack"
+      "ko": "오뚜기 김치라면 5입",
+      "en": "ottogi kimchi ramen 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33811,18 +33811,18 @@
      "slot": "slot-coupang-0608",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "참깨라면",
-      "en": "Sesame ramen"
+      "ko": "오뚜기 참깨라면",
+      "en": "Ottogi Sesame ramen"
      },
      "spec": "110 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sesame ramen"
+      "text": "Ottogi Sesame ramen"
      },
      "keywords": {
-      "ko": "참깨라면",
-      "en": "sesame ramen"
+      "ko": "오뚜기 참깨라면",
+      "en": "ottogi sesame ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -33844,18 +33844,18 @@
      "slot": "slot-coupang-0609",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "참깨라면 3입",
-      "en": "Sesame ramen 3-pack"
+      "ko": "오뚜기 참깨라면 3입",
+      "en": "Ottogi Sesame ramen 3-pack"
      },
      "spec": "110 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sesame ramen 3-pack"
+      "text": "Ottogi Sesame ramen 3-pack"
      },
      "keywords": {
-      "ko": "참깨라면 3입",
-      "en": "sesame ramen 3-pack"
+      "ko": "오뚜기 참깨라면 3입",
+      "en": "ottogi sesame ramen 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -33877,18 +33877,18 @@
      "slot": "slot-coupang-0610",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "참깨라면 5입",
-      "en": "Sesame ramen 5-pack"
+      "ko": "오뚜기 참깨라면 5입",
+      "en": "Ottogi Sesame ramen 5-pack"
      },
      "spec": "110 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sesame ramen 5-pack"
+      "text": "Ottogi Sesame ramen 5-pack"
      },
      "keywords": {
-      "ko": "참깨라면 5입",
-      "en": "sesame ramen 5-pack"
+      "ko": "오뚜기 참깨라면 5입",
+      "en": "ottogi sesame ramen 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -34108,18 +34108,18 @@
      "slot": "slot-coupang-0620",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "스낵면",
-      "en": "Snackmyeon"
+      "ko": "오뚜기 스낵면",
+      "en": "Ottogi Snackmyeon"
      },
      "spec": "110 g (1개입)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Snackmyeon"
+      "text": "Ottogi Snackmyeon"
      },
      "keywords": {
-      "ko": "스낵면",
-      "en": "snackmyeon"
+      "ko": "오뚜기 스낵면",
+      "en": "ottogi snackmyeon"
      },
      "halal": "check",
      "affiliate": {
@@ -34141,18 +34141,18 @@
      "slot": "slot-coupang-0621",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "스낵면 3입",
-      "en": "Snackmyeon 3-pack"
+      "ko": "오뚜기 스낵면 3입",
+      "en": "Ottogi Snackmyeon 3-pack"
      },
      "spec": "110 g × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Snackmyeon 3-pack"
+      "text": "Ottogi Snackmyeon 3-pack"
      },
      "keywords": {
-      "ko": "스낵면 3입",
-      "en": "snackmyeon 3-pack"
+      "ko": "오뚜기 스낵면 3입",
+      "en": "ottogi snackmyeon 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -34174,18 +34174,18 @@
      "slot": "slot-coupang-0622",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "스낵면 5입",
-      "en": "Snackmyeon 5-pack"
+      "ko": "오뚜기 스낵면 5입",
+      "en": "Ottogi Snackmyeon 5-pack"
      },
      "spec": "110 g × 5입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Snackmyeon 5-pack"
+      "text": "Ottogi Snackmyeon 5-pack"
      },
      "keywords": {
-      "ko": "스낵면 5입",
-      "en": "snackmyeon 5-pack"
+      "ko": "오뚜기 스낵면 5입",
+      "en": "ottogi snackmyeon 5-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -35692,18 +35692,18 @@
      "slot": "slot-coupang-0708",
      "image": "../assets/img/store/s-kfood-banana-milk.jpg",
      "name": {
-      "ko": "바나나맛우유",
-      "en": "Banana flavored milk"
+      "ko": "빙그레 바나나맛우유",
+      "en": "Binggrae Banana flavored milk"
      },
      "spec": "240 ml (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Banana flavored milk"
+      "text": "Binggrae Banana flavored milk"
      },
      "keywords": {
-      "ko": "바나나맛우유",
-      "en": "banana flavored milk"
+      "ko": "빙그레 바나나맛우유",
+      "en": "binggrae banana flavored milk"
      },
      "halal": "check",
      "affiliate": {
@@ -35725,18 +35725,18 @@
      "slot": "slot-coupang-0709",
      "image": "../assets/img/store/s-kfood-banana-milk.jpg",
      "name": {
-      "ko": "바나나맛우유 3입",
-      "en": "Banana flavored milk 3-pack"
+      "ko": "빙그레 바나나맛우유 3입",
+      "en": "Binggrae Banana flavored milk 3-pack"
      },
      "spec": "240 ml × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Banana flavored milk 3-pack"
+      "text": "Binggrae Banana flavored milk 3-pack"
      },
      "keywords": {
-      "ko": "바나나맛우유 3입",
-      "en": "banana flavored milk 3-pack"
+      "ko": "빙그레 바나나맛우유 3입",
+      "en": "binggrae banana flavored milk 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -36121,18 +36121,18 @@
      "slot": "slot-coupang-0732",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 커피믹스 10개입",
-      "en": "Maxim Mocha Gold coffee mix 10 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 10개입",
+      "en": "Dongsuh Maxim Mocha Gold coffee mix 10 sticks"
      },
      "spec": "12 g × 10개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold coffee mix 10 sticks"
+      "text": "Dongsuh Maxim Mocha Gold coffee mix 10 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 커피믹스 10개입",
-      "en": "maxim mocha gold coffee mix 10 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 10개입",
+      "en": "dongsuh maxim mocha gold coffee mix 10 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36154,18 +36154,18 @@
      "slot": "slot-coupang-0733",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 커피믹스 20개입",
-      "en": "Maxim Mocha Gold coffee mix 20 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 20개입",
+      "en": "Dongsuh Maxim Mocha Gold coffee mix 20 sticks"
      },
      "spec": "12 g × 20개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold coffee mix 20 sticks"
+      "text": "Dongsuh Maxim Mocha Gold coffee mix 20 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 커피믹스 20개입",
-      "en": "maxim mocha gold coffee mix 20 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 20개입",
+      "en": "dongsuh maxim mocha gold coffee mix 20 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36187,18 +36187,18 @@
      "slot": "slot-coupang-0734",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 커피믹스 30개입",
-      "en": "Maxim Mocha Gold coffee mix 30 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 30개입",
+      "en": "Dongsuh Maxim Mocha Gold coffee mix 30 sticks"
      },
      "spec": "12 g × 30개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold coffee mix 30 sticks"
+      "text": "Dongsuh Maxim Mocha Gold coffee mix 30 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 커피믹스 30개입",
-      "en": "maxim mocha gold coffee mix 30 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 30개입",
+      "en": "dongsuh maxim mocha gold coffee mix 30 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36220,18 +36220,18 @@
      "slot": "slot-coupang-0736",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 화이트골드 커피믹스 10개입",
-      "en": "Maxim White Gold coffee mix 10 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 10개입",
+      "en": "Dongsuh Maxim White Gold coffee mix 10 sticks"
      },
      "spec": "12 g × 10개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim White Gold coffee mix 10 sticks"
+      "text": "Dongsuh Maxim White Gold coffee mix 10 sticks"
      },
      "keywords": {
-      "ko": "맥심 화이트골드 커피믹스 10개입",
-      "en": "maxim white gold coffee mix 10 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 10개입",
+      "en": "dongsuh maxim white gold coffee mix 10 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36253,18 +36253,18 @@
      "slot": "slot-coupang-0737",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 화이트골드 커피믹스 20개입",
-      "en": "Maxim White Gold coffee mix 20 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 20개입",
+      "en": "Dongsuh Maxim White Gold coffee mix 20 sticks"
      },
      "spec": "12 g × 20개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim White Gold coffee mix 20 sticks"
+      "text": "Dongsuh Maxim White Gold coffee mix 20 sticks"
      },
      "keywords": {
-      "ko": "맥심 화이트골드 커피믹스 20개입",
-      "en": "maxim white gold coffee mix 20 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 20개입",
+      "en": "dongsuh maxim white gold coffee mix 20 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36286,18 +36286,18 @@
      "slot": "slot-coupang-0738",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 화이트골드 커피믹스 30개입",
-      "en": "Maxim White Gold coffee mix 30 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 30개입",
+      "en": "Dongsuh Maxim White Gold coffee mix 30 sticks"
      },
      "spec": "12 g × 30개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim White Gold coffee mix 30 sticks"
+      "text": "Dongsuh Maxim White Gold coffee mix 30 sticks"
      },
      "keywords": {
-      "ko": "맥심 화이트골드 커피믹스 30개입",
-      "en": "maxim white gold coffee mix 30 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 30개입",
+      "en": "dongsuh maxim white gold coffee mix 30 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36319,18 +36319,18 @@
      "slot": "slot-coupang-0740",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 마일드 10개입",
-      "en": "Maxim Mocha Gold Mild 10 sticks"
+      "ko": "동서 맥심 모카골드 마일드 10개입",
+      "en": "Dongsuh Maxim Mocha Gold Mild 10 sticks"
      },
      "spec": "12 g × 10개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold Mild 10 sticks"
+      "text": "Dongsuh Maxim Mocha Gold Mild 10 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 마일드 10개입",
-      "en": "maxim mocha gold mild 10 sticks"
+      "ko": "동서 맥심 모카골드 마일드 10개입",
+      "en": "dongsuh maxim mocha gold mild 10 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36352,18 +36352,18 @@
      "slot": "slot-coupang-0741",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 마일드 20개입",
-      "en": "Maxim Mocha Gold Mild 20 sticks"
+      "ko": "동서 맥심 모카골드 마일드 20개입",
+      "en": "Dongsuh Maxim Mocha Gold Mild 20 sticks"
      },
      "spec": "12 g × 20개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold Mild 20 sticks"
+      "text": "Dongsuh Maxim Mocha Gold Mild 20 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 마일드 20개입",
-      "en": "maxim mocha gold mild 20 sticks"
+      "ko": "동서 맥심 모카골드 마일드 20개입",
+      "en": "dongsuh maxim mocha gold mild 20 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36385,18 +36385,18 @@
      "slot": "slot-coupang-0742",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 마일드 30개입",
-      "en": "Maxim Mocha Gold Mild 30 sticks"
+      "ko": "동서 맥심 모카골드 마일드 30개입",
+      "en": "Dongsuh Maxim Mocha Gold Mild 30 sticks"
      },
      "spec": "12 g × 30개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold Mild 30 sticks"
+      "text": "Dongsuh Maxim Mocha Gold Mild 30 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 마일드 30개입",
-      "en": "maxim mocha gold mild 30 sticks"
+      "ko": "동서 맥심 모카골드 마일드 30개입",
+      "en": "dongsuh maxim mocha gold mild 30 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36418,18 +36418,18 @@
      "slot": "slot-coupang-0744",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 카누 미니 10개입",
-      "en": "Maxim Kanu mini coffee 10 sticks"
+      "ko": "동서 맥심 카누 미니 10개입",
+      "en": "Dongsuh Maxim Kanu mini coffee 10 sticks"
      },
      "spec": "1.6 g × 10개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Kanu mini coffee 10 sticks"
+      "text": "Dongsuh Maxim Kanu mini coffee 10 sticks"
      },
      "keywords": {
-      "ko": "맥심 카누 미니 10개입",
-      "en": "maxim kanu mini coffee 10 sticks"
+      "ko": "동서 맥심 카누 미니 10개입",
+      "en": "dongsuh maxim kanu mini coffee 10 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36451,18 +36451,18 @@
      "slot": "slot-coupang-0745",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 카누 미니 20개입",
-      "en": "Maxim Kanu mini coffee 20 sticks"
+      "ko": "동서 맥심 카누 미니 20개입",
+      "en": "Dongsuh Maxim Kanu mini coffee 20 sticks"
      },
      "spec": "1.6 g × 20개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Kanu mini coffee 20 sticks"
+      "text": "Dongsuh Maxim Kanu mini coffee 20 sticks"
      },
      "keywords": {
-      "ko": "맥심 카누 미니 20개입",
-      "en": "maxim kanu mini coffee 20 sticks"
+      "ko": "동서 맥심 카누 미니 20개입",
+      "en": "dongsuh maxim kanu mini coffee 20 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -36484,18 +36484,18 @@
      "slot": "slot-coupang-0748",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "레쓰비 캔커피",
-      "en": "Letsbe can coffee"
+      "ko": "롯데 레쓰비 캔커피",
+      "en": "Lotte Letsbe can coffee"
      },
      "spec": "175 ml (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Letsbe can coffee"
+      "text": "Lotte Letsbe can coffee"
      },
      "keywords": {
-      "ko": "레쓰비 캔커피",
-      "en": "letsbe can coffee"
+      "ko": "롯데 레쓰비 캔커피",
+      "en": "lotte letsbe can coffee"
      },
      "halal": "check",
      "affiliate": {
@@ -36517,18 +36517,18 @@
      "slot": "slot-coupang-0749",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "레쓰비 캔커피 3입",
-      "en": "Letsbe can coffee 3-pack"
+      "ko": "롯데 레쓰비 캔커피 3입",
+      "en": "Lotte Letsbe can coffee 3-pack"
      },
      "spec": "175 ml × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Letsbe can coffee 3-pack"
+      "text": "Lotte Letsbe can coffee 3-pack"
      },
      "keywords": {
-      "ko": "레쓰비 캔커피 3입",
-      "en": "letsbe can coffee 3-pack"
+      "ko": "롯데 레쓰비 캔커피 3입",
+      "en": "lotte letsbe can coffee 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -36550,18 +36550,18 @@
      "slot": "slot-coupang-0750",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "레쓰비 캔커피 6입",
-      "en": "Letsbe can coffee 6-pack"
+      "ko": "롯데 레쓰비 캔커피 6입",
+      "en": "Lotte Letsbe can coffee 6-pack"
      },
      "spec": "175 ml × 6입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Letsbe can coffee 6-pack"
+      "text": "Lotte Letsbe can coffee 6-pack"
      },
      "keywords": {
-      "ko": "레쓰비 캔커피 6입",
-      "en": "letsbe can coffee 6-pack"
+      "ko": "롯데 레쓰비 캔커피 6입",
+      "en": "lotte letsbe can coffee 6-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -36682,18 +36682,18 @@
      "slot": "slot-coupang-0756",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "맥스웰하우스 캔커피",
-      "en": "Maxwell House can coffee"
+      "ko": "동서 맥스웰하우스 캔커피",
+      "en": "Dongsuh Maxwell House can coffee"
      },
      "spec": "175 ml (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxwell House can coffee"
+      "text": "Dongsuh Maxwell House can coffee"
      },
      "keywords": {
-      "ko": "맥스웰하우스 캔커피",
-      "en": "maxwell house can coffee"
+      "ko": "동서 맥스웰하우스 캔커피",
+      "en": "dongsuh maxwell house can coffee"
      },
      "halal": "check",
      "affiliate": {
@@ -36715,18 +36715,18 @@
      "slot": "slot-coupang-0757",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "맥스웰하우스 캔커피 3입",
-      "en": "Maxwell House can coffee 3-pack"
+      "ko": "동서 맥스웰하우스 캔커피 3입",
+      "en": "Dongsuh Maxwell House can coffee 3-pack"
      },
      "spec": "175 ml × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxwell House can coffee 3-pack"
+      "text": "Dongsuh Maxwell House can coffee 3-pack"
      },
      "keywords": {
-      "ko": "맥스웰하우스 캔커피 3입",
-      "en": "maxwell house can coffee 3-pack"
+      "ko": "동서 맥스웰하우스 캔커피 3입",
+      "en": "dongsuh maxwell house can coffee 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -36748,18 +36748,18 @@
      "slot": "slot-coupang-0758",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "맥스웰하우스 캔커피 6입",
-      "en": "Maxwell House can coffee 6-pack"
+      "ko": "동서 맥스웰하우스 캔커피 6입",
+      "en": "Dongsuh Maxwell House can coffee 6-pack"
      },
      "spec": "175 ml × 6입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxwell House can coffee 6-pack"
+      "text": "Dongsuh Maxwell House can coffee 6-pack"
      },
      "keywords": {
-      "ko": "맥스웰하우스 캔커피 6입",
-      "en": "maxwell house can coffee 6-pack"
+      "ko": "동서 맥스웰하우스 캔커피 6입",
+      "en": "dongsuh maxwell house can coffee 6-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -36781,18 +36781,18 @@
      "slot": "slot-coupang-0760",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜",
-      "en": "Birak Sikhye rice punch"
+      "ko": "팔도 비락식혜",
+      "en": "Paldo Birak Sikhye rice punch"
      },
      "spec": "238 ml (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Birak Sikhye rice punch"
+      "text": "Paldo Birak Sikhye rice punch"
      },
      "keywords": {
-      "ko": "비락식혜",
-      "en": "birak sikhye rice punch"
+      "ko": "팔도 비락식혜",
+      "en": "paldo birak sikhye rice punch"
      },
      "halal": "check",
      "affiliate": {
@@ -36814,18 +36814,18 @@
      "slot": "slot-coupang-0761",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 3입",
-      "en": "Birak Sikhye rice punch 3-pack"
+      "ko": "팔도 비락식혜 3입",
+      "en": "Paldo Birak Sikhye rice punch 3-pack"
      },
      "spec": "238 ml × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Birak Sikhye rice punch 3-pack"
+      "text": "Paldo Birak Sikhye rice punch 3-pack"
      },
      "keywords": {
-      "ko": "비락식혜 3입",
-      "en": "birak sikhye rice punch 3-pack"
+      "ko": "팔도 비락식혜 3입",
+      "en": "paldo birak sikhye rice punch 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -36847,18 +36847,18 @@
      "slot": "slot-coupang-0762",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 6입",
-      "en": "Birak Sikhye rice punch 6-pack"
+      "ko": "팔도 비락식혜 6입",
+      "en": "Paldo Birak Sikhye rice punch 6-pack"
      },
      "spec": "238 ml × 6입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Birak Sikhye rice punch 6-pack"
+      "text": "Paldo Birak Sikhye rice punch 6-pack"
      },
      "keywords": {
-      "ko": "비락식혜 6입",
-      "en": "birak sikhye rice punch 6-pack"
+      "ko": "팔도 비락식혜 6입",
+      "en": "paldo birak sikhye rice punch 6-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -36880,18 +36880,18 @@
      "slot": "slot-coupang-0764",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 제로",
-      "en": "Sikhye zero sugar"
+      "ko": "팔도 비락식혜 제로",
+      "en": "Paldo Sikhye zero sugar"
      },
      "spec": "238 ml (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sikhye zero sugar"
+      "text": "Paldo Sikhye zero sugar"
      },
      "keywords": {
-      "ko": "비락식혜 제로",
-      "en": "sikhye zero sugar"
+      "ko": "팔도 비락식혜 제로",
+      "en": "paldo sikhye zero sugar"
      },
      "halal": "check",
      "affiliate": {
@@ -36913,18 +36913,18 @@
      "slot": "slot-coupang-0765",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 제로 3입",
-      "en": "Sikhye zero sugar 3-pack"
+      "ko": "팔도 비락식혜 제로 3입",
+      "en": "Paldo Sikhye zero sugar 3-pack"
      },
      "spec": "238 ml × 3입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sikhye zero sugar 3-pack"
+      "text": "Paldo Sikhye zero sugar 3-pack"
      },
      "keywords": {
-      "ko": "비락식혜 제로 3입",
-      "en": "sikhye zero sugar 3-pack"
+      "ko": "팔도 비락식혜 제로 3입",
+      "en": "paldo sikhye zero sugar 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -38497,18 +38497,18 @@
      "slot": "slot-coupang-0852",
      "image": "../assets/img/store/s-kfood-saewookang.jpg",
      "name": {
-      "ko": "새우깡",
-      "en": "Shrimp crackers"
+      "ko": "농심 새우깡",
+      "en": "Nongshim Shrimp crackers"
      },
      "spec": "90 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shrimp crackers"
+      "text": "Nongshim Shrimp crackers"
      },
      "keywords": {
-      "ko": "새우깡",
-      "en": "shrimp crackers"
+      "ko": "농심 새우깡",
+      "en": "nongshim shrimp crackers"
      },
      "halal": "check",
      "affiliate": {
@@ -38530,18 +38530,18 @@
      "slot": "slot-coupang-0853",
      "image": "../assets/img/store/s-kfood-saewookang.jpg",
      "name": {
-      "ko": "새우깡 3봉",
-      "en": "Shrimp crackers 3 bags"
+      "ko": "농심 새우깡 3봉",
+      "en": "Nongshim Shrimp crackers 3 bags"
      },
      "spec": "90 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shrimp crackers 3 bags"
+      "text": "Nongshim Shrimp crackers 3 bags"
      },
      "keywords": {
-      "ko": "새우깡 3봉",
-      "en": "shrimp crackers 3 bags"
+      "ko": "농심 새우깡 3봉",
+      "en": "nongshim shrimp crackers 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38563,18 +38563,18 @@
      "slot": "slot-coupang-0854",
      "image": "../assets/img/store/s-kfood-saewookang.jpg",
      "name": {
-      "ko": "새우깡 5봉",
-      "en": "Shrimp crackers 5 bags"
+      "ko": "농심 새우깡 5봉",
+      "en": "Nongshim Shrimp crackers 5 bags"
      },
      "spec": "90 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shrimp crackers 5 bags"
+      "text": "Nongshim Shrimp crackers 5 bags"
      },
      "keywords": {
-      "ko": "새우깡 5봉",
-      "en": "shrimp crackers 5 bags"
+      "ko": "농심 새우깡 5봉",
+      "en": "nongshim shrimp crackers 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38596,18 +38596,18 @@
      "slot": "slot-coupang-0856",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 오리지널",
-      "en": "Poca Chip original"
+      "ko": "오리온 포카칩 오리지널",
+      "en": "Orion Poca Chip original"
      },
      "spec": "60 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip original"
+      "text": "Orion Poca Chip original"
      },
      "keywords": {
-      "ko": "포카칩 오리지널",
-      "en": "poca chip original"
+      "ko": "오리온 포카칩 오리지널",
+      "en": "orion poca chip original"
      },
      "halal": "check",
      "affiliate": {
@@ -38629,18 +38629,18 @@
      "slot": "slot-coupang-0857",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 오리지널 3봉",
-      "en": "Poca Chip original 3 bags"
+      "ko": "오리온 포카칩 오리지널 3봉",
+      "en": "Orion Poca Chip original 3 bags"
      },
      "spec": "60 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip original 3 bags"
+      "text": "Orion Poca Chip original 3 bags"
      },
      "keywords": {
-      "ko": "포카칩 오리지널 3봉",
-      "en": "poca chip original 3 bags"
+      "ko": "오리온 포카칩 오리지널 3봉",
+      "en": "orion poca chip original 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38662,18 +38662,18 @@
      "slot": "slot-coupang-0858",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 오리지널 5봉",
-      "en": "Poca Chip original 5 bags"
+      "ko": "오리온 포카칩 오리지널 5봉",
+      "en": "Orion Poca Chip original 5 bags"
      },
      "spec": "60 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip original 5 bags"
+      "text": "Orion Poca Chip original 5 bags"
      },
      "keywords": {
-      "ko": "포카칩 오리지널 5봉",
-      "en": "poca chip original 5 bags"
+      "ko": "오리온 포카칩 오리지널 5봉",
+      "en": "orion poca chip original 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38695,18 +38695,18 @@
      "slot": "slot-coupang-0860",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 어니언",
-      "en": "Poca Chip onion"
+      "ko": "오리온 포카칩 어니언",
+      "en": "Orion Poca Chip onion"
      },
      "spec": "60 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip onion"
+      "text": "Orion Poca Chip onion"
      },
      "keywords": {
-      "ko": "포카칩 어니언",
-      "en": "poca chip onion"
+      "ko": "오리온 포카칩 어니언",
+      "en": "orion poca chip onion"
      },
      "halal": "check",
      "affiliate": {
@@ -38728,18 +38728,18 @@
      "slot": "slot-coupang-0861",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 어니언 3봉",
-      "en": "Poca Chip onion 3 bags"
+      "ko": "오리온 포카칩 어니언 3봉",
+      "en": "Orion Poca Chip onion 3 bags"
      },
      "spec": "60 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip onion 3 bags"
+      "text": "Orion Poca Chip onion 3 bags"
      },
      "keywords": {
-      "ko": "포카칩 어니언 3봉",
-      "en": "poca chip onion 3 bags"
+      "ko": "오리온 포카칩 어니언 3봉",
+      "en": "orion poca chip onion 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38761,18 +38761,18 @@
      "slot": "slot-coupang-0862",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 어니언 5봉",
-      "en": "Poca Chip onion 5 bags"
+      "ko": "오리온 포카칩 어니언 5봉",
+      "en": "Orion Poca Chip onion 5 bags"
      },
      "spec": "60 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip onion 5 bags"
+      "text": "Orion Poca Chip onion 5 bags"
      },
      "keywords": {
-      "ko": "포카칩 어니언 5봉",
-      "en": "poca chip onion 5 bags"
+      "ko": "오리온 포카칩 어니언 5봉",
+      "en": "orion poca chip onion 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38794,18 +38794,18 @@
      "slot": "slot-coupang-0864",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 스윗밀크",
-      "en": "Poca Chip sweet milk"
+      "ko": "오리온 포카칩 스윗밀크",
+      "en": "Orion Poca Chip sweet milk"
      },
      "spec": "60 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip sweet milk"
+      "text": "Orion Poca Chip sweet milk"
      },
      "keywords": {
-      "ko": "포카칩 스윗밀크",
-      "en": "poca chip sweet milk"
+      "ko": "오리온 포카칩 스윗밀크",
+      "en": "orion poca chip sweet milk"
      },
      "halal": "check",
      "affiliate": {
@@ -38827,18 +38827,18 @@
      "slot": "slot-coupang-0865",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 스윗밀크 3봉",
-      "en": "Poca Chip sweet milk 3 bags"
+      "ko": "오리온 포카칩 스윗밀크 3봉",
+      "en": "Orion Poca Chip sweet milk 3 bags"
      },
      "spec": "60 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip sweet milk 3 bags"
+      "text": "Orion Poca Chip sweet milk 3 bags"
      },
      "keywords": {
-      "ko": "포카칩 스윗밀크 3봉",
-      "en": "poca chip sweet milk 3 bags"
+      "ko": "오리온 포카칩 스윗밀크 3봉",
+      "en": "orion poca chip sweet milk 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38860,18 +38860,18 @@
      "slot": "slot-coupang-0866",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 스윗밀크 5봉",
-      "en": "Poca Chip sweet milk 5 bags"
+      "ko": "오리온 포카칩 스윗밀크 5봉",
+      "en": "Orion Poca Chip sweet milk 5 bags"
      },
      "spec": "60 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip sweet milk 5 bags"
+      "text": "Orion Poca Chip sweet milk 5 bags"
      },
      "keywords": {
-      "ko": "포카칩 스윗밀크 5봉",
-      "en": "poca chip sweet milk 5 bags"
+      "ko": "오리온 포카칩 스윗밀크 5봉",
+      "en": "orion poca chip sweet milk 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38893,18 +38893,18 @@
      "slot": "slot-coupang-0868",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 초코",
-      "en": "Homerunball chocolate"
+      "ko": "해태 홈런볼 초코",
+      "en": "Haitai Homerunball chocolate"
      },
      "spec": "40 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball chocolate"
+      "text": "Haitai Homerunball chocolate"
      },
      "keywords": {
-      "ko": "홈런볼 초코",
-      "en": "homerunball chocolate"
+      "ko": "해태 홈런볼 초코",
+      "en": "haitai homerunball chocolate"
      },
      "halal": "check",
      "affiliate": {
@@ -38926,18 +38926,18 @@
      "slot": "slot-coupang-0869",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 초코 3봉",
-      "en": "Homerunball chocolate 3 bags"
+      "ko": "해태 홈런볼 초코 3봉",
+      "en": "Haitai Homerunball chocolate 3 bags"
      },
      "spec": "40 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball chocolate 3 bags"
+      "text": "Haitai Homerunball chocolate 3 bags"
      },
      "keywords": {
-      "ko": "홈런볼 초코 3봉",
-      "en": "homerunball chocolate 3 bags"
+      "ko": "해태 홈런볼 초코 3봉",
+      "en": "haitai homerunball chocolate 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38959,18 +38959,18 @@
      "slot": "slot-coupang-0870",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 초코 5봉",
-      "en": "Homerunball chocolate 5 bags"
+      "ko": "해태 홈런볼 초코 5봉",
+      "en": "Haitai Homerunball chocolate 5 bags"
      },
      "spec": "40 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball chocolate 5 bags"
+      "text": "Haitai Homerunball chocolate 5 bags"
      },
      "keywords": {
-      "ko": "홈런볼 초코 5봉",
-      "en": "homerunball chocolate 5 bags"
+      "ko": "해태 홈런볼 초코 5봉",
+      "en": "haitai homerunball chocolate 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -38992,18 +38992,18 @@
      "slot": "slot-coupang-0872",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 딸기",
-      "en": "Homerunball strawberry"
+      "ko": "해태 홈런볼 딸기",
+      "en": "Haitai Homerunball strawberry"
      },
      "spec": "40 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball strawberry"
+      "text": "Haitai Homerunball strawberry"
      },
      "keywords": {
-      "ko": "홈런볼 딸기",
-      "en": "homerunball strawberry"
+      "ko": "해태 홈런볼 딸기",
+      "en": "haitai homerunball strawberry"
      },
      "halal": "check",
      "affiliate": {
@@ -39025,18 +39025,18 @@
      "slot": "slot-coupang-0873",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 딸기 3봉",
-      "en": "Homerunball strawberry 3 bags"
+      "ko": "해태 홈런볼 딸기 3봉",
+      "en": "Haitai Homerunball strawberry 3 bags"
      },
      "spec": "40 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball strawberry 3 bags"
+      "text": "Haitai Homerunball strawberry 3 bags"
      },
      "keywords": {
-      "ko": "홈런볼 딸기 3봉",
-      "en": "homerunball strawberry 3 bags"
+      "ko": "해태 홈런볼 딸기 3봉",
+      "en": "haitai homerunball strawberry 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39058,18 +39058,18 @@
      "slot": "slot-coupang-0874",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 딸기 5봉",
-      "en": "Homerunball strawberry 5 bags"
+      "ko": "해태 홈런볼 딸기 5봉",
+      "en": "Haitai Homerunball strawberry 5 bags"
      },
      "spec": "40 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball strawberry 5 bags"
+      "text": "Haitai Homerunball strawberry 5 bags"
      },
      "keywords": {
-      "ko": "홈런볼 딸기 5봉",
-      "en": "homerunball strawberry 5 bags"
+      "ko": "해태 홈런볼 딸기 5봉",
+      "en": "haitai homerunball strawberry 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39091,18 +39091,18 @@
      "slot": "slot-coupang-0876",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 고소한맛",
-      "en": "Kkokalcone savory"
+      "ko": "롯데 꼬깔콘 고소한맛",
+      "en": "Lotte Kkokalcone savory"
      },
      "spec": "66 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone savory"
+      "text": "Lotte Kkokalcone savory"
      },
      "keywords": {
-      "ko": "꼬깔콘 고소한맛",
-      "en": "kkokalcone savory"
+      "ko": "롯데 꼬깔콘 고소한맛",
+      "en": "lotte kkokalcone savory"
      },
      "halal": "check",
      "affiliate": {
@@ -39124,18 +39124,18 @@
      "slot": "slot-coupang-0877",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 고소한맛 3봉",
-      "en": "Kkokalcone savory 3 bags"
+      "ko": "롯데 꼬깔콘 고소한맛 3봉",
+      "en": "Lotte Kkokalcone savory 3 bags"
      },
      "spec": "66 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone savory 3 bags"
+      "text": "Lotte Kkokalcone savory 3 bags"
      },
      "keywords": {
-      "ko": "꼬깔콘 고소한맛 3봉",
-      "en": "kkokalcone savory 3 bags"
+      "ko": "롯데 꼬깔콘 고소한맛 3봉",
+      "en": "lotte kkokalcone savory 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39157,18 +39157,18 @@
      "slot": "slot-coupang-0878",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 고소한맛 5봉",
-      "en": "Kkokalcone savory 5 bags"
+      "ko": "롯데 꼬깔콘 고소한맛 5봉",
+      "en": "Lotte Kkokalcone savory 5 bags"
      },
      "spec": "66 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone savory 5 bags"
+      "text": "Lotte Kkokalcone savory 5 bags"
      },
      "keywords": {
-      "ko": "꼬깔콘 고소한맛 5봉",
-      "en": "kkokalcone savory 5 bags"
+      "ko": "롯데 꼬깔콘 고소한맛 5봉",
+      "en": "lotte kkokalcone savory 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39190,18 +39190,18 @@
      "slot": "slot-coupang-0880",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 매콤한맛",
-      "en": "Kkokalcone spicy"
+      "ko": "롯데 꼬깔콘 매콤한맛",
+      "en": "Lotte Kkokalcone spicy"
      },
      "spec": "66 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone spicy"
+      "text": "Lotte Kkokalcone spicy"
      },
      "keywords": {
-      "ko": "꼬깔콘 매콤한맛",
-      "en": "kkokalcone spicy"
+      "ko": "롯데 꼬깔콘 매콤한맛",
+      "en": "lotte kkokalcone spicy"
      },
      "halal": "check",
      "affiliate": {
@@ -39223,18 +39223,18 @@
      "slot": "slot-coupang-0881",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 매콤한맛 3봉",
-      "en": "Kkokalcone spicy 3 bags"
+      "ko": "롯데 꼬깔콘 매콤한맛 3봉",
+      "en": "Lotte Kkokalcone spicy 3 bags"
      },
      "spec": "66 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone spicy 3 bags"
+      "text": "Lotte Kkokalcone spicy 3 bags"
      },
      "keywords": {
-      "ko": "꼬깔콘 매콤한맛 3봉",
-      "en": "kkokalcone spicy 3 bags"
+      "ko": "롯데 꼬깔콘 매콤한맛 3봉",
+      "en": "lotte kkokalcone spicy 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39256,18 +39256,18 @@
      "slot": "slot-coupang-0882",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 매콤한맛 5봉",
-      "en": "Kkokalcone spicy 5 bags"
+      "ko": "롯데 꼬깔콘 매콤한맛 5봉",
+      "en": "Lotte Kkokalcone spicy 5 bags"
      },
      "spec": "66 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone spicy 5 bags"
+      "text": "Lotte Kkokalcone spicy 5 bags"
      },
      "keywords": {
-      "ko": "꼬깔콘 매콤한맛 5봉",
-      "en": "kkokalcone spicy 5 bags"
+      "ko": "롯데 꼬깔콘 매콤한맛 5봉",
+      "en": "lotte kkokalcone spicy 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39289,18 +39289,18 @@
      "slot": "slot-coupang-0884",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "초코파이 오리지널",
-      "en": "Choco Pie original"
+      "ko": "오리온 초코파이 오리지널",
+      "en": "Orion Choco Pie original"
      },
      "spec": "34 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco Pie original"
+      "text": "Orion Choco Pie original"
      },
      "keywords": {
-      "ko": "초코파이 오리지널",
-      "en": "choco pie original"
+      "ko": "오리온 초코파이 오리지널",
+      "en": "orion choco pie original"
      },
      "halal": "check",
      "affiliate": {
@@ -39322,18 +39322,18 @@
      "slot": "slot-coupang-0888",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "초코파이 딸기",
-      "en": "Choco Pie strawberry"
+      "ko": "오리온 초코파이 딸기",
+      "en": "Orion Choco Pie strawberry"
      },
      "spec": "34 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco Pie strawberry"
+      "text": "Orion Choco Pie strawberry"
      },
      "keywords": {
-      "ko": "초코파이 딸기",
-      "en": "choco pie strawberry"
+      "ko": "오리온 초코파이 딸기",
+      "en": "orion choco pie strawberry"
      },
      "halal": "check",
      "affiliate": {
@@ -39355,18 +39355,18 @@
      "slot": "slot-coupang-0892",
      "image": "../assets/img/store/s-kfood-mongshell.jpg",
      "name": {
-      "ko": "몽쉘 초코",
-      "en": "Mongshell chocolate"
+      "ko": "롯데 몽쉘 초코",
+      "en": "Lotte Mongshell chocolate"
      },
      "spec": "28 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Mongshell chocolate"
+      "text": "Lotte Mongshell chocolate"
      },
      "keywords": {
-      "ko": "몽쉘 초코",
-      "en": "mongshell chocolate"
+      "ko": "롯데 몽쉘 초코",
+      "en": "lotte mongshell chocolate"
      },
      "halal": "check",
      "affiliate": {
@@ -39388,18 +39388,18 @@
      "slot": "slot-coupang-0896",
      "image": "../assets/img/store/s-kfood-mongshell.jpg",
      "name": {
-      "ko": "몽쉘 카카오",
-      "en": "Mongshell cacao"
+      "ko": "롯데 몽쉘 카카오",
+      "en": "Lotte Mongshell cacao"
      },
      "spec": "28 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Mongshell cacao"
+      "text": "Lotte Mongshell cacao"
      },
      "keywords": {
-      "ko": "몽쉘 카카오",
-      "en": "mongshell cacao"
+      "ko": "롯데 몽쉘 카카오",
+      "en": "lotte mongshell cacao"
      },
      "halal": "check",
      "affiliate": {
@@ -39421,18 +39421,18 @@
      "slot": "slot-coupang-0900",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 아몬드",
-      "en": "Pepero almond"
+      "ko": "롯데 빼빼로 아몬드",
+      "en": "Lotte Pepero almond"
      },
      "spec": "54 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero almond"
+      "text": "Lotte Pepero almond"
      },
      "keywords": {
-      "ko": "빼빼로 아몬드",
-      "en": "pepero almond"
+      "ko": "롯데 빼빼로 아몬드",
+      "en": "lotte pepero almond"
      },
      "halal": "check",
      "affiliate": {
@@ -39454,18 +39454,18 @@
      "slot": "slot-coupang-0901",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 아몬드 3봉",
-      "en": "Pepero almond 3 bags"
+      "ko": "롯데 빼빼로 아몬드 3봉",
+      "en": "Lotte Pepero almond 3 bags"
      },
      "spec": "54 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero almond 3 bags"
+      "text": "Lotte Pepero almond 3 bags"
      },
      "keywords": {
-      "ko": "빼빼로 아몬드 3봉",
-      "en": "pepero almond 3 bags"
+      "ko": "롯데 빼빼로 아몬드 3봉",
+      "en": "lotte pepero almond 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39487,18 +39487,18 @@
      "slot": "slot-coupang-0902",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 아몬드 5봉",
-      "en": "Pepero almond 5 bags"
+      "ko": "롯데 빼빼로 아몬드 5봉",
+      "en": "Lotte Pepero almond 5 bags"
      },
      "spec": "54 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero almond 5 bags"
+      "text": "Lotte Pepero almond 5 bags"
      },
      "keywords": {
-      "ko": "빼빼로 아몬드 5봉",
-      "en": "pepero almond 5 bags"
+      "ko": "롯데 빼빼로 아몬드 5봉",
+      "en": "lotte pepero almond 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39520,18 +39520,18 @@
      "slot": "slot-coupang-0904",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 오리지널",
-      "en": "Pepero original"
+      "ko": "롯데 빼빼로 오리지널",
+      "en": "Lotte Pepero original"
      },
      "spec": "46 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero original"
+      "text": "Lotte Pepero original"
      },
      "keywords": {
-      "ko": "빼빼로 오리지널",
-      "en": "pepero original"
+      "ko": "롯데 빼빼로 오리지널",
+      "en": "lotte pepero original"
      },
      "halal": "check",
      "affiliate": {
@@ -39553,18 +39553,18 @@
      "slot": "slot-coupang-0905",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 오리지널 3봉",
-      "en": "Pepero original 3 bags"
+      "ko": "롯데 빼빼로 오리지널 3봉",
+      "en": "Lotte Pepero original 3 bags"
      },
      "spec": "46 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero original 3 bags"
+      "text": "Lotte Pepero original 3 bags"
      },
      "keywords": {
-      "ko": "빼빼로 오리지널 3봉",
-      "en": "pepero original 3 bags"
+      "ko": "롯데 빼빼로 오리지널 3봉",
+      "en": "lotte pepero original 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39586,18 +39586,18 @@
      "slot": "slot-coupang-0906",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 오리지널 5봉",
-      "en": "Pepero original 5 bags"
+      "ko": "롯데 빼빼로 오리지널 5봉",
+      "en": "Lotte Pepero original 5 bags"
      },
      "spec": "46 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero original 5 bags"
+      "text": "Lotte Pepero original 5 bags"
      },
      "keywords": {
-      "ko": "빼빼로 오리지널 5봉",
-      "en": "pepero original 5 bags"
+      "ko": "롯데 빼빼로 오리지널 5봉",
+      "en": "lotte pepero original 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39619,18 +39619,18 @@
      "slot": "slot-coupang-0908",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 화이트쿠키",
-      "en": "Pepero white cookie"
+      "ko": "롯데 빼빼로 화이트쿠키",
+      "en": "Lotte Pepero white cookie"
      },
      "spec": "46 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero white cookie"
+      "text": "Lotte Pepero white cookie"
      },
      "keywords": {
-      "ko": "빼빼로 화이트쿠키",
-      "en": "pepero white cookie"
+      "ko": "롯데 빼빼로 화이트쿠키",
+      "en": "lotte pepero white cookie"
      },
      "halal": "check",
      "affiliate": {
@@ -39652,18 +39652,18 @@
      "slot": "slot-coupang-0909",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 화이트쿠키 3봉",
-      "en": "Pepero white cookie 3 bags"
+      "ko": "롯데 빼빼로 화이트쿠키 3봉",
+      "en": "Lotte Pepero white cookie 3 bags"
      },
      "spec": "46 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero white cookie 3 bags"
+      "text": "Lotte Pepero white cookie 3 bags"
      },
      "keywords": {
-      "ko": "빼빼로 화이트쿠키 3봉",
-      "en": "pepero white cookie 3 bags"
+      "ko": "롯데 빼빼로 화이트쿠키 3봉",
+      "en": "lotte pepero white cookie 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39685,18 +39685,18 @@
      "slot": "slot-coupang-0910",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 화이트쿠키 5봉",
-      "en": "Pepero white cookie 5 bags"
+      "ko": "롯데 빼빼로 화이트쿠키 5봉",
+      "en": "Lotte Pepero white cookie 5 bags"
      },
      "spec": "46 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero white cookie 5 bags"
+      "text": "Lotte Pepero white cookie 5 bags"
      },
      "keywords": {
-      "ko": "빼빼로 화이트쿠키 5봉",
-      "en": "pepero white cookie 5 bags"
+      "ko": "롯데 빼빼로 화이트쿠키 5봉",
+      "en": "lotte pepero white cookie 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39718,18 +39718,18 @@
      "slot": "slot-coupang-0912",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "오예스",
-      "en": "Oh Yes chocolate cake"
+      "ko": "해태 오예스",
+      "en": "Haitai Oh Yes chocolate cake"
      },
      "spec": "30 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Oh Yes chocolate cake"
+      "text": "Haitai Oh Yes chocolate cake"
      },
      "keywords": {
-      "ko": "오예스",
-      "en": "oh yes chocolate cake"
+      "ko": "해태 오예스",
+      "en": "haitai oh yes chocolate cake"
      },
      "halal": "check",
      "affiliate": {
@@ -39751,18 +39751,18 @@
      "slot": "slot-coupang-0916",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 포도",
-      "en": "My Gumi grape jelly"
+      "ko": "오리온 마이구미 포도",
+      "en": "Orion My Gumi grape jelly"
      },
      "spec": "67 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi grape jelly"
+      "text": "Orion My Gumi grape jelly"
      },
      "keywords": {
-      "ko": "마이구미 포도",
-      "en": "my gumi grape jelly"
+      "ko": "오리온 마이구미 포도",
+      "en": "orion my gumi grape jelly"
      },
      "halal": "check",
      "affiliate": {
@@ -39784,18 +39784,18 @@
      "slot": "slot-coupang-0917",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 포도 3봉",
-      "en": "My Gumi grape jelly 3 bags"
+      "ko": "오리온 마이구미 포도 3봉",
+      "en": "Orion My Gumi grape jelly 3 bags"
      },
      "spec": "67 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi grape jelly 3 bags"
+      "text": "Orion My Gumi grape jelly 3 bags"
      },
      "keywords": {
-      "ko": "마이구미 포도 3봉",
-      "en": "my gumi grape jelly 3 bags"
+      "ko": "오리온 마이구미 포도 3봉",
+      "en": "orion my gumi grape jelly 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39817,18 +39817,18 @@
      "slot": "slot-coupang-0918",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 포도 5봉",
-      "en": "My Gumi grape jelly 5 bags"
+      "ko": "오리온 마이구미 포도 5봉",
+      "en": "Orion My Gumi grape jelly 5 bags"
      },
      "spec": "67 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi grape jelly 5 bags"
+      "text": "Orion My Gumi grape jelly 5 bags"
      },
      "keywords": {
-      "ko": "마이구미 포도 5봉",
-      "en": "my gumi grape jelly 5 bags"
+      "ko": "오리온 마이구미 포도 5봉",
+      "en": "orion my gumi grape jelly 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39850,18 +39850,18 @@
      "slot": "slot-coupang-0920",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 복숭아",
-      "en": "My Gumi peach jelly"
+      "ko": "오리온 마이구미 복숭아",
+      "en": "Orion My Gumi peach jelly"
      },
      "spec": "67 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi peach jelly"
+      "text": "Orion My Gumi peach jelly"
      },
      "keywords": {
-      "ko": "마이구미 복숭아",
-      "en": "my gumi peach jelly"
+      "ko": "오리온 마이구미 복숭아",
+      "en": "orion my gumi peach jelly"
      },
      "halal": "check",
      "affiliate": {
@@ -39883,18 +39883,18 @@
      "slot": "slot-coupang-0921",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 복숭아 3봉",
-      "en": "My Gumi peach jelly 3 bags"
+      "ko": "오리온 마이구미 복숭아 3봉",
+      "en": "Orion My Gumi peach jelly 3 bags"
      },
      "spec": "67 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi peach jelly 3 bags"
+      "text": "Orion My Gumi peach jelly 3 bags"
      },
      "keywords": {
-      "ko": "마이구미 복숭아 3봉",
-      "en": "my gumi peach jelly 3 bags"
+      "ko": "오리온 마이구미 복숭아 3봉",
+      "en": "orion my gumi peach jelly 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39916,18 +39916,18 @@
      "slot": "slot-coupang-0922",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 복숭아 5봉",
-      "en": "My Gumi peach jelly 5 bags"
+      "ko": "오리온 마이구미 복숭아 5봉",
+      "en": "Orion My Gumi peach jelly 5 bags"
      },
      "spec": "67 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi peach jelly 5 bags"
+      "text": "Orion My Gumi peach jelly 5 bags"
      },
      "keywords": {
-      "ko": "마이구미 복숭아 5봉",
-      "en": "my gumi peach jelly 5 bags"
+      "ko": "오리온 마이구미 복숭아 5봉",
+      "en": "orion my gumi peach jelly 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -39982,18 +39982,18 @@
      "slot": "slot-coupang-0928",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "감자깡",
-      "en": "Potato stick snack"
+      "ko": "농심 감자깡",
+      "en": "Nongshim Potato stick snack"
      },
      "spec": "65 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Potato stick snack"
+      "text": "Nongshim Potato stick snack"
      },
      "keywords": {
-      "ko": "감자깡",
-      "en": "potato stick snack"
+      "ko": "농심 감자깡",
+      "en": "nongshim potato stick snack"
      },
      "halal": "check",
      "affiliate": {
@@ -40015,18 +40015,18 @@
      "slot": "slot-coupang-0929",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "감자깡 3봉",
-      "en": "Potato stick snack 3 bags"
+      "ko": "농심 감자깡 3봉",
+      "en": "Nongshim Potato stick snack 3 bags"
      },
      "spec": "65 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Potato stick snack 3 bags"
+      "text": "Nongshim Potato stick snack 3 bags"
      },
      "keywords": {
-      "ko": "감자깡 3봉",
-      "en": "potato stick snack 3 bags"
+      "ko": "농심 감자깡 3봉",
+      "en": "nongshim potato stick snack 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -40048,18 +40048,18 @@
      "slot": "slot-coupang-0930",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "감자깡 5봉",
-      "en": "Potato stick snack 5 bags"
+      "ko": "농심 감자깡 5봉",
+      "en": "Nongshim Potato stick snack 5 bags"
      },
      "spec": "65 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Potato stick snack 5 bags"
+      "text": "Nongshim Potato stick snack 5 bags"
      },
      "keywords": {
-      "ko": "감자깡 5봉",
-      "en": "potato stick snack 5 bags"
+      "ko": "농심 감자깡 5봉",
+      "en": "nongshim potato stick snack 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -40081,18 +40081,18 @@
      "slot": "slot-coupang-0932",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "고구마깡",
-      "en": "Sweet potato stick snack"
+      "ko": "농심 고구마깡",
+      "en": "Nongshim Sweet potato stick snack"
      },
      "spec": "60 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sweet potato stick snack"
+      "text": "Nongshim Sweet potato stick snack"
      },
      "keywords": {
-      "ko": "고구마깡",
-      "en": "sweet potato stick snack"
+      "ko": "농심 고구마깡",
+      "en": "nongshim sweet potato stick snack"
      },
      "halal": "check",
      "affiliate": {
@@ -40114,18 +40114,18 @@
      "slot": "slot-coupang-0933",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "고구마깡 3봉",
-      "en": "Sweet potato stick snack 3 bags"
+      "ko": "농심 고구마깡 3봉",
+      "en": "Nongshim Sweet potato stick snack 3 bags"
      },
      "spec": "60 g × 3봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sweet potato stick snack 3 bags"
+      "text": "Nongshim Sweet potato stick snack 3 bags"
      },
      "keywords": {
-      "ko": "고구마깡 3봉",
-      "en": "sweet potato stick snack 3 bags"
+      "ko": "농심 고구마깡 3봉",
+      "en": "nongshim sweet potato stick snack 3 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -40147,18 +40147,18 @@
      "slot": "slot-coupang-0934",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "고구마깡 5봉",
-      "en": "Sweet potato stick snack 5 bags"
+      "ko": "농심 고구마깡 5봉",
+      "en": "Nongshim Sweet potato stick snack 5 bags"
      },
      "spec": "60 g × 5봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sweet potato stick snack 5 bags"
+      "text": "Nongshim Sweet potato stick snack 5 bags"
      },
      "keywords": {
-      "ko": "고구마깡 5봉",
-      "en": "sweet potato stick snack 5 bags"
+      "ko": "농심 고구마깡 5봉",
+      "en": "nongshim sweet potato stick snack 5 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -40378,18 +40378,18 @@
      "slot": "slot-coupang-0960",
      "image": "../assets/img/store/s-kt-cookie.jpg",
      "name": {
-      "ko": "버터링 쿠키",
-      "en": "Butter ring cookies"
+      "ko": "해태 버터링 쿠키",
+      "en": "Haitai Butter ring cookies"
      },
      "spec": "84 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Butter ring cookies"
+      "text": "Haitai Butter ring cookies"
      },
      "keywords": {
-      "ko": "버터링 쿠키",
-      "en": "butter ring cookies"
+      "ko": "해태 버터링 쿠키",
+      "en": "haitai butter ring cookies"
      },
      "halal": "check",
      "affiliate": {
@@ -40411,18 +40411,18 @@
      "slot": "slot-coupang-0964",
      "image": "../assets/img/store/s-kt-cookie.jpg",
      "name": {
-      "ko": "초코송이",
-      "en": "Choco mushroom biscuits"
+      "ko": "오리온 초코송이",
+      "en": "Orion Choco mushroom biscuits"
      },
      "spec": "90 g (1봉)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco mushroom biscuits"
+      "text": "Orion Choco mushroom biscuits"
      },
      "keywords": {
-      "ko": "초코송이",
-      "en": "choco mushroom biscuits"
+      "ko": "오리온 초코송이",
+      "en": "orion choco mushroom biscuits"
      },
      "halal": "check",
      "affiliate": {
@@ -40708,18 +40708,18 @@
      "slot": "slot-coupang-0980",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 즉석밥",
-      "en": "Hetbahn instant rice"
+      "ko": "CJ 햇반 즉석밥",
+      "en": "CJ Hetbahn instant rice"
      },
      "spec": "210 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn instant rice"
+      "text": "CJ Hetbahn instant rice"
      },
      "keywords": {
-      "ko": "햇반 즉석밥",
-      "en": "hetbahn instant rice"
+      "ko": "CJ 햇반 즉석밥",
+      "en": "cj hetbahn instant rice"
      },
      "halal": "check",
      "affiliate": {
@@ -40741,18 +40741,18 @@
      "slot": "slot-coupang-0981",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 즉석밥 3개입",
-      "en": "Hetbahn instant rice 3-pack"
+      "ko": "CJ 햇반 즉석밥 3개입",
+      "en": "CJ Hetbahn instant rice 3-pack"
      },
      "spec": "210 g × 3개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn instant rice 3-pack"
+      "text": "CJ Hetbahn instant rice 3-pack"
      },
      "keywords": {
-      "ko": "햇반 즉석밥 3개입",
-      "en": "hetbahn instant rice 3-pack"
+      "ko": "CJ 햇반 즉석밥 3개입",
+      "en": "cj hetbahn instant rice 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -40774,18 +40774,18 @@
      "slot": "slot-coupang-0982",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 즉석밥 4개입",
-      "en": "Hetbahn instant rice 4-pack"
+      "ko": "CJ 햇반 즉석밥 4개입",
+      "en": "CJ Hetbahn instant rice 4-pack"
      },
      "spec": "210 g × 4개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn instant rice 4-pack"
+      "text": "CJ Hetbahn instant rice 4-pack"
      },
      "keywords": {
-      "ko": "햇반 즉석밥 4개입",
-      "en": "hetbahn instant rice 4-pack"
+      "ko": "CJ 햇반 즉석밥 4개입",
+      "en": "cj hetbahn instant rice 4-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -40807,18 +40807,18 @@
      "slot": "slot-coupang-0984",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 현미밥",
-      "en": "Hetbahn brown rice"
+      "ko": "CJ 햇반 현미밥",
+      "en": "CJ Hetbahn brown rice"
      },
      "spec": "210 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn brown rice"
+      "text": "CJ Hetbahn brown rice"
      },
      "keywords": {
-      "ko": "햇반 현미밥",
-      "en": "hetbahn brown rice"
+      "ko": "CJ 햇반 현미밥",
+      "en": "cj hetbahn brown rice"
      },
      "halal": "check",
      "affiliate": {
@@ -40840,18 +40840,18 @@
      "slot": "slot-coupang-0985",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 현미밥 3개입",
-      "en": "Hetbahn brown rice 3-pack"
+      "ko": "CJ 햇반 현미밥 3개입",
+      "en": "CJ Hetbahn brown rice 3-pack"
      },
      "spec": "210 g × 3개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn brown rice 3-pack"
+      "text": "CJ Hetbahn brown rice 3-pack"
      },
      "keywords": {
-      "ko": "햇반 현미밥 3개입",
-      "en": "hetbahn brown rice 3-pack"
+      "ko": "CJ 햇반 현미밥 3개입",
+      "en": "cj hetbahn brown rice 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -40873,18 +40873,18 @@
      "slot": "slot-coupang-0986",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 현미밥 4개입",
-      "en": "Hetbahn brown rice 4-pack"
+      "ko": "CJ 햇반 현미밥 4개입",
+      "en": "CJ Hetbahn brown rice 4-pack"
      },
      "spec": "210 g × 4개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn brown rice 4-pack"
+      "text": "CJ Hetbahn brown rice 4-pack"
      },
      "keywords": {
-      "ko": "햇반 현미밥 4개입",
-      "en": "hetbahn brown rice 4-pack"
+      "ko": "CJ 햇반 현미밥 4개입",
+      "en": "cj hetbahn brown rice 4-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -40906,18 +40906,18 @@
      "slot": "slot-coupang-0988",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 오곡밥",
-      "en": "Hetbahn five-grain rice"
+      "ko": "CJ 햇반 오곡밥",
+      "en": "CJ Hetbahn five-grain rice"
      },
      "spec": "210 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn five-grain rice"
+      "text": "CJ Hetbahn five-grain rice"
      },
      "keywords": {
-      "ko": "햇반 오곡밥",
-      "en": "hetbahn five-grain rice"
+      "ko": "CJ 햇반 오곡밥",
+      "en": "cj hetbahn five-grain rice"
      },
      "halal": "check",
      "affiliate": {
@@ -40939,18 +40939,18 @@
      "slot": "slot-coupang-0989",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 오곡밥 3개입",
-      "en": "Hetbahn five-grain rice 3-pack"
+      "ko": "CJ 햇반 오곡밥 3개입",
+      "en": "CJ Hetbahn five-grain rice 3-pack"
      },
      "spec": "210 g × 3개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn five-grain rice 3-pack"
+      "text": "CJ Hetbahn five-grain rice 3-pack"
      },
      "keywords": {
-      "ko": "햇반 오곡밥 3개입",
-      "en": "hetbahn five-grain rice 3-pack"
+      "ko": "CJ 햇반 오곡밥 3개입",
+      "en": "cj hetbahn five-grain rice 3-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -40972,18 +40972,18 @@
      "slot": "slot-coupang-0990",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 오곡밥 4개입",
-      "en": "Hetbahn five-grain rice 4-pack"
+      "ko": "CJ 햇반 오곡밥 4개입",
+      "en": "CJ Hetbahn five-grain rice 4-pack"
      },
      "spec": "210 g × 4개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn five-grain rice 4-pack"
+      "text": "CJ Hetbahn five-grain rice 4-pack"
      },
      "keywords": {
-      "ko": "햇반 오곡밥 4개입",
-      "en": "hetbahn five-grain rice 4-pack"
+      "ko": "CJ 햇반 오곡밥 4개입",
+      "en": "cj hetbahn five-grain rice 4-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -41005,18 +41005,18 @@
      "slot": "slot-coupang-0992",
      "image": "../assets/img/store/s-kt-cup-rice.jpg",
      "name": {
-      "ko": "컵밥 김치참치",
-      "en": "Cup rice kimchi tuna"
+      "ko": "오뚜기 컵밥 김치참치",
+      "en": "Ottogi Cup rice kimchi tuna"
      },
      "spec": "270 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Cup rice kimchi tuna"
+      "text": "Ottogi Cup rice kimchi tuna"
      },
      "keywords": {
-      "ko": "컵밥 김치참치",
-      "en": "cup rice kimchi tuna"
+      "ko": "오뚜기 컵밥 김치참치",
+      "en": "ottogi cup rice kimchi tuna"
      },
      "halal": "check",
      "affiliate": {
@@ -41038,18 +41038,18 @@
      "slot": "slot-coupang-0996",
      "image": "../assets/img/store/s-kt-cup-rice.jpg",
      "name": {
-      "ko": "컵밥 불닭마요",
-      "en": "Cup rice buldak mayo"
+      "ko": "오뚜기 컵밥 불닭마요",
+      "en": "Ottogi Cup rice buldak mayo"
      },
      "spec": "270 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Cup rice buldak mayo"
+      "text": "Ottogi Cup rice buldak mayo"
      },
      "keywords": {
-      "ko": "컵밥 불닭마요",
-      "en": "cup rice buldak mayo"
+      "ko": "오뚜기 컵밥 불닭마요",
+      "en": "ottogi cup rice buldak mayo"
      },
      "halal": "check",
      "affiliate": {
@@ -41071,18 +41071,18 @@
      "slot": "slot-coupang-1000",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 클래식",
-      "en": "Spam classic"
+      "ko": "CJ 스팸 클래식",
+      "en": "CJ Spam classic"
      },
      "spec": "200 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam classic"
+      "text": "CJ Spam classic"
      },
      "keywords": {
-      "ko": "스팸 클래식",
-      "en": "spam classic"
+      "ko": "CJ 스팸 클래식",
+      "en": "cj spam classic"
      },
      "halal": "check",
      "affiliate": {
@@ -41104,18 +41104,18 @@
      "slot": "slot-coupang-1004",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 라이트",
-      "en": "Spam light"
+      "ko": "CJ 스팸 라이트",
+      "en": "CJ Spam light"
      },
      "spec": "200 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam light"
+      "text": "CJ Spam light"
      },
      "keywords": {
-      "ko": "스팸 라이트",
-      "en": "spam light"
+      "ko": "CJ 스팸 라이트",
+      "en": "cj spam light"
      },
      "halal": "check",
      "affiliate": {
@@ -41137,18 +41137,18 @@
      "slot": "slot-coupang-1008",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 마일드",
-      "en": "Spam mild"
+      "ko": "CJ 스팸 마일드",
+      "en": "CJ Spam mild"
      },
      "spec": "200 g (1개)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam mild"
+      "text": "CJ Spam mild"
      },
      "keywords": {
-      "ko": "스팸 마일드",
-      "en": "spam mild"
+      "ko": "CJ 스팸 마일드",
+      "en": "cj spam mild"
      },
      "halal": "check",
      "affiliate": {
@@ -44470,18 +44470,18 @@
      "slot": "slot-coupang-1892",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "신라면 2입",
-      "en": "Shin Ramyun 2-pack"
+      "ko": "농심 신라면 2입",
+      "en": "Nongshim Shin Ramyun 2-pack"
      },
      "spec": "120 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shin Ramyun 2-pack"
+      "text": "Nongshim Shin Ramyun 2-pack"
      },
      "keywords": {
-      "ko": "신라면 2입",
-      "en": "shin ramyun 2-pack"
+      "ko": "농심 신라면 2입",
+      "en": "nongshim shin ramyun 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44503,18 +44503,18 @@
      "slot": "slot-coupang-1893",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 매운맛 2입",
-      "en": "Jin Ramen spicy 2-pack"
+      "ko": "오뚜기 진라면 매운맛 2입",
+      "en": "Ottogi Jin Ramen spicy 2-pack"
      },
      "spec": "120 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen spicy 2-pack"
+      "text": "Ottogi Jin Ramen spicy 2-pack"
      },
      "keywords": {
-      "ko": "진라면 매운맛 2입",
-      "en": "jin ramen spicy 2-pack"
+      "ko": "오뚜기 진라면 매운맛 2입",
+      "en": "ottogi jin ramen spicy 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44536,18 +44536,18 @@
      "slot": "slot-coupang-1894",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 순한맛 2입",
-      "en": "Jin Ramen mild 2-pack"
+      "ko": "오뚜기 진라면 순한맛 2입",
+      "en": "Ottogi Jin Ramen mild 2-pack"
      },
      "spec": "120 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen mild 2-pack"
+      "text": "Ottogi Jin Ramen mild 2-pack"
      },
      "keywords": {
-      "ko": "진라면 순한맛 2입",
-      "en": "jin ramen mild 2-pack"
+      "ko": "오뚜기 진라면 순한맛 2입",
+      "en": "ottogi jin ramen mild 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44569,18 +44569,18 @@
      "slot": "slot-coupang-1895",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "안성탕면 2입",
-      "en": "Ansungtangmyun 2-pack"
+      "ko": "농심 안성탕면 2입",
+      "en": "Nongshim Ansungtangmyun 2-pack"
      },
      "spec": "125 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Ansungtangmyun 2-pack"
+      "text": "Nongshim Ansungtangmyun 2-pack"
      },
      "keywords": {
-      "ko": "안성탕면 2입",
-      "en": "ansungtangmyun 2-pack"
+      "ko": "농심 안성탕면 2입",
+      "en": "nongshim ansungtangmyun 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44602,18 +44602,18 @@
      "slot": "slot-coupang-1896",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "오징어짬뽕 2입",
-      "en": "Squid Jjamppong ramen 2-pack"
+      "ko": "농심 오징어짬뽕 2입",
+      "en": "Nongshim Squid Jjamppong ramen 2-pack"
      },
      "spec": "124 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Squid Jjamppong ramen 2-pack"
+      "text": "Nongshim Squid Jjamppong ramen 2-pack"
      },
      "keywords": {
-      "ko": "오징어짬뽕 2입",
-      "en": "squid jjamppong ramen 2-pack"
+      "ko": "농심 오징어짬뽕 2입",
+      "en": "nongshim squid jjamppong ramen 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44668,18 +44668,18 @@
      "slot": "slot-coupang-1898",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "너구리 2입",
-      "en": "Neoguri seafood ramen 2-pack"
+      "ko": "농심 너구리 2입",
+      "en": "Nongshim Neoguri seafood ramen 2-pack"
      },
      "spec": "120 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Neoguri seafood ramen 2-pack"
+      "text": "Nongshim Neoguri seafood ramen 2-pack"
      },
      "keywords": {
-      "ko": "너구리 2입",
-      "en": "neoguri seafood ramen 2-pack"
+      "ko": "농심 너구리 2입",
+      "en": "nongshim neoguri seafood ramen 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44701,18 +44701,18 @@
      "slot": "slot-coupang-1899",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "짜파게티 2입",
-      "en": "Chapagetti black bean noodles 2-pack"
+      "ko": "농심 짜파게티 2입",
+      "en": "Nongshim Chapagetti black bean noodles 2-pack"
      },
      "spec": "140 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Chapagetti black bean noodles 2-pack"
+      "text": "Nongshim Chapagetti black bean noodles 2-pack"
      },
      "keywords": {
-      "ko": "짜파게티 2입",
-      "en": "chapagetti black bean noodles 2-pack"
+      "ko": "농심 짜파게티 2입",
+      "en": "nongshim chapagetti black bean noodles 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44734,18 +44734,18 @@
      "slot": "slot-coupang-1900",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "올리브 짜파게티 2입",
-      "en": "Olive Chapagetti 2-pack"
+      "ko": "농심 올리브 짜파게티 2입",
+      "en": "Nongshim Olive Chapagetti 2-pack"
      },
      "spec": "140 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Olive Chapagetti 2-pack"
+      "text": "Nongshim Olive Chapagetti 2-pack"
      },
      "keywords": {
-      "ko": "올리브 짜파게티 2입",
-      "en": "olive chapagetti 2-pack"
+      "ko": "농심 올리브 짜파게티 2입",
+      "en": "nongshim olive chapagetti 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44767,18 +44767,18 @@
      "slot": "slot-coupang-1901",
      "image": "../assets/img/store/s-kfood-buldak.jpg",
      "name": {
-      "ko": "불닭볶음면 2입",
-      "en": "Buldak hot chicken noodles 2-pack"
+      "ko": "삼양 불닭볶음면 2입",
+      "en": "Samyang Buldak hot chicken noodles 2-pack"
      },
      "spec": "140 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak hot chicken noodles 2-pack"
+      "text": "Samyang Buldak hot chicken noodles 2-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 2입",
-      "en": "buldak hot chicken noodles 2-pack"
+      "ko": "삼양 불닭볶음면 2입",
+      "en": "samyang buldak hot chicken noodles 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44800,18 +44800,18 @@
      "slot": "slot-coupang-1902",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 까르보나라 2입",
-      "en": "Buldak carbonara 2-pack"
+      "ko": "삼양 불닭볶음면 까르보나라 2입",
+      "en": "Samyang Buldak carbonara 2-pack"
      },
      "spec": "130 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak carbonara 2-pack"
+      "text": "Samyang Buldak carbonara 2-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 까르보나라 2입",
-      "en": "buldak carbonara 2-pack"
+      "ko": "삼양 불닭볶음면 까르보나라 2입",
+      "en": "samyang buldak carbonara 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44833,18 +44833,18 @@
      "slot": "slot-coupang-1903",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 치즈 2입",
-      "en": "Buldak cheese 2-pack"
+      "ko": "삼양 불닭볶음면 치즈 2입",
+      "en": "Samyang Buldak cheese 2-pack"
      },
      "spec": "130 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak cheese 2-pack"
+      "text": "Samyang Buldak cheese 2-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 치즈 2입",
-      "en": "buldak cheese 2-pack"
+      "ko": "삼양 불닭볶음면 치즈 2입",
+      "en": "samyang buldak cheese 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44866,18 +44866,18 @@
      "slot": "slot-coupang-1904",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "김치라면 2입",
-      "en": "Kimchi ramen 2-pack"
+      "ko": "오뚜기 김치라면 2입",
+      "en": "Ottogi Kimchi ramen 2-pack"
      },
      "spec": "120 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kimchi ramen 2-pack"
+      "text": "Ottogi Kimchi ramen 2-pack"
      },
      "keywords": {
-      "ko": "김치라면 2입",
-      "en": "kimchi ramen 2-pack"
+      "ko": "오뚜기 김치라면 2입",
+      "en": "ottogi kimchi ramen 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -44965,18 +44965,18 @@
      "slot": "slot-coupang-1907",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "참깨라면 2입",
-      "en": "Sesame ramen 2-pack"
+      "ko": "오뚜기 참깨라면 2입",
+      "en": "Ottogi Sesame ramen 2-pack"
      },
      "spec": "110 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sesame ramen 2-pack"
+      "text": "Ottogi Sesame ramen 2-pack"
      },
      "keywords": {
-      "ko": "참깨라면 2입",
-      "en": "sesame ramen 2-pack"
+      "ko": "오뚜기 참깨라면 2입",
+      "en": "ottogi sesame ramen 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -45064,18 +45064,18 @@
      "slot": "slot-coupang-1910",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "스낵면 2입",
-      "en": "Snackmyeon 2-pack"
+      "ko": "오뚜기 스낵면 2입",
+      "en": "Ottogi Snackmyeon 2-pack"
      },
      "spec": "110 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Snackmyeon 2-pack"
+      "text": "Ottogi Snackmyeon 2-pack"
      },
      "keywords": {
-      "ko": "스낵면 2입",
-      "en": "snackmyeon 2-pack"
+      "ko": "오뚜기 스낵면 2입",
+      "en": "ottogi snackmyeon 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -45790,18 +45790,18 @@
      "slot": "slot-coupang-1932",
      "image": "../assets/img/store/s-kfood-banana-milk.jpg",
      "name": {
-      "ko": "바나나맛우유 2입",
-      "en": "Banana flavored milk 2-pack"
+      "ko": "빙그레 바나나맛우유 2입",
+      "en": "Binggrae Banana flavored milk 2-pack"
      },
      "spec": "240 ml × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Banana flavored milk 2-pack"
+      "text": "Binggrae Banana flavored milk 2-pack"
      },
      "keywords": {
-      "ko": "바나나맛우유 2입",
-      "en": "banana flavored milk 2-pack"
+      "ko": "빙그레 바나나맛우유 2입",
+      "en": "binggrae banana flavored milk 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -45988,18 +45988,18 @@
      "slot": "slot-coupang-1938",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "레쓰비 캔커피 2입",
-      "en": "Letsbe can coffee 2-pack"
+      "ko": "롯데 레쓰비 캔커피 2입",
+      "en": "Lotte Letsbe can coffee 2-pack"
      },
      "spec": "175 ml × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Letsbe can coffee 2-pack"
+      "text": "Lotte Letsbe can coffee 2-pack"
      },
      "keywords": {
-      "ko": "레쓰비 캔커피 2입",
-      "en": "letsbe can coffee 2-pack"
+      "ko": "롯데 레쓰비 캔커피 2입",
+      "en": "lotte letsbe can coffee 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46054,18 +46054,18 @@
      "slot": "slot-coupang-1940",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "맥스웰하우스 캔커피 2입",
-      "en": "Maxwell House can coffee 2-pack"
+      "ko": "동서 맥스웰하우스 캔커피 2입",
+      "en": "Dongsuh Maxwell House can coffee 2-pack"
      },
      "spec": "175 ml × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxwell House can coffee 2-pack"
+      "text": "Dongsuh Maxwell House can coffee 2-pack"
      },
      "keywords": {
-      "ko": "맥스웰하우스 캔커피 2입",
-      "en": "maxwell house can coffee 2-pack"
+      "ko": "동서 맥스웰하우스 캔커피 2입",
+      "en": "dongsuh maxwell house can coffee 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46087,18 +46087,18 @@
      "slot": "slot-coupang-1941",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 2입",
-      "en": "Birak Sikhye rice punch 2-pack"
+      "ko": "팔도 비락식혜 2입",
+      "en": "Paldo Birak Sikhye rice punch 2-pack"
      },
      "spec": "238 ml × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Birak Sikhye rice punch 2-pack"
+      "text": "Paldo Birak Sikhye rice punch 2-pack"
      },
      "keywords": {
-      "ko": "비락식혜 2입",
-      "en": "birak sikhye rice punch 2-pack"
+      "ko": "팔도 비락식혜 2입",
+      "en": "paldo birak sikhye rice punch 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46120,18 +46120,18 @@
      "slot": "slot-coupang-1942",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 제로 2입",
-      "en": "Sikhye zero sugar 2-pack"
+      "ko": "팔도 비락식혜 제로 2입",
+      "en": "Paldo Sikhye zero sugar 2-pack"
      },
      "spec": "238 ml × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sikhye zero sugar 2-pack"
+      "text": "Paldo Sikhye zero sugar 2-pack"
      },
      "keywords": {
-      "ko": "비락식혜 제로 2입",
-      "en": "sikhye zero sugar 2-pack"
+      "ko": "팔도 비락식혜 제로 2입",
+      "en": "paldo sikhye zero sugar 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46714,18 +46714,18 @@
      "slot": "slot-coupang-1960",
      "image": "../assets/img/store/s-kfood-saewookang.jpg",
      "name": {
-      "ko": "새우깡 2입",
-      "en": "Shrimp crackers 2-pack"
+      "ko": "농심 새우깡 2입",
+      "en": "Nongshim Shrimp crackers 2-pack"
      },
      "spec": "90 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shrimp crackers 2-pack"
+      "text": "Nongshim Shrimp crackers 2-pack"
      },
      "keywords": {
-      "ko": "새우깡 2입",
-      "en": "shrimp crackers 2-pack"
+      "ko": "농심 새우깡 2입",
+      "en": "nongshim shrimp crackers 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46747,18 +46747,18 @@
      "slot": "slot-coupang-1961",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 오리지널 2입",
-      "en": "Poca Chip original 2-pack"
+      "ko": "오리온 포카칩 오리지널 2입",
+      "en": "Orion Poca Chip original 2-pack"
      },
      "spec": "60 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip original 2-pack"
+      "text": "Orion Poca Chip original 2-pack"
      },
      "keywords": {
-      "ko": "포카칩 오리지널 2입",
-      "en": "poca chip original 2-pack"
+      "ko": "오리온 포카칩 오리지널 2입",
+      "en": "orion poca chip original 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46780,18 +46780,18 @@
      "slot": "slot-coupang-1962",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 어니언 2입",
-      "en": "Poca Chip onion 2-pack"
+      "ko": "오리온 포카칩 어니언 2입",
+      "en": "Orion Poca Chip onion 2-pack"
      },
      "spec": "60 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip onion 2-pack"
+      "text": "Orion Poca Chip onion 2-pack"
      },
      "keywords": {
-      "ko": "포카칩 어니언 2입",
-      "en": "poca chip onion 2-pack"
+      "ko": "오리온 포카칩 어니언 2입",
+      "en": "orion poca chip onion 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46813,18 +46813,18 @@
      "slot": "slot-coupang-1963",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 스윗밀크 2입",
-      "en": "Poca Chip sweet milk 2-pack"
+      "ko": "오리온 포카칩 스윗밀크 2입",
+      "en": "Orion Poca Chip sweet milk 2-pack"
      },
      "spec": "60 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip sweet milk 2-pack"
+      "text": "Orion Poca Chip sweet milk 2-pack"
      },
      "keywords": {
-      "ko": "포카칩 스윗밀크 2입",
-      "en": "poca chip sweet milk 2-pack"
+      "ko": "오리온 포카칩 스윗밀크 2입",
+      "en": "orion poca chip sweet milk 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46846,18 +46846,18 @@
      "slot": "slot-coupang-1964",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 초코 2입",
-      "en": "Homerunball chocolate 2-pack"
+      "ko": "해태 홈런볼 초코 2입",
+      "en": "Haitai Homerunball chocolate 2-pack"
      },
      "spec": "40 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball chocolate 2-pack"
+      "text": "Haitai Homerunball chocolate 2-pack"
      },
      "keywords": {
-      "ko": "홈런볼 초코 2입",
-      "en": "homerunball chocolate 2-pack"
+      "ko": "해태 홈런볼 초코 2입",
+      "en": "haitai homerunball chocolate 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46879,18 +46879,18 @@
      "slot": "slot-coupang-1965",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 딸기 2입",
-      "en": "Homerunball strawberry 2-pack"
+      "ko": "해태 홈런볼 딸기 2입",
+      "en": "Haitai Homerunball strawberry 2-pack"
      },
      "spec": "40 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball strawberry 2-pack"
+      "text": "Haitai Homerunball strawberry 2-pack"
      },
      "keywords": {
-      "ko": "홈런볼 딸기 2입",
-      "en": "homerunball strawberry 2-pack"
+      "ko": "해태 홈런볼 딸기 2입",
+      "en": "haitai homerunball strawberry 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46912,18 +46912,18 @@
      "slot": "slot-coupang-1966",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 고소한맛 2입",
-      "en": "Kkokalcone savory 2-pack"
+      "ko": "롯데 꼬깔콘 고소한맛 2입",
+      "en": "Lotte Kkokalcone savory 2-pack"
      },
      "spec": "66 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone savory 2-pack"
+      "text": "Lotte Kkokalcone savory 2-pack"
      },
      "keywords": {
-      "ko": "꼬깔콘 고소한맛 2입",
-      "en": "kkokalcone savory 2-pack"
+      "ko": "롯데 꼬깔콘 고소한맛 2입",
+      "en": "lotte kkokalcone savory 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46945,18 +46945,18 @@
      "slot": "slot-coupang-1967",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 매콤한맛 2입",
-      "en": "Kkokalcone spicy 2-pack"
+      "ko": "롯데 꼬깔콘 매콤한맛 2입",
+      "en": "Lotte Kkokalcone spicy 2-pack"
      },
      "spec": "66 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone spicy 2-pack"
+      "text": "Lotte Kkokalcone spicy 2-pack"
      },
      "keywords": {
-      "ko": "꼬깔콘 매콤한맛 2입",
-      "en": "kkokalcone spicy 2-pack"
+      "ko": "롯데 꼬깔콘 매콤한맛 2입",
+      "en": "lotte kkokalcone spicy 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -46978,18 +46978,18 @@
      "slot": "slot-coupang-1968",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "초코파이 오리지널 2입",
-      "en": "Choco Pie original 2-pack"
+      "ko": "오리온 초코파이 오리지널 2입",
+      "en": "Orion Choco Pie original 2-pack"
      },
      "spec": "34 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco Pie original 2-pack"
+      "text": "Orion Choco Pie original 2-pack"
      },
      "keywords": {
-      "ko": "초코파이 오리지널 2입",
-      "en": "choco pie original 2-pack"
+      "ko": "오리온 초코파이 오리지널 2입",
+      "en": "orion choco pie original 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47011,18 +47011,18 @@
      "slot": "slot-coupang-1969",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "초코파이 딸기 2입",
-      "en": "Choco Pie strawberry 2-pack"
+      "ko": "오리온 초코파이 딸기 2입",
+      "en": "Orion Choco Pie strawberry 2-pack"
      },
      "spec": "34 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco Pie strawberry 2-pack"
+      "text": "Orion Choco Pie strawberry 2-pack"
      },
      "keywords": {
-      "ko": "초코파이 딸기 2입",
-      "en": "choco pie strawberry 2-pack"
+      "ko": "오리온 초코파이 딸기 2입",
+      "en": "orion choco pie strawberry 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47044,18 +47044,18 @@
      "slot": "slot-coupang-1970",
      "image": "../assets/img/store/s-kfood-mongshell.jpg",
      "name": {
-      "ko": "몽쉘 초코 2입",
-      "en": "Mongshell chocolate 2-pack"
+      "ko": "롯데 몽쉘 초코 2입",
+      "en": "Lotte Mongshell chocolate 2-pack"
      },
      "spec": "28 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Mongshell chocolate 2-pack"
+      "text": "Lotte Mongshell chocolate 2-pack"
      },
      "keywords": {
-      "ko": "몽쉘 초코 2입",
-      "en": "mongshell chocolate 2-pack"
+      "ko": "롯데 몽쉘 초코 2입",
+      "en": "lotte mongshell chocolate 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47077,18 +47077,18 @@
      "slot": "slot-coupang-1971",
      "image": "../assets/img/store/s-kfood-mongshell.jpg",
      "name": {
-      "ko": "몽쉘 카카오 2입",
-      "en": "Mongshell cacao 2-pack"
+      "ko": "롯데 몽쉘 카카오 2입",
+      "en": "Lotte Mongshell cacao 2-pack"
      },
      "spec": "28 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Mongshell cacao 2-pack"
+      "text": "Lotte Mongshell cacao 2-pack"
      },
      "keywords": {
-      "ko": "몽쉘 카카오 2입",
-      "en": "mongshell cacao 2-pack"
+      "ko": "롯데 몽쉘 카카오 2입",
+      "en": "lotte mongshell cacao 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47110,18 +47110,18 @@
      "slot": "slot-coupang-1972",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 아몬드 2입",
-      "en": "Pepero almond 2-pack"
+      "ko": "롯데 빼빼로 아몬드 2입",
+      "en": "Lotte Pepero almond 2-pack"
      },
      "spec": "54 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero almond 2-pack"
+      "text": "Lotte Pepero almond 2-pack"
      },
      "keywords": {
-      "ko": "빼빼로 아몬드 2입",
-      "en": "pepero almond 2-pack"
+      "ko": "롯데 빼빼로 아몬드 2입",
+      "en": "lotte pepero almond 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47143,18 +47143,18 @@
      "slot": "slot-coupang-1973",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 오리지널 2입",
-      "en": "Pepero original 2-pack"
+      "ko": "롯데 빼빼로 오리지널 2입",
+      "en": "Lotte Pepero original 2-pack"
      },
      "spec": "46 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero original 2-pack"
+      "text": "Lotte Pepero original 2-pack"
      },
      "keywords": {
-      "ko": "빼빼로 오리지널 2입",
-      "en": "pepero original 2-pack"
+      "ko": "롯데 빼빼로 오리지널 2입",
+      "en": "lotte pepero original 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47176,18 +47176,18 @@
      "slot": "slot-coupang-1974",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 화이트쿠키 2입",
-      "en": "Pepero white cookie 2-pack"
+      "ko": "롯데 빼빼로 화이트쿠키 2입",
+      "en": "Lotte Pepero white cookie 2-pack"
      },
      "spec": "46 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero white cookie 2-pack"
+      "text": "Lotte Pepero white cookie 2-pack"
      },
      "keywords": {
-      "ko": "빼빼로 화이트쿠키 2입",
-      "en": "pepero white cookie 2-pack"
+      "ko": "롯데 빼빼로 화이트쿠키 2입",
+      "en": "lotte pepero white cookie 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47209,18 +47209,18 @@
      "slot": "slot-coupang-1975",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "오예스 2입",
-      "en": "Oh Yes chocolate cake 2-pack"
+      "ko": "해태 오예스 2입",
+      "en": "Haitai Oh Yes chocolate cake 2-pack"
      },
      "spec": "30 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Oh Yes chocolate cake 2-pack"
+      "text": "Haitai Oh Yes chocolate cake 2-pack"
      },
      "keywords": {
-      "ko": "오예스 2입",
-      "en": "oh yes chocolate cake 2-pack"
+      "ko": "해태 오예스 2입",
+      "en": "haitai oh yes chocolate cake 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47242,18 +47242,18 @@
      "slot": "slot-coupang-1976",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 포도 2입",
-      "en": "My Gumi grape jelly 2-pack"
+      "ko": "오리온 마이구미 포도 2입",
+      "en": "Orion My Gumi grape jelly 2-pack"
      },
      "spec": "67 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi grape jelly 2-pack"
+      "text": "Orion My Gumi grape jelly 2-pack"
      },
      "keywords": {
-      "ko": "마이구미 포도 2입",
-      "en": "my gumi grape jelly 2-pack"
+      "ko": "오리온 마이구미 포도 2입",
+      "en": "orion my gumi grape jelly 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47275,18 +47275,18 @@
      "slot": "slot-coupang-1977",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 복숭아 2입",
-      "en": "My Gumi peach jelly 2-pack"
+      "ko": "오리온 마이구미 복숭아 2입",
+      "en": "Orion My Gumi peach jelly 2-pack"
      },
      "spec": "67 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi peach jelly 2-pack"
+      "text": "Orion My Gumi peach jelly 2-pack"
      },
      "keywords": {
-      "ko": "마이구미 복숭아 2입",
-      "en": "my gumi peach jelly 2-pack"
+      "ko": "오리온 마이구미 복숭아 2입",
+      "en": "orion my gumi peach jelly 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47341,18 +47341,18 @@
      "slot": "slot-coupang-1979",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "감자깡 2입",
-      "en": "Potato stick snack 2-pack"
+      "ko": "농심 감자깡 2입",
+      "en": "Nongshim Potato stick snack 2-pack"
      },
      "spec": "65 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Potato stick snack 2-pack"
+      "text": "Nongshim Potato stick snack 2-pack"
      },
      "keywords": {
-      "ko": "감자깡 2입",
-      "en": "potato stick snack 2-pack"
+      "ko": "농심 감자깡 2입",
+      "en": "nongshim potato stick snack 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47374,18 +47374,18 @@
      "slot": "slot-coupang-1980",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "고구마깡 2입",
-      "en": "Sweet potato stick snack 2-pack"
+      "ko": "농심 고구마깡 2입",
+      "en": "Nongshim Sweet potato stick snack 2-pack"
      },
      "spec": "60 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sweet potato stick snack 2-pack"
+      "text": "Nongshim Sweet potato stick snack 2-pack"
      },
      "keywords": {
-      "ko": "고구마깡 2입",
-      "en": "sweet potato stick snack 2-pack"
+      "ko": "농심 고구마깡 2입",
+      "en": "nongshim sweet potato stick snack 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47506,18 +47506,18 @@
      "slot": "slot-coupang-1987",
      "image": "../assets/img/store/s-kt-cookie.jpg",
      "name": {
-      "ko": "버터링 쿠키 2입",
-      "en": "Butter ring cookies 2-pack"
+      "ko": "해태 버터링 쿠키 2입",
+      "en": "Haitai Butter ring cookies 2-pack"
      },
      "spec": "84 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Butter ring cookies 2-pack"
+      "text": "Haitai Butter ring cookies 2-pack"
      },
      "keywords": {
-      "ko": "버터링 쿠키 2입",
-      "en": "butter ring cookies 2-pack"
+      "ko": "해태 버터링 쿠키 2입",
+      "en": "haitai butter ring cookies 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47539,18 +47539,18 @@
      "slot": "slot-coupang-1988",
      "image": "../assets/img/store/s-kt-cookie.jpg",
      "name": {
-      "ko": "초코송이 2입",
-      "en": "Choco mushroom biscuits 2-pack"
+      "ko": "오리온 초코송이 2입",
+      "en": "Orion Choco mushroom biscuits 2-pack"
      },
      "spec": "90 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco mushroom biscuits 2-pack"
+      "text": "Orion Choco mushroom biscuits 2-pack"
      },
      "keywords": {
-      "ko": "초코송이 2입",
-      "en": "choco mushroom biscuits 2-pack"
+      "ko": "오리온 초코송이 2입",
+      "en": "orion choco mushroom biscuits 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47671,18 +47671,18 @@
      "slot": "slot-coupang-1992",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 즉석밥 2입",
-      "en": "Hetbahn instant rice 2-pack"
+      "ko": "CJ 햇반 즉석밥 2입",
+      "en": "CJ Hetbahn instant rice 2-pack"
      },
      "spec": "210 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn instant rice 2-pack"
+      "text": "CJ Hetbahn instant rice 2-pack"
      },
      "keywords": {
-      "ko": "햇반 즉석밥 2입",
-      "en": "hetbahn instant rice 2-pack"
+      "ko": "CJ 햇반 즉석밥 2입",
+      "en": "cj hetbahn instant rice 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47704,18 +47704,18 @@
      "slot": "slot-coupang-1993",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 현미밥 2입",
-      "en": "Hetbahn brown rice 2-pack"
+      "ko": "CJ 햇반 현미밥 2입",
+      "en": "CJ Hetbahn brown rice 2-pack"
      },
      "spec": "210 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn brown rice 2-pack"
+      "text": "CJ Hetbahn brown rice 2-pack"
      },
      "keywords": {
-      "ko": "햇반 현미밥 2입",
-      "en": "hetbahn brown rice 2-pack"
+      "ko": "CJ 햇반 현미밥 2입",
+      "en": "cj hetbahn brown rice 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47737,18 +47737,18 @@
      "slot": "slot-coupang-1994",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 오곡밥 2입",
-      "en": "Hetbahn five-grain rice 2-pack"
+      "ko": "CJ 햇반 오곡밥 2입",
+      "en": "CJ Hetbahn five-grain rice 2-pack"
      },
      "spec": "210 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn five-grain rice 2-pack"
+      "text": "CJ Hetbahn five-grain rice 2-pack"
      },
      "keywords": {
-      "ko": "햇반 오곡밥 2입",
-      "en": "hetbahn five-grain rice 2-pack"
+      "ko": "CJ 햇반 오곡밥 2입",
+      "en": "cj hetbahn five-grain rice 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47770,18 +47770,18 @@
      "slot": "slot-coupang-1995",
      "image": "../assets/img/store/s-kt-cup-rice.jpg",
      "name": {
-      "ko": "컵밥 김치참치 2입",
-      "en": "Cup rice kimchi tuna 2-pack"
+      "ko": "오뚜기 컵밥 김치참치 2입",
+      "en": "Ottogi Cup rice kimchi tuna 2-pack"
      },
      "spec": "270 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Cup rice kimchi tuna 2-pack"
+      "text": "Ottogi Cup rice kimchi tuna 2-pack"
      },
      "keywords": {
-      "ko": "컵밥 김치참치 2입",
-      "en": "cup rice kimchi tuna 2-pack"
+      "ko": "오뚜기 컵밥 김치참치 2입",
+      "en": "ottogi cup rice kimchi tuna 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47803,18 +47803,18 @@
      "slot": "slot-coupang-1996",
      "image": "../assets/img/store/s-kt-cup-rice.jpg",
      "name": {
-      "ko": "컵밥 불닭마요 2입",
-      "en": "Cup rice buldak mayo 2-pack"
+      "ko": "오뚜기 컵밥 불닭마요 2입",
+      "en": "Ottogi Cup rice buldak mayo 2-pack"
      },
      "spec": "270 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Cup rice buldak mayo 2-pack"
+      "text": "Ottogi Cup rice buldak mayo 2-pack"
      },
      "keywords": {
-      "ko": "컵밥 불닭마요 2입",
-      "en": "cup rice buldak mayo 2-pack"
+      "ko": "오뚜기 컵밥 불닭마요 2입",
+      "en": "ottogi cup rice buldak mayo 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47836,18 +47836,18 @@
      "slot": "slot-coupang-1997",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 클래식 2입",
-      "en": "Spam classic 2-pack"
+      "ko": "CJ 스팸 클래식 2입",
+      "en": "CJ Spam classic 2-pack"
      },
      "spec": "200 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam classic 2-pack"
+      "text": "CJ Spam classic 2-pack"
      },
      "keywords": {
-      "ko": "스팸 클래식 2입",
-      "en": "spam classic 2-pack"
+      "ko": "CJ 스팸 클래식 2입",
+      "en": "cj spam classic 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47869,18 +47869,18 @@
      "slot": "slot-coupang-1998",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 라이트 2입",
-      "en": "Spam light 2-pack"
+      "ko": "CJ 스팸 라이트 2입",
+      "en": "CJ Spam light 2-pack"
      },
      "spec": "200 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam light 2-pack"
+      "text": "CJ Spam light 2-pack"
      },
      "keywords": {
-      "ko": "스팸 라이트 2입",
-      "en": "spam light 2-pack"
+      "ko": "CJ 스팸 라이트 2입",
+      "en": "cj spam light 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -47902,18 +47902,18 @@
      "slot": "slot-coupang-1999",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 마일드 2입",
-      "en": "Spam mild 2-pack"
+      "ko": "CJ 스팸 마일드 2입",
+      "en": "CJ Spam mild 2-pack"
      },
      "spec": "200 g × 2입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam mild 2-pack"
+      "text": "CJ Spam mild 2-pack"
      },
      "keywords": {
-      "ko": "스팸 마일드 2입",
-      "en": "spam mild 2-pack"
+      "ko": "CJ 스팸 마일드 2입",
+      "en": "cj spam mild 2-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -48595,17 +48595,17 @@
      "slot": "slot-coupang-003",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "신라면 40입 대용량",
-      "en": "Shin Ramyun — spicy Korean ramen, 40 packs"
+      "ko": "농심 신라면 40입 대용량",
+      "en": "Nongshim Shin Ramyun — spicy Korean ramen, 40 packs"
      },
      "spec": "120 g × 40입 (4.8 kg)",
      "local_name": {
       "lang": "en",
-      "text": "Shin Ramyun — spicy Korean ramen, 40 packs"
+      "text": "Nongshim Shin Ramyun — spicy Korean ramen, 40 packs"
      },
      "keywords": {
-      "ko": "신라면 라면 대용량",
-      "en": "shin ramyun korean ramen"
+      "ko": "농심 신라면 라면 대용량",
+      "en": "nongshim shin ramyun korean ramen"
      },
      "halal": "check",
      "affiliate": {
@@ -48628,18 +48628,18 @@
      "slot": "slot-coupang-111",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 즉석밥 210 g × 12개",
-      "en": "Hetbahn instant rice bowls ×12 (210 g each)"
+      "ko": "CJ 햇반 즉석밥 210 g × 12개",
+      "en": "CJ Hetbahn instant rice bowls ×12 (210 g each)"
      },
      "spec": "210 g × 12개 (2.52 kg)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn — cooked white rice bowls ×12"
+      "text": "CJ Hetbahn — cooked white rice bowls ×12"
      },
      "keywords": {
-      "ko": "햇반 즉석밥",
-      "en": "hetbahn instant rice"
+      "ko": "CJ 햇반 즉석밥",
+      "en": "cj hetbahn instant rice"
      },
      "halal": "check",
      "affiliate": {
@@ -48672,17 +48672,17 @@
      "slot": "slot-coupang-006",
      "image": "../assets/img/store/s-kfood-coffee.jpg",
      "name": {
-      "ko": "맥심 모카골드 커피믹스 200개입 대용량",
-      "en": "Maxim Mocha Gold coffee mix — 200 sticks (bulk)"
+      "ko": "동서 맥심 모카골드 커피믹스 200개입 대용량",
+      "en": "Dongsuh Maxim Mocha Gold coffee mix — 200 sticks (bulk)"
      },
      "spec": "12 g × 200스틱 (2.4 kg)",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold instant coffee mix (200 sticks)"
+      "text": "Dongsuh Maxim Mocha Gold instant coffee mix (200 sticks)"
      },
      "keywords": {
-      "ko": "맥심 모카골드 대용량",
-      "en": "maxim mocha gold 200"
+      "ko": "동서 맥심 모카골드 대용량",
+      "en": "dongsuh maxim mocha gold 200"
      },
      "halal": "check",
      "affiliate": {
@@ -48736,18 +48736,18 @@
      "slot": "slot-coupang-538",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "레쓰비 캔커피 175 ml × 10캔",
-      "en": "Let's Be canned coffee 175 ml × 10 cans"
+      "ko": "롯데 레쓰비 캔커피 175 ml × 10캔",
+      "en": "Lotte Let's Be canned coffee 175 ml × 10 cans"
      },
      "spec": "175 ml × 10캔 (1.75 L)",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Let's Be — Korean canned coffee ×10"
+      "text": "Lotte Let's Be — Korean canned coffee ×10"
      },
      "keywords": {
-      "ko": "레쓰비 캔커피",
-      "en": "korean canned coffee"
+      "ko": "롯데 레쓰비 캔커피",
+      "en": "lotte korean canned coffee"
      },
      "halal": "check",
      "affiliate": {
@@ -48823,18 +48823,18 @@
      "slot": "slot-coupang-0551",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "신라면 40입",
-      "en": "Shin Ramyun 40-pack"
+      "ko": "농심 신라면 40입",
+      "en": "Nongshim Shin Ramyun 40-pack"
      },
      "spec": "120 g × 40입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shin Ramyun 40-pack"
+      "text": "Nongshim Shin Ramyun 40-pack"
      },
      "keywords": {
-      "ko": "신라면 40입",
-      "en": "shin ramyun 40-pack"
+      "ko": "농심 신라면 40입",
+      "en": "nongshim shin ramyun 40-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -48860,18 +48860,18 @@
      "slot": "slot-coupang-0555",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 매운맛 20입",
-      "en": "Jin Ramen spicy 20-pack"
+      "ko": "오뚜기 진라면 매운맛 20입",
+      "en": "Ottogi Jin Ramen spicy 20-pack"
      },
      "spec": "120 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen spicy 20-pack"
+      "text": "Ottogi Jin Ramen spicy 20-pack"
      },
      "keywords": {
-      "ko": "진라면 매운맛 20입",
-      "en": "jin ramen spicy 20-pack"
+      "ko": "오뚜기 진라면 매운맛 20입",
+      "en": "ottogi jin ramen spicy 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -48897,18 +48897,18 @@
      "slot": "slot-coupang-0559",
      "image": "../assets/img/store/s-kfood-jinramen.jpg",
      "name": {
-      "ko": "진라면 순한맛 20입",
-      "en": "Jin Ramen mild 20-pack"
+      "ko": "오뚜기 진라면 순한맛 20입",
+      "en": "Ottogi Jin Ramen mild 20-pack"
      },
      "spec": "120 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Jin Ramen mild 20-pack"
+      "text": "Ottogi Jin Ramen mild 20-pack"
      },
      "keywords": {
-      "ko": "진라면 순한맛 20입",
-      "en": "jin ramen mild 20-pack"
+      "ko": "오뚜기 진라면 순한맛 20입",
+      "en": "ottogi jin ramen mild 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -48934,18 +48934,18 @@
      "slot": "slot-coupang-0563",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "안성탕면 20입",
-      "en": "Ansungtangmyun 20-pack"
+      "ko": "농심 안성탕면 20입",
+      "en": "Nongshim Ansungtangmyun 20-pack"
      },
      "spec": "125 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Ansungtangmyun 20-pack"
+      "text": "Nongshim Ansungtangmyun 20-pack"
      },
      "keywords": {
-      "ko": "안성탕면 20입",
-      "en": "ansungtangmyun 20-pack"
+      "ko": "농심 안성탕면 20입",
+      "en": "nongshim ansungtangmyun 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -48971,18 +48971,18 @@
      "slot": "slot-coupang-0567",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "오징어짬뽕 20입",
-      "en": "Squid Jjamppong ramen 20-pack"
+      "ko": "농심 오징어짬뽕 20입",
+      "en": "Nongshim Squid Jjamppong ramen 20-pack"
      },
      "spec": "124 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Squid Jjamppong ramen 20-pack"
+      "text": "Nongshim Squid Jjamppong ramen 20-pack"
      },
      "keywords": {
-      "ko": "오징어짬뽕 20입",
-      "en": "squid jjamppong ramen 20-pack"
+      "ko": "농심 오징어짬뽕 20입",
+      "en": "nongshim squid jjamppong ramen 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49045,18 +49045,18 @@
      "slot": "slot-coupang-0575",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "너구리 20입",
-      "en": "Neoguri seafood ramen 20-pack"
+      "ko": "농심 너구리 20입",
+      "en": "Nongshim Neoguri seafood ramen 20-pack"
      },
      "spec": "120 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Neoguri seafood ramen 20-pack"
+      "text": "Nongshim Neoguri seafood ramen 20-pack"
      },
      "keywords": {
-      "ko": "너구리 20입",
-      "en": "neoguri seafood ramen 20-pack"
+      "ko": "농심 너구리 20입",
+      "en": "nongshim neoguri seafood ramen 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49082,18 +49082,18 @@
      "slot": "slot-coupang-0579",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "짜파게티 20입",
-      "en": "Chapagetti black bean noodles 20-pack"
+      "ko": "농심 짜파게티 20입",
+      "en": "Nongshim Chapagetti black bean noodles 20-pack"
      },
      "spec": "140 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Chapagetti black bean noodles 20-pack"
+      "text": "Nongshim Chapagetti black bean noodles 20-pack"
      },
      "keywords": {
-      "ko": "짜파게티 20입",
-      "en": "chapagetti black bean noodles 20-pack"
+      "ko": "농심 짜파게티 20입",
+      "en": "nongshim chapagetti black bean noodles 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49119,18 +49119,18 @@
      "slot": "slot-coupang-0583",
      "image": "../assets/img/store/s-kfood-jjapagetti.jpg",
      "name": {
-      "ko": "올리브 짜파게티 20입",
-      "en": "Olive Chapagetti 20-pack"
+      "ko": "농심 올리브 짜파게티 20입",
+      "en": "Nongshim Olive Chapagetti 20-pack"
      },
      "spec": "140 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Olive Chapagetti 20-pack"
+      "text": "Nongshim Olive Chapagetti 20-pack"
      },
      "keywords": {
-      "ko": "올리브 짜파게티 20입",
-      "en": "olive chapagetti 20-pack"
+      "ko": "농심 올리브 짜파게티 20입",
+      "en": "nongshim olive chapagetti 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49156,18 +49156,18 @@
      "slot": "slot-coupang-0587",
      "image": "../assets/img/store/s-kfood-buldak.jpg",
      "name": {
-      "ko": "불닭볶음면 20입",
-      "en": "Buldak hot chicken noodles 20-pack"
+      "ko": "삼양 불닭볶음면 20입",
+      "en": "Samyang Buldak hot chicken noodles 20-pack"
      },
      "spec": "140 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak hot chicken noodles 20-pack"
+      "text": "Samyang Buldak hot chicken noodles 20-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 20입",
-      "en": "buldak hot chicken noodles 20-pack"
+      "ko": "삼양 불닭볶음면 20입",
+      "en": "samyang buldak hot chicken noodles 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49193,18 +49193,18 @@
      "slot": "slot-coupang-0591",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 까르보나라 20입",
-      "en": "Buldak carbonara 20-pack"
+      "ko": "삼양 불닭볶음면 까르보나라 20입",
+      "en": "Samyang Buldak carbonara 20-pack"
      },
      "spec": "130 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak carbonara 20-pack"
+      "text": "Samyang Buldak carbonara 20-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 까르보나라 20입",
-      "en": "buldak carbonara 20-pack"
+      "ko": "삼양 불닭볶음면 까르보나라 20입",
+      "en": "samyang buldak carbonara 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49230,18 +49230,18 @@
      "slot": "slot-coupang-0595",
      "image": "../assets/img/store/s-kfood-buldak-carbonara.jpg",
      "name": {
-      "ko": "불닭볶음면 치즈 20입",
-      "en": "Buldak cheese 20-pack"
+      "ko": "삼양 불닭볶음면 치즈 20입",
+      "en": "Samyang Buldak cheese 20-pack"
      },
      "spec": "130 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Buldak cheese 20-pack"
+      "text": "Samyang Buldak cheese 20-pack"
      },
      "keywords": {
-      "ko": "불닭볶음면 치즈 20입",
-      "en": "buldak cheese 20-pack"
+      "ko": "삼양 불닭볶음면 치즈 20입",
+      "en": "samyang buldak cheese 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49267,18 +49267,18 @@
      "slot": "slot-coupang-0599",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "김치라면 20입",
-      "en": "Kimchi ramen 20-pack"
+      "ko": "오뚜기 김치라면 20입",
+      "en": "Ottogi Kimchi ramen 20-pack"
      },
      "spec": "120 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kimchi ramen 20-pack"
+      "text": "Ottogi Kimchi ramen 20-pack"
      },
      "keywords": {
-      "ko": "김치라면 20입",
-      "en": "kimchi ramen 20-pack"
+      "ko": "오뚜기 김치라면 20입",
+      "en": "ottogi kimchi ramen 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49378,18 +49378,18 @@
      "slot": "slot-coupang-0611",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "참깨라면 20입",
-      "en": "Sesame ramen 20-pack"
+      "ko": "오뚜기 참깨라면 20입",
+      "en": "Ottogi Sesame ramen 20-pack"
      },
      "spec": "110 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sesame ramen 20-pack"
+      "text": "Ottogi Sesame ramen 20-pack"
      },
      "keywords": {
-      "ko": "참깨라면 20입",
-      "en": "sesame ramen 20-pack"
+      "ko": "오뚜기 참깨라면 20입",
+      "en": "ottogi sesame ramen 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -49489,18 +49489,18 @@
      "slot": "slot-coupang-0623",
      "image": "../assets/img/store/s-kfood-shin.jpg",
      "name": {
-      "ko": "스낵면 20입",
-      "en": "Snackmyeon 20-pack"
+      "ko": "오뚜기 스낵면 20입",
+      "en": "Ottogi Snackmyeon 20-pack"
      },
      "spec": "110 g × 20입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Snackmyeon 20-pack"
+      "text": "Ottogi Snackmyeon 20-pack"
      },
      "keywords": {
-      "ko": "스낵면 20입",
-      "en": "snackmyeon 20-pack"
+      "ko": "오뚜기 스낵면 20입",
+      "en": "ottogi snackmyeon 20-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -50303,18 +50303,18 @@
      "slot": "slot-coupang-0711",
      "image": "../assets/img/store/s-kfood-banana-milk.jpg",
      "name": {
-      "ko": "바나나맛우유 24입",
-      "en": "Banana flavored milk 24-pack"
+      "ko": "빙그레 바나나맛우유 24입",
+      "en": "Binggrae Banana flavored milk 24-pack"
      },
      "spec": "240 ml × 24입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Banana flavored milk 24-pack"
+      "text": "Binggrae Banana flavored milk 24-pack"
      },
      "keywords": {
-      "ko": "바나나맛우유 24입",
-      "en": "banana flavored milk 24-pack"
+      "ko": "빙그레 바나나맛우유 24입",
+      "en": "binggrae banana flavored milk 24-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -50525,18 +50525,18 @@
      "slot": "slot-coupang-0735",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 커피믹스 100개입",
-      "en": "Maxim Mocha Gold coffee mix 100 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 100개입",
+      "en": "Dongsuh Maxim Mocha Gold coffee mix 100 sticks"
      },
      "spec": "12 g × 100개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold coffee mix 100 sticks"
+      "text": "Dongsuh Maxim Mocha Gold coffee mix 100 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 커피믹스 100개입",
-      "en": "maxim mocha gold coffee mix 100 sticks"
+      "ko": "동서 맥심 모카골드 커피믹스 100개입",
+      "en": "dongsuh maxim mocha gold coffee mix 100 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -50562,18 +50562,18 @@
      "slot": "slot-coupang-0739",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 화이트골드 커피믹스 100개입",
-      "en": "Maxim White Gold coffee mix 100 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 100개입",
+      "en": "Dongsuh Maxim White Gold coffee mix 100 sticks"
      },
      "spec": "12 g × 100개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim White Gold coffee mix 100 sticks"
+      "text": "Dongsuh Maxim White Gold coffee mix 100 sticks"
      },
      "keywords": {
-      "ko": "맥심 화이트골드 커피믹스 100개입",
-      "en": "maxim white gold coffee mix 100 sticks"
+      "ko": "동서 맥심 화이트골드 커피믹스 100개입",
+      "en": "dongsuh maxim white gold coffee mix 100 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -50599,18 +50599,18 @@
      "slot": "slot-coupang-0743",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 모카골드 마일드 100개입",
-      "en": "Maxim Mocha Gold Mild 100 sticks"
+      "ko": "동서 맥심 모카골드 마일드 100개입",
+      "en": "Dongsuh Maxim Mocha Gold Mild 100 sticks"
      },
      "spec": "12 g × 100개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Mocha Gold Mild 100 sticks"
+      "text": "Dongsuh Maxim Mocha Gold Mild 100 sticks"
      },
      "keywords": {
-      "ko": "맥심 모카골드 마일드 100개입",
-      "en": "maxim mocha gold mild 100 sticks"
+      "ko": "동서 맥심 모카골드 마일드 100개입",
+      "en": "dongsuh maxim mocha gold mild 100 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -50636,18 +50636,18 @@
      "slot": "slot-coupang-0747",
      "image": "../assets/img/store/s-kfood-coffee-mix-100.jpg",
      "name": {
-      "ko": "맥심 카누 미니 100개입",
-      "en": "Maxim Kanu mini coffee 100 sticks"
+      "ko": "동서 맥심 카누 미니 100개입",
+      "en": "Dongsuh Maxim Kanu mini coffee 100 sticks"
      },
      "spec": "1.6 g × 100개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxim Kanu mini coffee 100 sticks"
+      "text": "Dongsuh Maxim Kanu mini coffee 100 sticks"
      },
      "keywords": {
-      "ko": "맥심 카누 미니 100개입",
-      "en": "maxim kanu mini coffee 100 sticks"
+      "ko": "동서 맥심 카누 미니 100개입",
+      "en": "dongsuh maxim kanu mini coffee 100 sticks"
      },
      "halal": "check",
      "affiliate": {
@@ -50673,18 +50673,18 @@
      "slot": "slot-coupang-0751",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "레쓰비 캔커피 24입",
-      "en": "Letsbe can coffee 24-pack"
+      "ko": "롯데 레쓰비 캔커피 24입",
+      "en": "Lotte Letsbe can coffee 24-pack"
      },
      "spec": "175 ml × 24입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Letsbe can coffee 24-pack"
+      "text": "Lotte Letsbe can coffee 24-pack"
      },
      "keywords": {
-      "ko": "레쓰비 캔커피 24입",
-      "en": "letsbe can coffee 24-pack"
+      "ko": "롯데 레쓰비 캔커피 24입",
+      "en": "lotte letsbe can coffee 24-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -50747,18 +50747,18 @@
      "slot": "slot-coupang-0759",
      "image": "../assets/img/store/s-kfood-can-coffee.jpg",
      "name": {
-      "ko": "맥스웰하우스 캔커피 24입",
-      "en": "Maxwell House can coffee 24-pack"
+      "ko": "동서 맥스웰하우스 캔커피 24입",
+      "en": "Dongsuh Maxwell House can coffee 24-pack"
      },
      "spec": "175 ml × 24입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Maxwell House can coffee 24-pack"
+      "text": "Dongsuh Maxwell House can coffee 24-pack"
      },
      "keywords": {
-      "ko": "맥스웰하우스 캔커피 24입",
-      "en": "maxwell house can coffee 24-pack"
+      "ko": "동서 맥스웰하우스 캔커피 24입",
+      "en": "dongsuh maxwell house can coffee 24-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -50784,18 +50784,18 @@
      "slot": "slot-coupang-0763",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 24입",
-      "en": "Birak Sikhye rice punch 24-pack"
+      "ko": "팔도 비락식혜 24입",
+      "en": "Paldo Birak Sikhye rice punch 24-pack"
      },
      "spec": "238 ml × 24입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Birak Sikhye rice punch 24-pack"
+      "text": "Paldo Birak Sikhye rice punch 24-pack"
      },
      "keywords": {
-      "ko": "비락식혜 24입",
-      "en": "birak sikhye rice punch 24-pack"
+      "ko": "팔도 비락식혜 24입",
+      "en": "paldo birak sikhye rice punch 24-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -50821,18 +50821,18 @@
      "slot": "slot-coupang-0767",
      "image": "../assets/img/store/s-kfood-sikhye.jpg",
      "name": {
-      "ko": "비락식혜 제로 24입",
-      "en": "Sikhye zero sugar 24-pack"
+      "ko": "팔도 비락식혜 제로 24입",
+      "en": "Paldo Sikhye zero sugar 24-pack"
      },
      "spec": "238 ml × 24입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sikhye zero sugar 24-pack"
+      "text": "Paldo Sikhye zero sugar 24-pack"
      },
      "keywords": {
-      "ko": "비락식혜 제로 24입",
-      "en": "sikhye zero sugar 24-pack"
+      "ko": "팔도 비락식혜 제로 24입",
+      "en": "paldo sikhye zero sugar 24-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -51635,18 +51635,18 @@
      "slot": "slot-coupang-0855",
      "image": "../assets/img/store/s-kfood-saewookang.jpg",
      "name": {
-      "ko": "새우깡 12봉",
-      "en": "Shrimp crackers 12 bags"
+      "ko": "농심 새우깡 12봉",
+      "en": "Nongshim Shrimp crackers 12 bags"
      },
      "spec": "90 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Shrimp crackers 12 bags"
+      "text": "Nongshim Shrimp crackers 12 bags"
      },
      "keywords": {
-      "ko": "새우깡 12봉",
-      "en": "shrimp crackers 12 bags"
+      "ko": "농심 새우깡 12봉",
+      "en": "nongshim shrimp crackers 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51672,18 +51672,18 @@
      "slot": "slot-coupang-0859",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 오리지널 12봉",
-      "en": "Poca Chip original 12 bags"
+      "ko": "오리온 포카칩 오리지널 12봉",
+      "en": "Orion Poca Chip original 12 bags"
      },
      "spec": "60 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip original 12 bags"
+      "text": "Orion Poca Chip original 12 bags"
      },
      "keywords": {
-      "ko": "포카칩 오리지널 12봉",
-      "en": "poca chip original 12 bags"
+      "ko": "오리온 포카칩 오리지널 12봉",
+      "en": "orion poca chip original 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51709,18 +51709,18 @@
      "slot": "slot-coupang-0863",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 어니언 12봉",
-      "en": "Poca Chip onion 12 bags"
+      "ko": "오리온 포카칩 어니언 12봉",
+      "en": "Orion Poca Chip onion 12 bags"
      },
      "spec": "60 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip onion 12 bags"
+      "text": "Orion Poca Chip onion 12 bags"
      },
      "keywords": {
-      "ko": "포카칩 어니언 12봉",
-      "en": "poca chip onion 12 bags"
+      "ko": "오리온 포카칩 어니언 12봉",
+      "en": "orion poca chip onion 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51746,18 +51746,18 @@
      "slot": "slot-coupang-0867",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "포카칩 스윗밀크 12봉",
-      "en": "Poca Chip sweet milk 12 bags"
+      "ko": "오리온 포카칩 스윗밀크 12봉",
+      "en": "Orion Poca Chip sweet milk 12 bags"
      },
      "spec": "60 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Poca Chip sweet milk 12 bags"
+      "text": "Orion Poca Chip sweet milk 12 bags"
      },
      "keywords": {
-      "ko": "포카칩 스윗밀크 12봉",
-      "en": "poca chip sweet milk 12 bags"
+      "ko": "오리온 포카칩 스윗밀크 12봉",
+      "en": "orion poca chip sweet milk 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51783,18 +51783,18 @@
      "slot": "slot-coupang-0871",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 초코 12봉",
-      "en": "Homerunball chocolate 12 bags"
+      "ko": "해태 홈런볼 초코 12봉",
+      "en": "Haitai Homerunball chocolate 12 bags"
      },
      "spec": "40 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball chocolate 12 bags"
+      "text": "Haitai Homerunball chocolate 12 bags"
      },
      "keywords": {
-      "ko": "홈런볼 초코 12봉",
-      "en": "homerunball chocolate 12 bags"
+      "ko": "해태 홈런볼 초코 12봉",
+      "en": "haitai homerunball chocolate 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51820,18 +51820,18 @@
      "slot": "slot-coupang-0875",
      "image": "../assets/img/store/s-kfood-homerunball.jpg",
      "name": {
-      "ko": "홈런볼 딸기 12봉",
-      "en": "Homerunball strawberry 12 bags"
+      "ko": "해태 홈런볼 딸기 12봉",
+      "en": "Haitai Homerunball strawberry 12 bags"
      },
      "spec": "40 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Homerunball strawberry 12 bags"
+      "text": "Haitai Homerunball strawberry 12 bags"
      },
      "keywords": {
-      "ko": "홈런볼 딸기 12봉",
-      "en": "homerunball strawberry 12 bags"
+      "ko": "해태 홈런볼 딸기 12봉",
+      "en": "haitai homerunball strawberry 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51857,18 +51857,18 @@
      "slot": "slot-coupang-0879",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 고소한맛 12봉",
-      "en": "Kkokalcone savory 12 bags"
+      "ko": "롯데 꼬깔콘 고소한맛 12봉",
+      "en": "Lotte Kkokalcone savory 12 bags"
      },
      "spec": "66 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone savory 12 bags"
+      "text": "Lotte Kkokalcone savory 12 bags"
      },
      "keywords": {
-      "ko": "꼬깔콘 고소한맛 12봉",
-      "en": "kkokalcone savory 12 bags"
+      "ko": "롯데 꼬깔콘 고소한맛 12봉",
+      "en": "lotte kkokalcone savory 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51894,18 +51894,18 @@
      "slot": "slot-coupang-0883",
      "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
      "name": {
-      "ko": "꼬깔콘 매콤한맛 12봉",
-      "en": "Kkokalcone spicy 12 bags"
+      "ko": "롯데 꼬깔콘 매콤한맛 12봉",
+      "en": "Lotte Kkokalcone spicy 12 bags"
      },
      "spec": "66 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Kkokalcone spicy 12 bags"
+      "text": "Lotte Kkokalcone spicy 12 bags"
      },
      "keywords": {
-      "ko": "꼬깔콘 매콤한맛 12봉",
-      "en": "kkokalcone spicy 12 bags"
+      "ko": "롯데 꼬깔콘 매콤한맛 12봉",
+      "en": "lotte kkokalcone spicy 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51931,18 +51931,18 @@
      "slot": "slot-coupang-0887",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "초코파이 오리지널 12봉",
-      "en": "Choco Pie original 12 bags"
+      "ko": "오리온 초코파이 오리지널 12봉",
+      "en": "Orion Choco Pie original 12 bags"
      },
      "spec": "34 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco Pie original 12 bags"
+      "text": "Orion Choco Pie original 12 bags"
      },
      "keywords": {
-      "ko": "초코파이 오리지널 12봉",
-      "en": "choco pie original 12 bags"
+      "ko": "오리온 초코파이 오리지널 12봉",
+      "en": "orion choco pie original 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -51968,18 +51968,18 @@
      "slot": "slot-coupang-0891",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "초코파이 딸기 12봉",
-      "en": "Choco Pie strawberry 12 bags"
+      "ko": "오리온 초코파이 딸기 12봉",
+      "en": "Orion Choco Pie strawberry 12 bags"
      },
      "spec": "34 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco Pie strawberry 12 bags"
+      "text": "Orion Choco Pie strawberry 12 bags"
      },
      "keywords": {
-      "ko": "초코파이 딸기 12봉",
-      "en": "choco pie strawberry 12 bags"
+      "ko": "오리온 초코파이 딸기 12봉",
+      "en": "orion choco pie strawberry 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52005,18 +52005,18 @@
      "slot": "slot-coupang-0895",
      "image": "../assets/img/store/s-kfood-mongshell.jpg",
      "name": {
-      "ko": "몽쉘 초코 12봉",
-      "en": "Mongshell chocolate 12 bags"
+      "ko": "롯데 몽쉘 초코 12봉",
+      "en": "Lotte Mongshell chocolate 12 bags"
      },
      "spec": "28 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Mongshell chocolate 12 bags"
+      "text": "Lotte Mongshell chocolate 12 bags"
      },
      "keywords": {
-      "ko": "몽쉘 초코 12봉",
-      "en": "mongshell chocolate 12 bags"
+      "ko": "롯데 몽쉘 초코 12봉",
+      "en": "lotte mongshell chocolate 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52042,18 +52042,18 @@
      "slot": "slot-coupang-0899",
      "image": "../assets/img/store/s-kfood-mongshell.jpg",
      "name": {
-      "ko": "몽쉘 카카오 12봉",
-      "en": "Mongshell cacao 12 bags"
+      "ko": "롯데 몽쉘 카카오 12봉",
+      "en": "Lotte Mongshell cacao 12 bags"
      },
      "spec": "28 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Mongshell cacao 12 bags"
+      "text": "Lotte Mongshell cacao 12 bags"
      },
      "keywords": {
-      "ko": "몽쉘 카카오 12봉",
-      "en": "mongshell cacao 12 bags"
+      "ko": "롯데 몽쉘 카카오 12봉",
+      "en": "lotte mongshell cacao 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52079,18 +52079,18 @@
      "slot": "slot-coupang-0903",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 아몬드 12봉",
-      "en": "Pepero almond 12 bags"
+      "ko": "롯데 빼빼로 아몬드 12봉",
+      "en": "Lotte Pepero almond 12 bags"
      },
      "spec": "54 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero almond 12 bags"
+      "text": "Lotte Pepero almond 12 bags"
      },
      "keywords": {
-      "ko": "빼빼로 아몬드 12봉",
-      "en": "pepero almond 12 bags"
+      "ko": "롯데 빼빼로 아몬드 12봉",
+      "en": "lotte pepero almond 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52116,18 +52116,18 @@
      "slot": "slot-coupang-0907",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 오리지널 12봉",
-      "en": "Pepero original 12 bags"
+      "ko": "롯데 빼빼로 오리지널 12봉",
+      "en": "Lotte Pepero original 12 bags"
      },
      "spec": "46 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero original 12 bags"
+      "text": "Lotte Pepero original 12 bags"
      },
      "keywords": {
-      "ko": "빼빼로 오리지널 12봉",
-      "en": "pepero original 12 bags"
+      "ko": "롯데 빼빼로 오리지널 12봉",
+      "en": "lotte pepero original 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52153,18 +52153,18 @@
      "slot": "slot-coupang-0911",
      "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
      "name": {
-      "ko": "빼빼로 화이트쿠키 12봉",
-      "en": "Pepero white cookie 12 bags"
+      "ko": "롯데 빼빼로 화이트쿠키 12봉",
+      "en": "Lotte Pepero white cookie 12 bags"
      },
      "spec": "46 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Pepero white cookie 12 bags"
+      "text": "Lotte Pepero white cookie 12 bags"
      },
      "keywords": {
-      "ko": "빼빼로 화이트쿠키 12봉",
-      "en": "pepero white cookie 12 bags"
+      "ko": "롯데 빼빼로 화이트쿠키 12봉",
+      "en": "lotte pepero white cookie 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52190,18 +52190,18 @@
      "slot": "slot-coupang-0915",
      "image": "../assets/img/store/s-kfood-chocopie.jpg",
      "name": {
-      "ko": "오예스 12봉",
-      "en": "Oh Yes chocolate cake 12 bags"
+      "ko": "해태 오예스 12봉",
+      "en": "Haitai Oh Yes chocolate cake 12 bags"
      },
      "spec": "30 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Oh Yes chocolate cake 12 bags"
+      "text": "Haitai Oh Yes chocolate cake 12 bags"
      },
      "keywords": {
-      "ko": "오예스 12봉",
-      "en": "oh yes chocolate cake 12 bags"
+      "ko": "해태 오예스 12봉",
+      "en": "haitai oh yes chocolate cake 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52227,18 +52227,18 @@
      "slot": "slot-coupang-0919",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 포도 12봉",
-      "en": "My Gumi grape jelly 12 bags"
+      "ko": "오리온 마이구미 포도 12봉",
+      "en": "Orion My Gumi grape jelly 12 bags"
      },
      "spec": "67 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi grape jelly 12 bags"
+      "text": "Orion My Gumi grape jelly 12 bags"
      },
      "keywords": {
-      "ko": "마이구미 포도 12봉",
-      "en": "my gumi grape jelly 12 bags"
+      "ko": "오리온 마이구미 포도 12봉",
+      "en": "orion my gumi grape jelly 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52264,18 +52264,18 @@
      "slot": "slot-coupang-0923",
      "image": "../assets/img/store/s-kt-jelly.jpg",
      "name": {
-      "ko": "마이구미 복숭아 12봉",
-      "en": "My Gumi peach jelly 12 bags"
+      "ko": "오리온 마이구미 복숭아 12봉",
+      "en": "Orion My Gumi peach jelly 12 bags"
      },
      "spec": "67 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "My Gumi peach jelly 12 bags"
+      "text": "Orion My Gumi peach jelly 12 bags"
      },
      "keywords": {
-      "ko": "마이구미 복숭아 12봉",
-      "en": "my gumi peach jelly 12 bags"
+      "ko": "오리온 마이구미 복숭아 12봉",
+      "en": "orion my gumi peach jelly 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52338,18 +52338,18 @@
      "slot": "slot-coupang-0931",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "감자깡 12봉",
-      "en": "Potato stick snack 12 bags"
+      "ko": "농심 감자깡 12봉",
+      "en": "Nongshim Potato stick snack 12 bags"
      },
      "spec": "65 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Potato stick snack 12 bags"
+      "text": "Nongshim Potato stick snack 12 bags"
      },
      "keywords": {
-      "ko": "감자깡 12봉",
-      "en": "potato stick snack 12 bags"
+      "ko": "농심 감자깡 12봉",
+      "en": "nongshim potato stick snack 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52375,18 +52375,18 @@
      "slot": "slot-coupang-0935",
      "image": "../assets/img/store/s-kfood-pocachip.jpg",
      "name": {
-      "ko": "고구마깡 12봉",
-      "en": "Sweet potato stick snack 12 bags"
+      "ko": "농심 고구마깡 12봉",
+      "en": "Nongshim Sweet potato stick snack 12 bags"
      },
      "spec": "60 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Sweet potato stick snack 12 bags"
+      "text": "Nongshim Sweet potato stick snack 12 bags"
      },
      "keywords": {
-      "ko": "고구마깡 12봉",
-      "en": "sweet potato stick snack 12 bags"
+      "ko": "농심 고구마깡 12봉",
+      "en": "nongshim sweet potato stick snack 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52634,18 +52634,18 @@
      "slot": "slot-coupang-0963",
      "image": "../assets/img/store/s-kt-cookie.jpg",
      "name": {
-      "ko": "버터링 쿠키 12봉",
-      "en": "Butter ring cookies 12 bags"
+      "ko": "해태 버터링 쿠키 12봉",
+      "en": "Haitai Butter ring cookies 12 bags"
      },
      "spec": "84 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Butter ring cookies 12 bags"
+      "text": "Haitai Butter ring cookies 12 bags"
      },
      "keywords": {
-      "ko": "버터링 쿠키 12봉",
-      "en": "butter ring cookies 12 bags"
+      "ko": "해태 버터링 쿠키 12봉",
+      "en": "haitai butter ring cookies 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52671,18 +52671,18 @@
      "slot": "slot-coupang-0967",
      "image": "../assets/img/store/s-kt-cookie.jpg",
      "name": {
-      "ko": "초코송이 12봉",
-      "en": "Choco mushroom biscuits 12 bags"
+      "ko": "오리온 초코송이 12봉",
+      "en": "Orion Choco mushroom biscuits 12 bags"
      },
      "spec": "90 g × 12봉",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Choco mushroom biscuits 12 bags"
+      "text": "Orion Choco mushroom biscuits 12 bags"
      },
      "keywords": {
-      "ko": "초코송이 12봉",
-      "en": "choco mushroom biscuits 12 bags"
+      "ko": "오리온 초코송이 12봉",
+      "en": "orion choco mushroom biscuits 12 bags"
      },
      "halal": "check",
      "affiliate": {
@@ -52819,18 +52819,18 @@
      "slot": "slot-coupang-0983",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 즉석밥 12개입",
-      "en": "Hetbahn instant rice 12-pack"
+      "ko": "CJ 햇반 즉석밥 12개입",
+      "en": "CJ Hetbahn instant rice 12-pack"
      },
      "spec": "210 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn instant rice 12-pack"
+      "text": "CJ Hetbahn instant rice 12-pack"
      },
      "keywords": {
-      "ko": "햇반 즉석밥 12개입",
-      "en": "hetbahn instant rice 12-pack"
+      "ko": "CJ 햇반 즉석밥 12개입",
+      "en": "cj hetbahn instant rice 12-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -52856,18 +52856,18 @@
      "slot": "slot-coupang-0987",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 현미밥 12개입",
-      "en": "Hetbahn brown rice 12-pack"
+      "ko": "CJ 햇반 현미밥 12개입",
+      "en": "CJ Hetbahn brown rice 12-pack"
      },
      "spec": "210 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn brown rice 12-pack"
+      "text": "CJ Hetbahn brown rice 12-pack"
      },
      "keywords": {
-      "ko": "햇반 현미밥 12개입",
-      "en": "hetbahn brown rice 12-pack"
+      "ko": "CJ 햇반 현미밥 12개입",
+      "en": "cj hetbahn brown rice 12-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -52893,18 +52893,18 @@
      "slot": "slot-coupang-0991",
      "image": "../assets/img/store/s-kfood-instant-rice.jpg",
      "name": {
-      "ko": "햇반 오곡밥 12개입",
-      "en": "Hetbahn five-grain rice 12-pack"
+      "ko": "CJ 햇반 오곡밥 12개입",
+      "en": "CJ Hetbahn five-grain rice 12-pack"
      },
      "spec": "210 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Hetbahn five-grain rice 12-pack"
+      "text": "CJ Hetbahn five-grain rice 12-pack"
      },
      "keywords": {
-      "ko": "햇반 오곡밥 12개입",
-      "en": "hetbahn five-grain rice 12-pack"
+      "ko": "CJ 햇반 오곡밥 12개입",
+      "en": "cj hetbahn five-grain rice 12-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -52930,18 +52930,18 @@
      "slot": "slot-coupang-0995",
      "image": "../assets/img/store/s-kt-cup-rice.jpg",
      "name": {
-      "ko": "컵밥 김치참치 12개입",
-      "en": "Cup rice kimchi tuna 12-pack"
+      "ko": "오뚜기 컵밥 김치참치 12개입",
+      "en": "Ottogi Cup rice kimchi tuna 12-pack"
      },
      "spec": "270 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Cup rice kimchi tuna 12-pack"
+      "text": "Ottogi Cup rice kimchi tuna 12-pack"
      },
      "keywords": {
-      "ko": "컵밥 김치참치 12개입",
-      "en": "cup rice kimchi tuna 12-pack"
+      "ko": "오뚜기 컵밥 김치참치 12개입",
+      "en": "ottogi cup rice kimchi tuna 12-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -52967,18 +52967,18 @@
      "slot": "slot-coupang-0999",
      "image": "../assets/img/store/s-kt-cup-rice.jpg",
      "name": {
-      "ko": "컵밥 불닭마요 12개입",
-      "en": "Cup rice buldak mayo 12-pack"
+      "ko": "오뚜기 컵밥 불닭마요 12개입",
+      "en": "Ottogi Cup rice buldak mayo 12-pack"
      },
      "spec": "270 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Cup rice buldak mayo 12-pack"
+      "text": "Ottogi Cup rice buldak mayo 12-pack"
      },
      "keywords": {
-      "ko": "컵밥 불닭마요 12개입",
-      "en": "cup rice buldak mayo 12-pack"
+      "ko": "오뚜기 컵밥 불닭마요 12개입",
+      "en": "ottogi cup rice buldak mayo 12-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -53004,18 +53004,18 @@
      "slot": "slot-coupang-1003",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 클래식 12개입",
-      "en": "Spam classic 12-pack"
+      "ko": "CJ 스팸 클래식 12개입",
+      "en": "CJ Spam classic 12-pack"
      },
      "spec": "200 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam classic 12-pack"
+      "text": "CJ Spam classic 12-pack"
      },
      "keywords": {
-      "ko": "스팸 클래식 12개입",
-      "en": "spam classic 12-pack"
+      "ko": "CJ 스팸 클래식 12개입",
+      "en": "cj spam classic 12-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -53041,18 +53041,18 @@
      "slot": "slot-coupang-1007",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 라이트 12개입",
-      "en": "Spam light 12-pack"
+      "ko": "CJ 스팸 라이트 12개입",
+      "en": "CJ Spam light 12-pack"
      },
      "spec": "200 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam light 12-pack"
+      "text": "CJ Spam light 12-pack"
      },
      "keywords": {
-      "ko": "스팸 라이트 12개입",
-      "en": "spam light 12-pack"
+      "ko": "CJ 스팸 라이트 12개입",
+      "en": "cj spam light 12-pack"
      },
      "halal": "check",
      "affiliate": {
@@ -53078,18 +53078,18 @@
      "slot": "slot-coupang-1011",
      "image": "../assets/img/store/s-kfood-canned-ham.jpg",
      "name": {
-      "ko": "스팸 마일드 12개입",
-      "en": "Spam mild 12-pack"
+      "ko": "CJ 스팸 마일드 12개입",
+      "en": "CJ Spam mild 12-pack"
      },
      "spec": "200 g × 12개입",
      "spec_status": "unit",
      "local_name": {
       "lang": "en",
-      "text": "Spam mild 12-pack"
+      "text": "CJ Spam mild 12-pack"
      },
      "keywords": {
-      "ko": "스팸 마일드 12개입",
-      "en": "spam mild 12-pack"
+      "ko": "CJ 스팸 마일드 12개입",
+      "en": "cj spam mild 12-pack"
      },
      "halal": "check",
      "affiliate": {

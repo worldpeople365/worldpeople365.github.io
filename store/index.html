@@ -1452,6 +1452,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   function apply(l){
     if(!BH[l]) l='ko';
     document.body.setAttribute('data-store-lang', l);
+    document.documentElement.lang = l;                                   /* page language for the 1초 문의 button (inquiry.js follows it) */
     var t=document.getElementById('bhb-title'), b=document.getElementById('bhb-body'), bt=document.getElementById('bhb-btn');
     if(t) t.textContent=BH[l].title; if(b) b.textContent=BH[l].body; if(bt) bt.textContent=BH[l].btn;
   }
