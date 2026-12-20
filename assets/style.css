@@ -1154,3 +1154,6 @@ body.hx-km .hx-lang-btn,body.hx-my .hx-lang-btn,body.hx-lo .hx-lang-btn{font-siz
   .site-header .wrap > .brand{flex:1 1 auto}
 }
 body.lang-si .site-nav a,body.lang-si .nav-toggle-t{letter-spacing:0}
+/* back pill must not be squashed by page-specific button rules (study mobile) */
+.site-header .wp-back{min-height:38px !important;height:auto !important;padding:7px 14px !important;font-size:13px !important;line-height:1.1 !important;border:1.5px solid rgba(28,35,33,.45) !important;border-radius:999px !important;background:#fff !important;color:var(--brand,#1C2321) !important;font-family:inherit !important;font-weight:800 !important}
+@media (max-width:640px){.site-header .wp-back{min-height:40px !important;padding:8px 14px !important;font-size:13px !important}}
