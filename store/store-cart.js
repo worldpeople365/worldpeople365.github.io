@@ -267,7 +267,7 @@
     var fee = el('p', 'wpc-fee');
     fee.appendChild(el('strong', null, '주문 수수료 '));
     fee.appendChild(document.createTextNode(
-      '건당 2,000원 · 상품가 3만 원 이상 0원 · 배송비 실비 · 결제는 계좌이체'));
+      '건당 2,000원 · 배송비 실비 · 결제는 계좌이체'));
     foot.appendChild(fee);
 
     var total = el('div', 'wpc-total');
@@ -609,7 +609,7 @@
     var u = countUnpriced();
     box.appendChild(el('p', 'wpc-note',
       (u ? '가격 확인 후 안내 ' + u + '종은 합계에서 빠져 있어요. ' : '') +
-      '주문 수수료 건당 2,000원(상품가 3만 원 이상 0원) · 배송비 실비 · 계좌이체'));
+      '주문 수수료 건당 2,000원 · 배송비 실비 · 계좌이체'));
   }
 
   function setMsg(kind, text) {
@@ -695,7 +695,7 @@
     L.push('');
     L.push('■ 예상 합계: ' + (pricedCount() ? fmt(pricedTotal()) : '가격 확인 후 안내') +
       (countUnpriced() ? ' (가격 확인 후 안내 ' + countUnpriced() + '종 제외)' : ''));
-    L.push('■ 주문 수수료: 건당 2,000원 (상품가 3만 원 이상 0원) · 배송비 실비 · 결제 계좌이체');
+    L.push('■ 주문 수수료: 건당 2,000원 · 배송비 실비 · 결제 계좌이체');
     L.push('');
     if (hasPhotos) {
       L.push('■ 받는 분 정보: 📷 첨부 사진 ' + photos.length + '장 참고 (이름·전화번호·주소는 사진 확인)');
