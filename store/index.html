@@ -146,6 +146,13 @@
 #market .chips-sub{margin:0 0 20px;padding-top:2px}
 #market .chips-sub button{background:#F4F6F4;border-color:#DDE2E0}
 #market .chips-sub button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+#market #kfood-corners{margin:2px 0 12px;padding:10px 12px 8px;background:#fff;border:1.5px solid #C6D99A;border-radius:16px;align-items:center}
+#market #kfood-corners::before{content:"한국 식료품 코너";width:100%;font-size:12px;font-weight:800;color:#3F5600;margin:0 0 2px;letter-spacing:.01em}
+#market #kfood-corners[hidden]{display:none}
+#market #kfood-corners button{font-weight:800;background:#F6FAEC;border-color:#D5E1C6}
+#market #kfood-corners button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+#market #kfood-corners button .cnt{font-size:11px;font-weight:800;opacity:.6;margin-left:5px}
+#market #kfood-corners button.on .cnt{opacity:.85}
 @media (max-width:900px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.themes{grid-template-columns:1fr}.cat-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
@@ -620,7 +627,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       <p class="quick-sub">무엇을 찾으세요? 누르면 바로 그 상품 목록으로 내려가요.</p>
     </div>
     <div class="qgrid" id="quick-cats" role="group" aria-label="빠른 카테고리">
-      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 528개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">528개</span></button>
+      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 495개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">495개</span></button>
       <a class="qcat qown" href="#own" data-quick-own><span class="qic" aria-hidden="true">📚</span><span class="qname">포토북·굿즈</span><span class="qcnt">자체 제작</span></a>
     </div>
   </div>
@@ -632,7 +639,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     <p class="kicker">오늘의 상품 · Shop the store</p>
     <h2>사고 싶은 카테고리를 누르면 <span class="mark">바로 상품</span>이 열려요</h2>
     <p class="sub">한국 카드와 본인인증이 없어도 걱정 없어요. 사고 싶은 상품을 <strong>장바구니</strong>에 담아
-    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>528개 카드</strong>에
+    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>495개 카드</strong>에
     <strong>용량·규격(ml·L·매·롤·입수·mm)</strong>과 모국어 검색명, 할랄 구분을 함께 적었습니다.</p>
     <div class="slot-banner" id="slot-banner">
       <span>📦 월드피플 스토어 · 오늘의 상품 목록</span>
@@ -651,6 +658,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       <button type="button" data-sort="popular" class="on">🔥 인기순</button>
       <button type="button" data-sort="low">가격 낮은 순 ↑</button>
     </div>
+    <div class="chips chips-sub" id="kfood-corners" role="group" aria-label="한국 식료품 세부 코너" hidden></div>
     <p class="halal-legend" id="halal-legend">
       <span class="ptag halal-ok">할랄 인증 확인</span> MUI·JAKIM 등 할랄 인증 라인 확인 품목
       <span class="sep">|</span>
@@ -842,6 +850,8 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   var QUICK = document.getElementById('quick-cats');
   var RES_TITLE = document.getElementById('res-title');
   var RESET = document.getElementById('res-reset');
+  var KF_CORNERS_EL = document.getElementById('kfood-corners');
+  var KF_CORNERS = [];
   /* short labels on the first-screen category tiles (counts come from the JSON) */
   var SHORT = { kfood: '한국 식료품', halal: '할랄 식품', asianmart: '아시아마트', health: '건강식품·선물',
     living: '생활용품', moving: '이사·수납·청소', kitchen: '주방·그릇', appliance: '가전·조명',
@@ -849,17 +859,14 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     scent: '방향·탈취', men: '남성 스킨케어', women: '여성 화장품', fashion: '의류·작업복', stay: '여행·숙소' };
   var CAT_TITLE = {};
 
-  var state = { cat: 'all', theme: null, under10k: false, sort: 'popular' };
-  /* 인기순: BEST/스테디셀러 배지 상품 → 대표 인기 생필품 → 나머지 기본 순서 */
-  var POPULAR = ['kfood-shin','kfood-buldak','kfood-gim-set','kfood-banana-milk','kfood-instant-rice','kfood-sesame-oil',
-    'halal-indomie','halal-cupnoodle','halal-coconut-milk','living-water-2l','living-tissue-box','living-wipes-cap',
-    'living-detergent','living-dishsoap','mart-mama5','mart-sriracha','mart-pho','kitchen-knife','kitchen-food-container',
+  var state = { cat: 'all', theme: null, under10k: false, sort: 'popular', corner: null };
+  /* 인기순: BEST/스테디셀러 배지 상품 → 대표 인기 생필품 → 나머지 기본 순서.
+     한국 식료품(kfood)·아시아마트(asianmart)는 store-products.json의 배열 순서(인기순)와 badge로 정렬합니다. */
+  var POPULAR = ['halal-indomie','halal-cupnoodle','halal-coconut-milk','living-water-2l','living-tissue-box','living-wipes-cap',
+    'living-detergent','living-dishsoap','kitchen-knife','kitchen-food-container',
     'fashion-socks','fashion-indoor-slipper','women-lip-balm','women-sheet-mask','life-sunscreen','men-allinone',
     'bedding-hotpack','bedding-pillow-cotton','bedding-comforter-single','scent-roomspray','scent-fridge',
-    'kfood-milk','kfood-tofu','kfood-kimchi','kfood-gochujang','kfood-doenjang','kfood-ssamjang','kfood-tuna-can',
-    'kfood-dangmyeon','kfood-mandu','kfood-eomuk','kfood-rice-10k','kfood-honeybutter','kfood-coffee','kfood-yuja',
     'halal-chicken-stock','halal-beef-stock','halal-curry-sauce','halal-rendang','halal-snack','halal-biscuit',
-    'mart-mama30','mart-glutinous1','mart-fishsauce','mart-nuocmam','mart-g7','mart-ricepaper','mart-sambal',
     'living-water-500','living-water-1l','living-tissue-facial','living-toilet-30','living-kitchen-towel','living-wipes-travel',
     'living-trashbag','living-towel','living-cotton-swab','living-dishcloth','fashion-winter-slipper','fashion-tshirt',
     'kitchen-cuttingboard','kitchen-chopsticks','kitchen-plastic-bowls','kitchen-fryingpan','kitchen-mug','kitchen-scissors',
@@ -867,7 +874,9 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     'scent-diffuser','women-toner','women-essence','women-cleansing-foam','men-shaving','men-toner','men-lotion',
     'bedding-hotpack','bedding-pillow-cover','bedding-earmuffs','bedding-gloves','stay-trip','stay-ktx'];
   var POP_RANK = {}; POPULAR.forEach(function (id, i) { if (POP_RANK[id] === undefined) POP_RANK[id] = i; });
-  var POP_TIER = {}; POPULAR.slice(0, 6).forEach(function (id) { POP_TIER[id] = 'BEST'; }); POPULAR.slice(6, 16).forEach(function (id) { POP_TIER[id] = '스테디셀러'; });
+  var POP_TIER = {};
+  ['halal-indomie','halal-cupnoodle','halal-coconut-milk','living-water-2l','living-tissue-box','living-wipes-cap',
+   'living-detergent','living-dishsoap'].forEach(function (id) { POP_TIER[id] = '스테디셀러'; });
   var THEMES = [
     { id: 'first-home', kicker: '테마 01', title: '외국인 첫 정착 세트',
       desc: '한국 집에 처음 들어가서 바로 필요한 것들만.',
@@ -880,7 +889,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       items: ['kitchen-knife','kitchen-cuttingboard','kitchen-food-container','kitchen-plastic-bowls','kitchen-chopsticks','kitchen-mug','kitchen-fryingpan','kitchen-colander','kitchen-utensil-set','living-dishcloth','living-dishsoap','living-detergent','living-wipes-cap'] },
     { id: 'asianmart', kicker: '테마 04', title: '아시아마트 장보기 세트',
       desc: '모국어 이름으로 찾는 고향 양념·면·쌀.',
-      items: ['mart-fishsauce','mart-sriracha','mart-glutinous1','mart-ricepaper','mart-pho','mart-nuocmam','mart-lemongrass','mart-cilantro','mart-jasmine','mart-spices'] },
+      items: ['mart-mama5','mart-fishsauce','mart-sriracha','mart-padthai-sauce','mart-tomyam-paste','mart-pho','mart-ricepaper','mart-nuocmam','mart-g7','mart-suada','mart-jasmine'] },
     { id: 'halal', kicker: '테마 05', title: '할랄 식탁 세트',
       desc: '할랄 인증 라면·스톡·코코넛밀크·소스.',
       items: ['halal-indomie','halal-cupnoodle','halal-chicken-stock','halal-beef-stock','halal-coconut-milk','halal-curry-sauce','halal-rendang','halal-biscuit','halal-snack'] },
@@ -944,12 +953,14 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   function render() {
     var items = Array.prototype.slice.call(GRID.querySelectorAll('.prod'));
     var themeSet = state.theme ? themeItems(state.theme) : null;
+    var cornerSet = (state.cat === 'kfood' && !state.theme && state.corner) ? state.corner : null;
     items.forEach(function (li) {
       var catOk = state.cat === 'all' || li.getAttribute('data-cat') === state.cat;
       var themeOk = !themeSet || themeSet.indexOf(li.getAttribute('data-id')) !== -1;
       var price = Number(li.getAttribute('data-price') || 0);
       var budgetOk = !state.under10k || (price > 0 && price <= 10000);
-      li.hidden = !(catOk && themeOk && budgetOk);
+      var cornerOk = !cornerSet || li.getAttribute('data-corner') === cornerSet;
+      li.hidden = !(catOk && themeOk && budgetOk && cornerOk);
     });
     if (state.sort === 'low') {
       items.sort(function (a, b) {
@@ -979,16 +990,26 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       PRICE_CHIPS.querySelectorAll('button[data-budget]').forEach(function (b) { b.classList.toggle('on', state.under10k); });
       PRICE_CHIPS.querySelectorAll('button[data-sort]').forEach(function (b) { b.classList.toggle('on', state.sort === b.getAttribute('data-sort')); });
     }
+    if (KF_CORNERS_EL) {
+      var kfOn = state.cat === 'kfood' && !state.theme;
+      KF_CORNERS_EL.hidden = !kfOn;
+      KF_CORNERS_EL.querySelectorAll('button[data-corner]').forEach(function (b) {
+        b.classList.toggle('on', kfOn && (state.corner || '') === b.getAttribute('data-corner'));
+      });
+    }
     if (RES_TITLE) {
       var tt = '전체 상품';
       if (state.theme) {
         for (var ti = 0; ti < THEMES.length; ti++) if (THEMES[ti].id === state.theme) tt = THEMES[ti].title;
       } else if (state.cat !== 'all') {
         tt = CAT_TITLE[state.cat] || state.cat;
+        if (state.cat === 'kfood' && cornerSet) {
+          for (var ci = 0; ci < KF_CORNERS.length; ci++) if (KF_CORNERS[ci].id === cornerSet) tt = tt + ' · ' + KF_CORNERS[ci].icon + ' ' + KF_CORNERS[ci].label;
+        }
       }
       RES_TITLE.textContent = tt;
     }
-    if (RESET) RESET.hidden = !(state.theme || state.cat !== 'all' || state.under10k);
+    if (RESET) RESET.hidden = !(state.theme || state.cat !== 'all' || state.under10k || state.corner);
     var shown = items.filter(function (li) { return !li.hidden; });
     var cnt = document.getElementById('grid-count');
     if (cnt) cnt.textContent = '지금 보이는 상품 ' + shown.length + ' / 전체 ' + items.length + '개';
@@ -1050,6 +1071,35 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         if (allCnt) allCnt.textContent = total + '개';
         var allTile = QUICK.querySelector('[data-quick-filter="all"]');
         if (allTile) allTile.setAttribute('aria-label', '전체 상품 ' + total + '개 보기');
+      }
+
+      /* 한국 식료품(kfood) 5개 세부 코너 필터 — kfood를 고르면 위에 나타남 */
+      var kfCat = null;
+      cats.forEach(function (c) { if (c.id === 'kfood') kfCat = c; });
+      KF_CORNERS = (kfCat && kfCat.subcorners) ? kfCat.subcorners : [];
+      if (KF_CORNERS_EL && kfCat) {
+        KF_CORNERS_EL.textContent = '';
+        var allCorner = el('button', '');
+        allCorner.type = 'button'; allCorner.setAttribute('data-corner', '');
+        allCorner.textContent = '✨ 전체 코너';
+        KF_CORNERS_EL.appendChild(allCorner);
+        KF_CORNERS.forEach(function (cn) {
+          var cnCnt = 0;
+          (kfCat.products || []).forEach(function (p) { if (p.corner === cn.id) cnCnt += 1; });
+          var cb = el('button', '');
+          cb.type = 'button'; cb.setAttribute('data-corner', cn.id);
+          cb.setAttribute('aria-label', cn.label + ' ' + cnCnt + '개 보기');
+          cb.appendChild(document.createTextNode(cn.icon + ' ' + cn.label));
+          cb.appendChild(el('span', 'cnt', String(cnCnt)));
+          KF_CORNERS_EL.appendChild(cb);
+        });
+        KF_CORNERS_EL.addEventListener('click', function (ev) {
+          var cb = ev.target.closest('button[data-corner]');
+          if (!cb) return;
+          var cid = cb.getAttribute('data-corner');
+          state.corner = cid ? (state.corner === cid ? null : cid) : null;
+          render();
+        });
       }
 
       /* theme cards (curated bundles) — click filters the grid */
@@ -1114,6 +1164,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
           var li = el('li', 'prod');
           li.setAttribute('data-cat', cat.id);
           li.setAttribute('data-id', p.id);
+          if (p.corner) li.setAttribute('data-corner', p.corner);
           var _badgePop = (p.badge && /BEST|스테디|인기/i.test(p.badge)) || (cat.badge && /BEST|스테디|인기/i.test(cat.badge));
           li.setAttribute('data-pop', _badgePop ? '-1' : (POP_RANK[p.id] !== undefined ? String(POP_RANK[p.id]) : '9999'));
           li.setAttribute('data-price', slot.price != null ? String(slot.price) : '');
@@ -1214,6 +1265,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         var btn = ev.target.closest('button[data-quick-filter]');
         if (!btn) return; /* the 포토북·굿즈 link scrolls to #own by itself */
         state.theme = null;
+        state.corner = null;
         state.cat = btn.getAttribute('data-quick-filter');
         render();
         goGrid();
@@ -1221,6 +1273,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       if (RESET) RESET.addEventListener('click', function () {
         state.cat = 'all';
         state.theme = null;
+        state.corner = null;
         state.under10k = false;
         render();
         goGrid();
@@ -1229,6 +1282,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         var btn = ev.target.closest('button[data-filter]');
         if (!btn) return;
         state.theme = null;
+        state.corner = null;
         state.cat = btn.getAttribute('data-filter');
         render();
         goGrid();
@@ -1237,6 +1291,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         var btn = ev.target.closest('.cat-card');
         if (!btn) return;
         state.theme = null;
+        state.corner = null;
         state.cat = btn.getAttribute('data-filter');
         render();
         goGrid();
@@ -1247,6 +1302,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
         var id = btn.getAttribute('data-theme');
         state.theme = (state.theme === id) ? null : id;
         state.cat = 'all';
+        state.corner = null;
         render();
         goGrid();
       });
