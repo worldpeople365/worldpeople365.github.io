@@ -5,7 +5,7 @@
    music, contact, privacy). No build step.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Sans+Khmer:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&family=Noto+Sans+Lao:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Sans+Khmer:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&family=Noto+Sans+Lao:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;500;700&display=swap');
 
 :root{
   /* ---- WorldPeople palette (2026-12-20, C안): 1 brand + 1 accent + neutrals ----
@@ -49,6 +49,7 @@
   --my:'Noto Sans Myanmar','Noto Sans KR','Myanmar Text',sans-serif;
   --lo:'Noto Sans Lao','Noto Sans KR','Lao UI',sans-serif;
   --hi:'Noto Sans Devanagari','Noto Sans KR','Nirmala UI',sans-serif;
+  --si:'Noto Sans Sinhala','Noto Sans KR','Iskoola Pota',sans-serif;
   --shadow:0 18px 44px -26px rgba(12,18,16,.20);
   --shadow-lg:0 30px 70px -38px rgba(12,18,16,.30);
 }
@@ -1038,7 +1039,8 @@ body.hx-km{font-family:var(--km)}
 body.hx-my{font-family:var(--my)}
 body.hx-lo{font-family:var(--lo)}
 body.hx-hi{font-family:var(--hi)}
-body.hx-th,body.hx-km,body.hx-my,body.hx-lo,body.hx-hi{line-height:1.85}
+body.hx-si{font-family:var(--si)}
+body.hx-th,body.hx-km,body.hx-my,body.hx-lo,body.hx-hi,body.hx-si{line-height:1.85}
 body.hx-my{line-height:1.95}
 body[class*="hx-"]:not(.hx-ko) [data-hx],
 body[class*="hx-"]:not(.hx-ko) .hx-points li,
@@ -1051,11 +1053,11 @@ body[class*="hx-"]:not(.hx-ko) .hx-tag{
 
 /* Thai / Khmer / Burmese / Lao / Hindi line-height & tracking: tall marks and
    stacked glyphs need more room than Latin/Korean headings */
-body.hx-th .hx-hero h1,body.hx-km .hx-hero h1,body.hx-lo .hx-hero h1,body.hx-hi .hx-hero h1{
+body.hx-th .hx-hero h1,body.hx-km .hx-hero h1,body.hx-lo .hx-hero h1,body.hx-hi .hx-hero h1,body.hx-si .hx-hero h1{
   letter-spacing:0;line-height:1.4}
 body.hx-my .hx-hero h1{letter-spacing:0;line-height:1.6}
-body.hx-th .hx-card-title,body.hx-km .hx-card-title,body.hx-lo .hx-card-title,body.hx-hi .hx-card-title,
-body.hx-th .hx-amt,body.hx-km .hx-amt,body.hx-lo .hx-amt,body.hx-hi .hx-amt{
+body.hx-th .hx-card-title,body.hx-km .hx-card-title,body.hx-lo .hx-card-title,body.hx-hi .hx-card-title,body.hx-si .hx-card-title,
+body.hx-th .hx-amt,body.hx-km .hx-amt,body.hx-lo .hx-amt,body.hx-hi .hx-amt,body.hx-si .hx-amt{
   letter-spacing:0;line-height:1.4}
 body.hx-my .hx-card-title,body.hx-my .hx-amt{letter-spacing:0;line-height:1.58}
 body.hx-th .hx-h2,body.hx-km .hx-h2,body.hx-lo .hx-h2,body.hx-hi .hx-h2,
@@ -1140,3 +1142,15 @@ body.hx-km .hx-lang-btn,body.hx-my .hx-lang-btn,body.hx-lo .hx-lang-btn{font-siz
   .foot-biz p{font-size:12.5px;line-height:1.75}
   .foot-biz .sep{display:block;height:0;overflow:hidden;opacity:0;margin:0}
 }
+
+
+/* ---------- ← back button + translated nav (2026-12-20) ---------- */
+.wp-back{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(28,35,33,.45);background:#fff;color:var(--brand,#1C2321);font:inherit;font-size:13px;font-weight:800;line-height:1.1;cursor:pointer;white-space:nowrap;flex:none}
+.wp-back:hover,.wp-back:focus-visible{background:var(--brand,#1C2321);color:#fff;border-color:var(--brand,#1C2321)}
+.site-header .wrap > .wp-back{order:-1}
+.site-header .wrap{flex-wrap:wrap}
+@media (max-width:640px){
+  .site-header .wrap > .wp-back{min-height:40px;padding:8px 14px;font-size:13px}
+  .site-header .wrap > .brand{flex:1 1 auto}
+}
+body.lang-si .site-nav a,body.lang-si .nav-toggle-t{letter-spacing:0}

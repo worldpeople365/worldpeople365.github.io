@@ -1119,13 +1119,13 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="https://worldpeople365.github.io/index.html">Home</a>
-        <a href="https://worldpeople365.github.io/life/">생활 대행</a>
+        <a href="https://worldpeople365.github.io/life/">ฝากซื้อ · ส่งพัสดุ</a>
         <a href="https://worldpeople365.github.io/products/">Products</a>
         <a href="https://worldpeople365.github.io/photo-id/">Photo ID</a>
         <a href="https://worldpeople365.github.io/showcase/">Showcase</a>
         <a href="https://worldpeople365.github.io/photo-book/">Photo book</a>
         <a href="https://worldpeople365.github.io/multilingual-content/">Multilingual content</a>
-        <a href="https://worldpeople365.github.io/music/">10시간 음악</a>
+        <a href="https://www.youtube.com/@worldpeopleinkorea1474" target="_blank" rel="noopener">YouTube</a>
         <a href="https://worldpeople365.github.io/guides/">Guides</a>
         <a href="https://worldpeople365.github.io/contact/">Contact</a>
     </nav>
@@ -2334,8 +2334,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     document.querySelectorAll('.hero [data-hero]').forEach(function (el) {
       el.hidden = el.getAttribute('data-hero') !== l;
     });
-    var nt = document.querySelector('.nav-toggle-t');
-    if (nt) nt.textContent = ({ th: 'เมนู', en: 'Menu', ko: '메뉴' })[l] || 'เมนู';
+    if (window.WPNav && window.WPNav.apply) window.WPNav.apply();
   }
 
   /* mobile menu (brand + เมนู button; links open as a panel) */
@@ -2363,6 +2362,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     showPanel(l);
     applyFormLang(l);
     document.documentElement.lang = l;
+    if (window.WPNav && window.WPNav.apply) window.WPNav.apply();
   }
 
   document.querySelectorAll('.langbar .lang-btn').forEach(function (b) {

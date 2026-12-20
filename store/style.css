@@ -847,3 +847,9 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
   table.js-stack td{grid-template-columns:1fr;gap:2px}
   table.js-stack td[data-label]::before{font-size:13.5px}
 }
+
+/* ---------- ← back button (2026-12-20) ---------- */
+.site-header .wrap{flex-wrap:wrap}
+.wp-back{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(28,35,33,.45);background:#fff;color:var(--brand,#1C2321);font:inherit;font-size:13px;font-weight:800;line-height:1.1;cursor:pointer;white-space:nowrap;flex:none;order:-1}
+.wp-back:hover,.wp-back:focus-visible{background:var(--brand,#1C2321);color:#fff;border-color:var(--brand,#1C2321)}
+@media (max-width:640px){.wp-back{min-height:40px;padding:8px 14px;font-size:13px}.site-header .wrap > .brand{flex:1 1 auto}}

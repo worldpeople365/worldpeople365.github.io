@@ -508,7 +508,7 @@ body.wpc-lock{overflow:hidden}
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="https://worldpeople365.github.io/index.html">Home</a>
-        <a href="https://worldpeople365.github.io/life/">생활 대행</a>
+        <a href="https://worldpeople365.github.io/life/">구매대행 · 택배</a>
         <a href="https://worldpeople365.github.io/store/" aria-current="page">Store</a>
         <a href="https://worldpeople365.github.io/products/">Products</a>
         <a href="https://worldpeople365.github.io/photo-id/">Photo ID</a>
@@ -530,6 +530,30 @@ body.wpc-lock{overflow:hidden}
     <p class="store-cart-top-wrap"><button type="button" class="store-cart-top" data-cart-open aria-haspopup="dialog" aria-controls="wpc-drawer"><span class="ci" aria-hidden="true">🛒</span> 장바구니 <span class="cart-badge" data-cart-badge hidden>0</span></button></p>
   </div>
 </div>
+
+<!-- ==================== 사진 한 장 구매대행 안내 배너 (12개 언어) ==================== -->
+<section id="buy-help-banner" aria-label="Photo buy-for-me">
+  <div class="wrap">
+    <div class="bhb-box">
+      <div class="bhb-copy">
+        <strong class="bhb-title" id="bhb-title">📸 찾는 상품이 없나요? 사진 한 장만 보내시면 대신 구매해 드립니다!</strong>
+        <p class="bhb-body" id="bhb-body">어떤 상품이든 사진만 찍어서 보내시면 저희가 바로 확인하고 구매해 드립니다 (한글을 모르셔도 사진만 있으면 OK)</p>
+      </div>
+      <a class="bhb-btn" href="/life/buy.html"><span id="bhb-btn">구매대행 신청 →</span></a>
+    </div>
+  </div>
+</section>
+<style>
+#buy-help-banner{padding:14px 0 2px}
+.bhb-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 20px;border-radius:20px;border:2px solid var(--brand,#1C2321);background:linear-gradient(135deg,#F1FDD0 0%,#E6FBAA 100%);box-shadow:0 14px 30px -22px rgba(12,18,16,.45)}
+.bhb-copy{flex:1 1 320px;min-width:0}
+.bhb-title{display:block;font-weight:800;font-size:1.06rem;line-height:1.45;color:#121615;letter-spacing:-.01em}
+.bhb-body{margin:6px 0 0;font-size:.95rem;line-height:1.65;color:#28322E;font-weight:600}
+.bhb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;border-radius:999px;background:var(--brand,#1C2321);color:#fff;font-weight:800;font-size:.98rem;text-decoration:none;white-space:nowrap;flex:0 1 auto}
+.bhb-btn:hover{background:#000;color:#C9F24D}
+body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{letter-spacing:0;line-height:1.85}
+@media (max-width:640px){#buy-help-banner{padding:10px 0 0}.bhb-box{padding:14px 14px;border-radius:18px}.bhb-title{font-size:1rem}.bhb-body{font-size:.92rem}.bhb-btn{width:100%}}
+</style>
 
 <!-- ==================== QUICK CATEGORY NAV — first screen ==================== -->
 <section id="quick-cats-section" aria-labelledby="quick-cats-title">
@@ -1171,5 +1195,29 @@ body.wpc-lock{overflow:hidden}
 })();
 </script>
 <script src="https://worldpeople365.github.io/assets/site.js" defer></script>
+
+<script>
+(function(){
+  var BH={"th": {"title": "📸 หาสินค้าไม่เจอ? ส่งรูปมาแค่รูปเดียว เราซื้อให้!", "body": "สินค้าใดก็ได้ แค่ถ่ายรูปส่งมา เราตรวจสอบและซื้อให้ทันที (ไม่ต้องรู้ภาษาเกาหลี ขอแค่มีรูปก็พอ)", "btn": "สมัครฝากซื้อ →"}, "vi": {"title": "📸 Không tìm thấy sản phẩm? Chỉ cần gửi một tấm ảnh, chúng tôi mua hộ!", "body": "Món nào cũng vậy — chỉ cần chụp ảnh gửi qua, chúng tôi kiểm tra và mua ngay (không biết tiếng Hàn cũng OK, chỉ cần ảnh)", "btn": "Đặt mua hộ →"}, "en": {"title": "📸 Can't find what you need? Send one photo and we'll buy it for you!", "body": "Any product — just take a photo and send it; we check right away and buy it for you (no Korean needed, a photo is enough)", "btn": "Order buy-for-me →"}, "id": {"title": "📸 Tidak menemukan produknya? Cukup kirim satu foto, kami belikan!", "body": "Produk apa pun — cukup foto dan kirim, kami langsung cek dan belikan (tak perlu bahasa Korea, cukup foto)", "btn": "Pesan titip beli →"}, "km": {"title": "📸 រកមិនឃើញទំនិញ? ផ្ញើរូបថតមួយ យើងទិញជំនួសឱ្យ!", "body": "ទំនិញណាក៏បាន — ថតរូបផ្ញើមក យើងពិនិត្យ និងទិញជំនួសឱ្យភ្លាមៗ (មិនចេះភាសាកូរ៉េក៏បាន មានរូបថតគឺគ្រប់គ្រាន់)", "btn": "ដាក់ពាក្យទិញជំនួស →"}, "my": {"title": "📸 ကုန်ပစ္စည်း မတွေ့ဘူးလား? ဓာတ်ပုံတစ်ပုံ ပို့လိုက်ပါ ကျွန်ုပ်တို့ ဝယ်ပေးမည်!", "body": "မည်သည့်ပစ္စည်းမဆို — ဓာတ်ပုံရိုက်ပြီး ပို့လိုက်ပါ၊ ကျွန်ုပ်တို့ ချက်ချင်းစစ်ဆေးပြီး ဝယ်ပေးမည် (ကိုရီးယားစာ မတတ်လည်း ရသည်၊ ဓာတ်ပုံရှိရုံပါ)", "btn": "ဝယ်ပေးမှု လျှောက်ရန် →"}, "lo": {"title": "📸 ບໍ່ພົບສິນຄ້າ? ສົ່ງຮູບມາໜຶ່ງໃບ ພວກເຮົາຊື້ໃຫ້!", "body": "ສິນຄ້າໃດກໍໄດ້ — ຖ່າຍຮູບສົ່ງມາ ພວກເຮົາກວດເບິ່ງ ແລະ ຊື້ໃຫ້ທັນທີ (ບໍ່ຮູ້ພາສາເກົາຫຼີກໍໄດ້ ມີຮູບກໍພໍ)", "btn": "ສະໝັກຝາກຊື້ →"}, "si": {"title": "📸 අවශ්‍ය භාණ්ඩය නොලැබුණද? ඡායාරූපයක් පමණක් එවන්න, අපි ඔබ වෙනුවෙන් මිලදී ගනිමු!", "body": "ඕනෑම භාණ්ඩයක් — ඡායාරූපයක් ගෙන එවන්න, අපි වහාම පරීක්ෂා කර ඔබ වෙනුවෙන් මිලදී ගනිමු (කොරියානු භාෂාව නොදැනුවත් ඡායාරූපයක් ඇතිව ප්‍රමාණවත්)", "btn": "මිලදී ගැනීමේ සහාය ඉල්ලන්න →"}, "hi": {"title": "📸 मनचाहा सामान नहीं मिला? बस एक फ़ोटो भेजिए, हम खरीद देंगे!", "body": "कोई भी सामान — बस फ़ोटो खींचकर भेजिए, हम तुरंत देखकर खरीद देंगे (कोरियाई न आती हो तो भी ठीक, फ़ोटो ही काफ़ी है)", "btn": "खरीद सहायता के लिए आवेदन करें →"}, "uz": {"title": "📸 Kerakli mahsulot topilmadimi? Bitta rasm yuboring — biz sotib beramiz!", "body": "Har qanday mahsulot — rasmga olib yuboring, biz darhol tekshirib sotib beramiz (koreyscha bilmasangiz ham bo'ladi, rasm kifoya)", "btn": "Xarid yordamiga ariza berish →"}, "ru": {"title": "📸 Не нашли нужный товар? Пришлите одно фото — мы купим его для вас!", "body": "Любой товар — просто сфотографируйте и пришлите, мы сразу проверим и купим для вас (корейский знать не нужно, достаточно фото)", "btn": "Оформить покупку под заказ →"}, "ko": {"title": "📸 찾는 상품이 없나요? 사진 한 장만 보내시면 대신 구매해 드립니다!", "body": "어떤 상품이든 사진만 찍어서 보내시면 저희가 바로 확인하고 구매해 드립니다 (한글을 모르셔도 사진만 있으면 OK)", "btn": "구매대행 신청 →"}};
+
+  var LANGS=['th','vi','en','id','km','my','lo','si','hi','uz','ru','ko'];
+  var MAP={ko:'ko',en:'en',th:'th',vi:'vi',id:'id',in:'id',hi:'hi',km:'km',my:'my',lo:'lo',si:'si',uz:'uz',ru:'ru'};
+  function pick(){
+    var s=null; try{s=localStorage.getItem('wp-lang');}catch(e){}
+    if(s&&LANGS.indexOf(s)>=0) return s;
+    var prefs=[]; try{ if(navigator.languages&&navigator.languages.length) prefs=navigator.languages; else if(navigator.language) prefs=[navigator.language]; }catch(e){}
+    for(var i=0;i<prefs.length;i++){var c=String(prefs[i]||'').toLowerCase().split('-')[0]; if(MAP[c]) return MAP[c];}
+    return 'ko';
+  }
+  function apply(l){
+    if(!BH[l]) l='ko';
+    document.body.setAttribute('data-store-lang', l);
+    var t=document.getElementById('bhb-title'), b=document.getElementById('bhb-body'), bt=document.getElementById('bhb-btn');
+    if(t) t.textContent=BH[l].title; if(b) b.textContent=BH[l].body; if(bt) bt.textContent=BH[l].btn;
+  }
+  apply(pick());
+  document.addEventListener('DOMContentLoaded', function(){ apply(pick()); });
+})();
+</script>
 </body>
 </html>
