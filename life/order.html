@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <script src="../assets/order-status.js" defer></script>
+<meta charset="utf-8">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔍 주문 현황 조회 — 주문번호·전화번호로 확인 | WorldPeople</title>
+<meta name="description" content="주문번호와 전화번호로 주문이 어디쯤 왔는지 한눈에 확인하세요. 접수 → 매장 확인 → 구매·준비 → 배달 출발 → 완료.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Sans+Khmer:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&family=Noto+Sans+Lao:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;500;700&display=swap');
+:root{
+  --brand:#1C2321; --brand-d:#0E1211; --brand-bright:#3A4642;
+  --accent:#C9F24D; --accent-d:#5E7A00; --accent-tint:#EDF8CF;
+  --bg:#FFFFFF; --bg-soft:#F4F6F4; --bg-tint:#EAF1E4;
+  --ink:#121615; --ink-2:#333B39; --muted:#57605D; --line:#DDE2E0;
+  --navy:#1C2321; --navy-soft:#3A4642; --gold:#C9F24D; --gold-soft:#DCF58A;
+  --cream:#FFFFFF; --radius:18px; --maxw:1080px; --danger:#B3261E; --danger-bg:#FFF3F1; --ok:#1F6B33;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:78px}
+body{margin:0;color:var(--ink);background:var(--bg);
+  font-family:"Manrope","Noto Sans KR","Noto Sans Thai","Noto Sans Khmer","Noto Sans Myanmar","Noto Sans Lao","Noto Sans Devanagari","Noto Sans Sinhala",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,Arial,sans-serif;
+  font-size:19px;line-height:1.65;overflow-wrap:break-word}
+body a{color:var(--brand-d)}
+body.lang-ko{word-break:keep-all}
+body.lang-th,body.lang-vi{font-size:20px;line-height:1.85}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:99}
+
+/* header — life 페이지와 동일 (화이트+라임) */
+.site-header{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 30px -26px rgba(12,18,16,.45);position:sticky;top:0;z-index:60}
+.site-header .wrap{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"back brand lang" "nav nav nav";align-items:center;gap:8px 14px;padding:10px 20px 10px}
+.wp-back{grid-area:back;display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none}
+.wp-back:hover{background:var(--bg-tint)}
+.brand{grid-area:brand;font-size:var(--brand,1.35rem);font-weight:800;letter-spacing:.02em;color:var(--ink);text-decoration:none;line-height:1.25;font-size:22px}
+.brand span{color:var(--brand)}
+.brand small{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);margin-left:8px}
+.lang-pick{grid-area:lang;justify-self:end;display:flex;align-items:center;gap:8px}
+.lang-pick label{font-size:.76rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.lang-pick select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23121615' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 34px 8px 14px;font:inherit;font-size:15px;font-weight:700;min-height:42px;max-width:190px}
+.site-nav{grid-area:nav;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.9rem;border-top:1px solid var(--line);padding-top:6px}
+.site-nav a{color:var(--ink-2);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent;font-weight:600}
+.site-nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.site-nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:800}
+.nav-toggle{display:none}
+@media (max-width:640px){
+  html{scroll-padding-top:74px}
+  .wrap{padding:0 16px}
+  .site-header .wrap{position:relative;display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"brand lang toggle";align-items:center;gap:8px;padding:9px 10px 9px 14px}
+  .wp-back{display:none}
+  .brand{grid-area:brand;font-size:18px;white-space:nowrap}
+  .brand small{display:none}
+  .lang-pick{grid-area:lang;justify-self:end}
+  .lang-pick label{display:none}
+  .lang-pick select{font-size:15px;min-height:40px;max-width:108px;padding:8px 26px 8px 11px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;grid-area:toggle;font-family:inherit;font-size:15px;font-weight:800;line-height:1;color:var(--ink);background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:10px 14px 10px 12px;cursor:pointer}
+  .nav-toggle-ic{display:inline-flex;flex-direction:column;gap:4px;width:16px}
+  .nav-toggle-ic i{display:block;width:16px;height:2px;border-radius:2px;background:var(--brand);transition:transform .2s,opacity .2s}
+  .site-header.nav-open .nav-toggle{background:var(--ink);border-color:var(--ink);color:#fff}
+  .site-header.nav-open .nav-toggle-ic i{background:#fff}
+  .site-header.nav-open .nav-toggle-ic i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .site-header.nav-open .nav-toggle-ic i:nth-child(2){opacity:0}
+  .site-header.nav-open .nav-toggle-ic i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:70;margin:0;grid-template-columns:1fr 1fr;gap:8px;padding:12px;font-size:16px;border-top:0;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 60px -26px rgba(12,18,16,.5)}
+  .site-header.nav-open .site-nav{display:grid}
+  .site-nav a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:14px;font-size:16px;font-weight:700;line-height:1.3;color:var(--ink-2);background:var(--bg-soft);border:0}
+  .site-nav a[aria-current="page"]{color:var(--brand-d);background:var(--bg-tint);box-shadow:inset 0 0 0 1.5px var(--brand)}
+}
+.lang-banner{background:#F5FADF;border-bottom:2px solid var(--gold);color:#3F5600;padding:9px 14px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;position:relative;z-index:50}
+.lang-banner[hidden]{display:none}
+.lang-banner b{font-weight:800}
+.lang-banner button{font:inherit;font-size:.88rem;font-weight:800;border-radius:999px;padding:6px 14px;cursor:pointer;border:1.5px solid #5E7A00}
+.lang-banner button.yes{background:var(--gold);color:var(--navy)}
+.lang-banner button.no{background:#fff;color:#3F5600}
+.lang-banner .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#3F5600;font-size:1.1rem;padding:2px 6px;line-height:1}
+
+/* hero */
+.os-hero{background:radial-gradient(900px 380px at 88% 4%, rgba(201,242,77,.34), transparent 60%),radial-gradient(700px 340px at 0% 0%, rgba(201,242,77,.16), transparent 62%),#fff;padding:26px 0 22px;border-bottom:1px solid var(--line)}
+.os-kick{margin:0 0 8px;color:var(--accent-d);font-weight:800;font-size:15px;letter-spacing:.04em}
+.os-hero h1{font-size:clamp(2.25rem,5.2vw,3rem);line-height:1.25;font-weight:800;margin:0 0 10px;color:var(--ink)}
+.os-hero p.os-sub{margin:0;color:var(--ink-2);font-size:19px;line-height:1.65;max-width:46em}
+body.lang-th .os-hero h1,body.lang-km .os-hero h1,body.lang-my .os-hero h1,body.lang-lo .os-hero h1,body.lang-hi .os-hero h1{line-height:1.45;font-size:clamp(2rem,4.8vw,2.7rem)}
+
+main.os-main{padding:26px 0 40px}
+.os-card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 18px 44px -30px rgba(12,18,16,.35)}
+.os-fld{display:block;margin:0 0 16px}
+.os-fld > span{display:block;font-weight:800;font-size:19px;color:var(--ink);margin:0 0 7px;line-height:1.4}
+.os-fld input{width:100%;min-height:64px;padding:14px 16px;border:2.5px solid #B9C4BF;border-radius:16px;font:inherit;font-size:22px;font-weight:700;color:var(--ink);background:#fff}
+.os-fld input::placeholder{color:#8A9490;font-weight:600;font-size:19px}
+.os-fld input:focus{outline:3px solid rgba(201,242,77,.65);border-color:var(--brand)}
+.os-more{margin:2px 0 14px;border:1.5px dashed var(--line);border-radius:16px;padding:0 14px;background:var(--bg-soft)}
+.os-more summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--ink);padding:13px 2px;min-height:52px;display:flex;align-items:flex-start;list-style:none;line-height:1.45}
+.os-more summary::-webkit-details-marker{display:none}
+.os-more summary::before{content:"▸";margin-right:8px;color:var(--accent-d);font-weight:900}
+.os-more[open] summary::before{content:"▾"}
+.os-more .os-more-in{padding:0 0 16px}
+.os-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;padding:14px 20px;border-radius:18px;border:2.5px solid var(--brand);background:var(--accent);color:var(--ink);font:inherit;font-size:24px;font-weight:900;letter-spacing:.01em;cursor:pointer;line-height:1.3}
+.os-btn:hover{background:#D9FB6A}
+.os-btn:disabled{opacity:.6;cursor:wait}
+.os-msg{margin:14px 0 0;padding:13px 16px;border-radius:14px;font-weight:800;font-size:18px;line-height:1.55;display:none}
+.os-msg.err{display:block;background:var(--danger-bg);border:2px solid #F0D0CA;color:#9A3427}
+.os-msg.info{display:block;background:var(--bg-soft);border:2px solid var(--line);color:var(--ink-2)}
+.os-rule{margin:14px 0 0;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.os-recent{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.os-recent button{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.os-recent button:hover{background:var(--bg-tint)}
+
+/* 새 소식 */
+.os-news{margin:0 0 16px;padding:14px 16px;border-radius:18px;border:3px solid var(--brand);background:var(--accent-tint);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.os-news[hidden]{display:none}
+.os-news b{font-size:20px;line-height:1.4;color:var(--ink)}
+.os-news button{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--brand);background:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* 결과 카드 */
+.os-res{margin:22px 0 0}
+.os-res[hidden]{display:none}
+.os-o{border:3px solid var(--brand);border-radius:24px;padding:18px 18px 20px;margin:0 0 18px;background:#fff;box-shadow:0 18px 44px -30px rgba(12,18,16,.35)}
+.os-o-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.os-o-no{display:inline-block;background:var(--bg-soft);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;font-size:18px;font-weight:800;color:var(--ink-2);letter-spacing:.3px;word-break:break-all}
+.os-chip{display:inline-block;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:800;background:var(--accent);color:var(--ink);border:1.5px solid var(--brand)}
+.os-chip.off{background:var(--danger-bg);border-color:#F0D0CA;color:#9A3427}
+.os-chip.ref{background:#FFF4E0;border-color:#E9C46A;color:#8A4200}
+.os-big{margin:14px 0 4px;font-size:34px;line-height:1.3;font-weight:900;color:var(--ok);word-break:keep-all}
+.os-big.canceled{color:var(--danger)}
+.os-big.refunded{color:#8A4200}
+.os-steps{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:8px}
+.os-steps li{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg-soft);color:#8A9490;font-size:20px;font-weight:800;line-height:1.35}
+.os-steps li .os-n{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--line);background:#fff;font-size:18px;color:#8A9490}
+.os-steps li.done{color:#3F5600;background:#F4FAD8;border-color:#D6E59E}
+.os-steps li.done .os-n{background:var(--accent);border-color:var(--brand);color:var(--ink)}
+.os-steps li.now{color:var(--ink);background:#1C2321;border-color:#1C2321}
+.os-steps li.now .os-n{background:var(--accent);border-color:var(--accent);color:var(--ink);box-shadow:0 0 0 3px rgba(201,242,77,.45)}
+.os-steps li.now .os-now-sub{color:var(--accent)}
+.os-now-sub{display:block;font-size:15px;font-weight:700;opacity:.9;margin-top:2px}
+.os-msgbox{margin:12px 0 0;padding:13px 16px;border-radius:14px;background:#FFF4E0;border:2px solid #E9C46A;color:#6B3A00;font-size:18px;font-weight:800;line-height:1.55}
+.os-msgbox[hidden]{display:none}
+.os-msgbox.cancel{background:var(--danger-bg);border-color:#F0D0CA;color:#9A3427}
+.os-dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;margin:16px 0 0;font-size:17px;line-height:1.55}
+.os-dl dt{color:var(--muted);font-weight:800}
+.os-dl dd{margin:0;font-weight:700;color:var(--ink);word-break:break-word}
+@media (max-width:420px){.os-dl{grid-template-columns:1fr;gap:0 0}.os-dl dt{margin-top:8px}}
+.os-acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.os-acts a,.os-acts button{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 16px;border-radius:999px;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer;border:2.5px solid var(--brand);background:#fff;color:var(--ink)}
+.os-acts a.primary{background:var(--accent)}
+.os-help{margin:24px 0 0;padding:16px 18px;border-radius:18px;background:var(--bg-soft);border:1.5px solid var(--line)}
+.os-help h2{font-size:19px;margin:0 0 4px;color:var(--ink)}
+.os-help p{margin:0 0 4px;font-weight:700;font-size:17.5px;color:var(--ink-2)}
+.os-help a{color:var(--brand-d);font-weight:800}
+.os-always{margin:12px 0 0;font-size:15px;color:var(--muted);line-height:1.6}
+
+/* footer */
+.site-footer{background:#151A18;color:#CFD8D4;padding:40px 0;margin-top:16px;font-size:.94rem}
+.site-footer a{color:#C9F24D}
+.site-footer .cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.site-footer h4{margin:0 0 10px;color:#fff;font-size:1rem}
+.site-footer p{margin:0}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin:6px 0}
+.site-footer .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:26px;padding-top:16px;color:#A3ADAA;font-size:.85rem}
+.site-footer p.escrow{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(201,242,77,.35);color:#A3ADAA;font-size:.82rem;line-height:1.6}
+@media (max-width:640px){
+  body,body.lang-th,body.lang-vi{font-size:18px;line-height:1.75}
+  body.lang-th{font-size:19px;line-height:1.85}
+  .os-card{padding:18px 14px;border-radius:20px}
+  .os-fld > span{font-size:18px}
+  .os-fld input{font-size:22px;min-height:62px}
+  .os-btn{font-size:22px;min-height:64px}
+  .os-big{font-size:30px}
+  .os-steps li{font-size:19px;grid-template-columns:42px 1fr;padding:10px 12px}
+  .site-footer{font-size:15px;padding:34px 0 28px}
+  .site-footer .cols{grid-template-columns:1fr}
+  .site-footer h4{font-size:17px}
+}
+</style>
+</head>
+<body class="lang-th">
+<a class="skip" href="#main" data-t="os.skip">본문으로 건너뛰기</a>
+<div class="lang-banner" id="langBanner" hidden><span id="lbText"></span><button type="button" class="yes" id="lbYes"></button><button type="button" class="no" id="lbNo">English</button><button type="button" class="x" id="lbX" aria-label="close">×</button></div>
+<header class="site-header" id="site-header">
+  <div class="wrap">
+    <a class="wp-back" href="buy.html"><span aria-hidden="true">←</span> <span data-t="back">뒤로가기</span></a>
+    <a class="brand" href="index.html">World<span>People</span> <small data-t="brand.sub">WorldPeople</small></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t">เมนู</span>
+    </button>
+    <div class="lang-pick"><label for="langSelect">Language</label><select id="langSelect" aria-label="Language"><option value="th" lang="th" selected>ไทย</option><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option><option value="id" lang="id">Bahasa Indonesia</option><option value="km" lang="km">ខ្មែរ</option><option value="my" lang="my">မြန်မာ</option><option value="lo" lang="lo">ລາວ</option><option value="si" lang="si">සිංහල</option><option value="hi" lang="hi">हिन्दी</option><option value="uz" lang="uz">O'zbekcha</option><option value="ru" lang="ru">Русский</option><option value="ko" lang="ko">한국어</option></select></div>
+    <nav class="site-nav" id="site-nav" aria-label="section"><a href="buy.html" data-t="nv.shop">쇼핑</a><a href="buy.html?type=food" data-t="nv.food">음식배달</a><a href="../store/" data-t="nv.store">마트 스토어</a><a href="buy.html?type=today" data-t="nv.today">편의점</a><a href="apply.html" data-t="nv.parcel">택배</a><a href="charge.html" data-t="nv.charge">선불폰충전</a><a href="visit.html" data-t="nv.visit">출입국 방문예약</a><a href="transport.html" data-t="nv.transport">교통 숙소</a></nav>
+  </div>
+</header>
+
+<main id="main" class="os-main">
+  <section class="os-hero" aria-labelledby="osTitle">
+    <div class="wrap">
+      <p class="os-kick" data-t="os.kicker">🔍 주문 현황 조회</p>
+      <h1 id="osTitle" data-t="os.h">주문, 어디쯤 왔어요?</h1>
+      <p class="os-sub" data-t="os.sub">주문번호와 전화번호만 넣으면 지금 어느 단계인지 한눈에 보여 드려요.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="os-news" id="osNews" hidden>
+      <b data-t="os.new">🔔 새 소식 — 주문 상태가 바뀌었어요!</b>
+      <button type="button" id="osNewsGotit" data-t="os.new.gotit">확인했어요</button>
+    </div>
+
+    <section class="os-card" aria-labelledby="osFormTitle">
+      <h2 id="osFormTitle" class="skip" data-t="os.form.title">주문 조회</h2>
+      <form id="osForm" novalidate autocomplete="off">
+        <label class="os-fld" for="osNo">
+          <span data-t="os.l.no">주문번호</span>
+          <input id="osNo" name="no" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" enterkeyhint="next" data-ph="os.ph.no" placeholder="예) 20261222-0031">
+        </label>
+        <label class="os-fld" for="osPhone">
+          <span data-t="os.l.phone">주문할 때 적은 전화번호</span>
+          <input id="osPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" enterkeyhint="search" data-ph="os.ph.phone" placeholder="010-1234-5678 또는 5678">
+        </label>
+        <details class="os-more" id="osMore">
+          <summary data-t="os.more.sum">주문번호를 모르세요? 이름으로 찾기</summary>
+          <div class="os-more-in">
+            <label class="os-fld" for="osName" style="margin-bottom:0">
+              <span data-t="os.l.name">받는 분 이름 (성함)</span>
+              <input id="osName" name="name" type="text" autocomplete="name" maxlength="40" enterkeyhint="search" data-ph="os.ph.name" placeholder="예) 홍길동">
+            </label>
+          </div>
+        </details>
+        <button type="submit" class="os-btn" id="osBtn" data-t="os.btn">🔍 조회하기</button>
+        <p class="os-msg" id="osMsg" role="status" aria-live="polite"></p>
+        <div class="os-recent" id="osRecent" hidden></div>
+        <p class="os-rule" data-t="os.rule">주문번호 + 전화번호, 또는 전화번호 + 이름으로 조회할 수 있어요. 전화번호만으로는 조회되지 않아요.</p>
+      </form>
+    </section>
+
+    <section class="os-res" id="osResults" hidden aria-live="polite"></section>
+
+    <section class="os-help">
+      <h2 data-t="os.help.t">도움이 필요하세요?</h2>
+      <p data-t="os.help.phone">확인 전화 02-6949-1157 · 문의 053-8888-8888</p>
+      <p class="os-always" data-t="os.always">사이트를 열어 둔 동안 30초마다 자동으로 새 소식을 확인해요. 팝업·소리 설정은 이 브라우저에만 저장돼요.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>WorldPeople · <span data-t="brand.sub">WorldPeople</span></h4>
+        <p data-t="os.foot.about">주문한 물건이 어디쯤 왔는지 주문번호·전화번호로 확인하는 화면입니다.</p>
+      </div>
+      <div>
+        <h4 data-t="foot.nav.h">바로가기</h4>
+        <ul>
+          <li><a href="order.html" data-t="os.foot.link">주문 현황 조회</a></li>
+          <li><a href="index.html" data-t="nav.life">🛒 쇼핑 · 📦 택배</a></li>
+          <li><a href="buy.html" data-t="nav.buyf">🛒 쇼핑</a></li>
+          <li><a href="charge.html" data-t="nav.charge">선불폰 충전</a></li>
+          <li><a href="apply.html" data-t="nav.parcel">편의점 택배</a></li>
+          <li><a href="visit.html" data-t="nav.visit">출입국 방문예약</a></li>
+          <li><a href="transport.html" data-t="nav.transport">교통·숙소 안내</a></li>
+          <li><a href="privacy.html" data-t="foot.privacy">개인정보 처리방침</a></li>
+          <li><a href="terms.html" data-t="foot.terms">이용약관</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-t="foot.biz.h">사업자 정보</h4>
+        <ul><li>월드피플 world people · 대표 박종일</li><li>사업자등록번호 201-13-06650</li><li data-t="biz.addr">주소: 대구광역시 달성군 논공읍 논공중앙로28길 17, 1층 2호</li><li data-t="biz.tel">전화번호: <a href="tel:+82-10-3938-6464">010-3938-6464</a></li><li>이메일: pash1111111111@gmail.com</li><li>통신판매업 신고번호: 제 2026-대구달성-0714 호</li><li>신고기관: 대구광역시 달성군</li></ul>
+      </div>
+    </div>
+    <div class="legal" data-t="buy.foot.legal">본 서비스는 한국 거주 외국인을 위한 쇼핑·음식 배달 주문 서비스입니다. · © 2026 WorldPeople</div>
+    <p class="escrow" data-t="foot.escrow">소비자는 결제 전에 결제대금예치(에스크로) 이용 또는 사업자의 소비자피해보상보험계약등 체결 중 하나를 선택할 수 있습니다. 요청하시면 지체 없이 처리합니다.</p>
+  </div>
+</footer>
+
+<script id="i18n" type="application/json">{"banner.q":{"th":"แสดงหน้านี้เป็นภาษาไทยไหม?","vi":"Xem trang này bằng tiếng Việt?","en":"View this page in English?","id":"Tampilkan halaman ini dalam Bahasa Indonesia?","km":"បង្ហាញទំព័រនេះជាភាសាខ្មែរ?","my":"ဤစာမျက်နှာကို မြန်မာဘာသာဖြင့် ကြည့်မလား?","lo":"ສະແດງໜ້ານີ້ເປັນພາສາລາວ?","si":"මෙම පිටුව ඉංග්‍රීසියෙන් බලන්නද?","hi":"यह पेज हिंदी में देखें?","uz":"Bu sahifani o'zbek tilida ko'rish?","ru":"Открыть эту страницу на русском?","ko":"한국어로 보시겠어요?"},"banner.view":{"th":"ดู","vi":"Xem","en":"View","id":"Lihat","km":"មើល","my":"ကြည့်","lo":"ເບິ່ງ","si":"බලන්න","hi":"देखें","uz":"Ko'rish","ru":"Открыть","ko":"보기"},"back":{"th":"ย้อนกลับ","vi":"Quay lại","en":"Back","id":"Kembali","km":"ត្រឡប់ក្រោយ","my":"နောက်သို့","lo":"ກັບຄືນ","si":"ආපසු","hi":"वापस","uz":"Orqaga","ru":"Назад","ko":"뒤로가기"},"brand.sub":{"th":"ช้อปปิ้ง · สั่งอาหาร","vi":"Mua sắm · Giao đồ ăn","en":"Shopping · Food delivery","id":"Belanja · Antar makanan","km":"ទិញទំនិញ · ដឹកអាហារ","my":"ဈေးဝယ် · အစားအစာ ပို့","lo":"ຊື້ເຄື່ອງ · ສົ່ງອາຫານ","si":"සාප්පු · ආහාර බෙදාහැරීම","hi":"शॉपिंग · खाना डिलीवरी","uz":"Xarid · Ovqat yetkazish","ru":"Покупки · Доставка еды","ko":"쇼핑 · 음식 배달"},"nv.shop":{"th":"ช้อปปิ้ง","vi":"Mua sắm","en":"Shopping","id":"Belanja","km":"ទិញទំនិញ","my":"ဈေးဝယ်","lo":"ຊື້ເຄື່ອງ","si":"සාප්පු","hi":"शॉपिंग","uz":"Xarid","ru":"Покупки","ko":"쇼핑"},"nv.food":{"th":"สั่งอาหาร","vi":"Giao đồ ăn","en":"Food delivery","id":"Antar makanan","km":"ដឹកអាហារ","my":"အစားအစာ ပို့","lo":"ສົ່ງອາຫານ","si":"ආහාර බෙදාහැරීම","hi":"खाना डिलीवरी","uz":"Ovqat yetkazish","ru":"Доставка еды","ko":"음식배달"},"nv.store":{"th":"มาร์ทสโตร์","vi":"Siêu thị","en":"Mart store","id":"Toko mart","km":"ហាងម៉ាត","my":"မားတ်စတိုး","lo":"ຮ້ານມາດ","si":"මාර්ට් ස්ටෝර්","hi":"मार्ट स्टोर","uz":"Mart do'koni","ru":"Маркет · Магазин","ko":"마트 스토어"},"nv.today":{"th":"ร้านสะดวกซื้อ","vi":"Cửa hàng tiện lợi","en":"Convenience store","id":"Minimarket","km":"ហាងងាយស្រួល","my":"ကုန်စုံဆိုင်","lo":"ຮ້ານສະດວກຊື້","si":"පහසු සාප්පු","hi":"सुविधा स्टोर","uz":"Qulaylik donkoni","ru":"Минимаркет","ko":"편의점"},"nv.parcel":{"th":"ส่งพัสดุ","vi":"Gửi hàng","en":"Parcel","id":"Kirim paket","km":"ផ្ញើកញ្ចប់","my":"ပါဆယ်","lo":"ສົ່ງພັດສະດຸ","si":"පාර්සල්","hi":"पार्सल","uz":"Posilka","ru":"Посылка","ko":"택배"},"nv.charge":{"th":"เติมเงินมือถือ","vi":"Nạp điện thoại","en":"Phone top-up","id":"Isi pulsa","km":"បញ្ចូលលុយទូរស័ព្ទ","my":"ဖုန်းငွေဖြည့်","lo":"ເຕີມເງິນມືຖື","si":"දුරකථන ටොප්-අප්","hi":"फ़ोन रीचार्ज","uz":"Telefon to'ldirish","ru":"Пополнение телефона","ko":"선불폰충전"},"nv.visit":{"th":"จองคิวยื่นเอกสาร","vi":"Đặt lịch xuất nhập cảnh","en":"Immigration booking","id":"Daftar kunjungan imigrasi","km":"កក់ជួបអន្តោប្រវេសន៍","my":"လဝက်ချိန်းဆို","lo":"ຈອງຄິວກົມກວດຄົນເຂົ້າເມືອງ","si":"ආගමන විගමන පැමිණීමේ වෙන්කිරීම","hi":"इमिग्रेशन विज़िट बुकिंग","uz":"Immigratsiya tashrifi","ru":"Визит в иммиграцию","ko":"출입국 방문예약"},"nv.transport":{"th":"การเดินทาง · ที่พัก","vi":"Đi lại · chỗ ở","en":"Transport & stay","id":"Transportasi & penginapan","km":"ដំណើរ · កន្លែងស្នាក់","my":"သွားလာရေး · တည်းခိုရာ","lo":"ການເດີນທາງ · ບ່ອນພັກ","si":"ප්‍රවාහන · නවාතැන්","hi":"यातायात · ठहरना","uz":"Transport · turar joy","ru":"Транспорт · жильё","ko":"교통 숙소"},"nav.life":{"th":"🛒 ช้อปปิ้ง · 📦 ส่งพัสดุ","vi":"🛒 Mua sắm · 📦 Gửi hàng","en":"🛒 Shopping · 📦 Parcel","id":"🛒 Belanja · 📦 Paket","km":"🛒 ទិញទំនិញ · 📦 ផ្ញើកញ្ចប់","my":"🛒 ဈေးဝယ် · 📦 ပါဆယ်","lo":"🛒 ຊື້ເຄື່ອງ · 📦 ສົ່ງພັດສະດຸ","si":"🛒 සාප්පු · 📦 පාර්සල්","hi":"🛒 शॉपिंग · 📦 पार्सल","uz":"🛒 Xarid · 📦 Posilka","ru":"🛒 Покупки · 📦 Посылки","ko":"🛒 쇼핑 · 📦 택배"},"nav.buyf":{"th":"🛒 ช้อปปิ้ง","vi":"🛒 Mua sắm","en":"🛒 Shopping","id":"🛒 Belanja","km":"🛒 ទិញទំនិញ","my":"🛒 ဈေးဝယ်","lo":"🛒 ຊື້ເຄື່ອງ","si":"🛒 සාප්පු","hi":"🛒 शॉपिंग","uz":"🛒 Xarid","ru":"🛒 Покупки","ko":"🛒 쇼핑"},"nav.charge":{"th":"เติมเงินมือถือ","vi":"Nạp điện thoại","en":"Phone top-up","id":"Isi pulsa","km":"បញ្ចូលលុយទូរស័ព្ទ","my":"ဖုန်းငွေဖြည့်","lo":"ເຕີມເງິນມືຖື","si":"දුරකථන ටොප්-අප්","hi":"फ़ोन रीचार्ज","uz":"Telefon to'ldirish","ru":"Пополнение телефона","ko":"선불폰 충전"},"nav.parcel":{"th":"ส่งพัสดุ","vi":"Gửi hàng","en":"Parcel","id":"Kirim paket","km":"ផ្ញើកញ្ចប់","my":"ပါဆယ်ပို့","lo":"ສົ່ງພັດສະດຸ","si":"පාර්සල්","hi":"पार्सल","uz":"Posilka","ru":"Посылка","ko":"편의점 택배"},"nav.visit":{"th":"จองคิวยื่นเอกสาร","vi":"Đặt lịch xuất nhập cảnh","en":"Immigration visit booking","id":"Daftar kunjungan imigrasi","km":"កក់ជួបអន្តោប្រវេសន៍","my":"လဝက်ချိန်းဆို","lo":"ຈອງຄິວກົມກວດຄົນເຂົ້າເມືອງ","si":"ආගමන විගමන පැමිණීමේ වෙන්කිරීම","hi":"इमिग्रेशन विज़िट बुकिंग","uz":"Immigratsiya tashrifi","ru":"Визит в иммиграцию","ko":"출입국 방문예약"},"nav.transport":{"th":"การเดินทาง · ที่พัก","vi":"Đi lại · chỗ ở","en":"Transport & stays","id":"Transportasi & penginapan","km":"ដំណើរ · កន្លែងស្នាក់","my":"သွားလာရေး · တည်းခိုရာ","lo":"ການເດີນທາງ · ບ່ອນພັກ","si":"ප්‍රවාහන සහ නවාතැන්","hi":"यातायात · ठहरना","uz":"Transport · turar joy","ru":"Транспорт · жильё","ko":"교통·숙소 안내"},"foot.nav.h":{"th":"ไปที่","vi":"Đi tới","en":"Go to","id":"Go to","km":"Go to","my":"Go to","lo":"Go to","si":"වෙත යන්න","hi":"Go to","uz":"Go to","ru":"Go to","ko":"바로가기"},"foot.privacy":{"th":"นโยบายความเป็นส่วนตัว","vi":"Chính sách riêng tư","en":"Privacy policy","id":"Privacy policy","km":"Privacy policy","my":"Privacy policy","lo":"Privacy policy","si":"රහස්‍යතා ප්‍රතිපත්තිය","hi":"Privacy policy","uz":"Privacy policy","ru":"Privacy policy","ko":"개인정보 처리방침"},"foot.terms":{"th":"ข้อกำหนดการให้บริการ","vi":"Điều khoản dịch vụ","en":"Terms of Service","id":"Ketentuan Layanan","km":"លក្ខខណ្ឌប្រើប្រាស់សេវា","my":"ဝန်ဆောင်မှု စည်းကမ်းချက်များ","lo":"ຂໍ້ກຳນົດການໃຊ້ບໍລິການ","si":"සේවා නියම හා කොන්දේසි","hi":"सेवा की शर्तें","uz":"Xizmat ko'rsatish shartlari","ru":"Условия оказания услуг","ko":"이용약관"},"foot.biz.h":{"th":"ข้อมูลร้าน","vi":"Thông tin doanh nghiệp","en":"Business info","id":"Business info","km":"Business info","my":"Business info","lo":"Business info","si":"ව්‍යාපාරික තොරතුරු","hi":"Business info","uz":"Business info","ru":"Business info","ko":"사업자 정보"},"biz.addr":{"th":"ที่อยู่: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","vi":"Địa chỉ: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","en":"Address: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","id":"Alamat: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","km":"អាសយដ្ឋាន: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","my":"လိပ်စာ: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","lo":"ທີ່ຢູ່: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","si":"ලිපිනය: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","hi":"पता: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","uz":"Manzil: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","ru":"Адрес: 1F Unit 2, 17 Nongongjungang-ro 28-gil, Nongong-eup, Dalseong-gun, Daegu, Korea","ko":"주소: 대구광역시 달성군 논공읍 논공중앙로28길 17, 1층 2호"},"biz.tel":{"th":"โทร: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","vi":"Điện thoại: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","en":"Phone: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","id":"Telepon: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","km":"ទូរស័ព្ទ: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","my":"ဖုန်း: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","lo":"ໂທ: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","si":"දුරකථනය: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","hi":"फ़ोन: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","uz":"Telefon: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","ru":"Телефон: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a> (+82-10-3938-6464)","ko":"전화번호: <a href=\"tel:+82-10-3938-6464\">010-3938-6464</a>"},"foot.escrow":{"th":"ก่อนชำระเงิน ผู้บริโภคสามารถเลือกได้ว่าจะใช้ระบบฝากเงินค้ำประกัน (escrow) หรือให้ผู้ขายทำประกันชดเชยความเสียหายแก่ผู้บริโภค หากแจ้งความประสงค์ เราจะดำเนินการโดยไม่ชักช้า","vi":"Trước khi thanh toán, người mua có thể chọn dùng dịch vụ ký quỹ (escrow) hoặc hợp đồng bảo hiểm bồi thường thiệt hại cho người tiêu dùng của người bán. Nếu yêu cầu, chúng tôi xử lý ngay.","en":"Before you pay, you may choose either payment escrow or the company's consumer-damage compensation insurance contract. If you ask, we arrange it without delay.","id":"Sebelum membayar, konsumen dapat memilih penggunaan escrow (penitipan dana pembayaran) atau kontrak asuransi ganti rugi konsumen dari penjual. Jika diminta, kami mengurusnya tanpa penundaan.","km":"មុនពេលបង់ប្រាក់ អ្នកប្រើប្រាស់អាចជ្រើសរើសរវាងការប្រើប្រាស់ escrow (ការដាក់ប្រាក់ធានា) ឬកិច្ចសន្យាធានារ៉ាប់រងសំណងអ្នកប្រើប្រាស់របស់អ្នកលក់។ បើស្នើ យើងអនុវត្តជាបន្ទាន់។","my":"ငွေမပေးမီ ဝယ်ယူသူသည် escrow (ငွေအပ်နှံထိန်းသိမ်းမှု) သို့မဟုတ် ရောင်းချသူ၏ ဝယ်ယူသူနစ်နာမှု လျော်ကြေးအာမခံစာချုပ် တစ်ခုကို ရွေးချယ်နိုင်သည်။ တောင်းဆိုပါက ကျွန်ုပ်တို့ ချက်ချင်း ဆောင်ရွက်ပါမည်။","lo":"ກ່ອນຈ່າຍເງິນ ຜູ້ບໍລິໂພກສາມາດເລືອກໄດ້ລະຫວ່າງການໃຊ້ escrow (ຝາກເງິນຄ້ຳປະກັນ) ຫຼື ສັນຍາປະກັນໄພຊົດເຊີຍຜູ້ບໍລິໂພກຂອງຜູ້ຂາຍ. ຖ້າແຈ້ງ ພວກເຮົາຈະດຳເນີນການທັນທີ.","si":"ඔබ ගෙවීමට පෙර, ගෙවීම් එස්ක්‍රෝ (වෙන් කර තැබීම) හෝ සමාගමේ පාරිභෝගික හානි වන්දි රක්ෂණ ගිවිසුම යන දෙකෙන් එකක් තෝරාගත හැක. ඉල්ලුවහොත් ප්‍රමාදයකින් තොරව සකස් කර දෙමු.","hi":"भुगतान से पहले उपभोक्ता चाहे तो भुगतान एस्क्रो (payment escrow) या विक्रेता के उपभोक्ता-हानि मुआवज़ा बीमा अनुबंध में से एक चुन सकता है। कहने पर हम बिना देरी इसे लागू करते हैं।","uz":"To'lovdan oldin iste'molchi pul mablag'larini depozitga (eskrou) qo'yish yoki sotuvchining iste'molchiga zarar qoplamasi sug'urta shartnomasini tanlashi mumkin. So'ralsa, biz kechiktirmasdan amalga oshiramiz.","ru":"До оплаты потребитель может выбрать эскроу (депонирование платежа) или договор страхования компенсации ущерба потребителю у продавца. По запросу мы оформляем это без задержки.","ko":"소비자는 결제 전에 결제대금예치(에스크로) 이용 또는 사업자의 소비자피해보상보험계약등 체결 중 하나를 선택할 수 있습니다. 요청하시면 지체 없이 처리합니다."},"buy.foot.legal":{"th":"บริการสั่งซื้อช้อปปิ้งและสั่งอาหารสำหรับชาวต่างชาติที่อาศัยอยู่ในเกาหลี · © 2026 WorldPeople","vi":"Dịch vụ đặt mua sắm và giao đồ ăn cho người nước ngoài sống tại Hàn Quốc. · © 2026 WorldPeople","en":"Shopping and food delivery ordering service for foreigners living in Korea. · © 2026 WorldPeople","id":"Layanan pesan belanja dan antar makanan untuk warga asing yang tinggal di Korea. · © 2026 WorldPeople","km":"សេវាកម្មកម្ម៉ង់ទិញទំនិញ និងដឹកអាហារ សម្រាប់ជនបរទេសដែលរស់នៅកូរ៉េ។ · © 2026 WorldPeople","my":"ကိုရီးယားတွင် နေထိုင်သော နိုင်ငံခြားသားများအတွက် ဈေးဝယ်ခြင်းနှင့် အစားအစာ မှာယူပို့ဆောင်ခြင်း ဝန်ဆောင်မှု။ · © 2026 WorldPeople","lo":"ບໍລິການສັ່ງຊື້ ແລະ ສັ່ງອາຫານສົ່ງ ສຳລັບຄົນຕ່າງຊາດທີ່ອາໄສຢູ່ເກົາຫຼີ · © 2026 WorldPeople","si":"කොරියාවේ ජීවත් වන විදේශිකයන් සඳහා සාප්පු සහ ආහාර ඇණවුම් සේවය. · © 2026 WorldPeople","hi":"कोरिया में रहने वाले विदेशियों के लिए शॉपिंग और खाना ऑर्डर सेवा। · © 2026 WorldPeople","uz":"Koreyada yashovchi chet elliklar uchun xarid va ovqat buyurtma xizmati. · © 2026 WorldPeople","ru":"Сервис покупок и заказа еды для иностранцев, живущих в Корее. · © 2026 WorldPeople","ko":"본 서비스는 한국 거주 외국인을 위한 쇼핑·음식 배달 주문 서비스입니다. · © 2026 WorldPeople"},"os.skip":{"th":"ข้ามไปเนื้อหา","vi":"Bỏ qua đến nội dung","en":"Skip to content","id":"Langsung ke konten","km":"រំលងទៅខ្លឹមសារ","my":"အကြောင်းအရာသို့ ကျော်ရန်","lo":"ຂ້າມໄປເນື້ອຫາ","si":"අන්තර්ගතයට යන්න","hi":"सामग्री पर जाएँ","uz":"Kontentga o'tish","ru":"Перейти к содержимому","ko":"본문으로 건너뛰기"},"os.form.title":{"th":"ค้นหาคำสั่งซื้อ","vi":"Tra cứu đơn hàng","en":"Order lookup","id":"Cek pesanan","km":"ស្វែងរកការបញ្ជាទិញ","my":"မှာယူမှု ရှာဖွေရန်","lo":"ຄົ້ນຫາອໍເດີ້","si":"ඇණවුම් සොයන්න","hi":"ऑर्डर खोजें","uz":"Buyurtma qidirish","ru":"Поиск заказа","ko":"주문 조회"},"os.title":{"th":"🔍 ตรวจสอบสถานะคำสั่งซื้อ — ตรวจด้วยเลขคำสั่งซื้อ·เบอร์โทร | WorldPeople","vi":"🔍 Tra cứu tình trạng đơn hàng — kiểm tra bằng mã đơn & số điện thoại | WorldPeople","en":"🔍 Order status lookup — check with order number & phone | WorldPeople","id":"🔍 Cek status pesanan — cek dengan nomor pesanan & telepon | WorldPeople","km":"🔍 ពិនិត្យស្ថានភាពបញ្ជាទិញ — ពិនិត្យដោយលេខបញ្ជាទិញ និងទូរស័ព្ទ | WorldPeople","my":"🔍 မှာယူမှု အခြေအနေ စစ်ဆေးရန် — မှာယူမှုနံပါတ် နှင့် ဖုန်းဖြင့် | WorldPeople","lo":"🔍 ກວດສອບສະຖານະອໍເດີ້ — ດ້ວຍເລກອໍເດີ້ ແລະ ເບີໂທ | WorldPeople","si":"🔍 ඇණවුම් තත්වය බලන්න — ඇණවුම් අංකය සහ දුරකථනයෙන් | WorldPeople","hi":"🔍 ऑर्डर स्थिति देखें — ऑर्डर नंबर और फ़ोन से | WorldPeople","uz":"🔍 Buyurtma holatini tekshirish — buyurtma raqami va telefon bilan | WorldPeople","ru":"🔍 Статус заказа — проверка по номеру и телефону | WorldPeople","ko":"🔍 주문 현황 조회 — 주문번호·전화번호로 확인 | WorldPeople"},"os.kicker":{"th":"🔍 ตรวจสอบสถานะคำสั่งซื้อ","vi":"🔍 Tra cứu tình trạng đơn","en":"🔍 Order status lookup","id":"🔍 Cek status pesanan","km":"🔍 ពិនិត្យស្ថានភាពបញ្ជាទិញ","my":"🔍 မှာယူမှု အခြေအနေ စစ်ဆေးရန်","lo":"🔍 ກວດສອບສະຖານະອໍເດີ້","si":"🔍 ඇණවුම් තත්වය බලන්න","hi":"🔍 ऑर्डर स्थिति देखें","uz":"🔍 Buyurtma holatini tekshirish","ru":"🔍 Проверить статус заказа","ko":"🔍 주문 현황 조회"},"os.h":{"th":"คำสั่งซื้อไปถึงไหนแล้ว?","vi":"Đơn của bạn đang ở đâu?","en":"Where is your order?","id":"Pesanan Anda sudah sampai mana?","km":"ការបញ្ជាទិញទៅដល់ណាហើយ?","my":"မှာယူမှု ဘယ်ရောက်နေပြီလဲ?","lo":"ອໍເດີ້ໄປຮອດໃສແລ້ວ?","si":"ඔබේ ඇණවුම කොහේ දැන්?","hi":"आपका ऑर्डर कहाँ तक पहुँचा?","uz":"Buyurtmangiz qayerda?","ru":"Где ваш заказ?","ko":"주문, 어디쯤 왔어요?"},"os.sub":{"th":"ใส่แค่เลขคำสั่งซื้อกับเบอร์โทร ก็เห็นทันทีว่าตอนนี้ถึงขั้นไหนแล้ว","vi":"Chỉ cần mã đơn và số điện thoại là thấy ngay đơn đang ở bước nào.","en":"Just your order number and phone number — see the current step at a glance.","id":"Cukup nomor pesanan dan nomor telepon — langsung terlihat sekarang di tahap mana.","km":"គ្រាន់តែបញ្ចូលលេខបញ្ជាទិញ និងលេខទូរស័ព្ទ នឹងឃើញភ្លាមថាកំពុងនៅដំណាក់កាលណា។","my":"မှာယူမှုနံပါတ်နဲ့ ဖုန်းနံပါတ်ထည့်ရုံနဲ့ လက်ရှိအဆင့်ကို တစ်ချက်တည်းမြင်ရမည်။","lo":"ພຽງໃສ່ເລກອໍເດີ້ ແລະ ເບີໂທ ກໍເຫັນທັນທີວ່າຕອນນີ້ຢູ່ຂັ້ນຕອນໃດ.","si":"ඇණවුම් අංකය සහ දුරකථන අංකය පමණක් දමන්න — දැන් කුමන අදියරේදැයි එක බැල්මෙන් පෙනේ.","hi":"सिर्फ़ ऑर्डर नंबर और फ़ोन नंबर डालें — अभी किस पड़ाव पर है, एक नज़र में दिख जाएगा।","uz":"Faqat buyurtma raqami va telefon raqamini kiriting — hozir qaysi bosqichdaligini bir qarashda ko'rasiz.","ru":"Только номер заказа и телефон — и сразу видно, на каком этапе заказ.","ko":"주문번호와 전화번호만 넣으면 지금 어느 단계인지 한눈에 보여 드려요."},"os.l.no":{"th":"เลขคำสั่งซื้อ","vi":"Mã đơn hàng","en":"Order number","id":"Nomor pesanan","km":"លេខបញ្ជាទិញ","my":"မှာယူမှုနံပါတ်","lo":"ເລກອໍເດີ້","si":"ඇණවුම් අංකය","hi":"ऑर्डर नंबर","uz":"Buyurtma raqami","ru":"Номер заказа","ko":"주문번호"},"os.ph.no":{"th":"เช่น 20261222-0031","vi":"vd: 20261222-0031","en":"e.g. 20261222-0031","id":"mis. 20261222-0031","km":"ឧ. 20261222-0031","my":"ဥ. 20261222-0031","lo":"ເຊັ່ນ 20261222-0031","si":"උදා: 20261222-0031","hi":"जैसे 20261222-0031","uz":"masalan 20261222-0031","ru":"напр. 20261222-0031","ko":"예) 20261222-0031"},"os.l.phone":{"th":"เบอร์โทรที่ใช้ตอนสั่ง","vi":"Số điện thoại dùng khi đặt","en":"Phone number used for the order","id":"Nomor telepon yang dipakai saat memesan","km":"លេខទូរស័ព្ទដែលបានប្រើពេលបញ្ជាទិញ","my":"မှာယူစဉ် သုံးခဲ့သော ဖုန်းနံပါတ်","lo":"ເບີໂທທີ່ໃຊ້ຕອນສັ່ງ","si":"ඇණවුම් කිරීමේදී භාවිත කළ දුරකථන අංකය","hi":"ऑर्डर के समय दिया फ़ोन नंबर","uz":"Buyurtmada ishlatilgan telefon raqami","ru":"Телефон, указанный в заказе","ko":"주문할 때 적은 전화번호"},"os.ph.phone":{"th":"010-1234-5678 หรือ 5678","vi":"010-1234-5678 hoặc 5678","en":"010-1234-5678 or 5678","id":"010-1234-5678 atau 5678","km":"010-1234-5678 ឬ 5678","my":"010-1234-5678 သို့မဟုတ် 5678","lo":"010-1234-5678 ຫຼື 5678","si":"010-1234-5678 හෝ 5678","hi":"010-1234-5678 या 5678","uz":"010-1234-5678 yoki 5678","ru":"010-1234-5678 или 5678","ko":"010-1234-5678 또는 5678"},"os.more.sum":{"th":"ไม่รู้เลขคำสั่งซื้อ? ค้นด้วยชื่อ","vi":"Không biết mã đơn? Tìm bằng tên","en":"Don't know the order number? Look up by name","id":"Tidak tahu nomor pesanan? Cari dengan nama","km":"មិនដឹងលេខបញ្ជាទិញ? ស្វែងរកដោយឈ្មោះ","my":"မှာယူမှုနံပါတ် မသိဘူးလား? အမည်နဲ့ ရှာပါ","lo":"ບໍ່ຮູ້ເລກອໍເດີ້? ຄົ້ນຫາດ້ວຍຊື່","si":"ඇණවුම් අංකය දන්නේ නැද්ද? නමින් සොයන්න","hi":"ऑर्डर नंबर नहीं पता? नाम से खोजें","uz":"Buyurtma raqamini bilmaysizmi? Ism bilan qidiring","ru":"Не знаете номер заказа? Найдём по имени","ko":"주문번호를 모르세요? 이름으로 찾기"},"os.l.name":{"th":"ชื่อผู้รับ","vi":"Tên người nhận","en":"Receiver's name","id":"Nama penerima","km":"ឈ្មោះអ្នកទទួល","my":"လက်ခံသူအမည်","lo":"ຊື່ຜູ້ຮັບ","si":"ලබන්නාගේ නම","hi":"पाने वाले का नाम","uz":"Qabul qiluvchining ismi","ru":"Имя получателя","ko":"받는 분 이름 (성함)"},"os.ph.name":{"th":"เช่น ชื่อของคุณ","vi":"vd: tên của bạn","en":"e.g. your name","id":"mis. nama Anda","km":"ឧ. ឈ្មោះរបស់អ្នក","my":"ဥ. သင့်နာမည်","lo":"ເຊັ່ນ ຊື່ຂອງທ່ານ","si":"උදා: ඔබේ නම","hi":"जैसे आपका नाम","uz":"masalan ismingiz","ru":"напр. ваше имя","ko":"예) 홍길동"},"os.btn":{"th":"🔍 ตรวจสอบ","vi":"🔍 Tra cứu","en":"🔍 Check status","id":"🔍 Cek","km":"🔍 ពិនិត្យ","my":"🔍 စစ်ဆေး","lo":"🔍 ກວດສອບ","si":"🔍 බලන්න","hi":"🔍 देखें","uz":"🔍 Tekshirish","ru":"🔍 Проверить","ko":"🔍 조회하기"},"os.rule":{"th":"ค้นหาได้ด้วย เลขคำสั่งซื้อ + เบอร์โทร หรือ เบอร์โทร + ชื่อ — ใส่แค่เบอร์โทรอย่างเดียวจะไม่พบคำสั่งซื้อ","vi":"Tra cứu bằng mã đơn + số điện thoại, hoặc số điện thoại + tên — chỉ số điện thoại sẽ không ra đơn.","en":"Look up with order number + phone, or phone + name. A phone number alone will not show any order.","id":"Cari dengan nomor pesanan + telepon, atau telepon + nama. Nomor telepon saja tidak akan menampilkan pesanan.","km":"ស្វែងរកដោយ លេខបញ្ជាទិញ + ទូរស័ព្ទ ឬ ទូរស័ព្ទ + ឈ្មោះ — លេខទូរស័ព្ទតែមួយមុខនឹងមិនបង្ហាញទេ។","my":"မှာယူမှုနံပါတ် + ဖုန်း၊ သို့မဟုတ် ဖုန်း + အမည်ဖြင့် ရှာပါ — ဖုန်းနံပါတ်တစ်ခုတည်းနဲ့ မတွေ့ပါ။","lo":"ຄົ້ນຫາດ້ວຍ ເລກອໍເດີ້ + ເບີໂທ ຫຼື ເບີໂທ + ຊື່ — ໃສ່ແຕ່ເບີໂທຈະບໍ່ພົບອໍເດີ້.","si":"ඇණවුම් අංකය + දුරකථනය, හෝ දුරකථනය + නම ලෙස සොයන්න. දුරකථන අංකය පමණක් කිසිම ඇණවුමක් නොපෙන්වයි.","hi":"ऑर्डर नंबर + फ़ोन, या फ़ोन + नाम से खोजें। अकेला फ़ोन नंबर कोई ऑर्डर नहीं दिखाएगा।","uz":"Buyurtma raqami + telefon yoki telefon + ism bilan qidiring. Faqat telefon raqami hech qanday buyurtmani ko'rsatmaydi.","ru":"Искать можно по номеру заказа + телефону или телефону + имени. Один только телефон заказ не покажет.","ko":"주문번호 + 전화번호, 또는 전화번호 + 이름으로 조회할 수 있어요. 전화번호만으로는 조회되지 않아요."},"os.recent":{"th":"ใช้คำสั่งซื้อล่าสุด","vi":"Dùng đơn gần nhất","en":"Use my last order","id":"Pakai pesanan terakhir","km":"ប្រើការបញ្ជាទិញចុងក្រោយ","my":"နောက်ဆုံးမှာယူမှုကို သုံးပါ","lo":"ໃຊ້ອໍເດີ້ຫຼ້າສຸດ","si":"අවසන් ඇණවුම භාවිත කරන්න","hi":"पिछला ऑर्डर इस्तेमाल करें","uz":"Oxirgi buyurtmani ishlatish","ru":"Взять последний заказ","ko":"최근 주문 불러오기"},"os.e.phone":{"th":"กรุณาใส่เบอร์โทร","vi":"Vui lòng nhập số điện thoại.","en":"Please enter your phone number.","id":"Mohon masukkan nomor telepon.","km":"សូមបញ្ចូលលេខទូរស័ព្ទ។","my":"ဖုန်းနံပါတ် ထည့်ပေးပါ။","lo":"ກະລຸນາໃສ່ເບີໂທ.","si":"කරුණාකර දුරකථන අංකය ඇතුළත් කරන්න.","hi":"कृपया फ़ोन नंबर डालें।","uz":"Iltimos, telefon raqamini kiriting.","ru":"Пожалуйста, введите номер телефона.","ko":"전화번호를 입력해 주세요."},"os.e.phone4":{"th":"กรุณาใส่ตัวเลขท้ายเบอร์อย่างน้อย 4 หลัก","vi":"Nhập ít nhất 4 số cuối của số điện thoại.","en":"Enter at least the last 4 digits of your phone number.","id":"Masukkan minimal 4 digit terakhir nomor telepon.","km":"សូមបញ្ចូលយ៉ាងតិច 4 ខ្ទង់ចុងក្រោយនៃលេខទូរស័ព្ទ។","my":"ဖုန်းနံပါတ်၏ နောက်ဆုံး ၄ လုံးထက်မနည်း ထည့်ပါ။","lo":"ກະລຸນາໃສ່ຢ່າງໜ້ອຍ 4 ຕົວທ້າຍຂອງເບີໂທ.","si":"දුරකථන අංකයේ අවසන් ඉලක්කම් 4ක් හෝ වැඩිපුර ඇතුළත් කරන්න.","hi":"फ़ोन नंबर के आख़िरी कम से कम 4 अंक डालें।","uz":"Telefon raqamining kamida oxirgi 4 raqamini kiriting.","ru":"Введите хотя бы последние 4 цифры телефона.","ko":"전화번호 뒷자리 4자리 이상 입력해 주세요."},"os.e.more":{"th":"กรุณาใส่เลขคำสั่งซื้อหรือชื่อด้วย","vi":"Vui lòng nhập thêm mã đơn hoặc tên.","en":"Please add an order number or your name too.","id":"Mohon tambahkan nomor pesanan atau nama.","km":"សូមបញ្ចូលលេខបញ្ជាទិញ ឬឈ្មោះផងដែរ។","my":"မှာယူမှုနံပါတ် သို့မဟုတ် အမည်ကိုပါ ထည့်ပေးပါ။","lo":"ກະລຸນາໃສ່ເລກອໍເດີ້ ຫຼື ຊື່ນຳ.","si":"කරුණාකර ඇණවුම් අංකය හෝ ඔබේ නමද ඇතුළත් කරන්න.","hi":"कृपया ऑर्डर नंबर या अपना नाम भी डालें।","uz":"Iltimos, buyurtma raqami yoki ismingizni ham kiriting.","ru":"Добавьте номер заказа или своё имя.","ko":"주문번호 또는 이름을 함께 입력해 주세요."},"os.e.fail":{"th":"ตรวจสอบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง","vi":"Không tra cứu được. Vui lòng thử lại sau.","en":"Could not check right now. Please try again in a moment.","id":"Gagal mengecek. Coba lagi sebentar lagi.","km":"មិនអាចពិនិត្យបានទេ។ សូមព្យាយាមម្ដងទៀត។","my":"စစ်ဆေး၍ မရပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။","lo":"ກວດສອບບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.","si":"පරීක්ෂා කළ නොහැක. මොහොතකින් නැවත උත්සාහ කරන්න.","hi":"अभी जाँच नहीं हो सकी। थोड़ी देर बाद फिर कोशिश करें।","uz":"Tekshirib bo'lmadi. Birozdan so'ng qayta urinib ko'ring.","ru":"Не удалось проверить. Попробуйте ещё раз чуть позже.","ko":"조회에 실패했어요. 잠시 후 다시 시도해 주세요."},"os.notfound":{"th":"ไม่พบคำสั่งซื้อที่ตรงกัน","vi":"Không tìm thấy đơn hàng phù hợp.","en":"No matching order found.","id":"Pesanan yang cocok tidak ditemukan.","km":"រកមិនឃើញការបញ្ជាទិញដែលត្រូវគ្នាទេ។","my":"ကိုက်ညီတဲ့ မှာယူမှု မတွေ့ပါ။","lo":"ບໍ່ພົບອໍເດີ້ທີ່ກົງກັນ.","si":"ගැලපෙන ඇණවුමක් හමු නොවීය.","hi":"कोई मेल खाता ऑर्डर नहीं मिला।","uz":"Mos buyurtma topilmadi.","ru":"Подходящий заказ не найден.","ko":"일치하는 주문이 없어요."},"os.card.received":{"th":"เวลาที่รับเรื่อง","vi":"Thời gian tiếp nhận","en":"Received at","id":"Waktu diterima","km":"ពេលវេលាទទួល","my":"လက်ခံသည့်အချိန်","lo":"ເວລາທີ່ຮັບ","si":"ලැබුණු වේලාව","hi":"प्राप्त समय","uz":"Qabul qilingan vaqt","ru":"Время приёма","ko":"접수 시각"},"os.card.updated":{"th":"อัปเดตล่าสุด","vi":"Cập nhật gần nhất","en":"Last update","id":"Pembaruan terakhir","km":"ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ","my":"နောက်ဆုံးပြင်ဆင်ချိန်","lo":"ອັບເດດຫຼ້າສຸດ","si":"අවසන් යාවත්කාලීනය","hi":"अंतिम अपडेट","uz":"So'nggi yangilanish","ru":"Последнее обновление","ko":"최근 변경"},"os.card.name":{"th":"ผู้รับ","vi":"Người nhận","en":"Receiver","id":"Penerima","km":"អ្នកទទួល","my":"လက်ခံသူ","lo":"ຜູ້ຮັບ","si":"ලබන්නා","hi":"पाने वाला","uz":"Qabul qiluvchi","ru":"Получатель","ko":"받는 분"},"os.card.addr":{"th":"ที่อยู่","vi":"Địa chỉ","en":"Address","id":"Alamat","km":"អាសយដ្ឋាន","my":"လိပ်စာ","lo":"ທີ່ຢູ່","si":"ලිපිනය","hi":"पता","uz":"Manzil","ru":"Адрес","ko":"주소"},"os.card.amount":{"th":"ยอดชำระ","vi":"Số tiền thanh toán","en":"Amount","id":"Jumlah bayar","km":"ចំនួនទឹកប្រាក់","my":"ငွေပေးငွေ","lo":"ຈຳນວນເງິນ","si":"ගෙවූ මුදල","hi":"भुगतान राशि","uz":"To'lov summasi","ru":"Сумма","ko":"결제 금액"},"os.card.service":{"th":"ประเภทคำสั่งซื้อ","vi":"Loại đơn","en":"Order type","id":"Jenis pesanan","km":"ប្រភេទបញ្ជាទិញ","my":"မှာယူမှုအမျိုးအစား","lo":"ປະເພດອໍເດີ້","si":"ඇණවුම් වර්ගය","hi":"ऑर्डर का प्रकार","uz":"Buyurtma turi","ru":"Тип заказа","ko":"주문 종류"},"os.step.t":{"th":"ขั้นตอน","vi":"Các bước","en":"Progress","id":"Tahapan","km":"ដំណាក់កាល","my":"အဆင့်များ","lo":"ຂັ້ນຕອນ","si":"ප්‍රගතිය","hi":"प्रगति","uz":"Bosqichlar","ru":"Этапы","ko":"진행 단계"},"os.step1":{"th":"รับเรื่อง","vi":"Tiếp nhận","en":"Received","id":"Diterima","km":"ទទួល","my":"လက်ခံ","lo":"ຮັບ","si":"ලැබුණි","hi":"प्राप्त","uz":"Qabul","ru":"Принят","ko":"접수"},"os.step2":{"th":"ตรวจร้าน","vi":"Xác nhận","en":"Confirm","id":"Konfirmasi","km":"ពិនិត្យ","my":"စစ်ဆေး","lo":"ກວດ","si":"තහවුරු","hi":"पुष्टि","uz":"Tasdiq","ru":"Проверка","ko":"확인"},"os.step3":{"th":"ซื้อ/เตรียม","vi":"Mua/chế biến","en":"Prepare","id":"Siapkan","km":"រៀបចំ","my":"ပြင်","lo":"ກະກຽມ","si":"සූදානම","hi":"तैयारी","uz":"Tayyorlash","ru":"Сборка","ko":"구매·준비"},"os.step4":{"th":"ส่ง","vi":"Giao","en":"Deliver","id":"Antar","km":"ដឹក","my":"ပို့","lo":"ສົ່ງ","si":"බෙදා","hi":"डिलीवरी","uz":"Yetkazish","ru":"Доставка","ko":"배달 출발"},"os.step5":{"th":"เสร็จ","vi":"Xong","en":"Done","id":"Selesai","km":"រួចរាល់","my":"ပြီး","lo":"ສຳເລັດ","si":"සම්පූර්ණ","hi":"पूर्ण","uz":"Tugadi","ru":"Готово","ko":"완료"},"os.refund.pre":{"th":"↩️ สินค้าหมด/ยกเลิก คืนเข้ากระเป๋าเงิน","vi":"↩️ Hết hàng/hủy — hoàn vào ví:","en":"↩️ Out of stock/canceled — refunded to your wallet:","id":"↩️ Stok habis/dibatalkan — saldo dikembalikan:","km":"↩️ អស់ស្តុក/បោះបង់ — បានដាក់ប្រាក់វិញ:","my":"↩️ ကုန်ပစ္စည်းကုန်/ပယ်ဖျက် — ပိုက်ဆံအိတ်ထဲ ပြန်ထည့်ပြီး:","lo":"↩️ ສິນຄ້າໝົດ/ຍົກເລີກ — ໂອນຄືນເຂົ້າກະເປົາເງິນ:","si":"↩️ තොග අවසන්/අවලංගු — මුදල් පසුම්බියට ආපසු:","hi":"↩️ स्टॉक ख़त्म/रद्द — वॉलेट में वापस:","uz":"↩️ Ombor tugadi/bekor — hamyonga qaytarildi:","ru":"↩️ Нет в наличии/отмена — возврат в кошелёк:","ko":"↩️ 품절·취소로 충전 머니"},"os.refund.post":{"th":" วอน คืนแล้ว","vi":" KRW đã hoàn","en":" KRW returned","id":" KRW dikembalikan","km":" វ៉ុន បានដាក់វិញ","my":" ဝမ် ပြန်ထည့်ပြီး","lo":" ວອນ ໂອນຄືນແລ້ວ","si":" වොන් ආපසු","hi":" KRW वापस","uz":" von qaytarildi","ru":" вон возвращено","ko":"원이 돌아갔어요"},"os.cancelnote":{"th":"สอบถามเพิ่มเติม โทร 053-8888-8888 หรือสายยืนยัน 02-6949-1157","vi":"Cần hỏi thêm? Gọi 053-8888-8888 hoặc số xác nhận 02-6949-1157.","en":"Questions? Call 053-8888-8888 or our order line 02-6949-1157.","id":"Ada pertanyaan? Telepon 053-8888-8888 atau 02-6949-1157.","km":"មានសំណួរ? ទូរស័ព្ទ 053-8888-8888 ឬ 02-6949-1157។","my":"မေးလိုရင် 053-8888-8888 သို့မဟုတ် 02-6949-1157 ကို ခေါ်ပါ။","lo":"ສອບຖາມໂທ 053-8888-8888 ຫຼື 02-6949-1157.","si":"ප්‍රශ්න? 053-8888-8888 හෝ 02-6949-1157 අමතන්න.","hi":"सवाल? 053-8888-8888 या 02-6949-1157 पर कॉल करें।","uz":"Savol? 053-8888-8888 yoki 02-6949-1157 ga qo'ng'iroq qiling.","ru":"Вопросы? Звоните 053-8888-8888 или 02-6949-1157.","ko":"궁금한 점은 053-8888-8888 또는 확인 전화 02-6949-1157로 연락 주세요."},"os.new":{"th":"🔔 ข่าวใหม่ — สถานะคำสั่งซื้อเปลี่ยนแล้ว!","vi":"🔔 Tin mới — trạng thái đơn đã thay đổi!","en":"🔔 New — your order status changed!","id":"🔔 Kabar baru — status pesanan berubah!","km":"🔔 ដំណឹងថ្មី — ស្ថានភាពបញ្ជាទិញបានផ្លាស់ប្ដូរ!","my":"🔔 သတင်းအသစ် — မှာယူမှု အခြေအနေ ပြောင်းသွားပြီ!","lo":"🔔 ຂ່າວໃໝ່ — ສະຖານະອໍເດີ້ປ່ຽນແລ້ວ!","si":"🔔 නව යාවත්කාලීනයක් — ඇණවුම් තත්වය වෙනස් විය!","hi":"🔔 नई ख़बर — ऑर्डर की स्थिति बदल गई!","uz":"🔔 Yangi xabar — buyurtma holati o'zgardi!","ru":"🔔 Новое — статус заказа изменился!","ko":"🔔 새 소식 — 주문 상태가 바뀌었어요!"},"os.new.gotit":{"th":"รับทราบ","vi":"Đã hiểu","en":"Got it","id":"Mengerti","km":"យល់ហើយ","my":"သိပြီ","lo":"ຮູ້ແລ້ວ","si":"තේරුණා","hi":"समझ गया","uz":"Tushunarli","ru":"Понятно","ko":"확인했어요"},"os.refresh":{"th":"🔄 รีเฟรช","vi":"🔄 Làm mới","en":"🔄 Refresh","id":"🔄 Muat ulang","km":"🔄 ផ្ទុកឡើងវិញ","my":"🔄 ပြန်လည်စတင်","lo":"🔄 ໂຫຼດໃໝ່","si":"🔄 නැවුම් කරන්න","hi":"🔄 रीफ़्रेश","uz":"🔄 Yangilash","ru":"🔄 Обновить","ko":"🔄 새로고침"},"os.order.link":{"th":"🛒 ไปสั่งซื้อ","vi":"🛒 Đặt hàng ngay","en":"🛒 Order now","id":"🛒 Pesan sekarang","km":"🛒 ទៅបញ្ជាទិញ","my":"🛒 မှာယူရန်","lo":"🛒 ໄປສັ່ງຊື້","si":"🛒 දැන් ඇණවුම් කරන්න","hi":"🛒 अभी ऑर्डर करें","uz":"🛒 Buyurtma berish","ru":"🛒 Заказать","ko":"🛒 주문하러 가기"},"os.always":{"th":"ขณะเปิดเว็บไว้ ระบบจะเช็กข่าวใหม่ทุก 30 วินาที — การตั้งค่าป๊อปอัป/เสียงบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น","vi":"Khi trang đang mở, hệ thống tự kiểm tra mỗi 30 giây — cài đặt thông báo/âm thanh chỉ lưu trong trình duyệt này.","en":"While the site is open, we check for updates every 30 seconds. Popup and sound settings are saved in this browser only.","id":"Selama situs terbuka, kami mengecek tiap 30 detik. Pengaturan pop-up/suara hanya tersimpan di browser ini.","km":"ពេលបើកគេហទំព័រ យើងពិនិត្យរៀងរាល់ 30 វិនាទី។ ការកំណត់ផ្ទាំងលោត/សំឡេង រក្សាទុកក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។","my":"ဝဘ်ဆိုက်ဖွင့်ထားစဉ် ၃၀ စက္ကန့်တစ်ခါ အလိုအလျောက် စစ်ဆေးသည်။ ပေါ့ပ်အပ်/အသံ ဆက်တင်များ ဒီဘရောက်ဇာတွင်သာ သိမ်းသည်။","lo":"ເມື່ອເປີດເວັບໄວ້ ຈະກວດຂ່າວໃໝ່ທຸກ 30 ວິນາທີ. ການຕັ້ງຄ່າປ໊ອບອັບ/ສຽງ ເກັບໃນບຣາວເຊີນີ້ເທົ່ານັ້ນ.","si":"වෙබ් අඩවිය විවෘතව ඇති විට තත්පර 30කට වරක් ස්වයංක්‍රීයව පරීක්ෂා කරයි. පොප්-අප්/ශබ්ද සැකසුම් මෙම බ්‍රවුසරයේ පමණක් සුරැකේ.","hi":"साइट खुली रहने पर हर 30 सेकंड में अपने-आप जाँच होती है। पॉप-अप/आवाज़ की सेटिंग सिर्फ़ इस ब्राउज़र में सेव रहती है।","uz":"Sayt ochiq turganda har 30 soniyada avtomatik tekshiriladi. Popup/ovoz sozlamalari faqat shu brauzerda saqlanadi.","ru":"Пока сайт открыт, мы проверяем каждые 30 секунд. Настройки окна и звука хранятся только в этом браузере.","ko":"사이트를 열어 둔 동안 30초마다 자동으로 새 소식을 확인해요. 팝업·소리 설정은 이 브라우저에만 저장돼요."},"os.help.t":{"th":"ต้องการความช่วยเหลือ?","vi":"Cần hỗ trợ?","en":"Need help?","id":"Butuh bantuan?","km":"ត្រូវការជំនួយ?","my":"အကူအညီ လိုပါသလား?","lo":"ຕ້ອງການຊ່ວຍເຫຼືອ?","si":"උදව් අවශ්‍යද?","hi":"मदद चाहिए?","uz":"Yordam kerakmi?","ru":"Нужна помощь?","ko":"도움이 필요하세요?"},"os.help.phone":{"th":"สายยืนยัน 02-6949-1157 · สอบถาม 053-8888-8888","vi":"Số xác nhận 02-6949-1157 · Hỗ trợ 053-8888-8888","en":"Order line 02-6949-1157 · Help 053-8888-8888","id":"Telepon konfirmasi 02-6949-1157 · Bantuan 053-8888-8888","km":"ទូរស័ព្ទបញ្ជាក់ 02-6949-1157 · ជំនួយ 053-8888-8888","my":"အတည်ပြုဖုန်း 02-6949-1157 · အကူအညီ 053-8888-8888","lo":"ໂທຢືນຢັນ 02-6949-1157 · ຊ່ວຍເຫຼືອ 053-8888-8888","si":"තහවුරු කිරීමේ දුරකථනය 02-6949-1157 · උදව් 053-8888-8888","hi":"पुष्टि फ़ोन 02-6949-1157 · मदद 053-8888-8888","uz":"Tasdiq telefoni 02-6949-1157 · Yordam 053-8888-8888","ru":"Телефон подтверждения 02-6949-1157 · Помощь 053-8888-8888","ko":"확인 전화 02-6949-1157 · 문의 053-8888-8888"},"os.foot.about":{"th":"หน้าสำหรับตรวจสอบว่าคำสั่งซื้อไปถึงไหนแล้ว ด้วยเลขคำสั่งซื้อและเบอร์โทร","vi":"Trang kiểm tra đơn hàng đang ở đâu bằng mã đơn và số điện thoại.","en":"Check where your order is with your order number and phone number.","id":"Halaman untuk mengecek posisi pesanan dengan nomor pesanan dan telepon.","km":"ទំព័រពិនិត្យថាការបញ្ជាទិញនៅណា ដោយលេខបញ្ជាទិញ និងលេខទូរស័ព្ទ។","my":"မှာယူမှုနံပါတ်နဲ့ ဖုန်းနံပါတ်ဖြင့် မှာယူမှုရောက်နေရာ စစ်ဆေးသည့်စာမျက်နှာ။","lo":"ໜ້າສຳລັບກວດວ່າອໍເດີ້ໄປຮອດໃສແລ້ວ ດ້ວຍເລກອໍເດີ້ ແລະ ເບີໂທ.","si":"ඇණවුම් අංකය සහ දුරකථන අංකයෙන් ඇණවුම කොහේදැයි බලන පිටුව.","hi":"ऑर्डर नंबर और फ़ोन नंबर से ऑर्डर कहाँ है, देखने का पेज।","uz":"Buyurtma raqami va telefon orqali buyurtma qayerdaligini ko'rish sahifasi.","ru":"Страница проверки статуса заказа по номеру и телефону.","ko":"주문한 물건이 어디쯤 왔는지 주문번호·전화번호로 확인하는 화면입니다."},"os.foot.link":{"th":"ตรวจสอบสถานะคำสั่งซื้อ","vi":"Tra cứu đơn hàng","en":"Order status","id":"Cek status pesanan","km":"ពិនិត្យស្ថានភាពបញ្ជាទិញ","my":"မှာယူမှု အခြေအနေ","lo":"ກວດສອບສະຖານະອໍເດີ້","si":"ඇණවුම් තත්වය","hi":"ऑर्डर स्थिति","uz":"Buyurtma holati","ru":"Статус заказа","ko":"주문 현황 조회"}}</script>
+<script>
+(function(){
+  var dict = JSON.parse(document.getElementById('i18n').textContent);
+  var LANGS = ["th","vi","en","id","km","my","lo","si","hi","uz","ru","ko"];
+  var MAP = {ko:'ko',en:'en',th:'th',vi:'vi',id:'id',in:'id',hi:'hi',km:'km',my:'my',lo:'lo',si:'si',uz:'uz',ru:'ru'};
+  function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function set(k,v){ try { if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); } catch(e){} }
+  var nodes = [].slice.call(document.querySelectorAll('[data-t]'));
+  var phs = [].slice.call(document.querySelectorAll('[data-ph]'));
+
+  function apply(lang, save){
+    if(!dict['banner.q'] || LANGS.indexOf(lang) < 0) return;
+    nodes.forEach(function(el){
+      var k = el.getAttribute('data-t');
+      if(dict[k] && (dict[k][lang] !== undefined || dict[k].en !== undefined)) el.innerHTML = (dict[k][lang] !== undefined ? dict[k][lang] : dict[k].en);
+    });
+    phs.forEach(function(el){
+      var k = el.getAttribute('data-ph');
+      if(dict[k] && (dict[k][lang] !== undefined || dict[k].en !== undefined)) el.placeholder = (dict[k][lang] !== undefined ? dict[k][lang] : dict[k].en);
+    });
+    document.body.className = 'lang-' + lang;
+    document.documentElement.lang = lang;
+    if(dict['os.title'] && dict['os.title'][lang]) document.title = dict['os.title'][lang];
+    var sel = document.getElementById('langSelect');
+    if(sel) sel.value = lang;
+    if(save) set('wp-lang', lang);
+    window.WP_LANG = lang;
+    if(typeof window.WP_ONLANG === 'function') window.WP_ONLANG(lang);
+  }
+  function detect(){
+    var saved = get('wp-lang');
+    if(saved && LANGS.indexOf(saved) >= 0) return {lang: saved, saved: true};
+    var prefs = [];
+    try {
+      if(navigator && navigator.languages && navigator.languages.length) prefs = navigator.languages;
+      else if(navigator && navigator.language) prefs = [navigator.language];
+    } catch(e) {}
+    for(var i = 0; i < prefs.length; i++){
+      var c = String(prefs[i] || '').toLowerCase().split('-')[0];
+      if(MAP[c]) return {lang: MAP[c], saved: false};
+    }
+    return {lang: 'en', saved: false};
+  }
+  var det = detect();
+  apply(det.lang, !!det.saved);
+  var banner = document.getElementById('langBanner');
+  if(banner && !det.saved && det.lang !== 'en' && !get('wp-banner-off')){
+    var q = (dict['banner.q'] && dict['banner.q'][det.lang]) || '';
+    var v = (dict['banner.view'] && dict['banner.view'][det.lang]) || '';
+    document.getElementById('lbText').textContent = q;
+    document.getElementById('lbYes').textContent = v;
+    banner.hidden = false;
+    document.getElementById('lbYes').addEventListener('click', function(){ apply(det.lang, true); banner.hidden = true; });
+    document.getElementById('lbNo').addEventListener('click', function(){ apply('en', true); banner.hidden = true; });
+    document.getElementById('lbX').addEventListener('click', function(){ banner.hidden = true; set('wp-banner-off', '1'); });
+  }
+  var sel = document.getElementById('langSelect');
+  if(sel) sel.addEventListener('change', function(){ apply(sel.value, true); });
+})();
+
+/* ───────────── 주문 현황 조회 로직 ───────────── */
+(function(){
+  var dict = JSON.parse(document.getElementById('i18n').textContent);
+  var lang = window.WP_LANG || 'th';
+  function msg(k){ var d = dict[k] || {}; return d[lang] || d.en || d.ko || ''; }
+  var WEBHOOK = (window.WPOrderStatus && window.WPOrderStatus.WEBHOOK_URL) || 'https://script.google.com/macros/s/AKfycbyIPvWdcNWAoL95NptSfte1NaHc68bt3XLojuezWhTfJimzhIaYLJs3MHYalfC-8fl9/exec';
+  var STATUS = ['received','confirmed','preparing','delivering','done'];
+  var STEP_KEY = ['os.step1','os.step2','os.step3','os.step4','os.step5'];
+  var form = document.getElementById('osForm');
+  var iNo = document.getElementById('osNo');
+  var iPhone = document.getElementById('osPhone');
+  var iName = document.getElementById('osName');
+  var btn = document.getElementById('osBtn');
+  var msgEl = document.getElementById('osMsg');
+  var resEl = document.getElementById('osResults');
+  var newsEl = document.getElementById('osNews');
+  var recentEl = document.getElementById('osRecent');
+  var moreEl = document.getElementById('osMore');
+  var lastQuery = null;
+  var lastOrders = [];
+
+  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function digits(x){ return String(x == null ? '' : x).replace(/[^0-9]/g, ''); }
+  function stText(st){
+    if(window.WPOrderStatus && WPOrderStatus.statusText) return WPOrderStatus.statusText(st, lang);
+    var f = { received:'os.step1', confirmed:'os.step2', preparing:'os.step3', delivering:'os.step4', done:'os.step5', canceled:'os.st.canceled', refunded:'os.st.refunded' }[st];
+    return f ? msg(f) : st;
+  }
+  function setMsg(kind, text){
+    if(!text){ msgEl.className = 'os-msg'; msgEl.textContent = ''; return; }
+    msgEl.className = 'os-msg ' + kind;
+    msgEl.textContent = text;
+  }
+  function fmtTime(s){
+    if(!s) return '-';
+    return String(s).replace(/\s*\(KST\)\s*$/, '').replace(/^(\d{4})-(\d{2})-(\d{2}) /, '$1.$2.$3 ');
+  }
+  function fmtWon(v){
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.-]/g, ''));
+    if(!isFinite(n) || n === 0) return '';
+    return n.toLocaleString('en-US') + '원';
+  }
+  function unreadNos(){
+    try { return (window.WPOrderStatus && WPOrderStatus.unread ? WPOrderStatus.unread() : []).map(function(r){ return r.no; }); } catch(e){ return []; }
+  }
+  function refreshNews(){
+    var un = unreadNos();
+    newsEl.hidden = !(un.length > 0);
+  }
+  function renderSteps(st){
+    if(st === 'canceled' || st === 'refunded'){
+      return '<div class="os-msgbox ' + (st === 'canceled' ? 'cancel' : '') + '">' +
+        (st === 'refunded' ? esc(msg('os.refund.pre')) + ' <b id="osRefundAmt"></b>' : '') +
+        '</div>';
+    }
+    var idx = STATUS.indexOf(st); if(idx < 0) idx = 0;
+    var h = '<ol class="os-steps" data-st="' + esc(st) + '">';
+    for(var i = 0; i < 5; i++){
+      var cls = i < idx ? 'done' : (i === idx ? 'now' : '');
+      h += '<li class="' + cls + '"><span class="os-n">' + (i < idx ? '✓' : (i + 1)) + '</span><span>' + esc(msg(STEP_KEY[i])) +
+        (i === idx ? '<span class="os-now-sub">' + esc(stText(st)) + '</span>' : '') + '</span></li>';
+    }
+    return h + '</ol>';
+  }
+  function cardHtml(o){
+    var st = String(o.status || 'received');
+    var isOff = (st === 'canceled' || st === 'refunded');
+    var chip = isOff ? '' : '<span class="os-chip" data-st="' + esc(st) + '">' + esc(stText(st)) + '</span>';
+    var h = '<article class="os-o" data-no="' + esc(o.no) + '" data-st="' + esc(st) + '">';
+    h += '<div class="os-o-head"><span class="os-o-no">' + esc(msg('os.l.no')) + ' ' + esc(o.no) + '</span>' + chip + '</div>';
+    if(isOff){
+      h += '<div class="os-big ' + esc(st) + '">' + esc(stText(st)) + '</div>';
+      if(st === 'refunded' && o.refund_krw && Number(o.refund_krw) > 0){
+        h += '<p class="os-msgbox">' + esc(msg('os.refund.pre')) + ' <b>' + Number(o.refund_krw).toLocaleString('en-US') + esc(msg('os.refund.post')) + '</b></p>';
+      }
+      h += '<p class="os-msgbox cancel">' + esc(msg('os.cancelnote')) + '</p>';
+    } else {
+      h += '<div class="os-big" id="osBig-' + esc(o.no) + '">' + esc(stText(st)) + '</div>';
+      h += '<h3 class="skip">' + esc(msg('os.step.t')) + '</h3>';
+      h += '<div class="os-steps-wrap">' + renderSteps(st) + '</div>';
+    }
+    if(o.message){
+      h += '<p class="os-msgbox">' + esc(o.message) + '</p>';
+    }
+    h += '<dl class="os-dl">';
+    h += '<dt>' + esc(msg('os.card.name')) + '</dt><dd>' + esc(o.name || '-') + '</dd>';
+    h += '<dt>' + esc(msg('os.card.addr')) + '</dt><dd>' + esc(o.address || '-') + '</dd>';
+    if(o.service) h += '<dt>' + esc(msg('os.card.service')) + '</dt><dd>' + esc(o.service) + '</dd>';
+    if(o.amount && fmtWon(o.amount)) h += '<dt>' + esc(msg('os.card.amount')) + '</dt><dd>' + esc(fmtWon(o.amount)) + '</dd>';
+    h += '<dt>' + esc(msg('os.card.received')) + '</dt><dd>' + esc(fmtTime(o.received_at)) + '</dd>';
+    if(o.updated_at) h += '<dt>' + esc(msg('os.card.updated')) + '</dt><dd>' + esc(fmtTime(o.updated_at)) + '</dd>';
+    h += '</dl>';
+    h += '<div class="os-acts">' +
+      '<button type="button" class="os-refresh" data-no="' + esc(o.no) + '">' + esc(msg('os.refresh')) + '</button>' +
+      '<a class="primary" href="buy.html">' + esc(msg('os.order.link')) + '</a>' +
+      '</div>';
+    h += '</article>';
+    return h;
+  }
+  function render(){
+    if(!lastOrders.length){ resEl.hidden = true; resEl.innerHTML = ''; return; }
+    resEl.hidden = false;
+    resEl.innerHTML = lastOrders.map(cardHtml).join('');
+    [].slice.call(resEl.querySelectorAll('.os-refresh')).forEach(function(b){
+      b.addEventListener('click', function(){ run(true); });
+    });
+    refreshNews();
+  }
+  window.WP_ONLANG = function(l){ lang = l; if(lastOrders.length) render(); else refreshNews(); };
+
+  function run(silent){
+    var no = iNo.value.trim();
+    var phone = digits(iPhone.value);
+    var name = iName.value.trim();
+    if(!phone){ setMsg('err', msg('os.e.phone')); iPhone.focus(); return; }
+    if(phone.length < 4){ setMsg('err', msg('os.e.phone4')); iPhone.focus(); return; }
+    if(!no && !name){
+      setMsg('err', msg('os.e.more'));
+      moreEl.open = true;
+      var tgt = (no ? iNo : iName); try { tgt.focus(); } catch(e){}
+      return;
+    }
+    lastQuery = { no: no, phone: phone, name: name };
+    setMsg('info', '…');
+    if(!silent) btn.disabled = true;
+    var url = WEBHOOK + '?action=order_status' +
+      '&no=' + encodeURIComponent(no) +
+      '&phone=' + encodeURIComponent(phone) +
+      '&name=' + encodeURIComponent(name) +
+      '&_=' + Date.now();
+    fetch(url, { method: 'GET', redirect: 'follow', credentials: 'omit', cache: 'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var j = null; try { j = JSON.parse(t); } catch(e){ j = null; }
+        btn.disabled = false;
+        if(!j || j.ok !== true){ setMsg('err', msg('os.e.fail')); return; }
+        var orders = j.found ? (j.orders || (j.order ? [j.order] : [])) : [];
+        lastOrders = orders;
+        if(!orders.length){
+          setMsg('err', msg('os.notfound'));
+          resEl.hidden = true; resEl.innerHTML = '';
+          render();
+          return;
+        }
+        setMsg('', '');
+        render();
+        try { resEl.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch(e){}
+      })
+      .catch(function(){ btn.disabled = false; setMsg('err', msg('os.e.fail')); });
+  }
+
+  form.addEventListener('submit', function(e){ e.preventDefault(); run(false); });
+
+  document.getElementById('osNewsGotit').addEventListener('click', function(){
+    try {
+      var un = unreadNos();
+      if(window.WPOrderStatus) un.forEach(function(no){ WPOrderStatus.clear(no); });
+    } catch(e){}
+    refreshNews();
+  });
+
+  try { window.addEventListener('wp-order-status-changed', function(){ refreshNews(); if(lastQuery) run(true); }); } catch(e){}
+
+  /* 페이지 열림: ?no= / 최근 주문(prefill) / 안 읽은 새 소식
+     (defer 스크립트인 order-status.js 가 실행된 뒤인 DOMContentLoaded 에서 시작) */
+  function init(){
+    var qs = new URLSearchParams(location.search);
+    var qno = (qs.get('no') || '').trim();
+    var recs = [];
+    try { recs = (window.WPOrderStatus && WPOrderStatus.list ? WPOrderStatus.list() : []); } catch(e){}
+    if(recs.length){
+      recentEl.hidden = false;
+      var last = recs[recs.length - 1];
+      if(last && last.no){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = msg('os.recent') + ' · ' + last.no;
+        b.addEventListener('click', function(){ iNo.value = last.no; if(last.phone) iPhone.value = last.phone; run(false); });
+        recentEl.appendChild(b);
+      }
+    }
+    if(qno){
+      iNo.value = qno;
+      var hit = null;
+      recs.forEach(function(r){ if(r.no === qno) hit = r; });
+      if(hit && hit.phone){ iPhone.value = hit.phone; run(false); }
+      else { try { iPhone.focus(); } catch(e){} }
+    }
+    refreshNews();
+    setInterval(function(){ if(lastQuery) run(true); }, 30000);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

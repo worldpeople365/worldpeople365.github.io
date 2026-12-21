@@ -545,3 +545,15 @@
   else run();
   window.addEventListener('load', function () { refresh(); });
 })();
+
+/* ── 월드피플 주문 현황 알림 (2026-12-22) — 어느 페이지에 있든 주문 상태가 바뀌면 팝업·소리 ── */
+(function () {
+  try {
+    if (window.WPOrderStatus) return;
+    if (document.querySelector('script[src*="order-status.js"]')) return;
+    var sc = document.createElement('script');
+    sc.src = '/assets/order-status.js';
+    sc.async = true;
+    (document.head || document.documentElement).appendChild(sc);
+  } catch (e) {}
+})();
