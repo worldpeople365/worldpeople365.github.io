@@ -36,6 +36,32 @@
 
   var ui = {};                   // filled by buildUI()
 
+  /* ---------- floating cart bar — 12-language labels (2026-12-21) ---------- */
+  var FAB_TEXT = {
+    ko: { cart: '장바구니', order: '주문하기', arrow: '→', empty: '담긴 상품 없음', unit: '개', unpriced: '가격 확인 후 안내', open: '장바구니 열기', openN: '장바구니 열기, 담긴 상품 ' },
+    en: { cart: 'Cart', order: 'Order now', arrow: '→', empty: 'No items yet', unit: 'items', unpriced: 'price confirmed later', open: 'Open cart', openN: 'Open cart, ' },
+    th: { cart: 'ตะกร้า', order: 'สั่งซื้อ', arrow: '→', empty: 'ยังไม่มีสินค้า', unit: 'ชิ้น', unpriced: 'ยืนยันราคาภายหลัง', open: 'เปิดตะกร้า', openN: 'เปิดตะกร้า, สินค้า ' },
+    vi: { cart: 'Giỏ hàng', order: 'Đặt hàng', arrow: '→', empty: 'Chưa có sản phẩm', unit: 'món', unpriced: 'giá báo sau', open: 'Mở giỏ hàng', openN: 'Mở giỏ hàng, ' },
+    id: { cart: 'Keranjang', order: 'Pesan', arrow: '→', empty: 'Belum ada produk', unit: 'barang', unpriced: 'harga dikonfirmasi nanti', open: 'Buka keranjang', openN: 'Buka keranjang, ' },
+    km: { cart: 'កន្ត្រក', order: 'កម្មង់ឥឡូវនេះ', arrow: '→', empty: 'មិនទាន់មានទំនិញ', unit: 'មុខ', unpriced: 'តម្លៃបញ្ជាក់ក្រោយ', open: 'បើកកន្ត្រក', openN: 'បើកកន្ត្រក, ' },
+    my: { cart: 'ခြင်းတောင်း', order: 'မှာယူရန်', arrow: '→', empty: 'ပစ္စည်းမရှိသေးပါ', unit: 'ခု', unpriced: 'စျေးနှုန်း နောက်မှအတည်ပြုမည်', open: 'ခြင်းတောင်းဖွင့်ရန်', openN: 'ခြင်းတောင်းဖွင့်ရန်, ' },
+    lo: { cart: 'ກະຕ່າ', order: 'ສັ່ງຊື້', arrow: '→', empty: 'ຍັງບໍ່ມີສິນຄ້າ', unit: 'ລາຍການ', unpriced: 'ຢືນຢັນລາຄາພາຍຫຼັງ', open: 'ເປີດກະຕ່າ', openN: 'ເປີດກະຕ່າ, ' },
+    si: { cart: 'කරත්ත', order: 'ඇණවුම් කරන්න', arrow: '→', empty: 'භාණ්ඩ නැත', unit: 'භාණ්ඩ', unpriced: 'මිල පසුව තහවුරු කරයි', open: 'කරත්ත විවෘත කරන්න', openN: 'කරත්ත විවෘත කරන්න, ' },
+    hi: { cart: 'कार्ट', order: 'ऑर्डर करें', arrow: '→', empty: 'कोई सामान नहीं', unit: 'वस्तु', unpriced: 'कीमत बाद में बताई जाएगी', open: 'कार्ट खोलें', openN: 'कार्ट खोलें, ' },
+    uz: { cart: 'Savat', order: 'Buyurtma berish', arrow: '→', empty: 'Hozircha mahsulot yo\'q', unit: 'ta', unpriced: 'narx keyin tasdiqlanadi', open: 'Savatni ochish', openN: 'Savatni ochish, ' },
+    ru: { cart: 'Корзина', order: 'Заказать', arrow: '→', empty: 'Пока нет товаров', unit: 'шт.', unpriced: 'цена уточняется', open: 'Открыть корзину', openN: 'Открыть корзину, ' }
+  };
+  function curLang() {
+    var l = null;
+    try { l = document.body && document.body.getAttribute('data-store-lang'); } catch (e) {}
+    if (!l) { try { l = document.documentElement.getAttribute('lang'); } catch (e) {} }
+    if (!l) { try { l = localStorage.getItem('wp-lang'); } catch (e) {} }
+    l = String(l || 'ko').toLowerCase().split('-')[0];
+    if (l === 'in') l = 'id';
+    return FAB_TEXT[l] ? l : 'ko';
+  }
+  function fabT() { return FAB_TEXT[curLang()]; }
+
   /* ---------- helpers ---------- */
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -164,14 +190,13 @@
       b.hidden = n === 0;
     });
     if (ui.fab) {
+      var T = fabT();
       ui.fab.classList.toggle('has', n > 0);
-      ui.fab.setAttribute('aria-label', n > 0
-        ? '장바구니 열기, 담긴 상품 ' + n + '개'
-        : '장바구니 열기, 담긴 상품 없음');
+      ui.fab.setAttribute('aria-label', n > 0 ? (T.openN + n + ' ' + T.unit) : (T.open + ' — ' + T.empty));
       if (ui.fabSub) {
-        if (!n) ui.fabSub.textContent = '담긴 상품 없음';
-        else if (pricedCount()) ui.fabSub.textContent = n + '개 · ' + fmt(pricedTotal());
-        else ui.fabSub.textContent = n + '개 · 가격 확인 후 안내';
+        if (!n) ui.fabSub.textContent = T.empty;
+        else if (pricedCount()) ui.fabSub.textContent = n + ' ' + T.unit + ' · ' + fmt(pricedTotal());
+        else ui.fabSub.textContent = n + ' ' + T.unit + ' · ' + T.unpriced;
       }
     }
   }
@@ -846,7 +871,8 @@
     fab.appendChild(ci);
     var bt = el('span', 'bt');
     var bl = el('span', 'bl');
-    bl.appendChild(document.createTextNode('장바구니 '));
+    var cartLbl = document.createTextNode('장바구니 ');
+    bl.appendChild(cartLbl);
     var badge = el('span', 'cart-badge', '0');
     badge.setAttribute('data-cart-badge', '');
     badge.hidden = true;
@@ -856,7 +882,17 @@
     sub.setAttribute('data-cart-sub', '');
     bt.appendChild(sub);
     fab.appendChild(bt);
+    /* right-end CTA: 「주문하기 →」 (12-language label) */
+    var cta = el('span', 'fab-cta');
+    cta.setAttribute('data-fab-cta', '');
+    var ctaTxt = el('span', 'fab-cta-t', '주문하기 ');
+    var ctaArrow = el('span', 'fab-cta-arrow', '→');
+    ctaArrow.setAttribute('aria-hidden', 'true');
+    cta.appendChild(ctaTxt); cta.appendChild(ctaArrow);
+    fab.appendChild(cta);
+    ui.fabCart = cartLbl; ui.fabCtaTxt = ctaTxt; ui.fabCtaArrow = ctaArrow; ui.fabCta = cta;
     document.body.appendChild(fab);
+    applyFabLang();
 
     var toastEl = el('div', 'wpc-toast');
     toastEl.setAttribute('role', 'status');
@@ -985,6 +1021,39 @@
     });
   }
 
+  /* ---------- floating cart bar language sync + fit next to the inquiry widget ---------- */
+  function fitFab() {
+    if (!ui.fab) return;
+    var w = window.innerWidth || 390;
+    var q = document.querySelector('.wpq-fab');
+    if (w > 600 || !q) {
+      ui.fab.style.right = '';
+      ui.fab.classList.remove('narrow', 'tiny');
+      return;
+    }
+    var qr = q.getBoundingClientRect();
+    var rightOff = Math.max(12, Math.round(w - qr.left + 8));
+    ui.fab.style.right = rightOff + 'px';
+    var avail = w - 8 - rightOff;
+    ui.fab.classList.remove('narrow');
+    ui.fab.classList.toggle('tiny', avail < 215);
+  }
+  function applyFabLang() {
+    if (!ui.fab) return;
+    var T = fabT();
+    if (ui.fabCart) ui.fabCart.nodeValue = T.cart + ' ';
+    if (ui.fabCtaTxt) ui.fabCtaTxt.textContent = T.order + ' ';
+    if (ui.fabCtaArrow) ui.fabCtaArrow.textContent = T.arrow;
+    updateBadges();
+    fitFab();
+  }
+  var fitTimers = [];
+  function scheduleFit() {
+    fitTimers.forEach(function (t) { clearTimeout(t); });
+    fitTimers = [0, 80, 260, 700].map(function (ms) { return setTimeout(applyFabLang, ms); });
+  }
+  function syncFabLangLater() { scheduleFit(); }
+
   /* ---------- init ---------- */
   function init() {
     cart = load();
@@ -992,6 +1061,16 @@
     renderAll();
     document.addEventListener('click', onDocClick);
     document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', function () { setTimeout(fitFab, 30); });
+    try {
+      if (window.MutationObserver) {
+        new MutationObserver(scheduleFit).observe(document.body, { attributes: true, attributeFilter: ['data-store-lang'] });
+      }
+      if (document.documentElement) {
+        if (window.MutationObserver) new MutationObserver(scheduleFit).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      }
+    } catch (e) {}
+    syncFabLangLater();
     window.addEventListener('storage', function (e) {
       if (e.key === KEY) {
         cart = load();

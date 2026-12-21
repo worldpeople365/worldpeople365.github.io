@@ -54,8 +54,8 @@
 .prod .local-name{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--cream-2);
   border-radius:10px;padding:6px 10px;line-height:1.5;word-break:normal;overflow-wrap:anywhere}
 .prod .local-name small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#737C78;text-transform:uppercase}
-.prod .spec-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:0;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5}
-.prod .spec-line b{font-size:10px;font-weight:800;letter-spacing:.03em;color:#3F5600;background:#EDF8CF;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.prod .spec-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:2px 0 0;font-size:13.5px;font-weight:800;color:#1F2623;line-height:1.4;background:#F3F8E3;border:1px solid #D9E8AF;border-radius:9px;padding:4px 8px}
+.prod .spec-line b{font-size:11px;font-weight:900;letter-spacing:.01em;color:#2F4A00;background:#DDF2A8;border-radius:5px;padding:2px 5px;white-space:nowrap}
 .halal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted);margin:-4px 0 18px;line-height:1.6}
 .halal-legend .ptag{font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px}
 .halal-legend .ptag.halal-ok{background:#E9F3E6;color:#3C6B39}
@@ -178,6 +178,9 @@
 .wpc-fab .bl{display:flex;align-items:center;gap:6px}
 .wpc-fab .bs{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
 .wpc-fab.has .bs{color:var(--coral-d)}
+.wpc-fab .fab-cta{display:inline-flex;align-items:center;gap:4px;margin-left:2px;padding:7px 12px 7px 13px;border-radius:999px;background:var(--coral);color:#fff;font-size:14.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1.15;box-shadow:0 8px 18px -12px rgba(180,40,20,.9)}
+.wpc-fab .fab-cta-t{display:inline-block}
+.wpc-fab .fab-cta-arrow{display:inline-block;font-size:19px;font-weight:900;line-height:1;margin-left:1px;transform:translateY(-.5px)}
 @media (max-width:600px){.wpc-fab{left:12px;bottom:12px;padding:10px 14px 10px 12px;font-size:13px}}
 .wpc-toast{position:fixed;left:20px;bottom:86px;z-index:2147482985;max-width:min(360px,calc(100vw - 40px));
   background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;line-height:1.5;
@@ -386,8 +389,23 @@ body.wpc-lock{overflow:hidden}
   .order-note h3{font-size:19px}
   .order-note p{font-size:16px}
   .order-note .order-legal{font-size:13.5px}
-  .wpc-fab{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px 15px 10px 12px;font-size:14.5px;min-height:48px}
-  .wpc-fab .bs{font-size:12px}
+  .wpc-fab{left:8px;right:150px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px 8px 8px 10px;font-size:13px;min-height:48px;gap:6px;justify-content:space-between}
+  .wpc-fab .ci{font-size:16px;flex:none}
+  .wpc-fab .bt{flex:1 1 auto;min-width:0}
+  .wpc-fab .bl{font-size:13px}
+  .wpc-fab .bs{font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .wpc-fab .fab-cta{flex:none;font-size:13px;padding:7px 9px 7px 10px;gap:3px}
+  .wpc-fab .fab-cta-arrow{font-size:17px}
+  .wpc-fab.narrow .ci{display:none}
+  .wpc-fab.narrow .bs{display:none}
+  .wpc-fab.narrow .bt{align-items:center}
+  .wpc-fab.tiny{justify-content:center}
+  .wpc-fab.tiny .ci{display:none}
+  .wpc-fab.tiny .bs{display:none}
+  .wpc-fab.tiny .bt{flex:none}
+  .wpc-fab.tiny .bl{font-size:0;gap:0}
+  .wpc-fab.tiny .bl .cart-badge{font-size:11.5px}
+  .wpc-fab.tiny .fab-cta{font-size:12.5px;padding:7px 8px 7px 9px}
   .wpc-toast{left:12px;bottom:calc(78px + env(safe-area-inset-bottom));font-size:14px}
   .wpc-drawer{border-radius:22px 22px 0 0}
   .wpc-name{font-size:16px}
@@ -514,9 +532,10 @@ body.wpc-lock{overflow:hidden}
 .prod h4{font-size:15px!important;line-height:1.32!important;font-weight:800!important;letter-spacing:-.02em;
   display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden}
 .prod .name-en,.prod .local-name{display:none!important}
-.prod .spec-line{display:block!important;font-size:11px!important;font-weight:600!important;color:var(--muted)!important;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3!important;margin:0!important}
-.prod .spec-line b{display:none!important}
+.prod .spec-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:2px 5px!important;font-size:13px!important;font-weight:800!important;color:#1F2623!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important;margin:2px 0 0!important;
+  background:#F3F8E3!important;border:1px solid #D9E8AF!important;border-radius:8px!important;padding:3px 7px!important}
+.prod .spec-line b{display:inline-block!important;font-size:10.5px!important;font-weight:900!important;color:#2F4A00!important;background:#DDF2A8!important;border-radius:5px!important;padding:1px 5px!important;letter-spacing:.01em;white-space:nowrap}
 .prod .tags-row{gap:3px!important;flex-wrap:nowrap;overflow:hidden;max-height:20px}
 .prod .ptag{font-size:9.5px!important;padding:2px 6px!important;white-space:nowrap}
 .prod .price{font-size:16.5px!important;font-weight:900!important;color:var(--coral-d,#B3261E)!important;line-height:1.2!important;margin:1px 0 0!important;letter-spacing:-.02em}
@@ -532,8 +551,10 @@ body.wpc-lock{overflow:hidden}
   .prod{flex-direction:column!important;border-radius:14px!important}
   .prod .thumb{width:100%!important;flex:none!important;aspect-ratio:16/10!important;min-height:0!important;height:auto!important;align-self:auto!important}
   .prod .body{padding:7px 8px 8px!important;gap:2px!important}
-  .prod h4{font-size:14.5px!important;line-height:1.3!important;-webkit-line-clamp:2!important}
-  .prod .spec-line,.prod .tags-row{display:none!important}
+  .prod h4{font-size:14.5px!important;line-height:1.3!important;-webkit-line-clamp:3!important}
+  .prod .tags-row{display:none!important}
+  .prod .spec-line{display:flex!important;font-size:13px!important;padding:3px 6px!important}
+  .prod .spec-line b{font-size:10px!important;padding:1px 4px!important}
   .prod .price{font-size:16.5px!important;margin-top:0!important}
   .prod .buy{padding-top:4px!important;flex-direction:row!important;gap:4px!important}
   .prod .buy > :not(.cart-add){display:none!important}
@@ -751,7 +772,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
       <p class="quick-sub">무엇을 찾으세요? 누르면 바로 그 상품 목록으로 내려가요. <strong>📦 대용량 · 묶음</strong>과 <strong>🔥 초특가</strong>는 첫 줄에서 바로!</p>
     </div>
     <div class="qgrid" id="quick-cats" role="group" aria-label="빠른 카테고리">
-      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 3,002개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">3,002개</span></button>
+      <button type="button" class="qcat" data-quick-filter="all" aria-pressed="true" aria-label="전체 상품 2,832개 보기"><span class="qic" aria-hidden="true">🛍️</span><span class="qname">전체</span><span class="qcnt" data-qcnt="all">2,832개</span></button>
       <a class="qcat qown" href="#own" data-quick-own><span class="qic" aria-hidden="true">📚</span><span class="qname">포토북·굿즈</span><span class="qcnt">자체 제작</span></a>
     </div>
   </div>
@@ -763,7 +784,7 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
     <p class="kicker">오늘의 상품 · Shop the store</p>
     <h2>사고 싶은 카테고리를 누르면 <span class="mark">바로 상품</span>이 열려요</h2>
     <p class="sub">한국 카드와 본인인증이 없어도 걱정 없어요. 사고 싶은 상품을 <strong>장바구니</strong>에 담아
-    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>3,002개 카드</strong>에
+    <strong>주문 신청</strong>하시면, 확인 후 주문해서 집 앞까지 보내 드립니다. 총 <strong>2,832개 카드</strong>에
     <strong>용량·규격(ml·L·매·롤·입수·mm)</strong>과 모국어 검색명, 할랄 구분을 함께 적었습니다.</p>
     <div class="slot-banner" id="slot-banner">
       <span>📦 월드피플 스토어 · 오늘의 상품 목록</span>
@@ -1326,7 +1347,8 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
           if (p.bulk) li.setAttribute('data-bulk', '1');
           if (p.deal) li.setAttribute('data-deal', '1');
           var _badgePop = (p.badge && /BEST|스테디|인기/i.test(p.badge)) || (cat.badge && /BEST|스테디|인기/i.test(cat.badge)) || p.pin === true;
-          li.setAttribute('data-pop', _badgePop ? '-1' : (POP_RANK[p.id] !== undefined ? String(POP_RANK[p.id]) : '9999'));
+          var _popRank = (p.pop_rank != null) ? p.pop_rank : (_badgePop ? -1 : (POP_RANK[p.id] !== undefined ? POP_RANK[p.id] : 9999));
+          li.setAttribute('data-pop', String(_popRank));
           li.setAttribute('data-price', slot.price != null ? String(slot.price) : '');
           li.setAttribute('data-idx', String(idx++));
           li.hidden = cat.id !== 'all' && state.cat !== 'all' && cat.id !== state.cat;
