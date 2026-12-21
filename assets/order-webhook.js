@@ -42,6 +42,23 @@
     });
   }
 
+  var CC_BROTHER = 'cc151012@gmail.com';
+
+  /* 2026-12-22: 동생분 메일 동시 수신(cc151012@gmail.com) 판단 — 오직 아래 2가지 신청서에만 붙인다.
+     음식배달(food) · 마트/스토어 · 택배 · 유학 · 구매대행 · 문의/후기 등 다른 폼에는 절대 붙이지 않는다.
+       ① 편의점 당일배달 — life/buy.html?type=today  (service·delivery_speed '편의점 당일배달', delivery_method 'today — …')
+       ② 선불폰 충전     — life/charge.html          (form_name 'WorldPeople 선불폰 충전 신청서', service '선불폰 충전 (Phone top-up)') */
+  function wantsBrotherCc(f) {
+    var svc = String(f.service || '');
+    var ds = String(f.delivery_speed || '');
+    var dm = String(f.delivery_method || '');
+    var fn = String(f.form_name || '');
+    if (svc.indexOf('편의점 당일배달') >= 0 || ds.indexOf('편의점 당일배달') >= 0) return true;   /* ① today */
+    if (/^today\s*[—–-]/.test(dm)) return true;                                                /* ① today */
+    if (fn.indexOf('WorldPeople 선불폰 충전 신청서') >= 0 || svc.indexOf('Phone top-up') >= 0) return true;  /* ② charge */
+    return false;
+  }
+
   function buildPayload(fields, files) {
     var payload = {};
     Object.keys(fields || {}).forEach(function (k) {
@@ -50,6 +67,12 @@
       payload[k] = fields[k];
     });
     payload.token = TOKEN;
+
+    /* 2026-12-22: 동생분 메일 CC — today(편의점 당일배달)·charge(선불폰 충전) 신청서에만. */
+    if (wantsBrotherCc(payload)) {
+      var curCc = String(payload._cc || '');
+      if (curCc.indexOf(CC_BROTHER) < 0) payload._cc = curCc ? (curCc + ',' + CC_BROTHER) : CC_BROTHER;
+    }
 
     if (files && files.length) {
       /* 2026-12-22: 여러 장이면 photo1, photo2, ... / 1장이면 기존 필드명(photo) 하위 호환.
