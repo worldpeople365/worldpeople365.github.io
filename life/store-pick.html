@@ -39,6 +39,8 @@
   최근 7일 주문 내역: [포장 완료]한 주문도 localStorage 에 상품·수량·시각·상태와 함께 최근 7일 동안 남아
                하단 [📋 최근 7일 주문 내역](전체/대기 중/포장 완료)에서 다시 열어볼 수 있다.
                주문 시각부터 7일(168시간)이 지나면 내역·개인정보·체크 상태 모두 자동 삭제된다.
+  🔍 돋보기(크게 보기): 각 상품 행의 🔍 버튼(44×44)을 누르면 담음 체크는 그대로 두고 큰 사진(정사각 300px)·
+               큰 상품명·노란 수량 배지·[닫기] 모달을 띄운다. 배경 탭 / ESC / [닫기]로 닫힌다.
 -->
 <html lang="ko">
 <head>
@@ -195,9 +197,14 @@ img{max-width:100%}
 .sec-h span{font-size:13.5px;font-weight:800;color:#5E6E5D;white-space:nowrap}
 .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .items li{display:block;margin:0;padding:0}
-.item{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:8px 11px 8px 9px;border-radius:19px;border:2px solid #DCE7C8;background:#fff;color:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 20px -16px rgba(25,60,20,.5);transition:background .16s,border-color .16s,transform .08s,box-shadow .16s;-webkit-appearance:none;appearance:none;font:inherit;letter-spacing:inherit}
-.item:active{transform:scale(.985)}
+.item{display:flex;align-items:center;gap:6px;width:100%;min-height:64px;padding:6px 7px;border-radius:19px;border:2px solid #DCE7C8;background:#fff;color:inherit;text-align:left;box-shadow:0 10px 20px -16px rgba(25,60,20,.5);transition:background .16s,border-color .16s,box-shadow .16s;font:inherit;letter-spacing:inherit}
+.item-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:2px 0 2px 2px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;font:inherit;letter-spacing:inherit}
+.item-main:active{transform:scale(.985)}
 .item[aria-pressed="true"]{background:#E8F6CE;border-color:#6CC24A;box-shadow:0 10px 22px -14px rgba(31,120,40,.5)}
+/* 🔍 돋보기(크게 보기) — 행 담음 체크와 분리된 44×44 터치 영역 */
+.zoom-btn{flex:none;width:44px;height:44px;min-width:44px;padding:0;border-radius:14px;border:2px solid #C9D8B8;background:#F1F6E8;color:#173A20;font-size:21px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s,border-color .15s,transform .08s}
+.zoom-btn:active{transform:scale(.94);background:#E8F6CE;border-color:#6CC24A}
+.item[aria-pressed="true"] .zoom-btn{background:#fff;border-color:#A9D98A}
 .item-ph{flex:none;width:84px;height:84px;border-radius:15px;background:#F7F9F3;border:1px solid #E3EBD6;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .item-ph img{width:100%;height:100%;object-fit:contain;display:block}
 .item-ph .miss{font-size:34px;line-height:1}
@@ -249,9 +256,36 @@ img{max-width:100%}
 .act{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;padding:0 12px;border-radius:16px;border:2px solid #D3DCCB;background:#fff;color:#173A20;font-size:16.5px;font-weight:900;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none;letter-spacing:-.01em;line-height:1.2}
 .act:active{transform:scale(.985)}
 .act-primary{border-color:#16301D;background:linear-gradient(180deg,#DBFF77,#C9F24D);color:#12250F}
+.act-primary .act-ic-lg{font-size:26px;line-height:1;display:inline-block;flex:none}
 .act-row{display:flex;gap:8px}
 .act-row .act{flex:1;min-height:50px;font-size:15.5px}
 .act-ghost{border-color:transparent;background:transparent;color:#5E6E5D;min-height:44px;font-size:14.5px;font-weight:800}
+
+/* ───────── 상품 크게 보기(🔍 돋보기) 모달 ───────── */
+.zoom{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:16px}
+.zoom-back{position:absolute;inset:0;background:rgba(11,24,13,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.zoom-sheet{position:relative;width:100%;max-width:360px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:26px;padding:16px 16px 14px;border:2px solid #C9F24D;box-shadow:0 30px 60px -20px rgba(6,20,10,.6);text-align:center}
+.zoom-ph{width:min(300px,100%);aspect-ratio:1/1;margin:0 auto;border-radius:22px;background:#F7F9F3;border:1.5px solid #E3EBD6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.zoom-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.zoom-ph .miss{font-size:120px;line-height:1}
+.zoom-nm{margin:12px 4px 0;font-size:24px;font-weight:900;line-height:1.28;letter-spacing:-.025em;color:#121615;word-break:keep-all;overflow-wrap:anywhere}
+.zoom-ds{margin:4px 0 0;font-size:14.5px;font-weight:800;color:#5E6E5D;line-height:1.3}
+.zoom-qty{display:inline-flex;align-items:center;justify-content:center;min-width:96px;height:52px;margin-top:10px;padding:0 16px;border-radius:16px;background:#F2C200;color:#231A00;font-size:31px;font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap;box-shadow:inset 0 0 0 2px #D9A800,0 6px 12px -8px rgba(150,110,0,.55);font-variant-numeric:tabular-nums}
+.zoom-close{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;padding:0 12px;border-radius:16px;border:2px solid #16301D;background:linear-gradient(180deg,#DBFF77,#C9F24D);color:#12250F;font-size:18px;font-weight:900;cursor:pointer;-webkit-appearance:none;appearance:none;letter-spacing:-.01em}
+.zoom-close:active{transform:scale(.985)}
+
+/* 작은 화면(390px 미만): 🔍 버튼 44×44는 지키고 사진·배지·간격을 줄여 상품명이 글자 중간에서 끊기지 않게 */
+@media (max-width:389px){
+  .item{gap:4px;padding:5px}
+  .item-main{gap:6px;padding:2px 0 2px 1px}
+  .item-ph{width:64px;height:64px;border-radius:13px}
+  .item-nm{font-size:16px;line-height:1.24}
+  .item-ds{font-size:12px;gap:4px}
+  .item-r{min-width:52px;gap:5px}
+  .qty{min-width:52px;height:38px;padding:0 7px;font-size:22px;border-radius:12px}
+  .chk{width:30px;height:30px;border-width:2.5px}
+  .chk svg{width:18px;height:18px}
+}
 
 @media (min-width:600px){
   .hd-in,.main,.bar-in{max-width:560px}
@@ -372,7 +406,7 @@ img{max-width:100%}
 
   <h2 class="sec-h" id="listH">담을 상품 <span id="listCnt"></span></h2>
   <ul class="items" id="items" aria-labelledby="listH"></ul>
-  <p class="foot-note">상품을 탭하면 담음 표시가 돼요 · 다시 탭하면 풀려요</p>
+  <p class="foot-note">상품을 탭하면 담음 표시가 돼요 · 다시 탭하면 풀려요 · 🔍를 누르면 크게 볼 수 있어요</p>
 
   <!-- 최근 7일 주문 내역 — [포장 완료]한 주문도 7일 동안 남아 점주가 다시 열어볼 수 있다 -->
   <section class="hist" id="histBox" aria-label="최근 7일 주문 내역">
@@ -415,13 +449,25 @@ img{max-width:100%}
     <ul class="modal-list" id="modalList"></ul>
     <p class="modal-guide"><span aria-hidden="true">🛵</span> 퀵 기사님 도착 시 건네주세요</p>
     <div class="modal-acts">
-      <a class="act act-primary" id="actSms" href="#"><span aria-hidden="true">📩</span> 형에게 문자로 알리기</a>
+      <a class="act act-primary" id="actMail" href="#"><span class="act-ic-lg" aria-hidden="true">🛵</span> 포장 완료 후 퀵 기사 부름</a>
       <div class="act-row">
-        <a class="act" id="actMail" href="#"><span aria-hidden="true">✉️</span> 이메일</a>
+        <a class="act" id="actSms" href="#"><span aria-hidden="true">📩</span> 문자</a>
         <button type="button" class="act" id="actCopy"><span aria-hidden="true">📋</span> 내용 복사</button>
       </div>
       <button type="button" class="act act-ghost" id="modalClose">주문 화면으로 돌아가기</button>
     </div>
+  </div>
+</div>
+
+<!-- 상품 크게 보기(🔍 돋보기) 모달 — 담음 체크 상태는 바꾸지 않는다 -->
+<div class="zoom" id="zoomModal" hidden role="dialog" aria-modal="true" aria-labelledby="zoomName">
+  <div class="zoom-back" id="zoomBack"></div>
+  <div class="zoom-sheet" role="document">
+    <div class="zoom-ph" id="zoomPh"></div>
+    <h2 class="zoom-nm" id="zoomName"></h2>
+    <p class="zoom-ds" id="zoomDs"></p>
+    <div><span class="zoom-qty" id="zoomQty">× 1</span></div>
+    <button type="button" class="zoom-close" id="zoomClose">닫기</button>
   </div>
 </div>
 
@@ -755,28 +801,39 @@ img{max-width:100%}
       var photo = it.missing
         ? '<span class="miss" aria-hidden="true">🛍️</span>'
         : '<img src="' + esc(imgUrl(it.img)) + '" alt="" width="84" height="84" loading="eager" decoding="async">';
-      return '<li><button type="button" class="item" data-i="' + i + '" aria-pressed="false">' +
-        '<span class="item-ph">' + photo + '</span>' +
-        '<span class="item-tx">' +
-          '<span class="item-nm">' + esc(it.name) + '</span>' +
-          '<span class="item-ds"><span>' + esc(it.desc) + '</span><span class="item-tag">✓ 담음</span></span>' +
-        '</span>' +
-        '<span class="item-r">' +
-          '<span class="qty" aria-hidden="true">× ' + it.q + '</span>' +
-          '<span class="chk" aria-hidden="true">' + CHECK_SVG + '</span>' +
-        '</span>' +
-      '</button></li>';
+      return '<li><div class="item" data-i="' + i + '" aria-pressed="false">' +
+        '<button type="button" class="item-main" aria-pressed="false">' +
+          '<span class="item-ph">' + photo + '</span>' +
+          '<span class="item-tx">' +
+            '<span class="item-nm">' + esc(it.name) + '</span>' +
+            '<span class="item-ds"><span>' + esc(it.desc) + '</span><span class="item-tag">✓ 담음</span></span>' +
+          '</span>' +
+          '<span class="item-r">' +
+            '<span class="qty" aria-hidden="true">× ' + it.q + '</span>' +
+            '<span class="chk" aria-hidden="true">' + CHECK_SVG + '</span>' +
+          '</span>' +
+        '</button>' +
+        '<button type="button" class="zoom-btn" data-zoom="' + i + '" aria-label="' + esc(it.name) + ' 크게 보기" title="크게 보기"><span aria-hidden="true">🔍</span></button>' +
+      '</div></li>';
     }).join('');
 
     itemBtns = Array.prototype.slice.call(itemsEl.querySelectorAll('.item'));
 
     /* ── 저장된 담음·완료 상태 복원 (만료된 주문은 이미 저장소에서 삭제됨) ── */
     if (restoreStored && !state.sample && !state.expired) {
-      state.storedChecked.forEach(function (i) { if (itemBtns[i]) itemBtns[i].setAttribute('aria-pressed', 'true'); });
+      state.storedChecked.forEach(function (i) { if (itemBtns[i]) setPressed(itemBtns[i], true); });
       if (state.storedDone) state.done = true;
     }
   }
   renderOrderUi(true);
+
+  /* 행 담음 상태는 .item(검증용 상태 속성)과 .item-main(실제 버튼)에 함께 표시한다 */
+  function setPressed(b, on) {
+    if (!b) return;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var m = b.querySelector('.item-main');
+    if (m) m.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
 
   /* ── 진행률·버튼 갱신 ── */
   var progEl = $('prog'), progTxt = $('progTxt'), progSub = $('progSub'),
@@ -891,7 +948,8 @@ img{max-width:100%}
     state.phone = ''; state.addr = ''; state.name = '';
     state.done = false; state.doneAt = '';
     removeStore(state.storeKey);
-    itemBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    itemBtns.forEach(function (b) { setPressed(b, false); });
+    if (!zoomModal.hidden) closeZoom();
     if (!modal.hidden) closeModal();
     clearTimeout(expiryTimer);
     renderCust();
@@ -1122,6 +1180,7 @@ img{max-width:100%}
     state.items = items;
     state.createdAt = desc.createdAt;
     state.expired = descExpired(desc);
+    if (!zoomModal.hidden) closeZoom();
     state.done = false; state.doneAt = '';
     state.storedChecked = []; state.storedDone = false;
     state.pinLocked = false; state.secDesc = desc.sec ? desc : null;
@@ -1372,16 +1431,58 @@ img{max-width:100%}
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, ms || 2600);
   }
 
-  /* ── 상품 행 탭 → 담음 토글 ── */
+  /* ── 상품 행 탭 → 담음 토글 · 🔍 돋보기 → 크게 보기 모달 ── */
   itemsEl.addEventListener('click', function (e) {
+    /* 🔍 돋보기 버튼은 행 담음 체크와 절대 충돌하지 않게 여기서 끊는다 */
+    var zb = e.target.closest ? e.target.closest('.zoom-btn') : null;
+    if (zb) {
+      e.stopPropagation();
+      e.preventDefault();
+      openZoom(Number(zb.getAttribute('data-zoom')));
+      return;
+    }
     var b = e.target.closest ? e.target.closest('.item') : null;
     if (!b) return;
     var on = b.getAttribute('aria-pressed') === 'true';
-    b.setAttribute('aria-pressed', on ? 'false' : 'true');
+    setPressed(b, !on);
     if (navigator.vibrate) { try { navigator.vibrate(on ? 8 : 18); } catch (err) {} }
     refresh();
     saveStore();
   });
+
+  /* ── 상품 크게 보기(🔍 돋보기) 모달 ── */
+  var zoomModal = $('zoomModal'), zoomBack = $('zoomBack'), zoomPh = $('zoomPh'),
+      zoomName = $('zoomName'), zoomDs = $('zoomDs'), zoomQty = $('zoomQty'), zoomClose = $('zoomClose');
+  var zoomReturnFocus = null;
+
+  function openZoom(i) {
+    var it = (i >= 0 && i < state.items.length) ? state.items[i] : null;
+    if (!it) return;
+    if (!zoomModal.hidden) closeZoom();
+    zoomReturnFocus = document.activeElement;
+    if (it.missing || !it.img) {
+      zoomPh.innerHTML = '<span class="miss" aria-hidden="true">🛍️</span>';
+    } else {
+      zoomPh.innerHTML = '<img src="' + esc(imgUrl(it.img)) + '" alt="' + esc(it.name) + '" width="300" height="300" decoding="async">';
+    }
+    zoomName.textContent = it.name;
+    zoomDs.textContent = it.desc || '';
+    zoomDs.hidden = !it.desc;
+    zoomQty.textContent = '× ' + it.q;
+    zoomModal.hidden = false;
+    document.body.classList.add('modal-open');
+    try { zoomClose.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeZoom() {
+    if (zoomModal.hidden) return;
+    zoomModal.hidden = true;
+    zoomPh.innerHTML = '';
+    if (modal.hidden) document.body.classList.remove('modal-open');
+    try { if (zoomReturnFocus && zoomReturnFocus.focus) zoomReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    zoomReturnFocus = null;
+  }
+  zoomClose.addEventListener('click', closeZoom);
+  zoomBack.addEventListener('click', closeZoom);
 
   /* ── [📦 포장 완료] ── */
   doneBtn.addEventListener('click', function () {
@@ -1435,7 +1536,7 @@ img{max-width:100%}
     actCopy.dataset.msg = msg;
     modal.hidden = false;
     document.body.classList.add('modal-open');
-    try { actSms.focus({ preventScroll: true }); } catch (e) { try { actSms.focus(); } catch (e2) {} }
+    try { actMail.focus({ preventScroll: true }); } catch (e) { try { actMail.focus(); } catch (e2) {} }
   }
   function closeModal() {
     modal.hidden = true;
@@ -1444,7 +1545,9 @@ img{max-width:100%}
   modalClose.addEventListener('click', closeModal);
   $('modalBack').addEventListener('click', closeModal);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (e.key !== 'Escape') return;
+    if (!zoomModal.hidden) { closeZoom(); return; }
+    if (!modal.hidden) closeModal();
   });
 
   /* ── 원클릭 복사 ── */
