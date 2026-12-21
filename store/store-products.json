@@ -31944,7 +31944,7 @@
     {
      "id": "kfood-banana-milk",
      "slot": "slot-coupang-128",
-     "image": "../assets/img/store/real/real-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-banana-milk-6pack.jpg",
      "name": {
       "ko": "빙그레 바나나맛우유 240 ml × 6개",
       "en": "Binggrae Banana milk (Korean style) 240 ml × 6"
@@ -35135,7 +35135,7 @@
     {
      "id": "kfood-banana-flavored-milk-single",
      "slot": "slot-coupang-0708",
-     "image": "../assets/img/store/real/real-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-banana-milk-1pack.jpg",
      "name": {
       "ko": "빙그레 바나나맛우유 240ml",
       "en": "Binggrae Banana flavored milk 240 ml"
@@ -35175,7 +35175,7 @@
     {
      "id": "kfood-banana-flavored-milk-3-pack",
      "slot": "slot-coupang-0709",
-     "image": "../assets/img/store/real/real-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-banana-milk-3pack.jpg",
      "name": {
       "ko": "빙그레 바나나맛우유 3입 720ml",
       "en": "Binggrae Banana flavored milk 3-pack 720 ml"
@@ -38293,7 +38293,7 @@
     {
      "id": "kfood-banana-flavored-milk-2-pack",
      "slot": "slot-coupang-1932",
-     "image": "../assets/img/store/real/real-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-banana-milk-2pack.jpg",
      "name": {
       "ko": "빙그레 바나나맛우유 2입 480ml",
       "en": "Binggrae Banana flavored milk 2-pack 480 ml"
@@ -53258,7 +53258,7 @@
     {
      "id": "kfood-banana-flavored-milk-24-pack",
      "slot": "slot-coupang-0711",
-     "image": "../assets/img/store/real/real-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-banana-milk-6pack.jpg",
      "name": {
       "ko": "빙그레 바나나맛우유 24입 5.76L",
       "en": "Binggrae Banana flavored milk 24-pack 5.76 L"
