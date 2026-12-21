@@ -1878,8 +1878,6 @@ body.lang-ru .fm-bar-go,body.lang-ru .tt-bar-go,body.lang-hi .fm-bar-go,body.lan
     var tpScroll = (new URLSearchParams(location.search)).get('type');
     if(tpScroll === 'food'){
       setTimeout(function(){ var d = document.getElementById('delivery'); if(d) d.scrollIntoView(); }, 120);
-    } else if(tpScroll === 'today'){
-      setTimeout(function(){ var t = document.querySelector('.dm-opt-fast'); if(t) t.scrollIntoView({block:'center'}); }, 120);
     }
   } catch(e) {}
 
