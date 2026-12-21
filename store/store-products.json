@@ -41482,7 +41482,7 @@
     {
      "id": "kfood-strawberry-flavored-milk-single",
      "slot": "slot-coupang-0712",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-strawberry-milk-1pack.jpg",
      "name": {
       "ko": "딸기맛우유 240ml",
       "en": "Strawberry flavored milk 240 ml"
@@ -41508,17 +41508,21 @@
      "proxy_fallback": true,
      "base_price": 1500,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1957
+     "pop_rank": 1957,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-strawberry-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-strawberry-flavored-milk-3-pack",
      "slot": "slot-coupang-0713",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-strawberry-milk-3pack.jpg",
      "name": {
       "ko": "딸기맛우유 3입 720ml",
       "en": "Strawberry flavored milk 3-pack 720 ml"
@@ -41544,19 +41548,23 @@
      "proxy_fallback": true,
      "base_price": 4200,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 1959
+     "pop_rank": 1959,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-strawberry-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-coffee-flavored-milk-single",
      "slot": "slot-coupang-0716",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-coffee-milk-1pack.jpg",
      "name": {
       "ko": "커피맛우유 240ml",
       "en": "Coffee flavored milk 240 ml"
@@ -41582,17 +41590,21 @@
      "proxy_fallback": true,
      "base_price": 1500,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Miyuki Meinaka · CC BY-SA 4.0 · Yamamura Coffee Milk.jpg",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1961
+     "pop_rank": 1961,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-coffee-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Yamamura_Coffee_Milk.jpg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-coffee-flavored-milk-3-pack",
      "slot": "slot-coupang-0717",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-coffee-milk-3pack.jpg",
      "name": {
       "ko": "커피맛우유 3입 720ml",
       "en": "Coffee flavored milk 3-pack 720 ml"
@@ -41618,19 +41630,23 @@
      "proxy_fallback": true,
      "base_price": 4200,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Miyuki Meinaka · CC BY-SA 4.0 · Yamamura Coffee Milk.jpg",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 1963
+     "pop_rank": 1963,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-coffee-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Yamamura_Coffee_Milk.jpg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-chocolate-milk-single",
      "slot": "slot-coupang-0720",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-chocolate-milk-1pack.jpg",
      "name": {
       "ko": "초코우유 240ml",
       "en": "Chocolate milk 240 ml"
@@ -41656,17 +41672,21 @@
      "proxy_fallback": true,
      "base_price": 1400,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Royal Export · CC BY-SA 4.0 · Cocio Classic (2015).jpeg",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1965
+     "pop_rank": 1965,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-chocolate-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Cocio_Classic_(2015).jpeg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-chocolate-milk-3-pack",
      "slot": "slot-coupang-0721",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-chocolate-milk-3pack.jpg",
      "name": {
       "ko": "초코우유 3입 720ml",
       "en": "Chocolate milk 3-pack 720 ml"
@@ -41692,19 +41712,23 @@
      "proxy_fallback": true,
      "base_price": 3900,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Royal Export · CC BY-SA 4.0 · Cocio Classic (2015).jpeg",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1300,
-     "pop_rank": 1967
+     "pop_rank": 1967,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-chocolate-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Cocio_Classic_(2015).jpeg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-melon-flavored-milk-single",
      "slot": "slot-coupang-0724",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-melon-milk-1pack.jpg",
      "name": {
       "ko": "메론맛우유 240ml",
       "en": "Melon flavored milk 240 ml"
@@ -41730,17 +41754,21 @@
      "proxy_fallback": true,
      "base_price": 1500,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1969
+     "pop_rank": 1969,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-melon-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-melon-flavored-milk-3-pack",
      "slot": "slot-coupang-0725",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-melon-milk-3pack.jpg",
      "name": {
       "ko": "메론맛우유 3입 720ml",
       "en": "Melon flavored milk 3-pack 720 ml"
@@ -41766,14 +41794,18 @@
      "proxy_fallback": true,
      "base_price": 4200,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 1971
+     "pop_rank": 1971,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-melon-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-plain-milk-200ml-single",
@@ -49156,7 +49188,7 @@
     {
      "id": "kfood-strawberry-flavored-milk-2-pack",
      "slot": "slot-coupang-1933",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-strawberry-milk-2pack.jpg",
      "name": {
       "ko": "딸기맛우유 2입 480ml",
       "en": "Strawberry flavored milk 2-pack 480 ml"
@@ -49182,19 +49214,23 @@
      "proxy_fallback": true,
      "base_price": 2800,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 2276
+     "pop_rank": 2276,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-strawberry-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-coffee-flavored-milk-2-pack",
      "slot": "slot-coupang-1934",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-coffee-milk-2pack.jpg",
      "name": {
       "ko": "커피맛우유 2입 480ml",
       "en": "Coffee flavored milk 2-pack 480 ml"
@@ -49220,19 +49256,23 @@
      "proxy_fallback": true,
      "base_price": 2800,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Miyuki Meinaka · CC BY-SA 4.0 · Yamamura Coffee Milk.jpg",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 2277
+     "pop_rank": 2277,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-coffee-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Yamamura_Coffee_Milk.jpg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-chocolate-milk-2-pack",
      "slot": "slot-coupang-1935",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-chocolate-milk-2pack.jpg",
      "name": {
       "ko": "초코우유 2입 480ml",
       "en": "Chocolate milk 2-pack 480 ml"
@@ -49258,19 +49298,23 @@
      "proxy_fallback": true,
      "base_price": 2700,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Royal Export · CC BY-SA 4.0 · Cocio Classic (2015).jpeg",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1350,
-     "pop_rank": 2278
+     "pop_rank": 2278,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-chocolate-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Cocio_Classic_(2015).jpeg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-melon-flavored-milk-2-pack",
      "slot": "slot-coupang-1936",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-melon-milk-2pack.jpg",
      "name": {
       "ko": "메론맛우유 2입 480ml",
       "en": "Melon flavored milk 2-pack 480 ml"
@@ -49296,14 +49340,18 @@
      "proxy_fallback": true,
      "base_price": 2800,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 2279
+     "pop_rank": 2279,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-melon-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-plain-milk-200ml-2-pack",
@@ -55584,7 +55632,7 @@
     {
      "id": "kfood-strawberry-flavored-milk-24-pack",
      "slot": "slot-coupang-0715",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-strawberry-milk-6pack.jpg",
      "name": {
       "ko": "딸기맛우유 24입 5.76L",
       "en": "Strawberry flavored milk 24-pack 5.76 L"
@@ -55613,19 +55661,23 @@
      "proxy_fallback": true,
      "base_price": 29200,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 1238,
-     "pop_rank": 2739
+     "pop_rank": 2739,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-strawberry-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-coffee-flavored-milk-24-pack",
      "slot": "slot-coupang-0719",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-coffee-milk-6pack.jpg",
      "name": {
       "ko": "커피맛우유 24입 5.76L",
       "en": "Coffee flavored milk 24-pack 5.76 L"
@@ -55654,19 +55706,23 @@
      "proxy_fallback": true,
      "base_price": 29200,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Miyuki Meinaka · CC BY-SA 4.0 · Yamamura Coffee Milk.jpg",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 1238,
-     "pop_rank": 2740
+     "pop_rank": 2740,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-coffee-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Yamamura_Coffee_Milk.jpg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-chocolate-milk-24-pack",
      "slot": "slot-coupang-0723",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-chocolate-milk-6pack.jpg",
      "name": {
       "ko": "초코우유 24입 5.76L",
       "en": "Chocolate milk 24-pack 5.76 L"
@@ -55695,19 +55751,23 @@
      "proxy_fallback": true,
      "base_price": 27300,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Royal Export · CC BY-SA 4.0 · Cocio Classic (2015).jpeg",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 1158,
-     "pop_rank": 2741
+     "pop_rank": 2741,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 4.0)",
+     "real_photo_key": "real-chocolate-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Cocio_Classic_(2015).jpeg",
+     "real_license": "CC BY-SA 4.0"
     },
     {
      "id": "kfood-melon-flavored-milk-24-pack",
      "slot": "slot-coupang-0727",
-     "image": "../assets/img/store/s-kfood-banana-milk.jpg",
+     "image": "../assets/img/store/real/real-melon-milk-6pack.jpg",
      "name": {
       "ko": "메론맛우유 24입 5.76L",
       "en": "Melon flavored milk 24-pack 5.76 L"
@@ -55736,14 +55796,18 @@
      "proxy_fallback": true,
      "base_price": 29200,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Wikimedia Commons — Republic of  Korea from Seoul, Republic of Korea · CC BY-SA 2.0 · Binggrae Banana Flavored Milk 03 (15723530812).jpg",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 1238,
-     "pop_rank": 2742
+     "pop_rank": 2742,
+     "image_source": "Wikimedia Commons 실사 사진 (CC BY-SA 2.0)",
+     "real_photo_key": "real-melon-milk",
+     "real_source_url": "https://commons.wikimedia.org/wiki/File:Binggrae_Banana_Flavored_Milk_03_(15723530812).jpg",
+     "real_license": "CC BY-SA 2.0"
     },
     {
      "id": "kfood-plain-milk-200ml-24-pack",
