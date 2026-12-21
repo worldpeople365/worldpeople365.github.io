@@ -1,0 +1,28 @@
+{
+  "id": "./store-pick.html",
+  "name": "주문 확인 · 이마트24 논공중앙로점",
+  "short_name": "주문확인",
+  "description": "월드피플 편의점 주문 포장 확인 화면 — 상품 사진·수량 보고 담은 뒤 [포장 완료]",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./store-pick.html?src=homescreen",
+  "scope": "./store-pick.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "../icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
