@@ -13,7 +13,10 @@
  * - 반환값: 페이지가 기대하는 FormSubmit AJAX 응답 { "success": "true" } 형태로 돌려준다.
  *   실패하면 HTTP 500 + { "success": "false", "error": ... } → 페이지의 기존 실패 처리·mailto 폴백이 그대로 동작.
  * - CORS 사전 요청(OPTIONS)을 피하려고 본문을 JSON 문자열로만 보낸다(= Content-Type: text/plain).
- * - 사진은 FileReader 로 base64(dataURL) 변환해 attachments[] 에 담는다(최대 8장).
+ * - 사진은 FileReader 로 base64(dataURL) 변환해 웹훅payload에 담는다(최대 8장).
+ *   · 여러 장 → photo1, photo2, ... (buy.html 주소 사진은 photo1~photo3, 물건 사진은 item_photo1~item_photo5)
+ *   · 1장 → 기존 필드명 photo (하위 호환). proof 등 별도 필드는 원래 필드명 유지.
+ *   · 이미 JSON 본문에 photo1.. / attachments[] 가 들어 있으면 그대로 통과시킨다.
  */
 (function () {
   'use strict';
@@ -49,17 +52,25 @@
     payload.token = TOKEN;
 
     if (files && files.length) {
-      return Promise.all(files.slice(0, MAX_ATTACHMENTS).map(function (f, i) {
+      /* 2026-12-22: 여러 장이면 photo1, photo2, ... / 1장이면 기존 필드명(photo) 하위 호환.
+         각 항목은 File 또는 { key, file } (FormData 의 원래 필드명). */
+      var jobs = files.slice(0, MAX_ATTACHMENTS).map(function (entry) {
+        var f = (entry && entry.file) ? entry.file : entry;
+        var key = (entry && entry.key) ? String(entry.key) : '';
         return fileToDataUrl(f).then(function (dataUrl) {
           if (!dataUrl) return null;
-          return {
-            name: (f && f.name) || ('photo_' + (i + 1) + '.jpg'),
-            mimeType: (f && f.type) || 'image/jpeg',
-            data: dataUrl
-          };
+          return { key: key, data: dataUrl };
         });
-      })).then(function (arr) {
-        payload.attachments = arr.filter(Boolean);
+      });
+      return Promise.all(jobs).then(function (arr) {
+        var ok = arr.filter(Boolean);
+        if (ok.length === 1) {
+          var only = ok[0];
+          var legacyKey = /^(proof|transfer|receipt)/i.test(only.key) ? only.key : 'photo';
+          payload[legacyKey] = only.data;
+        } else {
+          ok.forEach(function (it, i) { payload['photo' + (i + 1)] = it.data; });
+        }
         return payload;
       });
     }
@@ -107,14 +118,14 @@
     if (typeof fd.forEach === 'function') {
       fd.forEach(function (v, k) {
         if (typeof v === 'string') fields[k] = v;
-        else if (v && typeof v === 'object' && typeof v.size === 'number') files.push(v);
+        else if (v && typeof v === 'object' && typeof v.size === 'number') files.push({ key: k, file: v });
       });
     } else if (typeof fd.entries === 'function') {
       var it = fd.entries(), step;
       while (!(step = it.next()).done) {
         var k = step.value[0], v = step.value[1];
         if (typeof v === 'string') fields[k] = v;
-        else if (v && typeof v.size === 'number') files.push(v);
+        else if (v && typeof v.size === 'number') files.push({ key: k, file: v });
       }
     }
     return buildPayload(fields, files).then(postWebhook);
@@ -154,9 +165,9 @@
     return routeFormSubmit(opts.body).then(function (res) {
       var j = res.json || {};
       if (res.httpOk && (j.ok === true || j.success === true)) {
-        return fakeResponse({ success: 'true', ok: true, sent: true, attachments: j.attachments || 0, at: j.at || '' }, 200);
+        return fakeResponse({ success: 'true', ok: true, sent: true, attachments: j.attachments || 0, order_no: j.order_no || '', at: j.at || '' }, 200);
       }
-      return fakeResponse({ success: 'false', ok: false, error: j.error || ('webhook_' + (res.status || 0)) }, 500);
+      return fakeResponse({ success: 'false', ok: false, error: j.error || ('webhook_' + (res.status || 0)), order_no: j.order_no || '' }, 500);
     }).catch(function (err) {
       return fakeResponse({ success: 'false', ok: false, error: String(err) }, 503);
     });
@@ -180,7 +191,7 @@
         if (!el.name) continue;
         if (el.type === 'file') {
           if (el.files && el.files.length) {
-            for (var f = 0; f < el.files.length; f++) files.push(el.files[f]);
+            for (var f = 0; f < el.files.length; f++) files.push({ key: el.name, file: el.files[f] });
           }
         } else if (el.type === 'checkbox' || el.type === 'radio') {
           if (el.checked) fields[el.name] = el.value;
