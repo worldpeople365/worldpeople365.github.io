@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<!--
+  월드피플 · 이마트24 논공중앙로점 전용 "매장 실사 촬영 · 상품 매칭" 화면 (로컬 초안 2026-12-21)
+  ────────────────────────────────────────────────────────────────────────────
+  누가 쓰나 : 매장(이마트24 논공중앙로점)에서 상품 실사 사진을 찍는 동생분 (폰 크롬)
+  무엇을 하나: 기존 272종 상품을 검색·카테고리로 찾아 고르고(또는 새 상품 등록),
+               그 상품의 현재 사이트 사진과 방금 찍은 매장 사진을 나란히 비교한 뒤
+               [📋 촬영 대기함]에 쌓아 두고 한 번에 피클(형)에게 보낸다.
+   ① 상품 고르기 : 상단 검색(예: 새우깡 · 코카콜라) + 카테고리 필터(전체·음료·도시락·라면·과자·아이스크림·생활)
+   ② 매장에서 촬영 : <input type="file" accept="image/*" capture="environment"> 로 바로 찍거나 갤러리 선택
+                     → 클라이언트 캔버스로 정사각 800×800 · JPEG 100~200KB 자동 리사이즈·압축
+   ③ 대기함·전송 : 여러 건을 쌓아 두고
+                     · [📤 사진 바로 공유/보내기]  Web Share API (안드로이드 크롬 → 지메일/카톡에 사진 파일까지 바로)
+                     · [📥 보정용 이미지+목록 저장]  [상품ID]_[상품명].jpg 다운로드 + 목록 텍스트 클립보드 복사
+                     · [✉️ 피클(형)에게 메일로 바로 보내기]  mailto:pash1111111111@gmail.com (상품ID·상품명·가격 자동 채움)
+                     · [🗜️ ZIP 하나로 저장]  이미지 + 목록.txt + list.json 한 파일
+  카탈로그   : life/buy.html 의 ITEMS 272종을 build.py 로 내장. 사진은 ../assets/img/today/ 실사 이미지 재사용.
+  검색 비공개: <meta name="robots" content="noindex,nofollow">
+  대기함     : 페이지를 닫으면 사진 대기함은 비워진다(메모리 보관). 저장·공유·메일로 먼저 보내면 다운로드/앱 안에 남는다.
+  로컬 초안 전용 — git commit / push 하지 말 것. store-pick.html · buy.html 은 건드리지 않는다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>📸 매장 실사 촬영 · 상품 매칭 | 월드피플</title>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:#F7FAF2;color:#121615;font-size:17px;line-height:1.45;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;
+  min-height:100vh;padding-bottom:calc(86px + env(safe-area-inset-bottom));
+}
+button,a,input,select{font:inherit;letter-spacing:inherit}
+button{-webkit-appearance:none;appearance:none}
+img{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+/* ───────── 상단 고정 헤더 ───────── */
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1.5px solid #E1EAD2;padding-top:env(safe-area-inset-top);box-shadow:0 8px 18px -16px rgba(25,60,20,.5)}
+.hd-in{max-width:560px;margin:0 auto;padding:8px 14px 8px}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0}
+.brand-ic{flex:none;width:36px;height:36px;border-radius:12px;background:linear-gradient(180deg,#DBFF77,#C9F24D);border:1.5px solid #A9D93C;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;box-shadow:0 6px 12px -9px rgba(90,140,20,.9)}
+.brand-tx{min-width:0;overflow:hidden}
+.brand-tx b{display:block;font-size:17px;font-weight:900;color:#173A20;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-tx span{display:block;font-size:12px;font-weight:800;color:#5E6E5D;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qpill{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:40px;padding:0 11px;border-radius:999px;border:1.5px solid #16301D;background:linear-gradient(180deg,#DBFF77,#C9F24D);color:#12250F;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1;letter-spacing:-.01em;box-shadow:0 8px 14px -10px rgba(120,170,30,.8)}
+.qpill.empty{background:#F1F6E8;border-color:#C9D8B8;color:#33503A;box-shadow:none}
+.qpill:active{transform:scale(.97)}
+
+/* ───────── 본문 ───────── */
+.main{max-width:560px;margin:0 auto;padding:10px 14px 10px}
+.card{background:#fff;border:1.5px solid #DCE7C9;border-radius:22px;padding:12px 12px 12px;box-shadow:0 14px 26px -22px rgba(31,80,25,.5);scroll-margin-top:72px}
+.card + .card, .card + section, section + section{margin-top:10px}
+.steps{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 2px 9px;padding:0}
+.steps li{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#3E5A3E;line-height:1.2;white-space:nowrap}
+.steps li b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1F8A3B;color:#fff;font-size:11.5px;font-weight:900;line-height:1}
+.steps li.on b{background:linear-gradient(180deg,#DBFF77,#C9F24D);color:#12250F;border:1.5px solid #16301D}
+.sec-t{display:flex;align-items:center;gap:7px;margin:0;font-size:18px;font-weight:900;color:#173A20;letter-spacing:-.02em;line-height:1.25}
+.sec-t .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:#1F8A3B;color:#fff;font-size:13px;font-weight:900;line-height:1}
+.sec-sub{margin:3px 0 0 32px;font-size:12.5px;font-weight:800;color:#5E6E5D;line-height:1.35}
+
+/* ───────── ① 검색 + 카테고리 ───────── */
+.search{position:relative;margin-top:9px}
+.search input{width:100%;height:52px;padding:0 46px 0 42px;border-radius:15px;border:2px solid #C9D8B8;background:#fff;font-size:17px;font-weight:800;color:#121615;outline:none}
+.search input::placeholder{color:#8A968A;font-weight:700}
+.search input:focus{border-color:#1F8A3B;box-shadow:0 0 0 3px rgba(201,242,77,.55)}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.search .s-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none;line-height:1}
+.search .s-x{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#EEF3E6;color:#3C5040;font-size:15px;font-weight:900;cursor:pointer;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid #D3DCCB;background:#fff;color:#23432B;font-size:14px;font-weight:900;cursor:pointer;line-height:1;white-space:nowrap}
+.chip:active{transform:scale(.97)}
+.chip.on{border-color:#16301D;background:linear-gradient(180deg,#DBFF77,#C9F24D);color:#12250F}
+
+/* ───────── 결과 목록 ───────── */
+.list-card{background:transparent;border:0;box-shadow:none;padding:0}
+.res-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 3px 7px}
+.res-meta b{font-size:14.5px;font-weight:900;color:#173A20;line-height:1.3}
+.res-meta span{font-size:12px;font-weight:800;color:#5E6E5D;white-space:nowrap}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;gap:10px;width:100%;min-height:74px;padding:6px 8px;border-radius:18px;border:2px solid #DCE7C8;background:#fff;color:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 20px -18px rgba(25,60,20,.5);-webkit-appearance:none;appearance:none}
+.prow:active{transform:scale(.985)}
+.prow[aria-pressed="true"]{border-color:#1F8A3B;background:#F4FCE0}
+.pthumb{flex:none;width:58px;height:58px;border-radius:13px;object-fit:cover;background:#F1F6E8;border:1px solid #E3EBD6;display:block}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pnm{font-size:16px;font-weight:900;color:#121615;line-height:1.28;letter-spacing:-.015em}
+.pdesc{font-size:12.5px;font-weight:800;color:#5E6E5D;line-height:1.3}
+.pprice{font-size:14.5px;font-weight:900;color:#1F7A34;line-height:1.3;font-variant-numeric:tabular-nums}
+.pprice em{font-style:normal;font-size:11.5px;font-weight:800;color:#8A968A;margin-left:4px;letter-spacing:0}
+.ptag{flex:none;display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#1F8A3B;color:#fff;font-size:11.5px;font-weight:900;line-height:1.3;white-space:nowrap}
+.pgo{flex:none;font-size:22px;font-weight:900;color:#9DB18F;line-height:1}
+.more{width:100%;min-height:48px;margin-top:8px;border-radius:15px;border:2px solid #C9D8B8;background:#F1F6E8;color:#23432B;font-size:14.5px;font-weight:900;cursor:pointer;line-height:1.2}
+.empty{margin-top:2px;padding:18px 14px 14px;border-radius:20px;border:2px dashed #BCD2A2;background:#F7FAF2;text-align:center}
+.empty-ic{font-size:30px;line-height:1}
+.empty b{display:block;margin-top:4px;font-size:16.5px;font-weight:900;color:#173A20;line-height:1.35}
+.empty span{display:block;margin-top:3px;font-size:13px;font-weight:800;color:#5E6E5D;line-height:1.4}
+.empty .btn{margin-top:11px}
+
+/* ───────── 버튼 공통 ───────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 12px;border-radius:15px;border:2px solid #D3DCCB;background:#fff;color:#173A20;font-size:15.5px;font-weight:900;text-decoration:none;cursor:pointer;line-height:1.2;letter-spacing:-.01em;-webkit-appearance:none;appearance:none;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.primary{border-color:#16301D;background:linear-gradient(180deg,#DBFF77,#C9F24D);color:#12250F;box-shadow:0 10px 16px -12px rgba(70,120,10,.8)}
+.btn.big{width:100%;min-height:56px;font-size:17px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none;filter:grayscale(.35)}
+.btn.newbtn{width:100%;margin-top:10px;border-style:dashed;border-color:#8CB96A;background:#F4FCE0;color:#173A20}
+
+/* ───────── ② 선택 상품 · 비교 + 촬영 ───────── */
+.cmp{border:2px solid #C9F24D;background:#fff}
+.cmp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.step-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:999px;background:#F2C200;color:#231A00;font-size:12px;font-weight:900;border:1px solid #D9A800;line-height:1;white-space:nowrap}
+.cmp-name{margin:5px 0 0;font-size:19px;font-weight:900;color:#121615;line-height:1.25;letter-spacing:-.02em}
+.cmp-sub{margin:3px 0 0;font-size:13.5px;font-weight:800;color:#5E6E5D;line-height:1.4}
+.idpill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:8px;background:#EEF3E6;border:1px solid #CFE0B8;color:#173A20;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0}
+.xbtn{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid #C9D8B8;background:#F1F6E8;color:#33503A;font-size:16px;font-weight:900;cursor:pointer;line-height:1}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ba-box{margin:0;min-width:0}
+.ba-box figcaption{font-size:12.5px;font-weight:900;color:#3E5A3E;line-height:1.25;margin-bottom:4px}
+.ba-ph{position:relative;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#F1F6E8;border:2px solid #DCE7C8;display:flex;align-items:center;justify-content:center}
+.ba-ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ba-box.new .ba-ph{border:2px dashed #A9C88C;background:#F7FAF2}
+.ba-box.new.hasimg .ba-ph{border:2.5px solid #1F8A3B;background:#fff}
+.ba-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px}
+.ba-empty .ph-ic{font-size:30px;line-height:1}
+.ba-empty .ph-tx{font-size:12.5px;font-weight:800;color:#6B7A6A;text-align:center;line-height:1.3}
+.ba-badge{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:rgba(18,22,21,.78);color:#fff;font-size:11px;font-weight:900;line-height:1.4;pointer-events:none}
+.cam-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cam-row .btn{min-height:54px;padding:4px 6px;font-size:14.5px;line-height:1.25}
+.pmeta{margin:8px 2px 0;font-size:12.5px;font-weight:800;color:#5E6E5D;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
+.pmeta.pend{color:#173A20}
+.cmp .js-add{margin-top:10px}
+
+/* 새 상품 입력 */
+.npf{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld .lbl{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:900;color:#173A20;line-height:1.3}
+.fld .lbl em{font-style:normal;color:#B45309;font-size:11.5px;font-weight:800}
+.fld input,.fld select{width:100%;height:52px;padding:0 12px;border-radius:14px;border:2px solid #C9D8B8;background:#fff;font-size:17px;font-weight:800;color:#121615;outline:none}
+.fld input::placeholder{color:#8A968A;font-weight:700}
+.fld input:focus,.fld select:focus{border-color:#1F8A3B;box-shadow:0 0 0 3px rgba(201,242,77,.55)}
+.fld select{padding-right:8px}
+.won-row{position:relative;display:block}
+.won-row input{padding-right:40px}
+.won-row .won{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:900;color:#3E5A3E;pointer-events:none}
+.err{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:#FFF1E6;border:1.5px solid #F0B27A;color:#8A3D00;font-size:13px;font-weight:800;line-height:1.35}
+
+/* ───────── ③ 촬영 대기함 + 전송 ───────── */
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.q-count{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;margin-left:5px;border-radius:999px;background:#F2C200;color:#231A00;font-size:13px;font-weight:900;border:1px solid #D9A800;line-height:1;vertical-align:2px;font-variant-numeric:tabular-nums}
+.q-clear{flex:none;min-height:38px;padding:0 11px;border-radius:999px;border:1.5px solid #C9D8B8;background:#F1F6E8;color:#33503A;font-size:12.5px;font-weight:900;cursor:pointer;line-height:1}
+.q-empty{margin:9px 2px 0;font-size:13px;font-weight:800;color:#6B7A6A;line-height:1.45;text-align:center}
+.qlist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.qitem{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:16px;border:1.5px solid #DCE7C8;background:#fff;min-width:0}
+.qthumb{flex:none;width:58px;height:58px;border-radius:12px;object-fit:cover;display:block;background:#EEF3E6;border:1px solid #E3EBD6}
+.qinfo{flex:1;min-width:0}
+.qfile{display:block;font-size:12.5px;font-weight:900;color:#173A20;line-height:1.3;overflow-wrap:anywhere;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.03em}
+.qname{display:block;font-size:14px;font-weight:900;color:#121615;line-height:1.3;margin-top:1px}
+.qmeta{display:block;font-size:12px;font-weight:800;color:#5E6E5D;line-height:1.3;margin-top:1px;font-variant-numeric:tabular-nums}
+.qnew{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:#F2C200;color:#231A00;font-size:11px;font-weight:900;border:1px solid #D9A800;line-height:1.4;margin-right:3px;vertical-align:1px}
+.qdel{flex:none;width:44px;height:44px;border-radius:13px;border:1.5px solid #E3C3C3;background:#FFF5F5;color:#A12525;font-size:16px;font-weight:900;cursor:pointer;line-height:1}
+.send{margin-top:11px;padding-top:11px;border-top:1.5px dashed #CFE0B8;display:flex;flex-direction:column;gap:8px}
+.send-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.send-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.send-row2 .btn,.send-row3 .btn{padding:4px 6px;font-size:14px;min-height:52px;line-height:1.25}
+.send-row3 .btn{padding:4px 3px;font-size:13px;min-height:48px;border-width:1.5px}
+.hint{margin:0 2px;font-size:12.5px;font-weight:800;color:#5E6E5D;line-height:1.4;text-align:center}
+.hint.warn{color:#8A3D00}
+
+/* ───────── 하단 고정 바 ───────── */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1.5px solid #E1EAD2;padding:8px 14px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 18px -16px rgba(25,60,20,.5)}
+.bar-in{max-width:560px;margin:0 auto;display:flex;gap:8px}
+.bar .btn{min-height:52px;padding:0 10px;font-size:15px}
+.bar .btn.q{flex:1 1 auto;min-width:0}
+.bar .btn.share{flex:1 1 auto;min-width:0;padding:0 8px;font-size:14.5px}
+
+/* ───────── 토스트 · 확대 모달 ───────── */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;max-width:min(340px,calc(100vw - 28px));padding:10px 14px;border-radius:14px;background:#16301D;color:#fff;font-size:13.5px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 14px 28px -10px rgba(10,30,15,.6);letter-spacing:-.01em;pointer-events:none}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(8,20,12,.74);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-sheet{position:relative;width:100%;max-width:400px;background:#fff;border-radius:24px;padding:12px 12px 10px;border:2px solid #C9F24D;box-shadow:0 30px 60px -20px rgba(6,20,10,.6);text-align:center}
+.modal-sheet img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:16px;background:#F1F6E8;display:block}
+.modal-cap{margin:8px 2px 2px;font-size:14.5px;font-weight:900;color:#173A20;line-height:1.35}
+.modal-x{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:1.5px solid #C9D8B8;background:#fff;color:#33503A;font-size:16px;font-weight:900;cursor:pointer;line-height:1;box-shadow:0 6px 12px -8px rgba(10,30,15,.5)}
+@media (max-width:359px){
+  .brand-tx b{font-size:15.5px}
+  .qpill{font-size:12px;padding:0 9px}
+  .steps li{font-size:11.5px}
+  .chip{font-size:13px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<h1 class="sr-only">매장 실사 촬영 · 상품 매칭 — 이마트24 논공중앙로점</h1>
+
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <div class="hd-top">
+      <div class="brand">
+        <span class="brand-ic" aria-hidden="true">📸</span>
+        <div class="brand-tx">
+          <b>매장 실사 촬영</b>
+          <span>이마트24 논공중앙로점</span>
+        </div>
+      </div>
+      <button class="qpill empty" id="qPill" type="button" aria-label="촬영 대기함으로 이동">📋 촬영 대기함 (0건)</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <ol class="steps" aria-label="사용 순서">
+    <li id="st1" class="on"><b>1</b> 상품 고르기</li>
+    <li id="st2"><b>2</b> 매장에서 촬영</li>
+    <li id="st3"><b>3</b> 한 번에 보내기</li>
+  </ol>
+
+  <!-- ① 상품 고르기 -->
+  <section class="card" id="selCard" aria-labelledby="selTitle">
+    <h2 class="sec-t" id="selTitle"><span class="num" aria-hidden="true">1</span> 어떤 상품인가요?</h2>
+    <p class="sec-sub">이름 일부로 찾아보세요. (예: 새우깡 · 코카콜라)</p>
+    <div class="search">
+      <span class="s-ic" aria-hidden="true">🔍</span>
+      <input id="qInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="상품명 검색" aria-label="상품명 검색">
+      <button class="s-x" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+  </section>
+
+  <!-- ② 기존 상품: 현재 사이트 사진 vs 방금 찍은 매장 사진 -->
+  <section class="card cmp" id="cmpCard" aria-labelledby="cmpName" hidden>
+    <div class="cmp-head">
+      <div style="min-width:0">
+        <span class="step-tag">② 현재 사진과 비교 · 촬영</span>
+        <h2 class="cmp-name" id="cmpName"></h2>
+        <p class="cmp-sub"><span class="idpill" id="cmpId"></span> <span id="cmpMeta"></span></p>
+      </div>
+      <button class="xbtn" id="cmpClose" type="button" aria-label="상품 선택 닫기">✕</button>
+    </div>
+
+    <div class="ba">
+      <figure class="ba-box">
+        <figcaption>현재 사이트 사진</figcaption>
+        <div class="ba-ph" id="cmpOldPh">
+          <img id="cmpOldImg" src="" alt="" width="800" height="800" decoding="async">
+        </div>
+      </figure>
+      <figure class="ba-box new">
+        <figcaption>📸 방금 찍은 매장 사진</figcaption>
+        <div class="ba-ph js-newph"></div>
+      </figure>
+    </div>
+
+    <div class="cam-row">
+      <button class="btn primary js-cam" type="button">📷 매장 카메라로 촬영</button>
+      <button class="btn js-gal" type="button">🖼️ 갤러리에서 고르기</button>
+    </div>
+    <p class="pmeta js-pmeta"></p>
+    <button class="btn primary big js-add" type="button" disabled>📋 촬영 대기함에 넣기</button>
+  </section>
+
+  <!-- ② 새 상품 등록 -->
+  <section class="card cmp" id="newCard" aria-labelledby="newTitle" hidden>
+    <div class="cmp-head">
+      <div style="min-width:0">
+        <span class="step-tag">➕ 목록에 없는 새 상품</span>
+        <h2 class="cmp-name" id="newTitle">새 상품 등록</h2>
+        <p class="cmp-sub">상품 정보를 적고 매장에서 사진을 찍어 대기함에 넣으세요. 사이트 등록은 피클(형)이 처리해요.</p>
+      </div>
+      <button class="xbtn" id="newClose" type="button" aria-label="새 상품 등록 닫기">✕</button>
+    </div>
+
+    <div class="npf">
+      <label class="fld">
+        <span class="lbl">상품명 <em>필수</em></span>
+        <input id="npName" type="text" maxlength="40" autocomplete="off" placeholder="예) 구구콘">
+      </label>
+      <label class="fld">
+        <span class="lbl">희망 판매가 <em>필수</em></span>
+        <span class="won-row">
+          <input id="npPrice" type="number" inputmode="numeric" min="100" step="100" placeholder="예) 1500">
+          <span class="won">원</span>
+        </span>
+      </label>
+      <label class="fld">
+        <span class="lbl">카테고리</span>
+        <select id="npCat"></select>
+      </label>
+    </div>
+    <p class="err" id="npErr" role="alert" hidden></p>
+
+    <div class="ba">
+      <figure class="ba-box">
+        <figcaption>현재 사이트 사진</figcaption>
+        <div class="ba-ph">
+          <div class="ba-empty"><span class="ph-ic" aria-hidden="true">🆕</span><span class="ph-tx">새 상품이라<br>기존 사진이 없어요</span></div>
+        </div>
+      </figure>
+      <figure class="ba-box new">
+        <figcaption>📸 방금 찍은 매장 사진</figcaption>
+        <div class="ba-ph js-newph"></div>
+      </figure>
+    </div>
+
+    <div class="cam-row">
+      <button class="btn primary js-cam" type="button">📷 매장 카메라로 촬영</button>
+      <button class="btn js-gal" type="button">🖼️ 갤러리에서 고르기</button>
+    </div>
+    <p class="pmeta js-pmeta"></p>
+    <button class="btn primary big js-add" type="button" disabled>📋 촬영 대기함에 넣기</button>
+  </section>
+
+  <!-- ① 검색 결과 목록 -->
+  <section class="list-card" id="listCard" aria-label="상품 목록">
+    <div class="res-meta">
+      <b id="resCount">전체 상품</b>
+      <span id="resHint">상품을 누르면 사진 비교로 넘어가요</span>
+    </div>
+    <ul class="plist" id="prodList"></ul>
+    <button class="more" id="moreBtn" type="button" hidden>더 보기</button>
+    <div class="empty" id="emptyBox" hidden>
+      <div class="empty-ic" aria-hidden="true">🔍</div>
+      <b id="emptyTitle">검색에 맞는 상품이 없어요</b>
+      <span id="emptySub">목록에 없는 상품이면 새 상품으로 등록해 주세요.</span>
+      <button class="btn primary wide" id="newBtnEmpty" type="button">➕ 목록에 없는 새 상품 등록</button>
+    </div>
+    <button class="btn newbtn" id="newBtnFoot" type="button">➕ 목록에 없는 새 상품 등록</button>
+  </section>
+
+  <!-- ③ 촬영 대기함 + 전송 -->
+  <section class="card" id="queueCard" aria-labelledby="qTitle">
+    <div class="q-head">
+      <h2 class="sec-t" id="qTitle"><span class="num" aria-hidden="true">3</span> 📋 촬영 대기함 <span class="q-count" id="qCount">0건</span></h2>
+      <button class="q-clear" id="qClearAll" type="button" hidden>전체 비우기</button>
+    </div>
+    <p class="q-empty" id="qEmpty">아직 담긴 사진이 없어요.<br>상품을 고르고 매장에서 찍은 뒤 [📋 촬영 대기함에 넣기]를 누르면 여기에 차곡차곡 쌓입니다.</p>
+    <ul class="qlist" id="qList"></ul>
+
+    <div class="send" id="sendBox" hidden>
+      <button class="btn primary big" id="shareBtn" type="button">📤 사진 바로 공유/보내기</button>
+      <p class="hint" id="shareHint"></p>
+      <button class="btn wide" id="saveBtn" type="button">📥 보정용 이미지+목록 저장</button>
+      <a class="btn wide" id="mailBtn" href="mailto:pash1111111111@gmail.com">✉️ 피클(형)에게 메일로 바로 보내기</a>
+      <div class="send-row3">
+        <button class="btn" id="zipBtn" type="button">🗜️ ZIP 하나로</button>
+        <button class="btn" id="copyBtn" type="button">📋 목록 복사</button>
+        <button class="btn" id="jsonBtn" type="button">🧾 JSON 복사</button>
+      </div>
+      <p class="hint">파일 이름은 <b>[상품ID]_[상품명].jpg</b> 로 저장돼요.<br>보낸 사진은 피클(형)이 보정해서 사이트 사진으로 바꿔 올려요.<br>⏳ 페이지를 새로고침하거나 닫으면 안 보낸 대기함 사진은 지워져요 — 다 찍었으면 바로 보내 주세요.</p>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <button class="btn q" id="barQ" type="button">📋 촬영 대기함 (0건)</button>
+    <button class="btn primary share" id="barShare" type="button" hidden>📤 사진 바로 공유/보내기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <div class="modal-sheet">
+    <button class="modal-x" id="zoomX" type="button" aria-label="닫기">✕</button>
+    <img id="zoomImg" src="" alt="">
+    <p class="modal-cap" id="zoomCap"></p>
+  </div>
+</div>
+
+<input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+<input type="file" id="galInput" accept="image/*" hidden>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 카탈로그 (build.py 가 buy.html ITEMS 272종을 [id,상품명,설명,가격,카테고리,이미지] 로 넣음) ── */
+  var RAW = [["t001","제주삼다수 500ml","생수 · 1병",1100,"drink","today/td2-001-bottled-water-500ml.jpg"],["t002","맥심 모카골드 마일드 100개입","커피믹스 · 1박스",16900,"drink","today/td2-002-maxim-mocha-gold-mild-.jpg"],["t003","빙그레 바나나맛우유 240ml","우유 · 1개",1800,"drink","today/td2-003-binggrae-banana-flavor.jpg"],["t004","포카리스웨트 500ml","이온·스포츠음료 · 1병",2300,"drink","today/td2-004-pocari-sweat-500ml.jpg"],["t005","칠성사이다 500ml","탄산음료 · 1병",2500,"drink","today/td2-005-chilsung-cider-500ml.jpg"],["t006","롯데 레쓰비 마일드 175ml","캔커피 · 1캔",1000,"drink","today/td2-006-let-s-be-mild-175ml.jpg"],["t007","맥심 모카골드 마일드 커피믹스 12g","커피믹스 · 1개",800,"drink","today/td2-007-maxim-mocha-gold-coffe.jpg"],["t008","코카콜라 복숭아 280ml","탄산음료 · 1병",2100,"drink","today/td2-008-coca-cola-peach-280ml.jpg"],["t009","조지아 오리지널 240ml","캔커피 · 1캔",1400,"drink","today/td2-009-georgia-original-240ml.jpg"],["t010","칠성사이다 250ml 캔","탄산음료 · 1캔",1800,"drink","today/td2-010-chilsung-cider-can-250.jpg"],["t011","칸타타 아이스 블랙커피 230ml","아이스 커피 · 1컵",2300,"drink","today/td2-011-cantata-iced-black-cof.jpg"],["t012","롯데 밀키스 250ml","탄산음료 · 1캔",1600,"drink","today/td2-012-milkis-250ml.jpg"],["t013","조지아 맥스커피 240ml","캔커피 · 1캔",1700,"drink","today/td2-013-georgia-max-coffee-240.jpg"],["t014","제주삼다수 2L","생수 · 1병",1950,"drink","today/td2-014-bottled-water-2l.jpg"],["t015","서울우유 커피맛 190ml","우유 · 1개",1500,"drink","today/td2-015-seoul-milk-coffee-flav.jpg"],["t016","빙그레 메로나맛우유 240ml","우유 · 1개",1800,"drink","today/td2-016-melon-flavored-milk-24.jpg"],["t017","매일두유 검은콩 190ml","두유 · 1개",1300,"drink","today/td2-017-maeil-soy-milk-black-b.jpg"],["t018","광동 옥수수수염차 500ml","에너지 드링크 · 1병",2700,"drink","today/td2-018-kwangdong-vita-500-100.jpg"],["t019","맥심 오리지날 커피믹스 12g","커피믹스 · 1개",800,"drink","today/td2-019-maxim-original-coffee-.jpg"],["t020","이마트24 아임e 짠커피 솔티드 카라멜 라떼 300ml","아이스 커피 · 1병",2900,"drink","today/td2-020-emart24-i-m-e-salted-c.jpg"],["t021","칸타타 스위트 아메리카노 230ml","캔커피 · 1컵",2300,"drink","today/td2-021-cantata-sweet-american.jpg"],["t022","칸타타 카라멜 마키아토 230ml","캔커피 · 1컵",2500,"drink","today/td2-022-cantata-caramel-macchi.jpg"],["t023","동서 한잔용 보리차 20티백","차 음료 · 1개",4500,"drink","today/td2-023-dongsuh-barley-tea-bag.jpg"],["t024","동서 현미녹차 30g","차 음료 · 1개",4500,"drink","today/td2-024-dongsuh-brown-rice-gre.jpg"],["t025","담터 꿀유자차 1kg","차 음료 · 1병",11000,"drink","today/td2-025-damtuh-honey-citron-te.jpg"],["t026","웅진 꿀홍삼 180ml","홍삼음료 · 1병",1500,"drink","today/td2-026-ginseng-energy-drink-2.jpg"],["t027","롯데 델몬트 포도 1.5L","주스 음료 · 1병",4800,"drink","today/td2-027-lotte-grape-juice-1-5l.jpg"],["t028","이마트24 아임e 신선함을 그대로 알로에 500ml","주스 음료 · 1병",1300,"drink","today/td2-028-aloe-drink-500ml.jpg"],["t029","리바이브 제주감귤 190ml","주스 음료 · 1개",1700,"drink","today/td2-029-livive-jeju-tangerine-.jpg"],["t030","팔도 비락식혜 238ml","차 음료 · 1캔",1300,"drink","today/td2-030-birak-sikhye-238ml.jpg"],["t031","동원 양반 식혜 500ml","차 음료 · 1병",1800,"drink","today/td2-031-yangban-sikhye-500ml.jpg"],["t032","매일 바이오 그릭요거트 150g","발효유·요거트 · 1개",3900,"drink","today/td2-032-bio-greek-yogurt-100g.jpg"],["t033","남양 불가리스 드링크 150ml","발효유·요거트 · 1개",2000,"drink","today/td2-033-seoul-milk-yogurt-drin.jpg"],["t034","서울우유 요구르트 65ml×5입","발효유·요거트 · 1팩",2400,"drink","today/td2-034-yogurt-drink-5-pack.jpg"],["t035","몬스터 에너지 울트라 355ml","에너지 드링크 · 1캔",2300,"drink","today/td-monster.jpg"],["t036","매일두유 오리지널 190ml","두유 · 1개",1400,"drink","today/td2-036-maeil-soy-milk-190ml.jpg"],["t037","정식품 베지밀 달콤한 검은콩 두유 190ml","두유 · 1개",2000,"drink","today/td2-037-black-soy-milk-190ml.jpg"],["t038","서울우유 바나나맛 190ml","우유 · 1개",1500,"drink","today/td2-038-seoul-milk-banana-190m.jpg"],["t039","칠성사이다 1.5L","탄산음료 · 1병",4200,"drink","today/td2-039-chilsung-cider-1-5l.jpg"],["t040","포카리스웨트 1L","이온·스포츠음료 · 1병",3000,"drink","today/td2-040-pocari-sweat-1l.jpg"],["t041","카누 미니 아메리카노 30입","커피믹스 · 1박스",9900,"drink","today/td2-041-kanu-mini-americano-30.jpg"],["t042","정관장 홍삼원D 100ml","차 음료 · 1병",1500,"drink","today/td2-042-korean-red-ginseng-dri.jpg"],["t043","웅진 유기농 하늘보리 500ml","차 음료 · 1병",2400,"drink","today/td2-043-haneul-bori-barley-tea.jpg"],["t044","스프라이트 500ml","탄산음료 · 1병",2400,"drink","today/td2-044-sprite-500ml.jpg"],["t045","롯데 아이시스 8.0 1L","생수 · 1병",1400,"drink","today/td2-045-bottled-water-1l.jpg"],["t046","이마트24 뉴참치마요삼각김밥","삼각김밥 · 1개",1200,"lunch","today/td2-046-tuna-mayo-triangle-kim.jpg"],["t047","GS25 혜자 반반제육도시락","든든한 한 끼 도시락 · 1개",5500,"lunch","today/td2-047-spicy-pork-lunch-box.jpg"],["t048","이마트24 올바른묵은지참치담백김밥","한 줄 가득 김밥 · 1줄",3600,"lunch","today/td2-048-tuna-gimbap.jpg"],["t049","GS25 혜자 치킨마요 도시락","든든한 한 끼 도시락 · 1개",3500,"lunch","today/td2-049-chicken-mayo-lunch-box.jpg"],["t050","이마트24 뉴전주비빔삼각김밥","삼각김밥 · 1개",1200,"lunch","today/td2-050-triangle-kimbap-origin.jpg"],["t051","이마트24 올바른오색기본김밥","한 줄 가득 김밥 · 1줄",3400,"lunch","today/td2-051-original-gimbap.jpg"],["t052","GS25 유어스 빅핫바 오리지널","따끈한 핫바·소시지 · 1개",2500,"lunch","today/td2-052-big-hot-bar-original.jpg"],["t053","이마트24 QWER 햄토치 샌드위치","샌드위치 · 1개",4200,"lunch","today/td2-053-ham-cheese-sandwich.jpg"],["t054","GS25 혜자 한상가득 도시락","든든한 한 끼 도시락 · 1개",6100,"lunch","today/td2-054-bulgogi-lunch-box.jpg"],["t055","이마트24 올바른매콤어묵반찬김밥","한 줄 가득 김밥 · 1줄",3300,"lunch","today/td2-055-vegetable-gimbap.jpg"],["t056","이마트24 뉴전주비빔참치마요삼각김밥","삼각김밥 · 1개",1400,"lunch","today/td2-056-jeonju-bibimbap-triang.jpg"],["t057","GS25 혜자 7첩반상 도시락","든든한 한 끼 도시락 · 1개",5600,"lunch","today/td2-057-kimchi-spicy-pork-lunc.jpg"],["t058","이마트24 올바른고추장제육김밥","한 줄 가득 김밥 · 1줄",3700,"lunch","today/td2-058-bulgogi-gimbap.jpg"],["t059","이마트24 참치김치삼각김밥","삼각김밥 · 1개",1300,"lunch","today/td-onigiri-3.jpg"],["t060","이마트24 QWER 치킨베이컨 샌드위치","샌드위치 · 1개",3400,"lunch","today/td2-060-club-sandwich.jpg"],["t061","이마트24 닭가슴살 소시지","따끈한 핫바·소시지 · 1개",2200,"lunch","today/td2-061-chicken-breast-sausage.jpg"],["t062","GS25 혜자 통등심돈까스&치킨까스 도시락","든든한 한 끼 도시락 · 1개",6600,"lunch","today/td2-062-pork-cutlet-lunch-box.jpg"],["t063","이마트24 올바른고추참치김밥","한 줄 가득 김밥 · 1줄",3500,"lunch","today/td2-063-packaged-kimbap.jpg"],["t064","이마트24 통스팸김치볶음삼각김밥","삼각김밥 · 1개",1300,"lunch","today/td-onigiri-5.jpg"],["t065","GS25 유어스 치킨버거","편의점 버거 · 1개",3800,"lunch","today/td2-065-chicken-burger.jpg"],["t066","GS25 혜자 닭가슴살 도시락","든든한 한 끼 도시락 · 1개",5200,"lunch","today/td2-066-chicken-breast-lunch-b.jpg"],["t067","이마트24 올바른리챔햄참치김밥","한 줄 가득 김밥 · 1줄",3500,"lunch","today/td2-067-nude-gimbap.jpg"],["t068","이마트24 고추장제육삼각김밥","삼각김밥 · 1개",1300,"lunch","today/td2-068-spicy-pork-triangle-ki.jpg"],["t069","이마트24 QWER 에그촉촉 샌드위치","샌드위치 · 1개",3900,"lunch","today/td2-069-egg-sandwich.jpg"],["t070","GS25 유어스 참치 핫바","따끈한 핫바·소시지 · 1개",2000,"lunch","today/td2-070-tuna-hot-bar.jpg"],["t071","CU 백종원 한판도시락","든든한 한 끼 도시락 · 1개",4700,"lunch","today/td2-071-sausage-lunch-box.jpg"],["t072","이마트24 올바른단백김밥","한 줄 가득 김밥 · 1줄",3600,"lunch","today/td2-072-egg-roll-gimbap.jpg"],["t073","이마트24 소고기고추장삼각김밥","삼각김밥 · 1개",1300,"lunch","today/td2-073-spicy-tuna-triangle-ki.jpg"],["t074","이마트24 상상의끝 2200 치즈버거","편의점 버거 · 1개",2200,"lunch","today/td2-074-cheeseburger.jpg"],["t075","이마트24 QWER 매콤칠리치킨 샌드위치","샌드위치 · 1개",3400,"lunch","today/td2-075-chicken-sandwich.jpg"],["t076","이마트24 한성 한판모둠도시락","든든한 한 끼 도시락 · 1개",5900,"lunch","today/td2-076-assorted-lunch-box.jpg"],["t077","이마트24 와그작 소고기비빔김밥","한 줄 가득 김밥 · 1줄",1800,"lunch","today/td2-077-gimbap-roll.jpg"],["t078","이마트24 치킨마요데리야끼삼각김밥","삼각김밥 · 1개",1400,"lunch","today/td2-078-egg-yolk-triangle-kimb.jpg"],["t079","GS25 소떡소떡","따끈한 핫바·소시지 · 1개",3000,"lunch","today/td2-079-sotteok-sotteok-sausag.jpg"],["t080","이마트24 5G 국대급시너지도시락","든든한 한 끼 도시락 · 1개",5900,"lunch","today/td2-080-hamburg-steak-lunch-bo.jpg"],["t081","이마트24 박은영 여신고추잡채김밥","한 줄 가득 김밥 · 1줄",3700,"lunch","today/td2-081-cheese-gimbap.jpg"],["t082","이마트24 뉴스팸참치마요삼각김밥","삼각김밥 · 1개",1400,"lunch","today/td2-082-paper-wrapped-triangle.jpg"],["t083","GS25 유어스 불고기버거","편의점 버거 · 1개",4000,"lunch","today/td2-083-bulgogi-burger.jpg"],["t084","GS25 오리지널 핫도그","핫도그·콘도그 · 1개",2500,"lunch","today/td2-084-hot-dog.jpg"],["t085","GS25 치즈 콘도그","핫도그·콘도그 · 1개",3000,"lunch","today/td2-085-cheese-corn-dog.jpg"],["t086","GS25 감자 콘도그","핫도그·콘도그 · 1개",3500,"lunch","today/td2-086-potato-corn-dog.jpg"],["t087","GS25 왕 핫도그","핫도그·콘도그 · 1개",3000,"lunch","today/td2-087-king-hot-dog.jpg"],["t088","풀무원 반숙란 2입","편의점 계란 · 2개입",2500,"lunch","today/td2-088-soft-boiled-eggs-2-pcs.jpg"],["t089","풀무원 삶은계란 1입","편의점 계란 · 1개",1200,"lunch","today/td2-089-hard-boiled-egg.jpg"],["t090","풀무원 구운계란 1입","편의점 계란 · 1개",1300,"lunch","today/td2-090-roasted-egg.jpg"],["t091","GS25 유어스 그린 샐러드","샐러드 · 1개",3900,"lunch","today/td2-091-green-salad.jpg"],["t092","GS25 유어스 치킨 샐러드","샐러드 · 1개",4900,"lunch","today/td2-092-chicken-salad.jpg"],["t093","GS25 유어스 과일 샐러드 컵","샐러드 · 1개",3900,"lunch","today/td2-093-fruit-salad-cup.jpg"],["t094","GS25 유어스 시저 샐러드","샐러드 · 1개",4900,"lunch","today/td2-094-caesar-salad.jpg"],["t095","이마트24 전주비빔참치마요햄말이주먹밥","주먹밥 · 1개",2400,"lunch","today/td2-095-tuna-rice-ball.jpg"],["t096","이마트24 참치마요햄말이주먹밥","주먹밥 · 1개",2200,"lunch","today/td2-096-cheese-rice-ball.jpg"],["t097","GS25 유어스 계란 주먹밥","주먹밥 · 1개",1800,"lunch","today/td2-097-egg-rice-ball.jpg"],["t098","CJ 비비고 김치볶음밥 300g","덮밥·컵밥 · 1개",3900,"lunch","today/td2-098-kimchi-fried-rice.jpg"],["t099","CJ 비비고 실온 김밥","한 줄 가득 김밥 · 1줄",3500,"lunch","today/td2-099-bibigo-gimbap-roll.jpg"],["t100","농심 신라면 컵 65g","뜨거운 물만 부으면 완성 · 1컵",1200,"cup","today/td2-100-nongshim-shin-ramyun-c.jpg"],["t101","농심 육개장 사발면 86g","뜨거운 물만 부으면 완성 · 1컵",1200,"cup","today/td2-101-nongshim-yukgaejang-bo.jpg"],["t102","오뚜기 진라면 매운맛 컵 65g","뜨거운 물만 부으면 완성 · 1컵",1200,"cup","today/td2-102-ottogi-jin-ramen-spicy.jpg"],["t103","농심 안성탕면 컵 67g","뜨거운 물만 부으면 완성 · 1컵",1200,"cup","today/td2-103-nongshim-ansungtangmyu.jpg"],["t104","삼양 불닭볶음면 컵 70g","뜨거운 물만 부으면 완성 · 1컵",1400,"cup","today/td2-104-samyang-buldak-hot-chi.jpg"],["t105","농심 신라면 120g","봉지라면 · 1봉",1200,"cup","today/td2-105-nongshim-shin-ramyun-1.jpg"],["t106","CJ 햇반 오리지널 210g","즉석밥 · 1개",1400,"cup","today/td2-106-cj-hetbahn-original-21.jpg"],["t107","농심 짜파게티 140g","봉지라면 · 1봉",1500,"cup","today/td2-107-nongshim-chapagetti-14.jpg"],["t108","오뚜기 참깨라면 컵 65g","뜨거운 물만 부으면 완성 · 1컵",1300,"cup","today/td2-108-ottogi-sesame-ramen-cu.jpg"],["t109","농심 너구리 120g","봉지라면 · 1봉",1300,"cup","today/td2-109-nongshim-neoguri-120g.jpg"],["t110","삼양 까르보불닭볶음면 컵 80g","뜨거운 물만 부으면 완성 · 1컵",1500,"cup","today/td2-110-samyang-carbonara-buld.jpg"],["t111","오뚜기 진라면 매운맛 120g","봉지라면 · 1봉",1200,"cup","today/td2-111-ottogi-jin-ramen-spicy.jpg"],["t112","삼양 삼양라면 112g","봉지라면 · 1봉",1200,"cup","today/td2-112-samyang-ramen-112g.jpg"],["t113","농심 신라면 블랙 컵 101g","뜨거운 물만 부으면 완성 · 1컵",1900,"cup","today/td2-113-nongshim-shin-ramyun-b.jpg"],["t114","농심 안성탕면 125g","봉지라면 · 1봉",1200,"cup","today/td2-114-nongshim-ansungtangmyu.jpg"],["t115","오뚜기 진라면 순한맛 120g","봉지라면 · 1봉",1200,"cup","today/td2-115-ottogi-jin-ramen-mild-.jpg"],["t116","오뚜기 컵누들 참깨라면 40g","뜨거운 물만 부으면 완성 · 1컵",1500,"cup","today/td2-116-ottogi-cup-noodle-sesa.jpg"],["t117","삼양 불닭볶음면 140g","봉지라면 · 1봉",1400,"cup","today/td2-117-samyang-buldak-hot-chi.jpg"],["t118","오뚜기 스낵면 110g","봉지라면 · 1봉",1200,"cup","today/td2-118-nongshim-snack-myun-11.jpg"],["t119","오뚜기 진짬뽕 134g","봉지라면 · 1봉",1500,"cup","today/td2-119-ottogi-jin-jjambbong-1.jpg"],["t120","삼양 짜장라면 140g","봉지라면 · 1봉",1300,"cup","today/td2-120-samyang-jjajang-ramen-.jpg"],["t121","삼양 까르보불닭볶음면 130g","봉지라면 · 1봉",1400,"cup","today/td2-121-samyang-carbonara-buld.jpg"],["t122","삼양 불닭볶음면 용기 105g","뜨거운 물만 부으면 완성 · 1컵",1400,"cup","today/td2-122-samyang-buldak-bowl-10.jpg"],["t123","농심 김치사발면 86g","봉지라면 · 1컵",1200,"cup","today/td2-123-nongshim-kimchi-bowl-8.jpg"],["t124","삼양 불닭 치즈 컵 105g","뜨거운 물만 부으면 완성 · 1컵",1500,"cup","today/td2-124-samyang-buldak-cheese-.jpg"],["t125","삼양 로제불닭볶음면 컵 105g","뜨거운 물만 부으면 완성 · 1컵",1500,"cup","today/td2-125-samyang-ros-buldak-cup.jpg"],["t126","삼양 탱글 크리미버섯 105g","뜨거운 물만 부으면 완성 · 1컵",1500,"cup","today/td2-126-samyang-tangle-creamy-.jpg"],["t127","오뚜기밥 210g","즉석밥 · 1개",1400,"cup","today/td2-127-ottogi-rice-210g.jpg"],["t128","햇반 컵반 김치제육덮밥","즉석밥 · 1개",3900,"cup","today/td2-128-hetbahn-cupban-kimchi-.jpg"],["t129","CU 득템 즉석밥 210g","즉석밥 · 1개",1200,"cup","today/td2-129-instant-rice-200g.jpg"],["t130","CJ 비비고 전복죽 300g","죽 · 1개",4500,"cup","today/td2-130-abalone-porridge.jpg"],["t131","오뚜기 단호박죽 300g","죽 · 1개",4000,"cup","today/td2-131-sweet-pumpkin-porridge.jpg"],["t132","오뚜기 야채죽 300g","죽 · 1개",3900,"cup","today/td2-132-vegetable-porridge.jpg"],["t133","동원 양반 참치죽 300g","죽 · 1개",4200,"cup","today/td2-133-tuna-porridge.jpg"],["t134","오뚜기 흑임자죽 285g","죽 · 1개",3900,"cup","today/td2-134-black-sesame-porridge.jpg"],["t135","CJ 비비고 된장찌개 460g","국·탕 · 1개",4500,"cup","today/td2-135-doenjang-jjigae-460g.jpg"],["t136","비비고 육개장 500g","국·탕 · 1개",4500,"cup","today/td2-136-bibigo-yukgaejang-500g.jpg"],["t137","동원 양반 육개장 500g","국·탕 · 1개",4500,"cup","today/td2-137-yukgaejang-soup.jpg"],["t138","오뚜기 소고기육개장 500g","국·탕 · 1개",4900,"cup","today/td2-138-spicy-beef-soup.jpg"],["t139","신당동 떡볶이 110g","떡볶이 · 1개",2500,"cup","today/td2-139-sindangdong-tteokbokki.jpg"],["t140","오뚜기 오리지널 떡볶이","떡볶이 · 1개",3500,"cup","today/td2-140-o-food-original-tteokb.jpg"],["t141","오뚜기 갈릭 떡볶이","떡볶이 · 1개",3500,"cup","today/td2-141-o-food-garlic-tteokbok.jpg"],["t142","오뚜기 스위트칠리 떡볶이","떡볶이 · 1개",3500,"cup","today/td2-142-o-food-sweet-chili-tte.jpg"],["t143","떡볶이 짜장 (비비고) 360g","떡볶이 · 1개",3900,"cup","today/td2-143-bibigo-jjajang-tteokbo.jpg"],["t144","오감 떡볶이 590g","떡볶이 · 1개",4900,"cup","today/td2-144-ogam-tteokbokki-590g.jpg"],["t145","요뽀끼 떡볶이 컵","떡볶이 · 1개",2500,"cup","today/td2-145-yopokki-tteokbokki-cup.jpg"],["t146","마조음 비건 떡볶이","떡볶이 · 1개",3900,"cup","today/td2-146-majjoeum-vegan-tteokbo.jpg"],["t147","CJ 비비고 짜장 라볶이 327g","떡볶이 · 1개",4500,"cup","today/td2-147-jjajang-rabokki-327g.jpg"],["t148","CJ 비비고 왕교자 350g","냉동 간편식 · 1개",4800,"cup","today/td2-148-cj-bibigo-king-dumplin.jpg"],["t149","비비고 김치만두 350g","냉동 간편식 · 1개",4800,"cup","today/td2-149-bibigo-kimchi-dumpling.jpg"],["t150","비비고 부추잡채군만두 350g","냉동 간편식 · 1개",5000,"cup","today/td2-150-bibigo-chive-dumpling-.jpg"],["t151","CJ 비비고 군만두 350g","냉동 간편식 · 1개",4800,"cup","today/td2-151-fried-dumpling.jpg"],["t152","오뚜기 교자만두 350g","냉동 간편식 · 1개",4500,"cup","today/td2-152-gyoza-dumplings.jpg"],["t153","성경순만두 납작만두 200g","냉동 간편식 · 1개",4500,"cup","today/td2-153-flat-dumplings-200g.jpg"],["t154","종가집 포기김치 380g","간편 반찬·안주 · 1개",4500,"cup","today/td2-154-jongga-kimchi-380g.jpg"],["t155","종가집 총각김치 500g","간편 반찬·안주 · 1개",4900,"cup","today/td2-155-chonggak-kimchi-500g.jpg"],["t156","풀무원 두부 290g","간편 반찬·안주 · 1개",2200,"cup","today/td2-156-pulmuone-tofu-290g.jpg"],["t157","동원 참치캔 135g","간편 반찬·안주 · 1캔",2200,"cup","today/td2-157-dongwon-canned-tuna-13.jpg"],["t158","CJ 스팸 클래식 200g","간편 반찬·안주 · 1캔",4800,"cup","today/td2-158-cj-spam-classic-200g.jpg"],["t159","동원 양반 도시락김 4g","간편 반찬·안주 · 1봉",700,"cup","today/td2-159-seaweed-snack-4g.jpg"],["t160","오뚜기 3분 카레 200g","간편 반찬·안주 · 1개",2000,"cup","today/td2-160-ottogi-3-minute-curry-.jpg"],["t161","삼양 로제불닭볶음면 140g","봉지라면 · 1봉",1400,"cup","today/td2-161-samyang-ros-buldak-140.jpg"],["t162","삼양 불닭볶음면 2배 매운맛 140g","봉지라면 · 1봉",1500,"cup","today/td2-162-samyang-2x-buldak-140g.jpg"],["t163","삼양 치즈불닭볶음면 140g","봉지라면 · 1봉",1400,"cup","today/td2-163-samyang-cheese-buldak-.jpg"],["t164","농심 신라면 투움바 137g","봉지라면 · 1봉",1500,"cup","today/td2-164-nongshim-shin-ramyun-t.jpg"],["t165","농심 배홍동 라면 137g","봉지라면 · 1봉",1500,"cup","today/td2-165-nongshim-baehongdong-r.jpg"],["t166","농심 얼큰한 너구리 120g","봉지라면 · 1봉",1300,"cup","today/td2-166-nongshim-neoguri-120g.jpg"],["t167","오뚜기 참깨라면 110g","봉지라면 · 1봉",1300,"cup","today/td2-167-ottogi-sesame-ramen-11.jpg"],["t168","삼양 김치라면 110g","봉지라면 · 1봉",1300,"cup","today/td2-168-samyang-kimchi-ramen-1.jpg"],["t169","삼양 불닭 카레 140g","봉지라면 · 1봉",1400,"cup","today/td2-169-samyang-buldak-curry-1.jpg"],["t170","오뚜기 컵누들 우동 40g","뜨거운 물만 부으면 완성 · 1컵",1500,"cup","today/td2-170-ottogi-cup-noodle-udon.jpg"],["t171","농심 새우깡 90g","편의점 인기 스낵 · 1봉",1600,"snack","today/td2-171-nongshim-shrimp-cracke.jpg"],["t172","오리온 포카칩 오리지널 60g","편의점 인기 스낵 · 1봉",1700,"snack","today/td2-172-orion-poca-chip-origin.jpg"],["t173","해태 허니버터칩 60g","편의점 인기 스낵 · 1봉",1700,"snack","today/td2-173-haitai-honey-butter-ch.jpg"],["t174","오리온 초코파이 34g","초콜릿·파이·비스킷 · 1개",600,"snack","today/td2-174-orion-choco-pie-34g.jpg"],["t175","롯데 몽쉘 28g","초콜릿·파이·비스킷 · 1개",600,"snack","today/td2-175-lotte-mongshell-28g.jpg"],["t176","해태 홈런볼 초코 40g","편의점 인기 스낵 · 1봉",1600,"snack","today/td2-176-haitai-homerun-ball-ch.jpg"],["t177","오리온 꼬북칩 콘스프맛 65g","편의점 인기 스낵 · 1봉",1800,"snack","today/td2-177-orion-turtle-chips-cor.jpg"],["t178","롯데 빼빼로 오리지널 46g","초콜릿·파이·비스킷 · 1개",1700,"snack","today/td2-178-lotte-pepero-original-.jpg"],["t179","롯데 빼빼로 아몬드 54g","초콜릿·파이·비스킷 · 1개",2000,"snack","today/td2-179-lotte-pepero-almond-54.jpg"],["t180","오리온 죠리퐁 90g","편의점 인기 스낵 · 1봉",1500,"snack","today/td2-180-orion-jolly-pong-90g.jpg"],["t181","꼬꼬칡 닭가슴살 육포 30g","편의점 인기 스낵 · 1봉",1600,"snack","today/td2-181-nongshim-kkokalcone-62.jpg"],["t182","오리온 스윙칩 볶음고추장맛 60g","편의점 인기 스낵 · 1봉",1600,"snack","today/td2-182-orion-swing-chip-60g.jpg"],["t183","오리온 썬칩 매콤한맛 65g","편의점 인기 스낵 · 1봉",1600,"snack","today/td2-183-orion-sun-chip-65g.jpg"],["t184","롯데 치토스 매콤한맛 70g","편의점 인기 스낵 · 1봉",1500,"snack","today/td2-184-lotte-cheetos-70g.jpg"],["t185","오리온 왕고래밥 45g","편의점 인기 스낵 · 1봉",1300,"snack","today/td2-185-orion-king-goraebab-45.jpg"],["t186","해태 오예스 30g","초콜릿·파이·비스킷 · 1개",800,"snack","today/td2-186-haitai-oh-yes-30g.jpg"],["t187","롯데 칸쵸 40g","초콜릿·파이·비스킷 · 1봉",1300,"snack","today/td2-187-lotte-kancho-40g.jpg"],["t188","롯데 빼빼로 화이트쿠키 32g","초콜릿·파이·비스킷 · 1개",1500,"snack","today/td2-188-lotte-pepero-white-coo.jpg"],["t189","롯데 크런키 39g","초콜릿·파이·비스킷 · 1개",1300,"snack","today/td2-189-lotte-crunky-39g.jpg"],["t190","해태 버터쿠키 100g","초콜릿·파이·비스킷 · 1봉",1800,"snack","today/td2-190-haitai-butter-cookie-1.jpg"],["t191","해태 에이스 크래커 92g","초콜릿·파이·비스킷 · 1봉",1500,"snack","today/td2-191-haitai-ace-cracker-92g.jpg"],["t192","해태 에이스 베리 92g","초콜릿·파이·비스킷 · 1봉",1500,"snack","today/td2-192-haitai-ace-berry-92g.jpg"],["t193","롯데 롯데샌드 그린티 178g","초콜릿·파이·비스킷 · 1봉",2800,"snack","today/td2-193-lotte-sand-green-tea-1.jpg"],["t194","오리온 카스타드 138g","초콜릿·파이·비스킷 · 1봉",3500,"snack","today/td2-194-orion-custard-138g.jpg"],["t195","해태 전통 꽈배기 스낵 60g","편의점 인기 스낵 · 1봉",1500,"snack","today/td2-195-korean-twisted-snack-6.jpg"],["t196","오리온 비초비 66g","초콜릿·파이·비스킷 · 1봉",1500,"snack","today/td2-196-orion-bichobi-66g.jpg"],["t197","해태 약과 20g","초콜릿·파이·비스킷 · 1개",900,"snack","today/td2-197-haitai-yakgwa-20g.jpg"],["t198","해태 꾀꼬리 150g","초콜릿·파이·비스킷 · 1봉",2200,"snack","today/td2-198-haitai-kkoekkori-crack.jpg"],["t199","오리온 보리건빵 80g","편의점 인기 스낵 · 1봉",1200,"snack","today/td2-199-barley-hardtack-80g.jpg"],["t200","오리온 꼬북칩 트러플 65g","편의점 인기 스낵 · 1봉",1800,"snack","today/td2-200-orion-turtle-chips-tru.jpg"],["t201","오!튜브 스위트칠리 65g","편의점 인기 스낵 · 1봉",1600,"snack","today/td2-201-orion-o-tube-sweet-chi.jpg"],["t202","해태 과일젤리 50g","젤리·캔디 · 1봉",1200,"snack","today/td2-202-fruit-jelly-mini-50g.jpg"],["t203","하리보 골드베렌 100g","젤리·캔디 · 1봉",3000,"snack","today/td2-203-gummy-jelly.jpg"],["t204","HBAF 허니버터아몬드 210g","견과류 · 1봉",6500,"snack","today/td2-204-hbaf-honey-butter-almo.jpg"],["t205","HBAF 와사비 아몬드&땅콩 210g","견과류 · 1봉",6500,"snack","today/td2-205-hbaf-wasabi-almond-pea.jpg"],["t206","머거본 허니버터아몬드 250g","견과류 · 1봉",7900,"snack","today/td2-206-murgerbon-honey-butter.jpg"],["t207","머거본 오리지널 믹스넛 200g","견과류 · 1봉",5900,"snack","today/td2-207-mixed-nuts-200g.jpg"],["t208","천하장사 육포 갈릭 60g","육포·쥐포 · 1봉",3500,"snack","today/td2-208-chunha-jjangsa-beef-je.jpg"],["t209","달식이 오징어 한돈 육포 45g","육포·쥐포 · 1봉",3500,"snack","today/td2-209-squid-pork-jerky-60g.jpg"],["t210","동원 쥐포 60g","육포·쥐포 · 1봉",2500,"snack","today/td2-210-dried-filefish-60g.jpg"],["t211","동원 반건조 오징어 240g","육포·쥐포 · 1봉",8900,"snack","today/td2-211-semi-dried-squid-240g.jpg"],["t212","비비고 조미김 48g","조미김·김스낵 · 1봉",4500,"snack","today/td2-212-bibigo-seasoned-seawee.jpg"],["t213","CJ 비비고 치즈 크리스피 핫도그 480g","조미김·김스낵 · 1봉",8900,"snack","today/td2-213-pulmuone-perilla-oil-s.jpg"],["t214","해태 김부각 30g","조미김·김스낵 · 1봉",3500,"snack","today/td2-214-haitai-crispy-seaweed-.jpg"],["t215","동원 양반 김스낵 4g","조미김·김스낵 · 1봉",700,"snack","today/td2-215-yangban-seaweed-snack-.jpg"],["t216","김미리 참깨김스낵 40g","조미김·김스낵 · 1봉",3900,"snack","today/td2-216-kimmiri-sesame-seaweed.jpg"],["t217","대천김 김스낵 바베큐 30g","조미김·김스낵 · 1봉",2500,"snack","today/td2-217-seaweed-snack-bbq-30g.jpg"],["t218","CU 베이크하우스405 커스터드 크림빵","베이커리·빵 · 1개",2500,"snack","today/td2-218-custard-cream-bread.jpg"],["t219","CU 베이크하우스405 슈크림빵","베이커리·빵 · 1개",2500,"snack","today/td2-219-choux-cream-bread.jpg"],["t220","빙그레 메로나 오리지널","아이스바 · 1개",1500,"ice","today/td2-220-melona-original.jpg"],["t221","빙그레 메로나 딸기","아이스바 · 1개",1500,"ice","today/td2-221-melona-strawberry.jpg"],["t222","빙그레 메로나 바나나","아이스바 · 1개",1500,"ice","today/td2-222-melona-banana.jpg"],["t223","빙그레 메로나 자색고구마","아이스바 · 1개",1500,"ice","today/td2-223-melona-purple-yam.jpg"],["t224","롯데 죠스바","아이스바 · 1개",1300,"ice","today/td2-224-jaws-bar.jpg"],["t225","롯데 돼지바","아이스바 · 1개",1500,"ice","today/td2-225-daeji-bar-pig-bar.jpg"],["t226","빙그레 엔초","아이스바 · 1개",2000,"ice","today/td2-226-binggrae-encho.jpg"],["t227","롯데 크런키 아이스크림","아이스바 · 1개",2000,"ice","today/td2-227-crunky-ice-cream.jpg"],["t228","해태 브라보 콘","콘 아이스크림 · 1개",1500,"ice","today/td2-228-haitai-bravo-cone.jpg"],["t229","롯데 월드콘 바닐라","콘 아이스크림 · 1개",1800,"ice","today/td2-229-vanilla-ice-cream-cone.jpg"],["t230","빙그레 슈퍼콘 와플","콘 아이스크림 · 1개",2000,"ice","today/td2-230-waffle-cone-ice-cream.jpg"],["t231","코네토 럼레이즌 컵","컵 아이스크림 · 1개",2000,"ice","today/td2-231-cornetto-rum-raisin-cu.jpg"],["t232","빙그레 바람난 바닐라 130ml","컵 아이스크림 · 1개",2000,"ice","today/td2-232-vanilla-ice-cream-cup.jpg"],["t233","롯데 스노우볼","컵 아이스크림 · 1개",1800,"ice","today/td2-233-chocolate-ice-cream-cu.jpg"],["t234","빙그레 민트초코 컵 130ml","컵 아이스크림 · 1개",2000,"ice","today/td2-234-mint-choco-cup.jpg"],["t235","롯데 아이스크림 샌드위치","아이스크림 · 1개",2000,"ice","today/td2-235-ice-cream-sandwich.jpg"],["t236","GS25 유어스 젤라또 망고 120ml","아이스크림 · 1개",3500,"ice","today/td2-236-mango-gelato.jpg"],["t237","이마트24 순두부 젤라또 120ml","아이스크림 · 1개",4000,"ice","today/td2-237-sundubu-gelato.jpg"],["t238","롯데 스크류바","아이스바 · 1개",1800,"ice","today/td2-238-strawberry-ice-cream-b.jpg"],["t239","롯데 누가바","아이스크림 · 1개",2000,"ice","today/td2-239-chocolate-ice-cream-ba.jpg"],["t240","롯데 썬키스트 망고바","아이스크림 · 1개",1600,"ice","today/td2-240-mango-ice-bar.jpg"],["t241","해태 딸기 아이스바","아이스크림 · 1개",1500,"ice","today/td2-241-strawberry-ice-bar.jpg"],["t242","빙그레 포도 아이스바","아이스크림 · 1개",1500,"ice","today/td2-242-grape-ice-bar.jpg"],["t243","GS25 유어스 과일 빙수","빙수 · 1개",7900,"ice","today/td2-243-fruit-bingsu.jpg"],["t244","GS25 유어스 요거트 빙수","빙수 · 1개",8900,"ice","today/td2-244-yogurt-bingsu.jpg"],["t245","GS25 유어스 치즈 빙수","빙수 · 1개",8900,"ice","today/td2-245-cheese-bingsu.jpg"],["t246","GS25 유어스 초코 빙수","빙수 · 1개",8900,"ice","today/td2-246-chocolate-bingsu.jpg"],["t247","크리넥스 각티슈 250매","티슈·휴지 · 1개",2500,"life","today/td2-247-box-tissue-250-sheets.jpg"],["t248","크리넥스 미니 티슈 10입","티슈·휴지 · 1개",1500,"life","today/td2-248-mini-tissue-10-pack.jpg"],["t249","크리넥스 페이셜 티슈 2겹","티슈·휴지 · 1개",3000,"life","today/td2-249-facial-tissue-box-2-pl.jpg"],["t250","깨끗한나라 깨끗한 물티슈 80매","물티슈 · 1개",2000,"life","today/td2-250-wet-wipes-80-sheets.jpg"],["t251","아쿠아 핸디 물티슈 10매","물티슈 · 1개",900,"life","today/td2-251-pocket-wet-wipes-10-sh.jpg"],["t252","깨끗한나라 핸디 물티슈 캡형 20매","물티슈 · 1개",2500,"life","today/td2-252-handy-wet-wipes.jpg"],["t253","2080 칫솔 2입","구강용품 · 2개입",2000,"life","today/td2-253-toothbrush-2-pack.jpg"],["t254","2080 키즈 칫솔 1입","구강용품 · 1개",1500,"life","today/td2-254-kids-toothbrush.jpg"],["t255","2080 치약 120g","구강용품 · 1개",2500,"life","today/td2-255-toothpaste-120g.jpg"],["t256","페리오 토탈7 민트 치약 120g","구강용품 · 1개",3000,"life","today/td2-256-mint-toothpaste.jpg"],["t257","애니세이프 KF94 보건용 마스크 5매","보건용 마스크 · 1개",5000,"life","today/td2-257-kf94-face-mask-5-pack.jpg"],["t258","대일 아쿠아밴드 10매","밴드·응급용품 · 1개",2500,"life","today/td2-258-aqua-bandage-10-pcs.jpg"],["t259","대일 밴드 20매","밴드·응급용품 · 1개",2000,"life","today/td2-259-bandage-20-pcs.jpg"],["t260","대일 밴드 케이스","밴드·응급용품 · 1개",3500,"life","today/td2-260-first-aid-plaster-case.jpg"],["t261","에너자이저 맥스 AA 2입","건전지 · 2개입",5600,"life","today/td2-261-aa-battery-2-pack.jpg"],["t262","벡셀 알카라인 AAA 2입","건전지 · 2개입",4600,"life","today/td2-262-aaa-battery-2-pack.jpg"],["t263","듀라셀 디럭스 AA 4입","건전지 · 1개",10800,"life","today/td2-263-aa-battery-4-pack.jpg"],["t264","아이리버 USB-C 충전 케이블 1m","충전 케이블·어댑터 · 1개",5000,"life","today/td2-264-usb-c-charging-cable-1.jpg"],["t265","아이리버 USB-A to C 충전 케이블","충전 케이블·어댑터 · 1개",4000,"life","today/td2-265-usb-charging-cable.jpg"],["t266","도루코 일회용 면도기 2입","면도용품 · 2개입",2500,"life","today/td2-266-disposable-razor-2-pac.jpg"],["t267","도루코 페이스3 면도기","면도용품 · 1개",4000,"life","today/td2-267-3-blade-razor.jpg"],["t268","좋은느낌 중형 생리대 10매","생리대 · 1개",3500,"life","today/td2-268-sanitary-pad-10-pcs.jpg"],["t269","니베아 핸드크림 75ml","스킨케어 · 1개",4000,"life","today/td2-269-hand-cream-80ml.jpg"],["t270","니베아 썬 SPF50+ 50ml","스킨케어 · 1개",9000,"life","today/td2-270-sunscreen-spf50-50ml.jpg"],["t271","니베아 립밤 4.8g","스킨케어 · 1개",2500,"life","today/td2-271-lip-balm.jpg"],["t272","버츠비 립밤 2종 세트","스킨케어 · 1세트",4500,"life","today/td2-272-lip-balm-set.jpg"]];
+  var IMG_BASE = '../assets/img/'; /* 카탈로그 img 값이 'today/...' → ../assets/img/today/... */
+  var MAIL_TO = 'pash1111111111@gmail.com';
+  var CATS = [
+    {k:'all',   label:'전체'},
+    {k:'drink', label:'음료'},
+    {k:'lunch', label:'도시락'},
+    {k:'cup',   label:'라면'},
+    {k:'snack', label:'과자'},
+    {k:'ice',   label:'아이스크림'},
+    {k:'life',  label:'생활'}
+  ];
+  var CAT_LABEL = {};
+  CATS.forEach(function(c){ if(c.k!=='all') CAT_LABEL[c.k] = c.label; });
+  var NEW_CAT_ORDER = ['drink','lunch','cup','snack','ice','life'];
+
+  var ITEMS = RAW.map(function(r){ return {id:r[0], name:r[1], desc:r[2], price:r[3], cat:r[4], img:r[5]}; });
+  var BY_ID = {};
+  ITEMS.forEach(function(it){ BY_ID[it.id] = it; });
+
+  var PAGE_FIRST = 12, PAGE_MORE = 24;
+  var MAX_SIDE = 800, MAX_BYTES = 200 * 1024, MIN_BYTES = 100 * 1024;
+
+  /* ── 상태 ── */
+  var q = '', cat = 'all', shown = PAGE_FIRST;
+  var selected = null, mode = null, pending = null, busy = false;
+  var queue = [];
+
+  /* ── DOM ── */
+  function $(id){ return document.getElementById(id); }
+  var hd = $('hd'), qPill = $('qPill'), st1 = $('st1'), st2 = $('st2'), st3 = $('st3');
+  var selCard = $('selCard'), qInput = $('qInput'), qClear = $('qClear'), chips = $('chips');
+  var cmpCard = $('cmpCard'), cmpName = $('cmpName'), cmpId = $('cmpId'), cmpMeta = $('cmpMeta'), cmpClose = $('cmpClose');
+  var cmpOldPh = $('cmpOldPh'), cmpOldImg = $('cmpOldImg');
+  var newCard = $('newCard'), newClose = $('newClose'), npName = $('npName'), npPrice = $('npPrice'), npCat = $('npCat'), npErr = $('npErr');
+  var listCard = $('listCard'), resCount = $('resCount'), resHint = $('resHint'), prodList = $('prodList'), moreBtn = $('moreBtn');
+  var emptyBox = $('emptyBox'), emptyTitle = $('emptyTitle'), emptySub = $('emptySub'), newBtnEmpty = $('newBtnEmpty'), newBtnFoot = $('newBtnFoot');
+  var queueCard = $('queueCard'), qCount = $('qCount'), qClearAll = $('qClearAll'), qEmpty = $('qEmpty'), qList = $('qList');
+  var sendBox = $('sendBox'), shareBtn = $('shareBtn'), shareHint = $('shareHint'), saveBtn = $('saveBtn'), mailBtn = $('mailBtn');
+  var zipBtn = $('zipBtn'), copyBtn = $('copyBtn'), jsonBtn = $('jsonBtn');
+  var barQ = $('barQ'), barShare = $('barShare');
+  var toastEl = $('toast'), zoomModal = $('zoomModal'), zoomImg = $('zoomImg'), zoomCap = $('zoomCap'), zoomX = $('zoomX');
+  var camInput = $('camInput'), galInput = $('galInput');
+
+  var EMPTY_SLOT_HTML =
+    '<div class="ba-empty"><span class="ph-ic" aria-hidden="true">📷</span>' +
+    '<span class="ph-tx">아직 사진이 없어요<br>아래 [📷 매장 카메라로 촬영]을 누르세요</span></div>';
+  var EMPTY_META = '사진을 찍으면 정사각 800×800 · JPEG 100~200KB로 자동 변환돼요.';
+
+  /* ── 유틸 ── */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+  function norm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+  function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
+  function fmtNum(n){ return Number(n).toLocaleString('ko-KR'); }
+  function kb(bytes){
+    if (!bytes && bytes !== 0) return '-';
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + 'MB';
+    return Math.max(1, Math.round(bytes / 1024)) + 'KB';
+  }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function ts(sep){
+    var d = new Date();
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + (sep || ' ') + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function stamp(){
+    var d = new Date();
+    return '' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes());
+  }
+  function uid(){ return 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function sanitizeFile(s){
+    return String(s).replace(/[\\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').replace(/[. ]+$/g, '').trim();
+  }
+  function scrollTo(el){
+    if (!el) return;
+    try { el.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){ el.scrollIntoView(); }
+  }
+
+  var toastTimer = 0;
+  function toast(msg, ms){
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.hidden = true; }, ms || 2600);
+  }
+
+  /* ── ① 카테고리 칩 ── */
+  function renderChips(){
+    chips.innerHTML = CATS.map(function(c){
+      return '<button class="chip' + (cat === c.k ? ' on' : '') + '" type="button" data-cat="' + c.k + '" aria-pressed="' + (cat === c.k) + '">' + esc(c.label) + '</button>';
+    }).join('');
+  }
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    cat = b.getAttribute('data-cat') || 'all';
+    shown = PAGE_FIRST;
+    renderChips();
+    renderList();
+  });
+
+  /* ── ① 검색 ── */
+  qInput.addEventListener('input', function(){
+    q = qInput.value || '';
+    shown = PAGE_FIRST;
+    qClear.hidden = !q;
+    renderList();
+  });
+  qClear.addEventListener('click', function(){
+    q = ''; qInput.value = ''; qClear.hidden = true; shown = PAGE_FIRST;
+    renderList(); qInput.focus();
+  });
+
+  function filtered(){
+    var toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var out = ITEMS.filter(function(it){
+      if (cat !== 'all' && it.cat !== cat) return false;
+      if (!toks.length) return true;
+      var hay = norm(it.name + ' ' + it.desc + ' ' + it.id);
+      for (var i = 0; i < toks.length; i++){ if (hay.indexOf(norm(toks[i])) < 0) return false; }
+      return true;
+    });
+    if (toks.length){
+      var first = norm(toks[0]);
+      out.sort(function(a, b){
+        var an = norm(a.name), bn = norm(b.name);
+        var ar = an.indexOf(first) === 0 ? 0 : (an.indexOf(first) >= 0 ? 1 : 2);
+        var br = bn.indexOf(first) === 0 ? 0 : (bn.indexOf(first) >= 0 ? 1 : 2);
+        return ar - br;
+      });
+    }
+    return out;
+  }
+
+  function queuedIds(){
+    var m = {};
+    queue.forEach(function(it){ if (!it.isNew) m[it.id] = true; });
+    return m;
+  }
+
+  function rowHtml(it, qm){
+    return '<li><button class="prow" type="button" data-id="' + esc(it.id) + '" aria-pressed="' + (selected === it.id) + '">' +
+      '<img class="pthumb" src="' + IMG_BASE + esc(it.img) + '" alt="" width="58" height="58" loading="lazy" decoding="async">' +
+      '<span class="pinfo">' +
+        '<span class="pnm">' + esc(it.name) + '</span>' +
+        '<span class="pdesc">' + esc(it.desc) + '</span>' +
+        '<span class="pprice">' + won(it.price) + '<em>' + esc(it.id) + '</em></span>' +
+      '</span>' +
+      (qm[it.id] ? '<span class="ptag">✅ 담음</span>' : '') +
+      '<span class="pgo" aria-hidden="true">›</span>' +
+    '</button></li>';
+  }
+
+  function renderList(){
+    var res = filtered();
+    var qm = queuedIds();
+    var slice = res.slice(0, shown);
+    prodList.innerHTML = slice.map(function(it){ return rowHtml(it, qm); }).join('');
+    moreBtn.hidden = res.length <= shown;
+    if (!moreBtn.hidden){
+      var rest = res.length - shown;
+      moreBtn.textContent = '더 보기 (남은 ' + rest + '개)';
+    }
+    var catLabel = cat === 'all' ? '' : CAT_LABEL[cat];
+    var sq = q.trim();
+    if (!sq && !catLabel){
+      resCount.textContent = '전체 상품 ' + ITEMS.length + '종';
+    } else {
+      resCount.textContent = (catLabel ? '[' + catLabel + '] ' : '') + (sq ? '“' + sq + '” ' : '') + '검색 결과 ' + res.length + '개';
+    }
+    resHint.textContent = res.length ? '상품을 누르면 사진 비교로 넘어가요' : '';
+
+    var isEmpty = res.length === 0;
+    emptyBox.hidden = !isEmpty;
+    newBtnFoot.hidden = isEmpty;
+    if (isEmpty){
+      emptyTitle.textContent = (sq ? '“' + sq + '”' : (catLabel || '이') ) + '에 해당하는 상품이 없어요';
+      emptySub.textContent = '목록에 없는 상품이면 아래 버튼으로 새 상품 등록을 해 주세요.';
+      newBtnEmpty.textContent = sq ? ('➕ “' + sq + '” 목록에 없는 새 상품 등록') : '➕ 목록에 없는 새 상품 등록';
+    }
+  }
+
+  moreBtn.addEventListener('click', function(){
+    shown += PAGE_MORE;
+    renderList();
+  });
+
+  prodList.addEventListener('click', function(e){
+    var b = e.target.closest('.prow');
+    if (!b) return;
+    selectProduct(b.getAttribute('data-id'));
+  });
+
+  function updateStep(){
+    var s = mode === 'existing' ? 2 : (mode === 'new' ? 2 : 1);
+    st1.className = s === 1 ? 'on' : '';
+    st2.className = s === 2 ? 'on' : '';
+    st3.className = queue.length ? 'on' : '';
+  }
+
+  /* ── ② 선택 상품 비교 ── */
+  function activeRoot(){
+    if (mode === 'existing' && !cmpCard.hidden) return cmpCard;
+    if (mode === 'new' && !newCard.hidden) return newCard;
+    return null;
+  }
+
+  function setSlotEmpty(root){
+    root.querySelector('.ba-box.new').classList.remove('hasimg');
+    root.querySelector('.js-newph').innerHTML = EMPTY_SLOT_HTML;
+    var meta = root.querySelector('.js-pmeta');
+    meta.textContent = EMPTY_META;
+    meta.classList.remove('pend');
+    root.querySelector('.js-add').disabled = true;
+  }
+
+  function renderPending(){
+    var root = activeRoot();
+    if (!root) return;
+    var box = root.querySelector('.ba-box.new');
+    var ph = root.querySelector('.js-newph');
+    if (!pending){
+      setSlotEmpty(root);
+      return;
+    }
+    box.classList.add('hasimg');
+    ph.innerHTML = '';
+    var im = document.createElement('img');
+    im.src = pending.url;
+    im.alt = '방금 찍은 매장 사진';
+    im.title = '눌러서 크게 보기';
+    ph.appendChild(im);
+    var b = document.createElement('span');
+    b.className = 'ba-badge';
+    b.textContent = '방금 찍음';
+    ph.appendChild(b);
+    var meta = root.querySelector('.js-pmeta');
+    meta.textContent = '✅ 800×800 · JPEG ' + kb(pending.bytes) + ' · 원본 ' + fmtNum(pending.origW) + '×' + fmtNum(pending.origH) + ' (' + kb(pending.origBytes) + ')';
+    meta.classList.add('pend');
+    root.querySelector('.js-add').disabled = false;
+  }
+
+  function clearPending(){
+    if (pending){
+      try { URL.revokeObjectURL(pending.url); } catch(e){}
+      pending = null;
+    }
+  }
+
+  function selectProduct(id){
+    var it = BY_ID[id];
+    if (!it) return;
+    clearPending();
+    selected = id;
+    mode = 'existing';
+    cmpName.textContent = it.name;
+    cmpId.textContent = it.id;
+    cmpMeta.textContent = it.desc + ' · ' + won(it.price);
+    cmpOldImg.src = IMG_BASE + it.img;
+    cmpOldImg.alt = it.name + ' 현재 사이트 사진';
+    cmpOldPh.setAttribute('role', 'button');
+    cmpOldPh.setAttribute('tabindex', '0');
+    cmpOldPh.setAttribute('aria-label', '현재 사이트 사진 크게 보기');
+    newCard.hidden = true;
+    cmpCard.hidden = false;
+    renderPending();
+    renderList();
+    updateStep();
+    scrollTo(cmpCard);
+  }
+
+  function closeSelection(){
+    clearPending();
+    selected = null;
+    mode = null;
+    cmpCard.hidden = true;
+    newCard.hidden = true;
+    npErr.hidden = true;
+    renderList();
+    updateStep();
+  }
+
+  cmpClose.addEventListener('click', function(){ closeSelection(); scrollTo(selCard); });
+  newClose.addEventListener('click', function(){ closeSelection(); scrollTo(selCard); });
+
+  /* ── ② 새 상품 모드 ── */
+  (function initNewCat(){
+    npCat.innerHTML = NEW_CAT_ORDER.map(function(k){
+      return '<option value="' + k + '">' + CAT_LABEL[k] + '</option>';
+    }).join('');
+  })();
+
+  function openNew(prefillName){
+    clearPending();
+    selected = null;
+    mode = 'new';
+    npName.value = prefillName != null ? prefillName : (q.trim() || '');
+    npPrice.value = '';
+    npCat.value = (cat !== 'all') ? cat : 'snack';
+    npErr.hidden = true;
+    cmpCard.hidden = true;
+    newCard.hidden = false;
+    renderPending();
+    renderList();
+    updateStep();
+    scrollTo(newCard);
+  }
+
+  function showNpErr(msg){
+    if (!msg){ npErr.hidden = true; npErr.textContent = ''; return; }
+    npErr.textContent = msg;
+    npErr.hidden = false;
+  }
+
+  newBtnEmpty.addEventListener('click', function(){ openNew(q.trim()); });
+  newBtnFoot.addEventListener('click', function(){ openNew(null); });
+  [npName, npPrice].forEach(function(el){
+    el.addEventListener('input', function(){ if (!npErr.hidden) showNpErr(''); });
+  });
+
+  /* ── ② 촬영 · 800×800 JPEG 변환 ── */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('.js-cam, .js-gal') : null;
+    if (t){
+      if (t.classList.contains('js-cam')) camInput.click();
+      else galInput.click();
+    }
+  });
+
+  camInput.addEventListener('change', onPick);
+  galInput.addEventListener('change', onPick);
+
+  function onPick(e){
+    var f = e.target.files && e.target.files[0];
+    try { e.target.value = ''; } catch(err){}
+    if (!f) return;
+    handleFile(f);
+  }
+
+  function isImageFile(file){
+    if (/^image\//.test(file.type || '')) return true;
+    return /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(file.name || '');
+  }
+
+  function handleFile(file){
+    if (!isImageFile(file)){ toast('⚠️ 사진 파일(jpg·png)만 고를 수 있어요.'); return; }
+    if (busy){ toast('사진을 처리하는 중이에요 — 잠시만요.'); return; }
+    busy = true;
+    toast('📸 사진을 800×800으로 줄이는 중…', 1400);
+    resizeSquare(file).then(function(res){
+      clearPending();
+      pending = res;
+      renderPending();
+      toast('✅ 800×800 · ' + kb(res.bytes) + ' 로 줄였어요 — 확인하고 [📋 촬영 대기함에 넣기]', 2200);
+    }).catch(function(err){
+      var m = (err && err.message) ? err.message : String(err);
+      toast('⚠️ 사진을 처리하지 못했어요: ' + m, 3400);
+    }).then(function(){ busy = false; });
+  }
+
+  function loadSource(file){
+    return new Promise(function(resolve, reject){
+      var triedImg = false;
+      function loadImg(){
+        if (triedImg) return;
+        triedImg = true;
+        var url = URL.createObjectURL(file);
+        var im = new Image();
+        im.onload = function(){
+          resolve({el:im, w:im.naturalWidth, h:im.naturalHeight, cleanup:function(){ URL.revokeObjectURL(url); }});
+        };
+        im.onerror = function(){
+          URL.revokeObjectURL(url);
+          reject(new Error('사진 파일을 열 수 없어요. 다른 사진으로 다시 시도해 주세요'));
+        };
+        im.src = url;
+      }
+      if (window.createImageBitmap){
+        createImageBitmap(file, {imageOrientation:'from-image'}).then(function(bmp){
+          if (!bmp.width || !bmp.height) throw new Error('empty bitmap');
+          resolve({el:bmp, w:bmp.width, h:bmp.height, cleanup:function(){ try { bmp.close(); } catch(e){} }});
+        }).catch(function(){ loadImg(); });
+      } else {
+        loadImg();
+      }
+    });
+  }
+
+  function resizeSquare(file){
+    return loadSource(file).then(function(src){
+      if (!src.w || !src.h){ src.cleanup(); return Promise.reject(new Error('사진 크기를 읽을 수 없어요')); }
+      var side = Math.min(src.w, src.h);
+      var sx = Math.floor((src.w - side) / 2), sy = Math.floor((src.h - side) / 2);
+      var c = document.createElement('canvas');
+      c.width = MAX_SIDE; c.height = MAX_SIDE;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, MAX_SIDE, MAX_SIDE);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(src.el, sx, sy, side, side, 0, 0, MAX_SIDE, MAX_SIDE);
+      src.cleanup();
+
+      function enc(quality){
+        return new Promise(function(r){ c.toBlob(function(b){ r(b); }, 'image/jpeg', quality); });
+      }
+      return enc(0.88).then(function(blob){
+        if (!blob) throw new Error('이미지 변환에 실패했어요');
+        var qq = 0.88;
+        var chain = Promise.resolve();
+        if (blob.size > MAX_BYTES){
+          var downs = [0.82, 0.76, 0.70, 0.64, 0.58, 0.52, 0.46, 0.40, 0.34];
+          downs.forEach(function(dq){
+            chain = chain.then(function(){
+              if (blob.size <= MAX_BYTES) return;
+              return enc(dq).then(function(b){ if (b){ blob = b; qq = dq; } });
+            });
+          });
+        } else if (blob.size < MIN_BYTES){
+          var ups = [0.95, 1.0];
+          ups.forEach(function(uq){
+            chain = chain.then(function(){
+              return enc(uq).then(function(b){ if (b && b.size <= MAX_BYTES && b.size > blob.size){ blob = b; qq = uq; } });
+            });
+          });
+        }
+        return chain.then(function(){
+          return {
+            blob: blob, url: URL.createObjectURL(blob), bytes: blob.size, q: qq,
+            origW: src.w, origH: src.h, origBytes: file.size || 0, origName: file.name || ''
+          };
+        });
+      });
+    });
+  }
+
+  /* ── ③ 대기함에 넣기 ── */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.js-add') : null;
+    if (b) addToQueue();
+  });
+
+  function nextNewId(){
+    var d = new Date();
+    var base = 'new-' + p2(d.getMonth() + 1) + p2(d.getDate()) + '-';
+    var n = 1;
+    var used = {};
+    queue.forEach(function(it){ used[it.id] = true; });
+    while (used[base + p2(n)]) n++;
+    return base + p2(n);
+  }
+
+  function addToQueue(){
+    if (!pending) return;
+    var item = null;
+    if (mode === 'existing'){
+      var it = BY_ID[selected];
+      if (!it) return;
+      item = {key:uid(), id:it.id, name:it.name, price:it.price, cat:it.cat, isNew:false};
+    } else if (mode === 'new'){
+      var nm = (npName.value || '').trim().replace(/\s+/g, ' ');
+      var pv = (npPrice.value || '').trim();
+      if (!nm){ showNpErr('상품명을 입력해 주세요.'); npName.focus(); return; }
+      if (nm.length > 40){ showNpErr('상품명은 40자 이하로 적어 주세요.'); npName.focus(); return; }
+      if (!/^\d+$/.test(pv) || parseInt(pv, 10) <= 0 || parseInt(pv, 10) > 1000000){
+        showNpErr('희망 판매가를 숫자(원)로 입력해 주세요. 예) 1500'); npPrice.focus(); return;
+      }
+      showNpErr('');
+      item = {key:uid(), id:nextNewId(), name:nm, price:parseInt(pv, 10), cat:(npCat.value || 'snack'), isNew:true};
+    } else {
+      return;
+    }
+    item.blob = pending.blob;
+    item.url = pending.url;
+    item.bytes = pending.bytes;
+    item.q = pending.q;
+    item.origW = pending.origW;
+    item.origH = pending.origH;
+    item.origBytes = pending.origBytes;
+    item.origName = pending.origName;
+    item.filename = sanitizeFile(item.id + '_' + item.name) + '.jpg';
+    queue.push(item);
+    pending = null; /* 소유권을 대기함으로 넘김 (URL 회수 안 함) */
+    toast('✅ 촬영 대기함에 넣었어요 (' + queue.length + '건)');
+    closeSelection();
+    q = ''; qInput.value = ''; qClear.hidden = true; shown = PAGE_FIRST;
+    renderAll();
+    updateStep();
+    scrollTo(selCard);
+  }
+
+  function removeQ(key){
+    var i = -1;
+    for (var k = 0; k < queue.length; k++){ if (queue[k].key === key){ i = k; break; } }
+    if (i < 0) return;
+    try { URL.revokeObjectURL(queue[i].url); } catch(e){}
+    var nm = queue[i].name;
+    queue.splice(i, 1);
+    renderAll();
+    updateStep();
+    toast('🗑 “' + nm + '” 대기함에서 뺐어요 (' + queue.length + '건)');
+  }
+
+  qList.addEventListener('click', function(e){
+    var b = e.target.closest('.qdel');
+    if (b) removeQ(b.getAttribute('data-k'));
+  });
+
+  qClearAll.addEventListener('click', function(){
+    if (!queue.length) return;
+    if (!window.confirm('촬영 대기함의 사진 ' + queue.length + '건을 모두 비울까요?')) return;
+    queue.forEach(function(it){ try { URL.revokeObjectURL(it.url); } catch(e){} });
+    queue = [];
+    renderAll();
+    updateStep();
+    toast('🧹 촬영 대기함을 비웠어요.');
+  });
+
+  /* ── ③ 목록 텍스트 · JSON ── */
+  function metaObj(){
+    return {
+      v: 1,
+      createdAt: new Date().toISOString(),
+      source: 'WorldPeople 매장 실사 촬영 페이지',
+      count: queue.length,
+      items: queue.map(function(it){
+        return {
+          file: it.filename, id: it.id, name: it.name, price: it.price,
+          cat: it.cat, catLabel: CAT_LABEL[it.cat] || it.cat, isNew: !!it.isNew,
+          width: MAX_SIDE, height: MAX_SIDE, bytes: it.bytes,
+          orig: {w: it.origW, h: it.origH, bytes: it.origBytes, name: it.origName}
+        };
+      })
+    };
+  }
+  function metaJson(){ return JSON.stringify(metaObj(), null, 2); }
+  function metaText(){
+    var L = [];
+    L.push('[매장 실사 촬영 목록] ' + ts());
+    L.push('총 ' + queue.length + '건 · 800×800 JPEG');
+    L.push('');
+    queue.forEach(function(it, i){
+      L.push((i + 1) + '. ' + it.id + ' | ' + it.name + ' | ' + won(it.price) + ' | ' + (CAT_LABEL[it.cat] || it.cat) + ' · ' + (it.isNew ? '새 상품' : '기존 상품'));
+      L.push('   파일: ' + it.filename + ' (' + kb(it.bytes) + ')');
+    });
+    L.push('');
+    L.push('※ 사이트 사진 폴더: work/wp365-site/assets/img/today/');
+    return L.join('\n');
+  }
+
+  function copySilent(text){
+    try {
+      if (navigator.clipboard && window.isSecureContext){
+        return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+      }
+    } catch(e){}
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    } catch(e){ return false; }
+  }
+
+  /* ── ③ 다운로드 · ZIP · 공유 · 메일 ── */
+  function downloadBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); try { a.remove(); } catch(e){} }, 1500);
+  }
+
+  saveBtn.addEventListener('click', function(){
+    if (!queue.length) return;
+    var text = metaText();
+    copySilent(text).then(function(copied){
+      var i = 0;
+      function next(){
+        if (i >= queue.length){
+          toast('📥 이미지 ' + queue.length + '장 저장' + (copied ? ' + 목록 복사' : '') + ' 완료 — 다운로드 폴더를 확인하세요.', 3200);
+          return;
+        }
+        var it = queue[i++];
+        downloadBlob(it.blob, it.filename);
+        setTimeout(next, 320);
+      }
+      next();
+    });
+  });
+
+  /* ZIP (store 방식, UTF-8 파일명) */
+  var CRC_T = null;
+  function crcTable(){
+    if (CRC_T) return CRC_T;
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++){
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    CRC_T = t;
+    return t;
+  }
+  function crc32(u8){
+    var t = crcTable();
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) crc = (crc >>> 8) ^ t[(crc ^ u8[i]) & 0xFF];
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function buildZip(){
+    var enc = new TextEncoder();
+    var entries = queue.map(function(it){ return {name: it.filename, blob: it.blob}; });
+    entries.push({name: '목록.txt', text: metaText()});
+    entries.push({name: 'list.json', text: metaJson()});
+    var now = new Date();
+    var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+    var dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+    var parts = [], central = [], offset = 0;
+
+    return entries.reduce(function(chain, en){
+      return chain.then(function(){
+        var p = en.text != null ? Promise.resolve(enc.encode(en.text)) : en.blob.arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+        return p.then(function(data){
+          var nb = enc.encode(en.name);
+          var crc = crc32(data);
+          var lh = new DataView(new ArrayBuffer(30));
+          lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+          lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true);
+          lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+          lh.setUint16(26, nb.length, true); lh.setUint16(28, 0, true);
+          parts.push(new Uint8Array(lh.buffer), nb, data);
+          var ch = new DataView(new ArrayBuffer(46));
+          ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+          ch.setUint16(12, dosTime, true); ch.setUint16(14, dosDate, true);
+          ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+          ch.setUint16(28, nb.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true); ch.setUint16(34, 0, true);
+          ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+          central.push(new Uint8Array(ch.buffer), nb);
+          offset += 30 + nb.length + data.length;
+        });
+      });
+    }, Promise.resolve()).then(function(){
+      var cdSize = central.reduce(function(a, b){ return a + b.length; }, 0);
+      var eocd = new DataView(new ArrayBuffer(22));
+      eocd.setUint32(0, 0x06054b50, true); eocd.setUint16(4, 0, true); eocd.setUint16(6, 0, true);
+      eocd.setUint16(8, entries.length, true); eocd.setUint16(10, entries.length, true);
+      eocd.setUint32(12, cdSize, true); eocd.setUint32(16, offset, true); eocd.setUint16(20, 0, true);
+      return new Blob(parts.concat(central, [new Uint8Array(eocd.buffer)]), {type: 'application/zip'});
+    });
+  }
+
+  zipBtn.addEventListener('click', function(){
+    if (!queue.length) return;
+    toast('🗜️ ZIP 만드는 중…', 1600);
+    buildZip().then(function(blob){
+      var name = '매장실사_' + stamp() + '.zip';
+      downloadBlob(blob, name);
+      toast('🗜️ ZIP 저장 시작 — ' + name, 3000);
+    }).catch(function(err){
+      toast('⚠️ ZIP을 만들지 못했어요: ' + (err && err.message ? err.message : err), 3400);
+    });
+  });
+
+  function canShareFiles(){
+    try {
+      if (!navigator.share || !navigator.canShare) return false;
+      var probe = new File(['x'], 'probe.jpg', {type: 'image/jpeg'});
+      return !!navigator.canShare({files: [probe]});
+    } catch(e){ return false; }
+  }
+
+  function shareAll(){
+    if (!queue.length) return;
+    if (!canShareFiles()){
+      toast('이 브라우저는 사진 파일 공유를 지원하지 않아요. [📥 보정용 이미지+목록 저장]이나 [✉️ 메일]을 이용해 주세요.', 3600);
+      return;
+    }
+    var files = queue.map(function(it){ return new File([it.blob], it.filename, {type: 'image/jpeg'}); });
+    var text = '[매장 실사] 상품 사진 ' + queue.length + '장\n' + queue.map(function(it){ return it.id + ' ' + it.name + ' (' + won(it.price) + ')'; }).join('\n');
+    navigator.share({files: files, title: '매장 실사 촬영', text: text}).then(function(){
+      toast('📤 공유 창으로 넘겼어요 — 지메일·카톡 등 보낼 앱을 골라 주세요.', 3200);
+    }).catch(function(err){
+      if (err && err.name === 'AbortError') return;
+      toast('⚠️ 공유를 열지 못했어요: ' + (err && err.message ? err.message : err), 3400);
+    });
+  }
+  shareBtn.addEventListener('click', shareAll);
+  barShare.addEventListener('click', shareAll);
+
+  function updateMail(){
+    var n = queue.length;
+    var subject = '[매장 실사] 상품 사진 ' + n + '장 · ' + ts();
+    var L = [];
+    L.push('[매장 실사 촬영] 상품 사진 ' + n + '장');
+    L.push('');
+    queue.slice(0, 20).forEach(function(it, i){
+      L.push((i + 1) + '. ' + it.id + ' | ' + it.name + ' | ' + won(it.price) + ' | ' + (CAT_LABEL[it.cat] || it.cat) + (it.isNew ? ' (새 상품)' : '') + ' → ' + it.filename);
+    });
+    if (n > 20) L.push('… 외 ' + (n - 20) + '건 (전체 목록은 [📥 보정용 이미지+목록 저장] 또는 [📋 목록 복사] 이용)');
+    L.push('');
+    L.push('※ 사진 파일 ' + n + '장을 이 메일에 첨부해 주세요.');
+    L.push('※ 폰에서는 [📤 사진 바로 공유/보내기]로 지메일·카톡에 사진을 바로 넘길 수 있어요.');
+    mailBtn.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(L.join('\n'));
+  }
+
+  copyBtn.addEventListener('click', function(){
+    if (!queue.length) return;
+    copySilent(metaText()).then(function(ok){ toast(ok ? '📋 목록 텍스트를 복사했어요.' : '⚠️ 복사가 막혀 있어요 — [📥 저장]을 이용해 주세요.'); });
+  });
+  jsonBtn.addEventListener('click', function(){
+    if (!queue.length) return;
+    copySilent(metaJson()).then(function(ok){ toast(ok ? '🧾 JSON 메타를 복사했어요.' : '⚠️ 복사가 막혀 있어요 — [🗜️ ZIP]의 list.json을 이용해 주세요.'); });
+  });
+
+  /* ── 대기함 렌더 ── */
+  function renderQueue(){
+    var n = queue.length;
+    qPill.textContent = '📋 촬영 대기함 (' + n + '건)';
+    qPill.classList.toggle('empty', n === 0);
+    barQ.textContent = '📋 촬영 대기함 (' + n + '건)';
+    barShare.hidden = n === 0;
+    qCount.textContent = n + '건';
+    qClearAll.hidden = n === 0;
+    qEmpty.hidden = n > 0;
+    sendBox.hidden = n === 0;
+    qList.innerHTML = queue.map(function(it){
+      return '<li class="qitem">' +
+        '<img class="qthumb" src="' + it.url + '" alt="">' +
+        '<span class="qinfo">' +
+          '<span class="qfile">' + esc(it.filename) + '</span>' +
+          '<span class="qname">' + (it.isNew ? '<span class="qnew">새 상품</span>' : '') + esc(it.name) + '</span>' +
+          '<span class="qmeta">' + esc(CAT_LABEL[it.cat] || it.cat) + ' · ' + won(it.price) + ' · 800×800 · ' + kb(it.bytes) + '</span>' +
+        '</span>' +
+        '<button class="qdel" type="button" data-k="' + esc(it.key) + '" aria-label="' + esc(it.name) + ' 대기함에서 빼기">🗑</button>' +
+      '</li>';
+    }).join('');
+    var sup = canShareFiles();
+    shareHint.textContent = sup ? '안드로이드 크롬에서 지메일·카카오톡 등으로 사진 파일을 바로 넘겨요.'
+                               : '이 브라우저는 파일 공유가 안 돼요 — [📥 저장] 또는 [✉️ 메일]로 보내 주세요.';
+    shareHint.classList.toggle('warn', !sup);
+    updateMail();
+  }
+
+  function renderAll(){
+    renderList();
+    renderQueue();
+    updateStep();
+  }
+
+  qPill.addEventListener('click', function(){ scrollTo(queueCard); });
+  barQ.addEventListener('click', function(){ scrollTo(queueCard); });
+
+  /* ── 사진 크게 보기 모달 ── */
+  function openZoom(src, cap){
+    zoomImg.src = src;
+    zoomImg.alt = cap || '';
+    zoomCap.textContent = cap || '';
+    zoomModal.hidden = false;
+  }
+  function closeZoom(){
+    zoomModal.hidden = true;
+    zoomImg.removeAttribute('src');
+  }
+  zoomX.addEventListener('click', closeZoom);
+  zoomModal.addEventListener('click', function(e){ if (e.target === zoomModal) closeZoom(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !zoomModal.hidden) closeZoom(); });
+
+  document.addEventListener('click', function(e){
+    var img = e.target && e.target.closest ? e.target.closest('.ba-ph img') : null;
+    if (!img || !img.src) return;
+    var fig = img.closest('figure');
+    var cap = fig ? (fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.trim() : '') : '';
+    var nm = mode === 'existing' ? (BY_ID[selected] ? BY_ID[selected].name : '') : (mode === 'new' ? (npName.value || '새 상품') : '');
+    if (img.id === 'cmpOldImg') cap += ' · ' + nm;
+    else cap += ' · ' + nm + ' (800×800)';
+    openZoom(img.src, cap);
+  });
+
+  /* ── 시작 ── */
+  renderChips();
+  renderList();
+  renderQueue();
+  updateStep();
+})();
+</script>
+</body>
+</html>
