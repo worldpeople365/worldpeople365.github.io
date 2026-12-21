@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 휴대폰 개통·본인인증 — 스마트폰, 유심 카드, 인증 체크, 잠금 해제">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F6F4"/>
+      <stop offset="1" stop-color="#EAF1E4"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A3330"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F7F9F6"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#1C2321" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1C2321" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="716" cy="74" r="122" fill="#C9F24D" opacity="0.42"/>
+  <circle cx="86" cy="456" r="106" fill="#C9F24D" opacity="0.28"/>
+  <circle cx="448" cy="448" r="56" fill="#DDE5DA" opacity="0.8"/>
+  <path d="M0 380 C 140 340, 250 430, 400 392 C 540 356, 660 410, 800 372 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.55"/>
+
+  <!-- signal arcs -->
+  <g fill="none" stroke="#1C2321" stroke-width="7" stroke-linecap="round" opacity="0.85">
+    <path d="M668 130 A 54 54 0 0 1 722 184"/>
+    <path d="M682 104 A 86 86 0 0 1 748 170"/>
+    <path d="M696 80 A 116 116 0 0 1 774 158"/>
+  </g>
+  <circle cx="652" cy="198" r="9" fill="#1C2321"/>
+
+  <!-- phone -->
+  <g filter="url(#soft)">
+    <rect x="300" y="66" width="228" height="386" rx="38" fill="url(#ink)"/>
+    <rect x="314" y="86" width="200" height="346" rx="26" fill="url(#paper)"/>
+    <rect x="376" y="76" width="76" height="12" rx="6" fill="#3A4642"/>
+  </g>
+  <!-- screen header -->
+  <rect x="334" y="114" width="160" height="34" rx="10" fill="#EAF1E4"/>
+  <circle cx="354" cy="131" r="7" fill="#5E7A00"/>
+  <rect x="370" y="124" width="90" height="6" rx="3" fill="#3A4642"/>
+  <rect x="370" y="135" width="58" height="5" rx="2.5" fill="#A3ADAA"/>
+
+  <!-- verification card on screen -->
+  <g filter="url(#soft2)">
+    <rect x="334" y="162" width="160" height="128" rx="16" fill="#FFFFFF" stroke="#DDE2E0"/>
+  </g>
+  <circle cx="374" cy="200" r="20" fill="url(#lime)"/>
+  <path d="M364 200 l7 8 l14 -16" fill="none" stroke="#121615" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="404" y="186" width="70" height="8" rx="4" fill="#1C2321"/>
+  <rect x="404" y="201" width="48" height="7" rx="3.5" fill="#A3ADAA"/>
+  <rect x="350" y="236" width="128" height="10" rx="5" fill="#EDF8CF"/>
+  <rect x="350" y="254" width="92" height="10" rx="5" fill="#EDF8CF"/>
+  <rect x="350" y="272" width="108" height="6" rx="3" fill="#DDE2E0"/>
+
+  <!-- message bubbles -->
+  <rect x="338" y="306" width="104" height="34" rx="14" fill="#1C2321"/>
+  <rect x="350" y="316" width="58" height="6" rx="3" fill="#C9F24D"/>
+  <rect x="350" y="327" width="38" height="5" rx="2.5" fill="#CFD8D4"/>
+  <rect x="390" y="350" width="104" height="34" rx="14" fill="#C9F24D"/>
+  <rect x="402" y="360" width="64" height="6" rx="3" fill="#121615"/>
+  <rect x="402" y="371" width="42" height="5" rx="2.5" fill="#3F5600"/>
+  <rect x="350" y="398" width="128" height="8" rx="4" fill="#DDE2E0"/>
+
+  <!-- USIM card -->
+  <g filter="url(#soft)">
+    <path d="M96 250 h108 a18 18 0 0 1 18 18 v96 a18 18 0 0 1 -18 18 h-108 a18 18 0 0 1 -18 -18 v-76 l18 -38 z" fill="#FFFFFF" stroke="#DDE2E0"/>
+    <path d="M96 250 h28 v38 h-46 v-20 z" fill="#EAF1E4" stroke="#DDE2E0"/>
+    <rect x="108" y="306" width="76" height="56" rx="10" fill="url(#lime)"/>
+    <g stroke="#121615" stroke-width="3" opacity="0.75">
+      <path d="M128 306 v56 M146 306 v56 M164 306 v56 M108 324 h76 M108 344 h76"/>
+    </g>
+    <rect x="98" y="372" width="52" height="7" rx="3.5" fill="#A3ADAA"/>
+  </g>
+
+  <!-- SIM outline above card -->
+  <g transform="translate(196,150)" filter="url(#soft2)">
+    <path d="M0 0 h72 a16 16 0 0 1 16 16 v72 a16 16 0 0 1 -16 16 h-72 a16 16 0 0 1 -16 -16 v-58 l16 -30 z" fill="#1C2321"/>
+    <rect x="12" y="34" width="44" height="36" rx="8" fill="#C9F24D"/>
+    <path d="M26 34 v36 M42 34 v36 M12 52 h44" stroke="#121615" stroke-width="2.4" opacity="0.7"/>
+  </g>
+
+  <!-- shield with check, right -->
+  <g transform="translate(560,246)" filter="url(#soft)">
+    <path d="M70 0 C 96 16, 118 22, 140 26 V 96 C 140 142, 110 172, 70 190 C 30 172, 0 142, 0 96 V 26 C 22 22, 44 16, 70 0 Z" fill="#1C2321"/>
+    <path d="M70 16 C 90 29, 108 34, 124 38 V 96 C 124 132, 100 156, 70 171 C 40 156, 16 132, 16 96 V 38 C 32 34, 50 29, 70 16 Z" fill="url(#lime)"/>
+    <path d="M42 94 l20 22 l38 -46" fill="none" stroke="#121615" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- small lock open badge -->
+  <g transform="translate(120,120)" filter="url(#soft2)">
+    <circle cx="42" cy="42" r="42" fill="#FFFFFF" stroke="#DDE2E0"/>
+    <rect x="26" y="40" width="32" height="26" rx="7" fill="#1C2321"/>
+    <path d="M31 40 v-8 a11 11 0 0 1 22 0" fill="none" stroke="#1C2321" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="42" cy="52" r="4" fill="#C9F24D"/>
+  </g>
+</svg>
