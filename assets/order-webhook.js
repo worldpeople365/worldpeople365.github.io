@@ -167,7 +167,8 @@
       if (res.httpOk && (j.ok === true || j.success === true)) {
         return fakeResponse({ success: 'true', ok: true, sent: true, attachments: j.attachments || 0, order_no: j.order_no || '', at: j.at || '' }, 200);
       }
-      return fakeResponse({ success: 'false', ok: false, error: j.error || ('webhook_' + (res.status || 0)), order_no: j.order_no || '' }, 500);
+      return fakeResponse({ success: 'false', ok: false, error: j.error || ('webhook_' + (res.status || 0)), order_no: j.order_no || '',
+        message: j.message || '', balance: (j.balance === undefined ? null : j.balance), need: (j.need === undefined ? null : j.need), short: (j.short === undefined ? null : j.short) }, 500);
     }).catch(function (err) {
       return fakeResponse({ success: 'false', ok: false, error: String(err) }, 503);
     });
