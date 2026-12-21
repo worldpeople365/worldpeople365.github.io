@@ -2085,20 +2085,14 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
           <p class="wallet-note" data-t="wallet.note">예) 14,000원 주문에 적립 포인트 3,000원이 있으면 적립 포인트 3,000원 → 충전 머니 11,000원 순서로 차감되고, 원장에는 각각 따로 기록됩니다.</p>
         </details>
         <div class="pay-opts" role="radiogroup" aria-label="payment method">
-          <label class="pay-opt on" id="payOptBank">
-            <input type="radio" name="pay_method" value="bank" checked>
-            <span class="dm-body">
-              <span class="dm-h" data-t="pay.bank.h">🏦 계좌이체 (현금 입금)</span>
-              <span class="dm-s" data-t="pay.bank.s">기존 방식 — 하나은행 계좌로 입금</span>
-            </span>
-          </label>
-          <label class="pay-opt" id="payOptPoint">
-            <input type="radio" name="pay_method" value="point">
+          <label class="pay-opt on" id="payOptPoint">
+            <input type="radio" name="pay_method" value="point" checked>
             <span class="dm-body">
               <span class="dm-h" data-t="pay.point.h">💳 충전 머니(예치금)로 결제하기 (전화번호 + 4자리 PIN)</span>
               <span class="dm-s" data-t="pay.point.s">충전 머니 잔액에서 실비 + 수수료 자동 차감 — 적립 포인트가 있으면 먼저 차감</span>
             </span>
           </label>
+          <!-- 2026-12-21: 계좌이체 선택지 제거 — 충전 머니 단독 결제 -->
         </div>
         <details class="pay-note fd-fold" id="pointNotice" hidden><summary><b data-t="pay.point.note.h">💳 충전 머니(예치금) 결제 안내</b></summary>
           <ul>
@@ -2387,7 +2381,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
   // ---- 결제 방식 선택 (🏦 계좌이체 / 💳 포인트(예치금) + 4자리 PIN) (2026-12-21)
   function selectedPay(){
     var el = document.querySelector('input[name="pay_method"]:checked');
-    return el ? el.value : 'bank';
+    return el ? el.value : 'point';
   }
   function syncPay(){
     [].slice.call(document.querySelectorAll('#paySec .pay-opt')).forEach(function(l){
@@ -2469,7 +2463,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
       [msg('dm.title'), isFood ? msg('dm.val.food') : isMeat ? msg('dm.val.meat') : isToday ? msg('dm.val.today') : msg('dm.val.normal')]
     ];
     if(window.WP_ADDR_PHOTO) rows.push([msg('addr.photo.row'), window.WP_ADDR_PHOTO.name + (f.addr.value.trim() ? '' : ' — ' + msg('addr.photo.ok'))]);
-    rows.push([msg('r.pay'), isPoint ? msg('pay.val.point') : msg('pay.bank.h')]);
+    rows.push([msg('r.pay'), msg('pay.val.point')]);
     if(isPoint) rows.push([msg('r.pin'), '••••']);
     if(f.item.value) rows.push([msg('l.item'), f.item.value]);
     if(f.second && f.second.value.trim()) rows.push([msg('l.second'), f.second.value.trim()]);
@@ -2510,9 +2504,9 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
       amount_krw: amt ? String(amt) : '-',
       ref_code: (f.ref_code && f.ref_code.value.trim()) ? f.ref_code.value.trim() : '-',
       use_point: (f.use_point && f.use_point.checked) ? 'YES — use points (max 5,000 KRW per order)' : 'no',
-      payment_method: isPoint ? 'point — 💳 충전 머니(예치금) 결제 (전화번호 + 4자리 PIN)' : 'bank — 🏦 계좌이체 (현금 입금)',
-      pay_phone: isPoint ? f.phone.value.trim() : '-',
-      pay_pin: isPoint ? ((f.pay_pin && f.pay_pin.value.trim()) || '') : '-',
+      payment_method: 'point — 💳 충전 머니(예치금) 결제 (전화번호 + 4자리 PIN)',
+      pay_phone: f.phone.value.trim(),
+      pay_pin: (f.pay_pin && f.pay_pin.value.trim()) || '',
       need_approval: needApproval ? 'YES (100만 원 이상 — 본인 확인 후 승인)' : 'no',
       photos: files.length ? (files.map(function(x){ return x.name; }).join(', ')) : '-',
       page: location.href,
@@ -3887,8 +3881,9 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     if (addrInput.value !== val){
       addrInput.value = val; lastGpsAddrVal = val;
       try { addrInput.dispatchEvent(new Event('input', { bubbles: true })); addrInput.dispatchEvent(new Event('change', { bubbles: true })); } catch(e){}
+      /* 주소가 실제로 새로 바뀔 때만 지도도 한 번 맞춘다 (손으로 움직인 지도를 되돌리지 않도록) */
+      try { if (window.WP_ADDR_MAP_API && window.WP_ADDR_MAP_API.show) window.WP_ADDR_MAP_API.show(gps.lat, gps.lng); } catch(e){}
     }
-    try { if (window.WP_ADDR_MAP_API && window.WP_ADDR_MAP_API.show) window.WP_ADDR_MAP_API.show(gps.lat, gps.lng); } catch(e){}
   }
   function gpsAssignText(){
     if (gps.near) return t('td.gps.assign.near') + ' · ' + t(emartKeyForNear());
@@ -3981,6 +3976,8 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
       fillAddrFromGps(true);   /* 📍 상단 GPS → 주문서 #addrInput 주소칸까지 자동 입력 (2026-12-21) */
       if (todayMode) stockSyncFromLocation();
     });
+    /* 2026-12-21: GPS 좌표가 새로 잡힐 때 딱 1회만 지도 중심을 맞춘다 (0.7초 setInterval 제거) */
+    try { if (window.WP_ADDR_MAP_API && window.WP_ADDR_MAP_API.show) window.WP_ADDR_MAP_API.show(lat, lng, true); } catch(e){}
   }
   function onGpsError(err){
     gps.busy = false;
@@ -4185,15 +4182,12 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
 
 </script>
 <style id="loc-cta-style">
-/* ==== ① GPS 먼저 누르기 유도: 라임 펄스·글로우 (2026-12-21) ==== */
+/* ==== ① GPS 먼저 누르기 유도: 라임 테두리(정적) (2026-12-21 · 12-21 깜박임 제거로 펄스 삭제) ==== */
 .loc-step-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:27px;height:27px;border-radius:50%;background:#C9F24D;color:#1C2321;font-size:16px;font-weight:900;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);letter-spacing:0}
-.fg-gps-btn:not(.is-loc-set),.tt-gps-btn:not(.is-loc-set){border:3px solid #C9F24D!important;animation:locPulse 1.5s ease-in-out infinite}
-.fg-gps-btn:not(.is-loc-set) .loc-step-badge,.tt-gps-btn:not(.is-loc-set) .loc-step-badge{animation:locBadge 1.5s ease-in-out infinite}
-.fg-gps-btn.is-loc-set,.tt-gps-btn.is-loc-set{animation:none!important;border:0!important}
+/* 2026-12-21 깜박임 제거: GPS 버튼·배지 무한 펄스 애니메이션(locPulse/locBadge infinite) 삭제 — 정적 라임 테두리만 유지 */
+.fg-gps-btn:not(.is-loc-set),.tt-gps-btn:not(.is-loc-set){border:3px solid #C9F24D!important}
+.fg-gps-btn.is-loc-set,.tt-gps-btn.is-loc-set{border:0!important}
 .fg-gps-btn.is-loc-set .loc-step-badge,.tt-gps-btn.is-loc-set .loc-step-badge{background:#DDF3B0;box-shadow:none}
-@keyframes locPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,242,77,.9),0 14px 26px -14px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 11px rgba(201,242,77,0),0 0 26px 7px rgba(201,242,77,.8)}}
-@keyframes locBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-@media (prefers-reduced-motion:reduce){.fg-gps-btn:not(.is-loc-set),.tt-gps-btn:not(.is-loc-set),.fg-gps-btn:not(.is-loc-set) .loc-step-badge,.tt-gps-btn:not(.is-loc-set) .loc-step-badge{animation:none}}
 </style>
 <style id="form-diet-style">
 /* ==== 배달지 초간단(자동/사진) + 하단 화면 다이어트 (2026-12-21) ==== */
@@ -4944,8 +4938,9 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
     if (el.addr.value !== gps.addr){
       el.addr.value = gps.addr; lastAutoAddr = gps.addr;
       try { el.addr.dispatchEvent(new Event('input', { bubbles: true })); el.addr.dispatchEvent(new Event('change', { bubbles: true })); } catch(e){}
+      /* 주소가 실제로 새로 바뀔 때만 지도도 한 번 맞춘다 (손으로 움직인 지도를 되돌리지 않도록) */
+      try { if (window.WP_ADDR_MAP_API && window.WP_ADDR_MAP_API.show) window.WP_ADDR_MAP_API.show(gps.lat, gps.lng); } catch(e){}
     }
-    try { if (window.WP_ADDR_MAP_API && window.WP_ADDR_MAP_API.show) window.WP_ADDR_MAP_API.show(gps.lat, gps.lng); } catch(e){}
   }
 
   /* ---- 장바구니 (한 가게 단위 · localStorage 유지) ---- */
@@ -5317,6 +5312,8 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
         gps.lat = lat; gps.lng = lng; gps.addr = ''; gps.mapUrl = fgMapUrl(lat, lng); gps.errorKey = null;
         renderGps();
         searchNear(lat, lng, 'gps', '', '');
+        /* 2026-12-21: GPS 좌표가 새로 잡힐 때 딱 1회만 지도 중심을 맞춘다 (0.7초 setInterval 제거) */
+        try { if (window.WP_ADDR_MAP_API && window.WP_ADDR_MAP_API.show) window.WP_ADDR_MAP_API.show(lat, lng, true); } catch(e){}
         reverseGeocode(lat, lng, function(j){
           if (gps.lat !== lat || gps.lng !== lng) return;
           if (j){ gps.addr = nomAddr(j); matchRegion(j); }
@@ -5617,7 +5614,7 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
     }
     return null;
   }
-  try { setInterval(function(){ var c = readGpsCoords(); if (c) showMap(c.lat, c.lng); }, 700); } catch(e){}
+  /* 2026-12-21: 0.7초 무한 지도 재호출(setInterval) 제거 — GPS 좌표가 새로 바뀔 때만 각 GPS 성공 핸들러가 showMap을 1회 호출한다 */
 
   if (btn) btn.addEventListener('click', function(){
     if (btn.disabled) return;
