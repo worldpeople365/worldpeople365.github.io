@@ -2797,9 +2797,15 @@ body.lang-th .tt-storebtn,body.lang-lo .tt-storebtn,body.lang-km .tt-storebtn,bo
   }
   ITEMS.forEach(function(m){ m.bulky = ttIsBulky(m); if (m.bulky && m.hot) m.hot = 0; });
   var ITEMS_ORDER = (function(){
-    var small = [], big = [];
-    for (var i = 0; i < ITEMS.length; i++) (ITEMS[i].bulky ? big : small).push(ITEMS[i]);
-    return small.concat(big);
+    /* 1순위: 🔥 인기 + 소량 단품 · 2순위: 일반 소량 단품 · 3순위: 대용량·박스·묶음 (인기여도 맨 뒤) */
+    var hot = [], small = [], big = [];
+    for (var i = 0; i < ITEMS.length; i++){
+      var it = ITEMS[i];
+      if (it.bulky) big.push(it);
+      else if (it.hot) hot.push(it);
+      else small.push(it);
+    }
+    return hot.concat(small, big);
   })();
   var MIN = 10000;
   var KEY = 'wp-today-cart-v1';
@@ -2877,7 +2883,7 @@ body.lang-th .tt-storebtn,body.lang-lo .tt-storebtn,body.lang-km .tt-storebtn,bo
 
   /* ==== 🏪 이마트24 실시간 재고 (2026-12-21 로컬 초안 · everse stock-search/store + emart24 api1/store) ==== */
   var STOCK_API = 'https://everse.emart24.co.kr/api/stock/v3/stock-search/store';
-  var EMART_STORE_API = 'https://emart24.co.kr/api1/store';
+  /* emart24.co.kr/api1/store 는 ACAO 헤더가 두 줄로 와 브라우저 CORS 가 매번 차단(2026-12-21 curl·Chrome 실측) → 호출하지 않고 EMART_FALLBACK(달성·성서권 28곳 실측)만 사용 */
   var STOCK_TTL = 45000;      /* 45초 메모리 캐시 */
   var STOCK_CONC = 4;         /* 동시 호출 최대 4 */
   var STOCK_MAX_STORES = 5;
@@ -2913,7 +2919,6 @@ body.lang-th .tt-storebtn,body.lang-lo .tt-storebtn,body.lang-km .tt-storebtn,bo
   /* api1/store 가 막힐 때(해외망·CORS·타임아웃) 쓰는 달성·성서권 비상 매장 목록 (2026-12-21 api1 실측) */
   var EMART_FALLBACK = [{"code":"22666","name":"논공중앙로점","addr":"대구광역시 달성군 논공읍 논공중앙로28길 17","lat":35.7267844388987,"lng":128.451252793217},{"code":"27790","name":"달성미가뷰점","addr":"대구광역시 달성군 논공읍 금포새터길 22-25","lat":35.7701719200797,"lng":128.428248322053},{"code":"31423","name":"논공(광주)휴게소점","addr":"대구광역시 달성군 논공읍 광주대구고속도로 169","lat":35.7672966339971,"lng":128.403185255027},{"code":"31426","name":"논공(대구)휴게소점","addr":"대구광역시 달성군 논공읍 광주대구고속도로 170","lat":35.7645733994975,"lng":128.402763909428},{"code":"06508","name":"R테크노미라주점","addr":"대구광역시 달성군 현풍읍 테크노북로2길 9","lat":35.6923105680537,"lng":128.450090457255},{"code":"07572","name":"현풍IC점","addr":"대구광역시 달성군 현풍읍 국가산단북로 535","lat":35.6724550783045,"lng":128.44660440537},{"code":"21930","name":"테크노3단지점","addr":"대구광역시 달성군 현풍읍 테크노북로4길 27","lat":35.6947922173301,"lng":128.456333190478},{"code":"22880","name":"R테크노줌시티점","addr":"대구광역시 달성군 현풍읍 테크노대로 73","lat":35.6895617279044,"lng":128.4548953697},{"code":"27833","name":"테크노1단지점","addr":"대구광역시 달성군 현풍읍 테크노북로2길 10","lat":35.6915437568913,"lng":128.449715671313},{"code":"28144","name":"달성산단대로점","addr":"대구광역시 달성군 현풍읍 국가산단북로 334","lat":35.6642415296635,"lng":128.427472399784},{"code":"30237","name":"현풍타운점","addr":"대구광역시 달성군 현풍읍 현풍동로 47","lat":35.6946470142035,"lng":128.450417119158},{"code":"25939","name":"R대구구지점","addr":"대구광역시 달성군 구지면 과학마을로3길 13","lat":35.6570613859394,"lng":128.418892098875},{"code":"28575","name":"구지줌파크점","addr":"대구광역시 달성군 구지면 국가산단대로64길 63","lat":35.6558042676464,"lng":128.423568142484},{"code":"28663","name":"구지엘앤에프점","addr":"대구광역시 달성군 구지면 국가산단대로19길 40","lat":35.6378808708232,"lng":128.415374291859},{"code":"30400","name":"쿠팡대구3물류센터점","addr":"대구광역시 달성군 구지면 국가산단대로46길 113","lat":35.6509060629183,"lng":128.431923333886},{"code":"30830","name":"대구국가산단점","addr":"대구광역시 달성군 구지면 국가산단대로42길 5-23","lat":35.6493991871534,"lng":128.418138591793},{"code":"00826","name":"성서방통대점","addr":"대구광역시 달서구  선원로 30 (신당동)","lat":35.8590478601549,"lng":128.495642044333},{"code":"00872","name":"성서주공점","addr":"대구광역시 달서구 신당로 59","lat":35.8537763579924,"lng":128.498758213206},{"code":"06183","name":"성서호림점","addr":"대구광역시 달서구 달서대로91길 29","lat":35.8393808043659,"lng":128.488288653492},{"code":"23806","name":"신당공원점","addr":"대구광역시 달서구 성서서로 375","lat":35.8586212353876,"lng":128.499633293123},{"code":"24759","name":"성서신당점","addr":"대구광역시 달서구 신당로17","lat":35.8537868424232,"lng":128.494205478445},{"code":"24953","name":"뉴성서대로점","addr":"대구광역시 달서구 달구벌대로 1212","lat":35.8515227638869,"lng":128.499983860765},{"code":"25043","name":"성서보성타운점","addr":"대구광역시 달서구 선원로 241","lat":35.8602850997849,"lng":128.517146303273},{"code":"28691","name":"성서우방유쉘점","addr":"대구광역시 달서구 달구벌대로199길 7","lat":35.8536784951826,"lng":128.476585029393},{"code":"29075","name":"성서에이스점","addr":"대구광역시 달서구 성서로72길 5","lat":35.8495233645928,"lng":128.507844739598},{"code":"04623","name":"테크노하우젠트점","addr":"대구광역시 달성군 유가읍 테크노중앙대로 240","lat":35.6921650228178,"lng":128.458228368567},{"code":"22561","name":"테크노순환로점","addr":"대구광역시 달성군 유가읍 테크노순환로 230","lat":35.68384707672647,"lng":128.4687454900222},{"code":"27595","name":"현풍디지스트점","addr":"대구광역시 달성군 유가읍 테크노중앙대로 320","lat":35.698856756257,"lng":128.458044080779}];
   var stockCache = {};      /* 'bizno|code' -> {ts, s:'in'|'out', n} */
-  var emartTermCache = {};  /* 'term#page' -> {ts, count, rows} */
   var stock = {
     status: 'idle', seq: 0, loadingSeq: 0, busy: false,
     areaKey: '', store: null, stores: [], chosen: {},
@@ -2999,19 +3004,6 @@ body.lang-th .tt-storebtn,body.lang-lo .tt-storebtn,body.lang-km .tt-storebtn,bo
       } catch(e){ fin(false, e); }
     });
   }
-  function emartSearch(term, page){
-    page = page || 1;
-    var ck = term + '#' + page;
-    var c = emartTermCache[ck];
-    if (c && Date.now() - c.ts < 300000) return Promise.resolve(c);
-    var url = EMART_STORE_API + '?page=' + page + '&search=' + encodeURIComponent(term);
-    return stockFetch(url, 8000).then(function(j){
-      var rows = (j && j.data) ? j.data : [];
-      var res = { ts: Date.now(), count: Number(j && j.count) || rows.length, rows: rows };
-      emartTermCache[ck] = res;
-      return res;
-    });
-  }
   function emartRowsToStores(rows, lat, lng){
     var out = [], seen = {};
     for (var i = 0; i < (rows || []).length; i++){
@@ -3048,53 +3040,12 @@ body.lang-th .tt-storebtn,body.lang-lo .tt-storebtn,body.lang-km .tt-storebtn,bo
     return list;
   }
   function stockResolveStores(area){
-    var terms = (area.terms || []).filter(function(x){ return x && String(x).length >= 2; }).slice(0, 4);
+    /* 매장 목록: 실측 EMART_FALLBACK(달성·성서권 28곳)을 GPS 거리순으로.
+       api1/store 는 응답 ACAO 헤더가 두 줄('https://em24.wvos.kr' + 요청 Origin)이라 Chrome CORS 가 차단 → 호출 안 함(콘솔 오류 0). */
     var hasPt = (area.lat !== null && area.lat !== undefined);
-    var found = [], ti = 0;
-    function good(){
-      if (!found.length) return false;
-      if (!hasPt) return true;
-      stockSortByDist(found);
-      return found[0].dist <= 15;
-    }
-    function finish(){
-      stockSortByDist(found);
-      var list = found;
-      if (!list.length && hasPt) list = emartFallbackStores(area.lat, area.lng);
-      stockSortByDist(list);
-      return list.slice(0, STOCK_MAX_STORES);
-    }
-    return new Promise(function(resolve){
-      function fetchPages(term, page, maxPage, cb){
-        if (page > maxPage || good()){ cb(); return; }
-        emartSearch(term, page).then(function(r2){
-          var near = emartRowsToStores(r2.rows || [], area.lat, area.lng);
-          if (hasPt) near = near.filter(function(s){ return s.dist <= 30; });
-          found = stockMerge(found, near);
-          if (good()){ cb(); return; }
-          fetchPages(term, page + 1, maxPage, cb);
-        }).catch(function(){ cb(); });
-      }
-      function next(){
-        if (ti >= terms.length){ resolve(finish()); return; }
-        var term = terms[ti++];
-        emartSearch(term, 1).then(function(res){
-          var near = emartRowsToStores(res.rows || [], area.lat, area.lng);
-          if (hasPt) near = near.filter(function(s){ return s.dist <= 30; });
-          found = stockMerge(found, near);
-          if (good()){ resolve(finish()); return; }
-          var maxPage = Math.min(3, Math.ceil((res.count || 0) / 40));
-          if (maxPage > 1 && hasPt){
-            fetchPages(term, 2, maxPage, function(){
-              if (good()){ resolve(finish()); return; }
-              next();
-            });
-          } else next();
-        }).catch(function(){ next(); });
-      }
-      if (!terms.length){ resolve(finish()); return; }
-      next();
-    });
+    var list = hasPt ? emartFallbackStores(area.lat, area.lng) : [];
+    stockSortByDist(list);
+    return Promise.resolve(list.slice(0, STOCK_MAX_STORES));
   }
   function stockAfterData(seq){
     if (seq !== stock.seq) return;
