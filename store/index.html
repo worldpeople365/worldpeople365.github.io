@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>월드피플 스토어 — 한국 식료품 · 할랄 · 아시아마트 · 생활용품 · 방향·탈취 · 스킨케어 · 침구 · 주방 · 의류 | WorldPeople</title>
 <meta name="description" content="월드피플 스토어: 한국 식료품·할랄 식품·아시아마트 고향 식재료·생활용품(생수·티슈·휴지·세제)·방향·탈취·스킨케어·화장품·의류·신발·침구·주방·그릇·여행 숙소를 한곳에서 쇼핑하세요. 전 상품에 용량·규격(ml·L·매·롤·mm·사이즈)·모국어 검색명·할랄 구분 표기. 장바구니에 담아 한 번에 주문, 테마별 묶음과 가성비 필터 제공.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WorldPeople">
 <meta property="og:title" content="월드피플 스토어 — WorldPeople Store">
@@ -706,6 +706,15 @@ body.wpc-lock{overflow:hidden}
 }
 
 </style>
+<!-- wppwa:start (home-screen app: manifest + icons, added by pwa-icon-draft/apply_pwa.py) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WorldPeople">
+<!-- wppwa:end -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1700,5 +1709,8 @@ body[data-store-lang="si"] .bhb-title,body[data-store-lang="si"] .bhb-body{lette
   document.addEventListener('DOMContentLoaded', function(){ apply(pick()); });
 })();
 </script>
+<!-- wppwa:start (home-screen install bar + guide, added by pwa-icon-draft/apply_pwa.py) -->
+<script src="/assets/pwa-install.js" defer></script>
+<!-- wppwa:end -->
 </body>
 </html>

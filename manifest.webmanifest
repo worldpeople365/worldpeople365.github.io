@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "WorldPeople · 월드피플",
+  "short_name": "WorldPeople",
+  "description": "월드피플 — 한국 생활 대행(마트·쇼핑, 음식 배달, 편의점 당일배달·택배 예약), 스토어, 유학·정착 대행, 가이드와 굿즈를 한곳에서.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
