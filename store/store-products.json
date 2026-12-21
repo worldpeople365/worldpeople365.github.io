@@ -8,7 +8,7 @@
   "source_note": "2026-12-21 기준 시중 참고가. 의류(fashion)는 단계별 마진, 휴대폰 액세서리(phone)는 시중가 +1,000원, 그 외 전 품목은 5,000원 이상 +300원·10,000원 이상 +500원이 반영돼 있습니다. 2026-12-21 대량 확장분(스크립트 생성)은 이름·규격·참고가 검수 전으로, 실제 판매처 화면의 값이 항상 우선합니다.",
   "price_disclaimer": "가격·재고·배송비는 파트너·판매처 화면에서 직접 확인한 값만 믿으세요. 이 목록의 숫자는 주문 기준이 아닌 참고값입니다. (2026-12-21 확장분은 검수 전 참고가)",
   "affiliate_notice": "제휴 링크가 연결되면 이 화면에는 '이 링크는 제휴 링크입니다. 구매 금액의 일부가 월드피플에 정산됩니다.'가 표시됩니다.",
-  "image_notice": "상품 사진은 상업 이용이 허용된 무료 실사 사진(Wikimedia Commons CC0·CC BY·CC BY-SA, Open Food Facts CC BY-SA 3.0 — 실제 제품 포장 사진)과 월드피플 자체 스튜디오 컷(WorldPeople Studio · AI 생성·보정)입니다. 사진이 아직 없는 품목은 카테고리 대표 이미지와 \"사진 준비 중\" 표시가 붙습니다. 실사 사진은 같은 브랜드·제품군의 대표 포장이며, 맛·용량이 실제 주문 상품과 다를 수 있습니다. 사진별 출처·라이선스는 상품 데이터의 image_source·image_credit에 적어 두었습니다.",
+  "image_notice": "상품 사진은 상업 이용이 허용된 무료 실사 사진(Wikimedia Commons CC0·CC BY·CC BY-SA, Open Food Facts CC BY-SA 3.0 — 실제 제품 포장 사진)과 월드피플 자체 스튜디오 컷(WorldPeople Studio · AI 생성·보정)입니다. 사진이 아직 없는 품목은 카테고리 대표 이미지와 \"사진 준비 중\" 표시가 붙습니다. 실사 사진은 같은 브랜드·제품군의 대표 포장이며, 맛·용량이 실제 주문 상품과 다를 수 있습니다. 사진별 출처·라이선스는 상품 데이터의 image_source·image_credit에 적어 두었습니다. 오너클랜 판매회원 카탈로그에서 제공하는 공급사 상품 실사 사진(2026-12-21)도 일부 사용하며, 해당 사진은 image_source=\"ownerclan\"·image_credit으로 표시됩니다.",
   "halal_notice": "«할랄 인증 확인»은 MUI(인도네시아)·JAKIM(말레이시아) 등 공인 기관의 할랄 인증 라인으로 확인된 품목, «인증 확인 필요»는 아직 인증 표기를 확인하지 못한 품목입니다. 유통 중 라벨이 바뀔 수 있으니 주문 전 인증 마크와 원재료를 한 번 더 확인해 안내합니다.",
   "languages": [
    "ko",
@@ -32149,7 +32149,7 @@
     {
      "id": "kfood-pocachip",
      "slot": "slot-coupang-531",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-pocachip-original-3pack.jpg",
      "name": {
       "ko": "오리온 포카칩 오리지널 60 g × 3봉",
       "en": "Orion Pocachip original potato chips ×3 180 g"
@@ -32176,8 +32176,8 @@
      ],
      "description": "생감자를 얇게 썰어 바삭하게 튀긴 한국 대표 감자칩. 담백하고 짭짤한 오리지널 맛입니다.",
      "proxy_fallback": true,
-     "image_source": "WorldPeople Studio AI (검수 전 연출 컷)",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_source": "ownerclan",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "allergens": [
       "해당 없음"
      ],
@@ -32187,12 +32187,15 @@
      "badge": "🔥 BEST",
      "corner": "snack",
      "price_note": "2026-12-20 시중 참고가 4,500원. 실제 판매처 화면 가격이 우선합니다.",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 1500,
-     "pop_rank": 35
+     "pop_rank": 35,
+     "real_photo_key": "pocachip-original",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9E4CED",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-gochujang",
@@ -33194,7 +33197,7 @@
     {
      "id": "kfood-kkokalcone",
      "slot": "slot-coupang-541",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-savory-3pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 고소한맛 66 g × 3봉",
       "en": "Lotte Kkokalcone corn cone snack ×3 198 g"
@@ -33221,8 +33224,8 @@
      ],
      "description": "옥수수로 만든 고소한 원뿔 모양 스낵. 한입에 쏙 들어가는 모양으로 간식·안주로 인기입니다.",
      "proxy_fallback": true,
-     "image_source": "WorldPeople Studio AI (검수 전 연출 컷)",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_source": "ownerclan",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "allergens": [
       "밀",
       "대두",
@@ -33233,17 +33236,21 @@
      "base_price": 4200,
      "corner": "snack",
      "price_note": "2026-12-20 시중 참고가 4,200원. 실제 판매처 화면 가격이 우선합니다.",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 1400,
-     "pop_rank": 472
+     "pop_rank": 472,
+     "real_photo_key": "kkokalcone-savory",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNYWXP",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-yakgwa",
      "slot": "slot-coupang-120",
-     "image": "../assets/img/store/s-kfood-yakgwa.jpg",
+     "image": "../assets/img/store/real/real-yakgwa-1pack.jpg",
      "name": {
       "ko": "약과 300g",
       "en": "Yakgwa — Korean honey pastry 300 g"
@@ -33271,8 +33278,8 @@
      "description": "꿀과 조청으로 반죽해 튀긴 한국 전통 과자입니다. 커피·차와 잘 맞아 외국인 선물로도 반응이 좋습니다.",
      "price_note": "2026-12-20 시중 참고가 6,900원 + 마진 300원 = 7,200원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
-     "image_source": "WorldPeople Studio AI (검수 전 연출 컷)",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_source": "ownerclan",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "allergens": [
       "밀",
       "대두",
@@ -33283,9 +33290,13 @@
      "spec_basis": "시판 판매 단위(브랜드·판매처에 따라 용량이 다를 수 있음)",
      "corner": "snack",
      "base_price": 6900,
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "bulk": false,
-     "pop_rank": 473
+     "pop_rank": 473,
+     "real_photo_key": "yakgwa",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFHIOKB",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 340 g (등록 규격 300 g)"
     },
     {
      "id": "kfood-doenjang",
@@ -34639,7 +34650,7 @@
     {
      "id": "kfood-buldak-cheese-single",
      "slot": "slot-coupang-0592",
-     "image": "../assets/img/store/real/real-buldak.jpg",
+     "image": "../assets/img/store/real/real-buldak-cheese-1pack.jpg",
      "name": {
       "ko": "삼양 불닭볶음면 치즈 130g",
       "en": "Samyang Buldak cheese 130 g"
@@ -34667,20 +34678,21 @@
      "corner": "noodle",
      "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "Open Food Facts — Original buldak 140g (8801073811102) · CC BY-SA 3.0",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "deal": true,
-     "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
-     "real_photo_key": "real-buldak",
-     "real_source_url": "https://world.openfoodfacts.org/product/8801073811102",
+     "image_source": "openfoodfacts",
+     "real_photo_key": "buldak-cheese",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801073113312",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치즈 등 다른 맛 상품에는 오리지널 대표 이미지",
-     "pop_rank": 831
+     "pop_rank": 831,
+     "image_note": "포장 실사 기준 140 g (등록 규격 130 g)"
     },
     {
      "id": "kfood-buldak-cheese-3-pack",
      "slot": "slot-coupang-0593",
-     "image": "../assets/img/store/real/real-buldak.jpg",
+     "image": "../assets/img/store/real/real-buldak-cheese-3pack.jpg",
      "name": {
       "ko": "삼양 불닭볶음면 치즈 3입 390g",
       "en": "Samyang Buldak cheese 3-pack 390 g"
@@ -34708,17 +34720,18 @@
      "corner": "noodle",
      "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "Open Food Facts — Original buldak 140g (8801073811102) · CC BY-SA 3.0",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1400,
-     "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
-     "real_photo_key": "real-buldak",
-     "real_source_url": "https://world.openfoodfacts.org/product/8801073811102",
+     "image_source": "openfoodfacts",
+     "real_photo_key": "buldak-cheese",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801073113312",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치즈 등 다른 맛 상품에는 오리지널 대표 이미지",
-     "pop_rank": 841
+     "pop_rank": 841,
+     "image_note": "포장 실사 기준 140 g (등록 규격 130 g)"
     },
     {
      "id": "kfood-snackmyeon-single",
@@ -35877,7 +35890,7 @@
     {
      "id": "kfood-choco-pie-strawberry-single",
      "slot": "slot-coupang-0888",
-     "image": "../assets/img/store/real/real-chocopie.jpg",
+     "image": "../assets/img/store/real/real-chocopie-strawberry-1pack.jpg",
      "name": {
       "ko": "오리온 초코파이 딸기 34g",
       "en": "Orion Choco Pie strawberry 34 g"
@@ -35905,11 +35918,11 @@
      "corner": "snack",
      "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "Open Food Facts — Orion Choco Pie (8801117534912) · CC BY-SA 3.0",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
-     "real_photo_key": "real-chocopie",
-     "real_source_url": "https://world.openfoodfacts.org/product/8801117534912",
+     "image_source": "openfoodfacts",
+     "real_photo_key": "chocopie-strawberry",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906130900116",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "딸기 등 다른 맛 상품에는 오리지널 대표 이미지",
      "pop_rank": 1157
@@ -37996,7 +38009,7 @@
     {
      "id": "kfood-buldak-cheese-2-pack",
      "slot": "slot-coupang-1903",
-     "image": "../assets/img/store/real/real-buldak.jpg",
+     "image": "../assets/img/store/real/real-buldak-cheese-2pack.jpg",
      "name": {
       "ko": "삼양 불닭볶음면 치즈 2입 260g",
       "en": "Samyang Buldak cheese 2-pack 260 g"
@@ -38024,17 +38037,18 @@
      "corner": "noodle",
      "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "Open Food Facts — Original buldak 140g (8801073811102) · CC BY-SA 3.0",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1400,
-     "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
-     "real_photo_key": "real-buldak",
-     "real_source_url": "https://world.openfoodfacts.org/product/8801073811102",
+     "image_source": "openfoodfacts",
+     "real_photo_key": "buldak-cheese",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801073113312",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치즈 등 다른 맛 상품에는 오리지널 대표 이미지",
-     "pop_rank": 1469
+     "pop_rank": 1469,
+     "image_note": "포장 실사 기준 140 g (등록 규격 130 g)"
     },
     {
      "id": "kfood-snackmyeon-2-pack",
@@ -38674,7 +38688,7 @@
     {
      "id": "kfood-choco-pie-strawberry-2-pack",
      "slot": "slot-coupang-1969",
-     "image": "../assets/img/store/real/real-chocopie.jpg",
+     "image": "../assets/img/store/real/real-chocopie-strawberry-2pack.jpg",
      "name": {
       "ko": "오리온 초코파이 딸기 2입 68g",
       "en": "Orion Choco Pie strawberry 2-pack 68 g"
@@ -38702,14 +38716,14 @@
      "corner": "snack",
      "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "Open Food Facts — Orion Choco Pie (8801117534912) · CC BY-SA 3.0",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3450,
-     "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
-     "real_photo_key": "real-chocopie",
-     "real_source_url": "https://world.openfoodfacts.org/product/8801117534912",
+     "image_source": "openfoodfacts",
+     "real_photo_key": "chocopie-strawberry",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906130900116",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "딸기 등 다른 맛 상품에는 오리지널 대표 이미지",
      "pop_rank": 1549
@@ -42037,7 +42051,7 @@
     {
      "id": "kfood-georgia-can-coffee-single",
      "slot": "slot-coupang-0752",
-     "image": "../assets/img/store/s-kfood-can-coffee.jpg",
+     "image": "../assets/img/store/real/real-georgia-can-1pack.jpg",
      "name": {
       "ko": "조지아 캔커피 175ml",
       "en": "Georgia can coffee 175 ml"
@@ -42063,17 +42077,21 @@
      "proxy_fallback": true,
      "base_price": 1000,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1990
+     "pop_rank": 1990,
+     "image_source": "ownerclan",
+     "real_photo_key": "georgia-can",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB403FD",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-georgia-can-coffee-3-pack",
      "slot": "slot-coupang-0753",
-     "image": "../assets/img/store/s-kfood-can-coffee.jpg",
+     "image": "../assets/img/store/real/real-georgia-can-3pack.jpg",
      "name": {
       "ko": "조지아 캔커피 3입 525ml",
       "en": "Georgia can coffee 3-pack 525 ml"
@@ -42099,19 +42117,23 @@
      "proxy_fallback": true,
      "base_price": 2800,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 933,
-     "pop_rank": 1992
+     "pop_rank": 1992,
+     "image_source": "ownerclan",
+     "real_photo_key": "georgia-can",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB403FD",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-georgia-can-coffee-6-pack",
      "slot": "slot-coupang-0754",
-     "image": "../assets/img/store/s-kfood-can-coffee.jpg",
+     "image": "../assets/img/store/real/real-georgia-can-6pack.jpg",
      "name": {
       "ko": "조지아 캔커피 6입 1.05L",
       "en": "Georgia can coffee 6-pack 1.05 L"
@@ -42137,15 +42159,19 @@
      "proxy_fallback": true,
      "base_price": 5400,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 950,
      "deal": true,
-     "pop_rank": 1994
+     "pop_rank": 1994,
+     "image_source": "ownerclan",
+     "real_photo_key": "georgia-can",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB403FD",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-maxwell-house-can-coffee-single",
@@ -42337,7 +42363,7 @@
     {
      "id": "kfood-black-bean-soy-milk-single",
      "slot": "slot-coupang-0772",
-     "image": "../assets/img/store/s-kfood-soy-milk.jpg",
+     "image": "../assets/img/store/real/real-black-bean-soy-1pack.jpg",
      "name": {
       "ko": "두유 검은콩 190ml",
       "en": "Black bean soy milk 190 ml"
@@ -42363,17 +42389,21 @@
      "proxy_fallback": true,
      "base_price": 800,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2006
+     "pop_rank": 2006,
+     "image_source": "ownerclan",
+     "real_photo_key": "black-bean-soy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFMWYRJ",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-black-bean-soy-milk-3-pack",
      "slot": "slot-coupang-0773",
-     "image": "../assets/img/store/s-kfood-soy-milk.jpg",
+     "image": "../assets/img/store/real/real-black-bean-soy-3pack.jpg",
      "name": {
       "ko": "두유 검은콩 3입 570ml",
       "en": "Black bean soy milk 3-pack 570 ml"
@@ -42399,20 +42429,24 @@
      "proxy_fallback": true,
      "base_price": 2200,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 733,
      "deal": true,
-     "pop_rank": 2008
+     "pop_rank": 2008,
+     "image_source": "ownerclan",
+     "real_photo_key": "black-bean-soy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFMWYRJ",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-black-bean-soy-milk-6-pack",
      "slot": "slot-coupang-0774",
-     "image": "../assets/img/store/s-kfood-soy-milk.jpg",
+     "image": "../assets/img/store/real/real-black-bean-soy-6pack.jpg",
      "name": {
       "ko": "두유 검은콩 6입 1.14L",
       "en": "Black bean soy milk 6-pack 1.14 L"
@@ -42438,15 +42472,19 @@
      "proxy_fallback": true,
      "base_price": 4300,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 717,
      "deal": true,
-     "pop_rank": 2010
+     "pop_rank": 2010,
+     "image_source": "ownerclan",
+     "real_photo_key": "black-bean-soy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFMWYRJ",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-original-soy-milk-single",
@@ -42565,7 +42603,7 @@
     {
      "id": "kfood-samdasoo-mineral-water-500ml-single",
      "slot": "slot-coupang-0780",
-     "image": "../assets/img/store/s-kt-water-bottle.jpg",
+     "image": "../assets/img/store/real/real-samdasoo-500-1pack.jpg",
      "name": {
       "ko": "삼다수 생수 500ml",
       "en": "Samdasoo mineral water 500ml"
@@ -42591,17 +42629,21 @@
      "proxy_fallback": true,
      "base_price": 500,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2018
+     "pop_rank": 2018,
+     "image_source": "ownerclan",
+     "real_photo_key": "samdasoo-500",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNN8E9",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-samdasoo-mineral-water-500ml-3-pack",
      "slot": "slot-coupang-0781",
-     "image": "../assets/img/store/s-kt-water-bottle.jpg",
+     "image": "../assets/img/store/real/real-samdasoo-500-3pack.jpg",
      "name": {
       "ko": "삼다수 생수 500ml 3입",
       "en": "Samdasoo mineral water 500ml 3-pack"
@@ -42627,20 +42669,24 @@
      "proxy_fallback": true,
      "base_price": 1400,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 467,
      "deal": true,
-     "pop_rank": 2020
+     "pop_rank": 2020,
+     "image_source": "ownerclan",
+     "real_photo_key": "samdasoo-500",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNN8E9",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-samdasoo-mineral-water-500ml-6-pack",
      "slot": "slot-coupang-0782",
-     "image": "../assets/img/store/s-kt-water-bottle.jpg",
+     "image": "../assets/img/store/real/real-samdasoo-500-6pack.jpg",
      "name": {
       "ko": "삼다수 생수 500ml 6입",
       "en": "Samdasoo mineral water 500ml 6-pack"
@@ -42666,15 +42712,19 @@
      "proxy_fallback": true,
      "base_price": 2700,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 450,
      "deal": true,
-     "pop_rank": 2022
+     "pop_rank": 2022,
+     "image_source": "ownerclan",
+     "real_photo_key": "samdasoo-500",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNN8E9",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-samdasoo-mineral-water-2l-single",
@@ -43053,7 +43103,7 @@
     {
      "id": "kfood-cider-250ml-can-single",
      "slot": "slot-coupang-0804",
-     "image": "../assets/img/store/s-kt-soda-cans.jpg",
+     "image": "../assets/img/store/real/real-chilsung-cider-1pack.jpg",
      "name": {
       "ko": "사이다 250ml",
       "en": "Cider 250ml can"
@@ -43079,17 +43129,21 @@
      "proxy_fallback": true,
      "base_price": 1100,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2044
+     "pop_rank": 2044,
+     "image_source": "ownerclan",
+     "real_photo_key": "chilsung-cider",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC86743",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-cider-250ml-can-3-pack",
      "slot": "slot-coupang-0805",
-     "image": "../assets/img/store/s-kt-soda-cans.jpg",
+     "image": "../assets/img/store/real/real-chilsung-cider-3pack.jpg",
      "name": {
       "ko": "사이다 250ml 3입",
       "en": "Cider 250ml can 3-pack"
@@ -43115,19 +43169,23 @@
      "proxy_fallback": true,
      "base_price": 3100,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1033,
-     "pop_rank": 2046
+     "pop_rank": 2046,
+     "image_source": "ownerclan",
+     "real_photo_key": "chilsung-cider",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC86743",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-cider-250ml-can-6-pack",
      "slot": "slot-coupang-0806",
-     "image": "../assets/img/store/s-kt-soda-cans.jpg",
+     "image": "../assets/img/store/real/real-chilsung-cider-6pack.jpg",
      "name": {
       "ko": "사이다 250ml 6입",
       "en": "Cider 250ml can 6-pack"
@@ -43153,14 +43211,18 @@
      "proxy_fallback": true,
      "base_price": 5900,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1033,
-     "pop_rank": 2048
+     "pop_rank": 2048,
+     "image_source": "ownerclan",
+     "real_photo_key": "chilsung-cider",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC86743",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-fanta-orange-single",
@@ -43723,7 +43785,7 @@
     {
      "id": "kfood-poca-chip-original-single",
      "slot": "slot-coupang-0856",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-pocachip-original-1pack.jpg",
      "name": {
       "ko": "오리온 포카칩 오리지널 60g",
       "en": "Orion Poca Chip original 60 g"
@@ -43749,17 +43811,21 @@
      "proxy_fallback": true,
      "base_price": 1500,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2084
+     "pop_rank": 2084,
+     "image_source": "ownerclan",
+     "real_photo_key": "pocachip-original",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9E4CED",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-poca-chip-original-5-bags",
      "slot": "slot-coupang-0858",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-pocachip-original-5pack.jpg",
      "name": {
       "ko": "오리온 포카칩 오리지널 5봉 300g",
       "en": "Orion Poca Chip original 5 bags 300 g"
@@ -43785,14 +43851,18 @@
      "proxy_fallback": true,
      "base_price": 6600,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "봉",
      "unit_price": 1380,
-     "pop_rank": 2086
+     "pop_rank": 2086,
+     "image_source": "ownerclan",
+     "real_photo_key": "pocachip-original",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9E4CED",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-poca-chip-sweet-milk-single",
@@ -44021,7 +44091,7 @@
     {
      "id": "kfood-kkokalcone-savory-single",
      "slot": "slot-coupang-0876",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-savory-1pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 고소한맛 66g",
       "en": "Lotte Kkokalcone savory 66 g"
@@ -44047,17 +44117,22 @@
      "proxy_fallback": true,
      "base_price": 1400,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2100
+     "pop_rank": 2100,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-savory",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNYWXP",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-kkokalcone-savory-5-bags",
      "slot": "slot-coupang-0878",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-savory-5pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 고소한맛 5봉 330g",
       "en": "Lotte Kkokalcone savory 5 bags 330 g"
@@ -44083,19 +44158,24 @@
      "proxy_fallback": true,
      "base_price": 6200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "봉",
      "unit_price": 1300,
-     "pop_rank": 2102
+     "pop_rank": 2102,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-savory",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNYWXP",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-kkokalcone-spicy-single",
      "slot": "slot-coupang-0880",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-spicy-1pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 매콤한맛 66g",
       "en": "Lotte Kkokalcone spicy 66 g"
@@ -44121,17 +44201,22 @@
      "proxy_fallback": true,
      "base_price": 1400,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2104
+     "pop_rank": 2104,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-spicy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFODPD4",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-kkokalcone-spicy-3-bags",
      "slot": "slot-coupang-0881",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-spicy-3pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 매콤한맛 3봉 198g",
       "en": "Lotte Kkokalcone spicy 3 bags 198 g"
@@ -44157,19 +44242,24 @@
      "proxy_fallback": true,
      "base_price": 3900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 1300,
-     "pop_rank": 2106
+     "pop_rank": 2106,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-spicy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFODPD4",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-kkokalcone-spicy-5-bags",
      "slot": "slot-coupang-0882",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-spicy-5pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 매콤한맛 5봉 330g",
       "en": "Lotte Kkokalcone spicy 5 bags 330 g"
@@ -44195,19 +44285,24 @@
      "proxy_fallback": true,
      "base_price": 6200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "봉",
      "unit_price": 1300,
-     "pop_rank": 2108
+     "pop_rank": 2108,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-spicy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFODPD4",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-pepero-white-cookie-single",
      "slot": "slot-coupang-0908",
-     "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
+     "image": "../assets/img/store/real/real-pepero-whitecookie-1pack.jpg",
      "name": {
       "ko": "롯데 빼빼로 화이트쿠키 46g",
       "en": "Lotte Pepero white cookie 46 g"
@@ -44233,17 +44328,22 @@
      "proxy_fallback": true,
      "base_price": 1500,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2110
+     "pop_rank": 2110,
+     "image_source": "ownerclan",
+     "real_photo_key": "pepero-whitecookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC54F61",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 37 g (등록 규격 46 g)"
     },
     {
      "id": "kfood-pepero-white-cookie-3-bags",
      "slot": "slot-coupang-0909",
-     "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
+     "image": "../assets/img/store/real/real-pepero-whitecookie-3pack.jpg",
      "name": {
       "ko": "롯데 빼빼로 화이트쿠키 3봉 138g",
       "en": "Lotte Pepero white cookie 3 bags 138 g"
@@ -44269,19 +44369,24 @@
      "proxy_fallback": true,
      "base_price": 4200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 1400,
-     "pop_rank": 2112
+     "pop_rank": 2112,
+     "image_source": "ownerclan",
+     "real_photo_key": "pepero-whitecookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC54F61",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 37 g (등록 규격 46 g)"
     },
     {
      "id": "kfood-pepero-white-cookie-5-bags",
      "slot": "slot-coupang-0910",
-     "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
+     "image": "../assets/img/store/real/real-pepero-whitecookie-5pack.jpg",
      "name": {
       "ko": "롯데 빼빼로 화이트쿠키 5봉 230g",
       "en": "Lotte Pepero white cookie 5 bags 230 g"
@@ -44307,19 +44412,24 @@
      "proxy_fallback": true,
      "base_price": 6600,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "봉",
      "unit_price": 1380,
-     "pop_rank": 2114
+     "pop_rank": 2114,
+     "image_source": "ownerclan",
+     "real_photo_key": "pepero-whitecookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC54F61",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 37 g (등록 규격 46 g)"
     },
     {
      "id": "kfood-oh-yes-chocolate-cake-single",
      "slot": "slot-coupang-0912",
-     "image": "../assets/img/store/s-kfood-chocopie.jpg",
+     "image": "../assets/img/store/real/real-ohyes-1pack.jpg",
      "name": {
       "ko": "해태 오예스 30g",
       "en": "Haitai Oh Yes chocolate cake 30 g"
@@ -44345,16 +44455,21 @@
      "proxy_fallback": true,
      "base_price": 3500,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2116
+     "pop_rank": 2116,
+     "image_source": "ownerclan",
+     "real_photo_key": "ohyes",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W53DDF5",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 오예스 미니 192 g 박스 (등록 규격 30 g 낱개)"
     },
     {
      "id": "kfood-my-gumi-grape-jelly-single",
      "slot": "slot-coupang-0916",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-grape-1pack.jpg",
      "name": {
       "ko": "오리온 마이구미 포도 67g",
       "en": "Orion My Gumi grape jelly 67 g"
@@ -44380,17 +44495,21 @@
      "proxy_fallback": true,
      "base_price": 1200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2118
+     "pop_rank": 2118,
+     "image_source": "ownerclan",
+     "real_photo_key": "mygumi-grape",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9BF5D8",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-my-gumi-grape-jelly-3-bags",
      "slot": "slot-coupang-0917",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-grape-3pack.jpg",
      "name": {
       "ko": "오리온 마이구미 포도 3봉 201g",
       "en": "Orion My Gumi grape jelly 3 bags 201 g"
@@ -44416,19 +44535,23 @@
      "proxy_fallback": true,
      "base_price": 3400,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 1133,
-     "pop_rank": 2120
+     "pop_rank": 2120,
+     "image_source": "ownerclan",
+     "real_photo_key": "mygumi-grape",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9BF5D8",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-my-gumi-grape-jelly-5-bags",
      "slot": "slot-coupang-0918",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-grape-5pack.jpg",
      "name": {
       "ko": "오리온 마이구미 포도 5봉 335g",
       "en": "Orion My Gumi grape jelly 5 bags 335 g"
@@ -44454,19 +44577,23 @@
      "proxy_fallback": true,
      "base_price": 5300,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "봉",
      "unit_price": 1120,
-     "pop_rank": 2122
+     "pop_rank": 2122,
+     "image_source": "ownerclan",
+     "real_photo_key": "mygumi-grape",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9BF5D8",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-my-gumi-peach-jelly-single",
      "slot": "slot-coupang-0920",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-peach-1pack.jpg",
      "name": {
       "ko": "오리온 마이구미 복숭아 67g",
       "en": "Orion My Gumi peach jelly 67 g"
@@ -44492,17 +44619,22 @@
      "proxy_fallback": true,
      "base_price": 1200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2124
+     "pop_rank": 2124,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "mygumi-peach",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801117342104",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 66 g (등록 규격 67 g)"
     },
     {
      "id": "kfood-my-gumi-peach-jelly-3-bags",
      "slot": "slot-coupang-0921",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-peach-3pack.jpg",
      "name": {
       "ko": "오리온 마이구미 복숭아 3봉 201g",
       "en": "Orion My Gumi peach jelly 3 bags 201 g"
@@ -44528,19 +44660,24 @@
      "proxy_fallback": true,
      "base_price": 3400,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 1133,
-     "pop_rank": 2126
+     "pop_rank": 2126,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "mygumi-peach",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801117342104",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 66 g (등록 규격 67 g)"
     },
     {
      "id": "kfood-my-gumi-peach-jelly-5-bags",
      "slot": "slot-coupang-0922",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-peach-5pack.jpg",
      "name": {
       "ko": "오리온 마이구미 복숭아 5봉 335g",
       "en": "Orion My Gumi peach jelly 5 bags 335 g"
@@ -44566,19 +44703,24 @@
      "proxy_fallback": true,
      "base_price": 5300,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "봉",
      "unit_price": 1120,
-     "pop_rank": 2128
+     "pop_rank": 2128,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "mygumi-peach",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801117342104",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 66 g (등록 규격 67 g)"
     },
     {
      "id": "kfood-haribo-goldbears-gummy-single",
      "slot": "slot-coupang-0924",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-haribo-goldbears-1pack.jpg",
      "name": {
       "ko": "하리보 골드베렌 200g",
       "en": "Haribo Goldbears gummy 200 g"
@@ -44604,16 +44746,21 @@
      "proxy_fallback": true,
      "base_price": 3200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 2130
+     "pop_rank": 2130,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "haribo-goldbears",
+     "real_source_url": "https://world.openfoodfacts.org/product/8691216020771",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 100 g (등록 규격 200 g)"
     },
     {
      "id": "kfood-potato-stick-snack-single",
      "slot": "slot-coupang-0928",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-gamjagang-1pack.jpg",
      "name": {
       "ko": "농심 감자깡 65g",
       "en": "Nongshim Potato stick snack 65 g"
@@ -44639,17 +44786,22 @@
      "proxy_fallback": true,
      "base_price": 1400,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2132
+     "pop_rank": 2132,
+     "image_source": "ownerclan",
+     "real_photo_key": "gamjagang",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFPEI9J",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 75 g (등록 규격 65 g)"
     },
     {
      "id": "kfood-potato-stick-snack-3-bags",
      "slot": "slot-coupang-0929",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-gamjagang-3pack.jpg",
      "name": {
       "ko": "농심 감자깡 3봉 195g",
       "en": "Nongshim Potato stick snack 3 bags 195 g"
@@ -44675,19 +44827,24 @@
      "proxy_fallback": true,
      "base_price": 3900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 1300,
-     "pop_rank": 2134
+     "pop_rank": 2134,
+     "image_source": "ownerclan",
+     "real_photo_key": "gamjagang",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFPEI9J",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 75 g (등록 규격 65 g)"
     },
     {
      "id": "kfood-potato-stick-snack-5-bags",
      "slot": "slot-coupang-0930",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-gamjagang-5pack.jpg",
      "name": {
       "ko": "농심 감자깡 5봉 325g",
       "en": "Nongshim Potato stick snack 5 bags 325 g"
@@ -44713,14 +44870,19 @@
      "proxy_fallback": true,
      "base_price": 6200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "봉",
      "unit_price": 1300,
-     "pop_rank": 2136
+     "pop_rank": 2136,
+     "image_source": "ownerclan",
+     "real_photo_key": "gamjagang",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFPEI9J",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 75 g (등록 규격 65 g)"
     },
     {
      "id": "kfood-sweet-potato-stick-snack-single",
@@ -44907,7 +45069,7 @@
     {
      "id": "kfood-mini-yakgwa-single",
      "slot": "slot-coupang-0948",
-     "image": "../assets/img/store/s-kfood-yakgwa.jpg",
+     "image": "../assets/img/store/real/real-mini-yakgwa-1pack.jpg",
      "name": {
       "ko": "약과 미니 100g",
       "en": "Mini yakgwa 100 g"
@@ -44933,16 +45095,21 @@
      "proxy_fallback": true,
      "base_price": 2900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2148
+     "pop_rank": 2148,
+     "image_source": "ownerclan",
+     "real_photo_key": "mini-yakgwa",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W98A7B6",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 340 g (등록 규격 100 g)"
     },
     {
      "id": "kfood-crispy-rice-snack-single",
      "slot": "slot-coupang-0952",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ssal-gangjeong-1pack.jpg",
      "name": {
       "ko": "쌀떡강정 100g",
       "en": "Crispy rice snack 100 g"
@@ -44968,16 +45135,21 @@
      "proxy_fallback": true,
      "base_price": 2400,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2150
+     "pop_rank": 2150,
+     "image_source": "ownerclan",
+     "real_photo_key": "ssal-gangjeong",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W1EB734",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 쌀강정 200 g (등록 규격 100 g)"
     },
     {
      "id": "kfood-crispy-rice-snack-3-bags",
      "slot": "slot-coupang-0953",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ssal-gangjeong-3pack.jpg",
      "name": {
       "ko": "쌀떡강정 3봉 300g",
       "en": "Crispy rice snack 3 bags 300 g"
@@ -45003,19 +45175,24 @@
      "proxy_fallback": true,
      "base_price": 6700,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 2333,
-     "pop_rank": 2152
+     "pop_rank": 2152,
+     "image_source": "ownerclan",
+     "real_photo_key": "ssal-gangjeong",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W1EB734",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 쌀강정 200 g (등록 규격 100 g)"
     },
     {
      "id": "kfood-baked-egg-cookies-single",
      "slot": "slot-coupang-0956",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-egg-cookie-1pack.jpg",
      "name": {
       "ko": "구운 계란과자 120g",
       "en": "Baked egg cookies 120 g"
@@ -45041,16 +45218,20 @@
      "proxy_fallback": true,
      "base_price": 2600,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2154
+     "pop_rank": 2154,
+     "image_source": "ownerclan",
+     "real_photo_key": "egg-cookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W21B766",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-butter-ring-cookies-single",
      "slot": "slot-coupang-0960",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-butterring-1pack.jpg",
      "name": {
       "ko": "해태 버터링 쿠키 84g",
       "en": "Haitai Butter ring cookies 84 g"
@@ -45076,16 +45257,21 @@
      "proxy_fallback": true,
      "base_price": 3200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2156
+     "pop_rank": 2156,
+     "image_source": "ownerclan",
+     "real_photo_key": "butterring",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFJIXC6",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 버터링 골드 65 g (등록 규격 84 g)"
     },
     {
      "id": "kfood-choco-mushroom-biscuits-single",
      "slot": "slot-coupang-0964",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-chocosongi-1pack.jpg",
      "name": {
       "ko": "오리온 초코송이 90g",
       "en": "Orion Choco mushroom biscuits 90 g"
@@ -45111,11 +45297,16 @@
      "proxy_fallback": true,
      "base_price": 2900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2158
+     "pop_rank": 2158,
+     "image_source": "ownerclan",
+     "real_photo_key": "chocosongi",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9585FF",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 50 g (등록 규격 90 g)"
     },
     {
      "id": "kfood-orange-jelly-single",
@@ -45232,7 +45423,7 @@
     {
      "id": "kfood-puffed-rice-snack-single",
      "slot": "slot-coupang-0972",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ppongtwigi-1pack.jpg",
      "name": {
       "ko": "뻥튀기 100g",
       "en": "Puffed rice snack 100 g"
@@ -45258,16 +45449,20 @@
      "proxy_fallback": true,
      "base_price": 2200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2166
+     "pop_rank": 2166,
+     "image_source": "ownerclan",
+     "real_photo_key": "ppongtwigi",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W99C7D7",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-puffed-rice-snack-3-bags",
      "slot": "slot-coupang-0973",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ppongtwigi-3pack.jpg",
      "name": {
       "ko": "뻥튀기 3봉 300g",
       "en": "Puffed rice snack 3 bags 300 g"
@@ -45293,14 +45488,18 @@
      "proxy_fallback": true,
      "base_price": 6200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "봉",
      "unit_price": 2167,
-     "pop_rank": 2168
+     "pop_rank": 2168,
+     "image_source": "ownerclan",
+     "real_photo_key": "ppongtwigi",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W99C7D7",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-roasted-almonds-small-pack-single",
@@ -49433,7 +49632,7 @@
     {
      "id": "kfood-georgia-can-coffee-2-pack",
      "slot": "slot-coupang-1939",
-     "image": "../assets/img/store/s-kfood-can-coffee.jpg",
+     "image": "../assets/img/store/real/real-georgia-can-2pack.jpg",
      "name": {
       "ko": "조지아 캔커피 2입 350ml",
       "en": "Georgia can coffee 2-pack 350 ml"
@@ -49459,14 +49658,18 @@
      "proxy_fallback": true,
      "base_price": 1900,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 950,
-     "pop_rank": 2282
+     "pop_rank": 2282,
+     "image_source": "ownerclan",
+     "real_photo_key": "georgia-can",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB403FD",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-maxwell-house-can-coffee-2-pack",
@@ -49547,7 +49750,7 @@
     {
      "id": "kfood-black-bean-soy-milk-2-pack",
      "slot": "slot-coupang-1944",
-     "image": "../assets/img/store/s-kfood-soy-milk.jpg",
+     "image": "../assets/img/store/real/real-black-bean-soy-2pack.jpg",
      "name": {
       "ko": "두유 검은콩 2입 380ml",
       "en": "Black bean soy milk 2-pack 380 ml"
@@ -49573,15 +49776,19 @@
      "proxy_fallback": true,
      "base_price": 1500,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 750,
      "deal": true,
-     "pop_rank": 2285
+     "pop_rank": 2285,
+     "image_source": "ownerclan",
+     "real_photo_key": "black-bean-soy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFMWYRJ",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-original-soy-milk-2-pack",
@@ -49625,7 +49832,7 @@
     {
      "id": "kfood-samdasoo-mineral-water-500ml-2-pack",
      "slot": "slot-coupang-1946",
-     "image": "../assets/img/store/s-kt-water-bottle.jpg",
+     "image": "../assets/img/store/real/real-samdasoo-500-2pack.jpg",
      "name": {
       "ko": "삼다수 생수 500ml 2입",
       "en": "Samdasoo mineral water 500ml 2-pack"
@@ -49651,15 +49858,19 @@
      "proxy_fallback": true,
      "base_price": 950,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 475,
      "deal": true,
-     "pop_rank": 2287
+     "pop_rank": 2287,
+     "image_source": "ownerclan",
+     "real_photo_key": "samdasoo-500",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNN8E9",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-samdasoo-mineral-water-2l-2-pack",
@@ -49817,7 +50028,7 @@
     {
      "id": "kfood-cider-250ml-can-2-pack",
      "slot": "slot-coupang-1952",
-     "image": "../assets/img/store/s-kt-soda-cans.jpg",
+     "image": "../assets/img/store/real/real-chilsung-cider-2pack.jpg",
      "name": {
       "ko": "사이다 250ml 2입",
       "en": "Cider 250ml can 2-pack"
@@ -49843,14 +50054,18 @@
      "proxy_fallback": true,
      "base_price": 2100,
      "corner": "drink",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1050,
-     "pop_rank": 2295
+     "pop_rank": 2295,
+     "image_source": "ownerclan",
+     "real_photo_key": "chilsung-cider",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC86743",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-fanta-orange-2-pack",
@@ -50083,7 +50298,7 @@
     {
      "id": "kfood-poca-chip-original-2-pack",
      "slot": "slot-coupang-1961",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-pocachip-original-2pack.jpg",
      "name": {
       "ko": "오리온 포카칩 오리지널 2입 120g",
       "en": "Orion Poca Chip original 2-pack 120 g"
@@ -50109,14 +50324,18 @@
      "proxy_fallback": true,
      "base_price": 2800,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 2309
+     "pop_rank": 2309,
+     "image_source": "ownerclan",
+     "real_photo_key": "pocachip-original",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9E4CED",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-poca-chip-sweet-milk-2-pack",
@@ -50197,7 +50416,7 @@
     {
      "id": "kfood-kkokalcone-savory-2-pack",
      "slot": "slot-coupang-1966",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-savory-2pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 고소한맛 2입 132g",
       "en": "Lotte Kkokalcone savory 2-pack 132 g"
@@ -50223,19 +50442,24 @@
      "proxy_fallback": true,
      "base_price": 2700,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1350,
-     "pop_rank": 2315
+     "pop_rank": 2315,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-savory",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNYWXP",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-kkokalcone-spicy-2-pack",
      "slot": "slot-coupang-1967",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-spicy-2pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 매콤한맛 2입 132g",
       "en": "Lotte Kkokalcone spicy 2-pack 132 g"
@@ -50261,19 +50485,24 @@
      "proxy_fallback": true,
      "base_price": 2700,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1350,
-     "pop_rank": 2317
+     "pop_rank": 2317,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-spicy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFODPD4",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-pepero-white-cookie-2-pack",
      "slot": "slot-coupang-1974",
-     "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
+     "image": "../assets/img/store/real/real-pepero-whitecookie-2pack.jpg",
      "name": {
       "ko": "롯데 빼빼로 화이트쿠키 2입 92g",
       "en": "Lotte Pepero white cookie 2-pack 92 g"
@@ -50299,19 +50528,24 @@
      "proxy_fallback": true,
      "base_price": 2800,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 2319
+     "pop_rank": 2319,
+     "image_source": "ownerclan",
+     "real_photo_key": "pepero-whitecookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC54F61",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 37 g (등록 규격 46 g)"
     },
     {
      "id": "kfood-oh-yes-chocolate-cake-2-pack",
      "slot": "slot-coupang-1975",
-     "image": "../assets/img/store/s-kfood-chocopie.jpg",
+     "image": "../assets/img/store/real/real-ohyes-2pack.jpg",
      "name": {
       "ko": "해태 오예스 2입 60g",
       "en": "Haitai Oh Yes chocolate cake 2-pack 60 g"
@@ -50337,19 +50571,24 @@
      "proxy_fallback": true,
      "base_price": 6600,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3450,
-     "pop_rank": 2321
+     "pop_rank": 2321,
+     "image_source": "ownerclan",
+     "real_photo_key": "ohyes",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W53DDF5",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 오예스 미니 192 g 박스 (등록 규격 30 g 낱개)"
     },
     {
      "id": "kfood-my-gumi-grape-jelly-2-pack",
      "slot": "slot-coupang-1976",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-grape-2pack.jpg",
      "name": {
       "ko": "오리온 마이구미 포도 2입 134g",
       "en": "Orion My Gumi grape jelly 2-pack 134 g"
@@ -50375,19 +50614,23 @@
      "proxy_fallback": true,
      "base_price": 2300,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1150,
-     "pop_rank": 2323
+     "pop_rank": 2323,
+     "image_source": "ownerclan",
+     "real_photo_key": "mygumi-grape",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9BF5D8",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-my-gumi-peach-jelly-2-pack",
      "slot": "slot-coupang-1977",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-peach-2pack.jpg",
      "name": {
       "ko": "오리온 마이구미 복숭아 2입 134g",
       "en": "Orion My Gumi peach jelly 2-pack 134 g"
@@ -50413,19 +50656,24 @@
      "proxy_fallback": true,
      "base_price": 2300,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1150,
-     "pop_rank": 2325
+     "pop_rank": 2325,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "mygumi-peach",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801117342104",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 66 g (등록 규격 67 g)"
     },
     {
      "id": "kfood-haribo-goldbears-gummy-2-pack",
      "slot": "slot-coupang-1978",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-haribo-goldbears-2pack.jpg",
      "name": {
       "ko": "하리보 골드베렌 2입 400g",
       "en": "Haribo Goldbears gummy 2-pack 400 g"
@@ -50451,19 +50699,24 @@
      "proxy_fallback": true,
      "base_price": 6100,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3200,
-     "pop_rank": 2327
+     "pop_rank": 2327,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "haribo-goldbears",
+     "real_source_url": "https://world.openfoodfacts.org/product/8691216020771",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 100 g (등록 규격 200 g)"
     },
     {
      "id": "kfood-potato-stick-snack-2-pack",
      "slot": "slot-coupang-1979",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-gamjagang-2pack.jpg",
      "name": {
       "ko": "농심 감자깡 2입 130g",
       "en": "Nongshim Potato stick snack 2-pack 130 g"
@@ -50489,14 +50742,19 @@
      "proxy_fallback": true,
      "base_price": 2700,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1350,
-     "pop_rank": 2329
+     "pop_rank": 2329,
+     "image_source": "ownerclan",
+     "real_photo_key": "gamjagang",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFPEI9J",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 75 g (등록 규격 65 g)"
     },
     {
      "id": "kfood-sweet-potato-stick-snack-2-pack",
@@ -50539,7 +50797,7 @@
     {
      "id": "kfood-mini-yakgwa-2-pack",
      "slot": "slot-coupang-1984",
-     "image": "../assets/img/store/s-kfood-yakgwa.jpg",
+     "image": "../assets/img/store/real/real-mini-yakgwa-2pack.jpg",
      "name": {
       "ko": "약과 미니 2입 200g",
       "en": "Mini yakgwa 2-pack 200 g"
@@ -50565,19 +50823,24 @@
      "proxy_fallback": true,
      "base_price": 5500,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2900,
-     "pop_rank": 2333
+     "pop_rank": 2333,
+     "image_source": "ownerclan",
+     "real_photo_key": "mini-yakgwa",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W98A7B6",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 340 g (등록 규격 100 g)"
     },
     {
      "id": "kfood-crispy-rice-snack-2-pack",
      "slot": "slot-coupang-1985",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ssal-gangjeong-2pack.jpg",
      "name": {
       "ko": "쌀떡강정 2입 200g",
       "en": "Crispy rice snack 2-pack 200 g"
@@ -50603,19 +50866,24 @@
      "proxy_fallback": true,
      "base_price": 4600,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2335
+     "pop_rank": 2335,
+     "image_source": "ownerclan",
+     "real_photo_key": "ssal-gangjeong",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W1EB734",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 쌀강정 200 g (등록 규격 100 g)"
     },
     {
      "id": "kfood-baked-egg-cookies-2-pack",
      "slot": "slot-coupang-1986",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-egg-cookie-2pack.jpg",
      "name": {
       "ko": "구운 계란과자 2입 240g",
       "en": "Baked egg cookies 2-pack 240 g"
@@ -50641,19 +50909,23 @@
      "proxy_fallback": true,
      "base_price": 4900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 2337
+     "pop_rank": 2337,
+     "image_source": "ownerclan",
+     "real_photo_key": "egg-cookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W21B766",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-butter-ring-cookies-2-pack",
      "slot": "slot-coupang-1987",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-butterring-2pack.jpg",
      "name": {
       "ko": "해태 버터링 쿠키 2입 168g",
       "en": "Haitai Butter ring cookies 2-pack 168 g"
@@ -50679,19 +50951,24 @@
      "proxy_fallback": true,
      "base_price": 6100,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3200,
-     "pop_rank": 2339
+     "pop_rank": 2339,
+     "image_source": "ownerclan",
+     "real_photo_key": "butterring",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFJIXC6",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 버터링 골드 65 g (등록 규격 84 g)"
     },
     {
      "id": "kfood-choco-mushroom-biscuits-2-pack",
      "slot": "slot-coupang-1988",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-chocosongi-2pack.jpg",
      "name": {
       "ko": "오리온 초코송이 2입 180g",
       "en": "Orion Choco mushroom biscuits 2-pack 180 g"
@@ -50717,14 +50994,19 @@
      "proxy_fallback": true,
      "base_price": 5500,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2900,
-     "pop_rank": 2341
+     "pop_rank": 2341,
+     "image_source": "ownerclan",
+     "real_photo_key": "chocosongi",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9585FF",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 50 g (등록 규격 90 g)"
     },
     {
      "id": "kfood-orange-jelly-2-pack",
@@ -50767,7 +51049,7 @@
     {
      "id": "kfood-puffed-rice-snack-2-pack",
      "slot": "slot-coupang-1990",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ppongtwigi-2pack.jpg",
      "name": {
       "ko": "뻥튀기 2입 200g",
       "en": "Puffed rice snack 2-pack 200 g"
@@ -50793,14 +51075,18 @@
      "proxy_fallback": true,
      "base_price": 4200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2100,
-     "pop_rank": 2345
+     "pop_rank": 2345,
+     "image_source": "ownerclan",
+     "real_photo_key": "ppongtwigi",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W99C7D7",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-roasted-almonds-small-pack-2-pack",
@@ -53716,7 +54002,7 @@
     {
      "id": "kfood-choco-pie-strawberry-12-bags",
      "slot": "slot-coupang-0891",
-     "image": "../assets/img/store/real/real-chocopie.jpg",
+     "image": "../assets/img/store/real/real-chocopie-strawberry-12pack.jpg",
      "name": {
       "ko": "오리온 초코파이 딸기 12봉 408g",
       "en": "Orion Choco Pie strawberry 12 bags 408 g"
@@ -53747,14 +54033,14 @@
      "corner": "bulk",
      "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "Open Food Facts — Orion Choco Pie (8801117534912) · CC BY-SA 3.0",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 2842,
-     "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
-     "real_photo_key": "real-chocopie",
-     "real_source_url": "https://world.openfoodfacts.org/product/8801117534912",
+     "image_source": "openfoodfacts",
+     "real_photo_key": "chocopie-strawberry",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906130900116",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "딸기 등 다른 맛 상품에는 오리지널 대표 이미지",
      "pop_rank": 2552
@@ -55980,7 +56266,7 @@
     {
      "id": "kfood-georgia-can-coffee-24-pack",
      "slot": "slot-coupang-0755",
-     "image": "../assets/img/store/s-kfood-can-coffee.jpg",
+     "image": "../assets/img/store/real/real-georgia-can-24pack.jpg",
      "name": {
       "ko": "조지아 캔커피 24입 4.2L",
       "en": "Georgia can coffee 24-pack 4.2 L"
@@ -56009,15 +56295,19 @@
      "proxy_fallback": true,
      "base_price": 19500,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 833,
      "deal": true,
-     "pop_rank": 2747
+     "pop_rank": 2747,
+     "image_source": "ownerclan",
+     "real_photo_key": "georgia-can",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB403FD",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-maxwell-house-can-coffee-24-pack",
@@ -56105,7 +56395,7 @@
     {
      "id": "kfood-black-bean-soy-milk-24-pack",
      "slot": "slot-coupang-0775",
-     "image": "../assets/img/store/s-kfood-soy-milk.jpg",
+     "image": "../assets/img/store/real/real-black-bean-soy-24pack.jpg",
      "name": {
       "ko": "두유 검은콩 24입 4.56L",
       "en": "Black bean soy milk 24-pack 4.56 L"
@@ -56134,15 +56424,19 @@
      "proxy_fallback": true,
      "base_price": 15600,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 671,
      "deal": true,
-     "pop_rank": 2750
+     "pop_rank": 2750,
+     "image_source": "ownerclan",
+     "real_photo_key": "black-bean-soy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFMWYRJ",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-original-soy-milk-24-pack",
@@ -56189,7 +56483,7 @@
     {
      "id": "kfood-samdasoo-mineral-water-500ml-24-pack",
      "slot": "slot-coupang-0783",
-     "image": "../assets/img/store/s-kt-water-bottle.jpg",
+     "image": "../assets/img/store/real/real-samdasoo-500-24pack.jpg",
      "name": {
       "ko": "삼다수 생수 500ml 24입",
       "en": "Samdasoo mineral water 500ml 24-pack"
@@ -56218,15 +56512,19 @@
      "proxy_fallback": true,
      "base_price": 9800,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 421,
      "deal": true,
-     "pop_rank": 2752
+     "pop_rank": 2752,
+     "image_source": "ownerclan",
+     "real_photo_key": "samdasoo-500",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNN8E9",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-samdasoo-mineral-water-2l-24-pack",
@@ -56397,7 +56695,7 @@
     {
      "id": "kfood-cider-250ml-can-24-pack",
      "slot": "slot-coupang-0807",
-     "image": "../assets/img/store/s-kt-soda-cans.jpg",
+     "image": "../assets/img/store/real/real-chilsung-cider-24pack.jpg",
      "name": {
       "ko": "사이다 250ml 24입",
       "en": "Cider 250ml can 24-pack"
@@ -56426,15 +56724,19 @@
      "proxy_fallback": true,
      "base_price": 21400,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 24,
      "unit_label": "입",
      "unit_price": 912,
      "deal": true,
-     "pop_rank": 2757
+     "pop_rank": 2757,
+     "image_source": "ownerclan",
+     "real_photo_key": "chilsung-cider",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC86743",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-fanta-orange-24-pack",
@@ -56856,7 +57158,7 @@
     {
      "id": "kfood-poca-chip-original-12-bags",
      "slot": "slot-coupang-0859",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-pocachip-original-12pack.jpg",
      "name": {
       "ko": "오리온 포카칩 오리지널 12봉 720g",
       "en": "Orion Poca Chip original 12 bags 720 g"
@@ -56885,14 +57187,18 @@
      "proxy_fallback": true,
      "base_price": 14400,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1242,
-     "pop_rank": 2768
+     "pop_rank": 2768,
+     "image_source": "ownerclan",
+     "real_photo_key": "pocachip-original",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9E4CED",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-poca-chip-sweet-milk-12-bags",
@@ -56979,7 +57285,7 @@
     {
      "id": "kfood-kkokalcone-savory-12-bags",
      "slot": "slot-coupang-0879",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-savory-12pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 고소한맛 12봉 792g",
       "en": "Lotte Kkokalcone savory 12 bags 792 g"
@@ -57008,19 +57314,24 @@
      "proxy_fallback": true,
      "base_price": 13400,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1158,
-     "pop_rank": 2771
+     "pop_rank": 2771,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-savory",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFNYWXP",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-kkokalcone-spicy-12-bags",
      "slot": "slot-coupang-0883",
-     "image": "../assets/img/store/s-kfood-kkokalcone.jpg",
+     "image": "../assets/img/store/real/real-kkokalcone-spicy-12pack.jpg",
      "name": {
       "ko": "롯데 꼬깔콘 매콤한맛 12봉 792g",
       "en": "Lotte Kkokalcone spicy 12 bags 792 g"
@@ -57049,19 +57360,24 @@
      "proxy_fallback": true,
      "base_price": 13400,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1158,
-     "pop_rank": 2772
+     "pop_rank": 2772,
+     "image_source": "ownerclan",
+     "real_photo_key": "kkokalcone-spicy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFODPD4",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 67 g (등록 규격 66 g)"
     },
     {
      "id": "kfood-pepero-white-cookie-12-bags",
      "slot": "slot-coupang-0911",
-     "image": "../assets/img/store/s-kfood-ppare-ro.jpg",
+     "image": "../assets/img/store/real/real-pepero-whitecookie-12pack.jpg",
      "name": {
       "ko": "롯데 빼빼로 화이트쿠키 12봉 552g",
       "en": "Lotte Pepero white cookie 12 bags 552 g"
@@ -57090,19 +57406,24 @@
      "proxy_fallback": true,
      "base_price": 14400,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1242,
-     "pop_rank": 2773
+     "pop_rank": 2773,
+     "image_source": "ownerclan",
+     "real_photo_key": "pepero-whitecookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WC54F61",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 37 g (등록 규격 46 g)"
     },
     {
      "id": "kfood-oh-yes-chocolate-cake-12-bags",
      "slot": "slot-coupang-0915",
-     "image": "../assets/img/store/s-kfood-chocopie.jpg",
+     "image": "../assets/img/store/real/real-ohyes-12pack.jpg",
      "name": {
       "ko": "해태 오예스 12봉 360g",
       "en": "Haitai Oh Yes chocolate cake 12 bags 360 g"
@@ -57131,19 +57452,24 @@
      "proxy_fallback": true,
      "base_price": 33600,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 2842,
-     "pop_rank": 2774
+     "pop_rank": 2774,
+     "image_source": "ownerclan",
+     "real_photo_key": "ohyes",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W53DDF5",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 오예스 미니 192 g 박스 (등록 규격 30 g 낱개)"
     },
     {
      "id": "kfood-my-gumi-grape-jelly-12-bags",
      "slot": "slot-coupang-0919",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-grape-12pack.jpg",
      "name": {
       "ko": "오리온 마이구미 포도 12봉 804g",
       "en": "Orion My Gumi grape jelly 12 bags 804 g"
@@ -57172,20 +57498,24 @@
      "proxy_fallback": true,
      "base_price": 11500,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1000,
      "deal": true,
-     "pop_rank": 2775
+     "pop_rank": 2775,
+     "image_source": "ownerclan",
+     "real_photo_key": "mygumi-grape",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9BF5D8",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-my-gumi-peach-jelly-12-bags",
      "slot": "slot-coupang-0923",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-mygumi-peach-12pack.jpg",
      "name": {
       "ko": "오리온 마이구미 복숭아 12봉 804g",
       "en": "Orion My Gumi peach jelly 12 bags 804 g"
@@ -57214,20 +57544,25 @@
      "proxy_fallback": true,
      "base_price": 11500,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1000,
      "deal": true,
-     "pop_rank": 2776
+     "pop_rank": 2776,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "mygumi-peach",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801117342104",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 66 g (등록 규격 67 g)"
     },
     {
      "id": "kfood-haribo-goldbears-gummy-12-bags",
      "slot": "slot-coupang-0927",
-     "image": "../assets/img/store/s-kt-jelly.jpg",
+     "image": "../assets/img/store/real/real-haribo-goldbears-12pack.jpg",
      "name": {
       "ko": "하리보 골드베렌 12봉 2.4kg",
       "en": "Haribo Goldbears gummy 12 bags 2.4 kg"
@@ -57256,19 +57591,24 @@
      "proxy_fallback": true,
      "base_price": 30700,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 2600,
-     "pop_rank": 2777
+     "pop_rank": 2777,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "haribo-goldbears",
+     "real_source_url": "https://world.openfoodfacts.org/product/8691216020771",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "포장 실사 기준 100 g (등록 규격 200 g)"
     },
     {
      "id": "kfood-potato-stick-snack-12-bags",
      "slot": "slot-coupang-0931",
-     "image": "../assets/img/store/s-kfood-pocachip.jpg",
+     "image": "../assets/img/store/real/real-gamjagang-12pack.jpg",
      "name": {
       "ko": "농심 감자깡 12봉 780g",
       "en": "Nongshim Potato stick snack 12 bags 780 g"
@@ -57297,14 +57637,19 @@
      "proxy_fallback": true,
      "base_price": 13400,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1158,
-     "pop_rank": 2778
+     "pop_rank": 2778,
+     "image_source": "ownerclan",
+     "real_photo_key": "gamjagang",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFPEI9J",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 75 g (등록 규격 65 g)"
     },
     {
      "id": "kfood-sweet-potato-stick-snack-12-bags",
@@ -57432,7 +57777,7 @@
     {
      "id": "kfood-yakgwa-honey-pastry-12-bags",
      "slot": "slot-coupang-0947",
-     "image": "../assets/img/store/s-kfood-yakgwa.jpg",
+     "image": "../assets/img/store/real/real-yakgwa-12pack.jpg",
      "name": {
       "ko": "약과 12봉 3.6kg",
       "en": "Yakgwa honey pastry 12 bags 3.6 kg"
@@ -57461,19 +57806,24 @@
      "proxy_fallback": true,
      "base_price": 56600,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 4758,
-     "pop_rank": 2782
+     "pop_rank": 2782,
+     "image_source": "ownerclan",
+     "real_photo_key": "yakgwa",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFHIOKB",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 340 g (등록 규격 300 g)"
     },
     {
      "id": "kfood-mini-yakgwa-12-bags",
      "slot": "slot-coupang-0951",
-     "image": "../assets/img/store/s-kfood-yakgwa.jpg",
+     "image": "../assets/img/store/real/real-mini-yakgwa-12pack.jpg",
      "name": {
       "ko": "약과 미니 12봉 1.2kg",
       "en": "Mini yakgwa 12 bags 1.2 kg"
@@ -57502,19 +57852,24 @@
      "proxy_fallback": true,
      "base_price": 27800,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 2358,
-     "pop_rank": 2783
+     "pop_rank": 2783,
+     "image_source": "ownerclan",
+     "real_photo_key": "mini-yakgwa",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W98A7B6",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 340 g (등록 규격 100 g)"
     },
     {
      "id": "kfood-crispy-rice-snack-12-bags",
      "slot": "slot-coupang-0955",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ssal-gangjeong-12pack.jpg",
      "name": {
       "ko": "쌀떡강정 12봉 1.2kg",
       "en": "Crispy rice snack 12 bags 1.2 kg"
@@ -57543,19 +57898,24 @@
      "proxy_fallback": true,
      "base_price": 23000,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1958,
-     "pop_rank": 2784
+     "pop_rank": 2784,
+     "image_source": "ownerclan",
+     "real_photo_key": "ssal-gangjeong",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W1EB734",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 쌀강정 200 g (등록 규격 100 g)"
     },
     {
      "id": "kfood-baked-egg-cookies-12-bags",
      "slot": "slot-coupang-0959",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-egg-cookie-12pack.jpg",
      "name": {
       "ko": "구운 계란과자 12봉 1.44kg",
       "en": "Baked egg cookies 12 bags 1.44 kg"
@@ -57584,19 +57944,23 @@
      "proxy_fallback": true,
      "base_price": 25000,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 2125,
-     "pop_rank": 2785
+     "pop_rank": 2785,
+     "image_source": "ownerclan",
+     "real_photo_key": "egg-cookie",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W21B766",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-butter-ring-cookies-12-bags",
      "slot": "slot-coupang-0963",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-butterring-12pack.jpg",
      "name": {
       "ko": "해태 버터링 쿠키 12봉 1,008g",
       "en": "Haitai Butter ring cookies 12 bags 1,008 g"
@@ -57625,19 +57989,24 @@
      "proxy_fallback": true,
      "base_price": 30700,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 2600,
-     "pop_rank": 2786
+     "pop_rank": 2786,
+     "image_source": "ownerclan",
+     "real_photo_key": "butterring",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WFJIXC6",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 버터링 골드 65 g (등록 규격 84 g)"
     },
     {
      "id": "kfood-choco-mushroom-biscuits-12-bags",
      "slot": "slot-coupang-0967",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-chocosongi-12pack.jpg",
      "name": {
       "ko": "오리온 초코송이 12봉 1.08kg",
       "en": "Orion Choco mushroom biscuits 12 bags 1.08 kg"
@@ -57666,14 +58035,19 @@
      "proxy_fallback": true,
      "base_price": 27800,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 2358,
-     "pop_rank": 2787
+     "pop_rank": 2787,
+     "image_source": "ownerclan",
+     "real_photo_key": "chocosongi",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W9585FF",
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "image_note": "포장 실사 기준 50 g (등록 규격 90 g)"
     },
     {
      "id": "kfood-orange-jelly-12-bags",
@@ -57720,7 +58094,7 @@
     {
      "id": "kfood-puffed-rice-snack-12-bags",
      "slot": "slot-coupang-0975",
-     "image": "../assets/img/store/s-kt-cookie.jpg",
+     "image": "../assets/img/store/real/real-ppongtwigi-12pack.jpg",
      "name": {
       "ko": "뻥튀기 12봉 1.2kg",
       "en": "Puffed rice snack 12 bags 1.2 kg"
@@ -57749,14 +58123,18 @@
      "proxy_fallback": true,
      "base_price": 21100,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 12,
      "unit_label": "봉",
      "unit_price": 1800,
-     "pop_rank": 2789
+     "pop_rank": 2789,
+     "image_source": "ownerclan",
+     "real_photo_key": "ppongtwigi",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W99C7D7",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "kfood-roasted-almonds-small-pack-12-bags",
@@ -63102,7 +63480,7 @@
     {
      "id": "halal-halal-butter-biscuits-single",
      "slot": "slot-coupang-2240",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-halal-butter-biscuit-1pack.jpg",
      "name": {
       "ko": "할랄 버터 비스킷 150g",
       "en": "Halal butter biscuits 150 g"
@@ -63128,16 +63506,21 @@
      "proxy_fallback": true,
      "base_price": 1900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 1182
+     "pop_rank": 1182,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-butter-biscuit",
+     "real_source_url": "https://world.openfoodfacts.org/product/8600043000016",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(버터 비스킷류) 실사"
     },
     {
      "id": "halal-halal-butter-biscuits-2-pack",
      "slot": "slot-coupang-2241",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-halal-butter-biscuit-2pack.jpg",
      "name": {
       "ko": "할랄 버터 비스킷 2입 300g",
       "en": "Halal butter biscuits 2-pack 300 g"
@@ -63163,14 +63546,19 @@
      "proxy_fallback": true,
      "base_price": 3600,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 1190
+     "pop_rank": 1190,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-butter-biscuit",
+     "real_source_url": "https://world.openfoodfacts.org/product/8600043000016",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(버터 비스킷류) 실사"
     },
     {
      "id": "halal-halal-snack-mix-2-pack",
@@ -63213,7 +63601,7 @@
     {
      "id": "halal-halal-marshmallow-single",
      "slot": "slot-coupang-2255",
-     "image": "../assets/img/store/s-halal-chocolate.jpg",
+     "image": "../assets/img/store/real/real-halal-marshmallow-1pack.jpg",
      "name": {
       "ko": "할랄 마시멜로 150g",
       "en": "Halal marshmallow 150 g"
@@ -63239,16 +63627,20 @@
      "proxy_fallback": true,
      "base_price": 2900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 1206
+     "pop_rank": 1206,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-marshmallow",
+     "real_source_url": "https://world.openfoodfacts.org/product/5410358464815",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "halal-halal-crackers-single",
      "slot": "slot-coupang-2260",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-halal-cracker-1pack.jpg",
      "name": {
       "ko": "할랄 크래커 150g",
       "en": "Halal crackers 150 g"
@@ -63274,16 +63666,21 @@
      "proxy_fallback": true,
      "base_price": 1900,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 1214
+     "pop_rank": 1214,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-cracker",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801019931536",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(크래커) 실사"
     },
     {
      "id": "halal-halal-crackers-2-pack",
      "slot": "slot-coupang-2261",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-halal-cracker-2pack.jpg",
      "name": {
       "ko": "할랄 크래커 2입 300g",
       "en": "Halal crackers 2-pack 300 g"
@@ -63309,14 +63706,19 @@
      "proxy_fallback": true,
      "base_price": 3600,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 1221
+     "pop_rank": 1221,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-cracker",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801019931536",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(크래커) 실사"
     },
     {
      "id": "halal-halal-gummy-candy-single",
@@ -63467,7 +63869,7 @@
     {
      "id": "halal-halal-choco-biscuits-single",
      "slot": "slot-coupang-2285",
-     "image": "../assets/img/store/s-halal-chocolate.jpg",
+     "image": "../assets/img/store/real/real-halal-choco-biscuit-1pack.jpg",
      "name": {
       "ko": "할랄 초코 비스킷 120g",
       "en": "Halal choco biscuits 120 g"
@@ -63493,16 +63895,21 @@
      "proxy_fallback": true,
      "base_price": 2200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 1256
+     "pop_rank": 1256,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-choco-biscuit",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801019308246",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(초코 비스킷) 실사"
     },
     {
      "id": "halal-halal-choco-biscuits-2-pack",
      "slot": "slot-coupang-2286",
-     "image": "../assets/img/store/s-halal-chocolate.jpg",
+     "image": "../assets/img/store/real/real-halal-choco-biscuit-2pack.jpg",
      "name": {
       "ko": "할랄 초코 비스킷 2입 240g",
       "en": "Halal choco biscuits 2-pack 240 g"
@@ -63528,14 +63935,19 @@
      "proxy_fallback": true,
      "base_price": 4200,
      "corner": "snack",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2100,
-     "pop_rank": 1263
+     "pop_rank": 1263,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-choco-biscuit",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801019308246",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(초코 비스킷) 실사"
     },
     {
      "id": "halal-halal-coffee-stick-single",
@@ -66489,7 +66901,7 @@
     {
      "id": "halal-halal-butter-biscuits-10-pack",
      "slot": "slot-coupang-2244",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-halal-butter-biscuit-10pack.jpg",
      "name": {
       "ko": "할랄 버터 비스킷 10입 1.5kg",
       "en": "Halal butter biscuits 10-pack 1.5 kg"
@@ -66518,14 +66930,19 @@
      "proxy_fallback": true,
      "base_price": 16300,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 10,
      "unit_label": "입",
      "unit_price": 1680,
-     "pop_rank": 2509
+     "pop_rank": 2509,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-butter-biscuit",
+     "real_source_url": "https://world.openfoodfacts.org/product/8600043000016",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(버터 비스킷류) 실사"
     },
     {
      "id": "halal-halal-snack-mix-10-pack",
@@ -66571,7 +66988,7 @@
     {
      "id": "halal-halal-dark-chocolate-10-pack",
      "slot": "slot-coupang-2254",
-     "image": "../assets/img/store/s-halal-chocolate.jpg",
+     "image": "../assets/img/store/real/real-halal-dark-choco-10pack.jpg",
      "name": {
       "ko": "할랄 다크 초콜릿 10입 1kg",
       "en": "Halal dark chocolate 10-pack 1 kg"
@@ -66600,19 +67017,24 @@
      "proxy_fallback": true,
      "base_price": 24900,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 10,
      "unit_label": "입",
      "unit_price": 2540,
-     "pop_rank": 2513
+     "pop_rank": 2513,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-dark-choco",
+     "real_source_url": "https://world.openfoodfacts.org/product/8006070072512",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(다크 초콜릿) 실사"
     },
     {
      "id": "halal-halal-marshmallow-10-pack",
      "slot": "slot-coupang-2259",
-     "image": "../assets/img/store/s-halal-chocolate.jpg",
+     "image": "../assets/img/store/real/real-halal-marshmallow-10pack.jpg",
      "name": {
       "ko": "할랄 마시멜로 10입 1.5kg",
       "en": "Halal marshmallow 10-pack 1.5 kg"
@@ -66641,19 +67063,23 @@
      "proxy_fallback": true,
      "base_price": 24900,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 10,
      "unit_label": "입",
      "unit_price": 2540,
-     "pop_rank": 2515
+     "pop_rank": 2515,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-marshmallow",
+     "real_source_url": "https://world.openfoodfacts.org/product/5410358464815",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "halal-halal-crackers-10-pack",
      "slot": "slot-coupang-2264",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-halal-cracker-10pack.jpg",
      "name": {
       "ko": "할랄 크래커 10입 1.5kg",
       "en": "Halal crackers 10-pack 1.5 kg"
@@ -66682,14 +67108,19 @@
      "proxy_fallback": true,
      "base_price": 16300,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 10,
      "unit_label": "입",
      "unit_price": 1680,
-     "pop_rank": 2517
+     "pop_rank": 2517,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-cracker",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801019931536",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(크래커) 실사"
     },
     {
      "id": "halal-halal-gummy-candy-10-pack",
@@ -66858,7 +67289,7 @@
     {
      "id": "halal-halal-choco-biscuits-10-pack",
      "slot": "slot-coupang-2289",
-     "image": "../assets/img/store/s-halal-chocolate.jpg",
+     "image": "../assets/img/store/real/real-halal-choco-biscuit-10pack.jpg",
      "name": {
       "ko": "할랄 초코 비스킷 10입 1.2kg",
       "en": "Halal choco biscuits 10-pack 1.2 kg"
@@ -66887,14 +67318,19 @@
      "proxy_fallback": true,
      "base_price": 18900,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 10,
      "unit_label": "입",
      "unit_price": 1940,
-     "pop_rank": 2527
+     "pop_rank": 2527,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "halal-choco-biscuit",
+     "real_source_url": "https://world.openfoodfacts.org/product/8801019308246",
+     "real_license": "CC BY-SA 3.0",
+     "image_note": "대표 포장(초코 비스킷) 실사"
     },
     {
      "id": "halal-halal-coffee-stick-10-pack",
@@ -72452,7 +72888,7 @@
     {
      "id": "asianmart-dried-mango-single",
      "slot": "slot-coupang-1304",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-dried-mango-1pack.jpg",
      "name": {
       "ko": "건망고 100g",
       "en": "Dried mango 100 g"
@@ -72478,16 +72914,20 @@
      "proxy_fallback": true,
      "base_price": 3900,
      "corner": "th",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 1500
+     "pop_rank": 1500,
+     "image_source": "ownerclan",
+     "real_photo_key": "dried-mango",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1F",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-banana-chips-single",
      "slot": "slot-coupang-1308",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-banana-chips-1pack.jpg",
      "name": {
       "ko": "바나나칩 100g",
       "en": "Banana chips 100 g"
@@ -72513,16 +72953,20 @@
      "proxy_fallback": true,
      "base_price": 2900,
      "corner": "th",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 1505
+     "pop_rank": 1505,
+     "image_source": "ownerclan",
+     "real_photo_key": "banana-chips",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1C",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-banana-chips-2-pack",
      "slot": "slot-coupang-1309",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-banana-chips-2pack.jpg",
      "name": {
       "ko": "바나나칩 2입 200g",
       "en": "Banana chips 2-pack 200 g"
@@ -72548,14 +72992,18 @@
      "proxy_fallback": true,
      "base_price": 5500,
      "corner": "th",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2900,
-     "pop_rank": 1510
+     "pop_rank": 1510,
+     "image_source": "ownerclan",
+     "real_photo_key": "banana-chips",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1C",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-thai-fish-cake-dipping-sauce-single",
@@ -74106,7 +74554,7 @@
     {
      "id": "asianmart-krupuk-crackers-single",
      "slot": "slot-coupang-1468",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-krupuk-1pack.jpg",
      "name": {
       "ko": "크루푸크 (새우칩 원료) 100g",
       "en": "Krupuk crackers 100 g"
@@ -74132,16 +74580,20 @@
      "proxy_fallback": true,
      "base_price": 1900,
      "corner": "id",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 1705
+     "pop_rank": 1705,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "krupuk",
+     "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-krupuk-crackers-2-pack",
      "slot": "slot-coupang-1469",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-krupuk-2pack.jpg",
      "name": {
       "ko": "크루푸크 (새우칩 원료) 2입 200g",
       "en": "Krupuk crackers 2-pack 200 g"
@@ -74167,19 +74619,23 @@
      "proxy_fallback": true,
      "base_price": 3600,
      "corner": "id",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 1709
+     "pop_rank": 1709,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "krupuk",
+     "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-krupuk-crackers-3-pack",
      "slot": "slot-coupang-1470",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-krupuk-3pack.jpg",
      "name": {
       "ko": "크루푸크 (새우칩 원료) 3입 300g",
       "en": "Krupuk crackers 3-pack 300 g"
@@ -74205,14 +74661,18 @@
      "proxy_fallback": true,
      "base_price": 5300,
      "corner": "id",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1867,
-     "pop_rank": 1713
+     "pop_rank": 1713,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "krupuk",
+     "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-indonesian-rice-single",
@@ -75257,7 +75717,7 @@
     {
      "id": "asianmart-papad-crisp-single",
      "slot": "slot-coupang-1536",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-1pack.jpg",
      "name": {
       "ko": "파파드 100g",
       "en": "Papad crisp 100 g"
@@ -75283,16 +75743,20 @@
      "proxy_fallback": true,
      "base_price": 1900,
      "corner": "np",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 1793
+     "pop_rank": 1793,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-papad-crisp-2-pack",
      "slot": "slot-coupang-1537",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-2pack.jpg",
      "name": {
       "ko": "파파드 2입 200g",
       "en": "Papad crisp 2-pack 200 g"
@@ -75318,19 +75782,23 @@
      "proxy_fallback": true,
      "base_price": 3600,
      "corner": "np",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 1795
+     "pop_rank": 1795,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-papad-crisp-3-pack",
      "slot": "slot-coupang-1538",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-3pack.jpg",
      "name": {
       "ko": "파파드 3입 300g",
       "en": "Papad crisp 3-pack 300 g"
@@ -75356,14 +75824,18 @@
      "proxy_fallback": true,
      "base_price": 5300,
      "corner": "np",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1867,
-     "pop_rank": 1797
+     "pop_rank": 1797,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-wai-wai-noodles-single",
@@ -79596,7 +80068,7 @@
     {
      "id": "asianmart-indian-papad-single",
      "slot": "slot-coupang-1784",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-1pack.jpg",
      "name": {
       "ko": "인도 파파드 100g",
       "en": "Indian papad 100 g"
@@ -79622,16 +80094,20 @@
      "proxy_fallback": true,
      "base_price": 1900,
      "corner": "in",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
-     "pop_rank": 2059
+     "pop_rank": 2059,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-indian-papad-2-pack",
      "slot": "slot-coupang-1785",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-2pack.jpg",
      "name": {
       "ko": "인도 파파드 2입 200g",
       "en": "Indian papad 2-pack 200 g"
@@ -79657,19 +80133,23 @@
      "proxy_fallback": true,
      "base_price": 3600,
      "corner": "in",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 2061
+     "pop_rank": 2061,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-indian-papad-3-pack",
      "slot": "slot-coupang-1786",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-3pack.jpg",
      "name": {
       "ko": "인도 파파드 3입 300g",
       "en": "Indian papad 3-pack 300 g"
@@ -79695,14 +80175,18 @@
      "proxy_fallback": true,
      "base_price": 5300,
      "corner": "in",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1867,
-     "pop_rank": 2063
+     "pop_rank": 2063,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-indian-instant-noodles-single",
@@ -81696,7 +82180,7 @@
     {
      "id": "asianmart-filipino-dried-mango-single",
      "slot": "slot-coupang-1888",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-philippine-mango-1pack.jpg",
      "name": {
       "ko": "필리핀 건망고 100g",
       "en": "Filipino dried mango 100 g"
@@ -81722,16 +82206,20 @@
      "proxy_fallback": true,
      "base_price": 3600,
      "corner": "etc",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 2169
+     "pop_rank": 2169,
+     "image_source": "ownerclan",
+     "real_photo_key": "philippine-mango",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WA9970D",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-filipino-dried-mango-2-pack",
      "slot": "slot-coupang-1889",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-philippine-mango-2pack.jpg",
      "name": {
       "ko": "필리핀 건망고 2입 200g",
       "en": "Filipino dried mango 2-pack 200 g"
@@ -81757,14 +82245,18 @@
      "proxy_fallback": true,
      "base_price": 6800,
      "corner": "etc",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3550,
-     "pop_rank": 2171
+     "pop_rank": 2171,
+     "image_source": "ownerclan",
+     "real_photo_key": "philippine-mango",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WA9970D",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-bihun-rice-vermicelli-single",
@@ -85638,7 +86130,7 @@
     {
      "id": "asianmart-dried-mango-6-pack",
      "slot": "slot-coupang-1307",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-dried-mango-6pack.jpg",
      "name": {
       "ko": "건망고 6입 600g",
       "en": "Dried mango 6-pack 600 g"
@@ -85667,19 +86159,23 @@
      "proxy_fallback": true,
      "base_price": 21100,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3600,
-     "pop_rank": 2589
+     "pop_rank": 2589,
+     "image_source": "ownerclan",
+     "real_photo_key": "dried-mango",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1F",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-banana-chips-6-pack",
      "slot": "slot-coupang-1311",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-banana-chips-6pack.jpg",
      "name": {
       "ko": "바나나칩 6입 600g",
       "en": "Banana chips 6-pack 600 g"
@@ -85708,14 +86204,18 @@
      "proxy_fallback": true,
      "base_price": 15700,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2700,
-     "pop_rank": 2590
+     "pop_rank": 2590,
+     "image_source": "ownerclan",
+     "real_photo_key": "banana-chips",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1C",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-thai-fish-cake-dipping-sauce-6-pack",
@@ -86418,7 +86918,7 @@
     {
      "id": "asianmart-krupuk-crackers-6-pack",
      "slot": "slot-coupang-1471",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-krupuk-6pack.jpg",
      "name": {
       "ko": "크루푸크 (새우칩 원료) 6입 600g",
       "en": "Krupuk crackers 6-pack 600 g"
@@ -86447,14 +86947,18 @@
      "proxy_fallback": true,
      "base_price": 10300,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 2608
+     "pop_rank": 2608,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "krupuk",
+     "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-indonesian-rice-6-pack",
@@ -87074,7 +87578,7 @@
     {
      "id": "asianmart-papad-crisp-6-pack",
      "slot": "slot-coupang-1539",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-6pack.jpg",
      "name": {
       "ko": "파파드 6입 600g",
       "en": "Papad crisp 6-pack 600 g"
@@ -87103,14 +87607,18 @@
      "proxy_fallback": true,
      "base_price": 10300,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 2624
+     "pop_rank": 2624,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-wai-wai-noodles-6-pack",
@@ -89125,7 +89633,7 @@
     {
      "id": "asianmart-indian-papad-6-pack",
      "slot": "slot-coupang-1787",
-     "image": "../assets/img/store/s-halal-biscuit.jpg",
+     "image": "../assets/img/store/real/real-papad-6pack.jpg",
      "name": {
       "ko": "인도 파파드 6입 600g",
       "en": "Indian papad 6-pack 600 g"
@@ -89154,14 +89662,18 @@
      "proxy_fallback": true,
      "base_price": 10300,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_open_license",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "Open Food Facts · CC BY-SA 3.0 (제품 포장 실사)",
      "bulk": true,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1800,
-     "pop_rank": 2674
+     "pop_rank": 2674,
+     "image_source": "openfoodfacts",
+     "real_photo_key": "papad",
+     "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
+     "real_license": "CC BY-SA 3.0"
     },
     {
      "id": "asianmart-indian-instant-noodles-6-pack",
@@ -90071,7 +90583,7 @@
     {
      "id": "asianmart-filipino-dried-mango-6-pack",
      "slot": "slot-coupang-1891",
-     "image": "../assets/img/store/s-mt-dried-fruit.jpg",
+     "image": "../assets/img/store/real/real-philippine-mango-6pack.jpg",
      "name": {
       "ko": "필리핀 건망고 6입 600g",
       "en": "Filipino dried mango 6-pack 600 g"
@@ -90100,14 +90612,18 @@
      "proxy_fallback": true,
      "base_price": 19400,
      "corner": "bulk",
-     "photo_status": "studio",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": true,
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3317,
-     "pop_rank": 2697
+     "pop_rank": 2697,
+     "image_source": "ownerclan",
+     "real_photo_key": "philippine-mango",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WA9970D",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "asianmart-bihun-rice-vermicelli-6-pack",
@@ -91089,7 +91605,7 @@
     {
      "id": "health-hongsam-candy",
      "slot": "slot-coupang-172",
-     "image": "../assets/img/store/p-health-hongsam-candy.jpg",
+     "image": "../assets/img/store/real/real-hongsam-candy-1pack.jpg",
      "name": {
       "ko": "홍삼 캔디 (홍삼정과) 500g",
       "en": "Red ginseng candy 500 g"
@@ -91117,8 +91633,8 @@
      "description": "홍삼 농축액을 넣어 만든 쌉싸름한 캔디입니다. 부담 없이 나눠 줄 수 있어 사무실·이웃 선물로 좋습니다.",
      "price_note": "2026-12-20 시중 참고가 12,900원 + 마진 500원 = 13,400원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
-     "image_source": "Wikimedia Commons — 朝鮮傳統韓菓.jpg (https://commons.wikimedia.org/wiki/File:%E6%9C%9D%E9%AE%AE%E5%82%B3%E7%B5%B1%E9%9F%93%E8%8F%93.jpg)",
-     "image_credit": "사진: 丘崈 · CC0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:%E6%9C%9D%E9%AE%AE%E5%82%B3%E7%B5%B1%E9%9F%93%E8%8F%93.jpg",
+     "image_source": "ownerclan",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "allergens": [
       "제품 표기 확인"
      ],
@@ -91127,7 +91643,11 @@
      "base_price": 12900,
      "corner": "ginseng",
      "bulk": false,
-     "pop_rank": 150
+     "pop_rank": 150,
+     "photo_status": "real_supplier",
+     "real_photo_key": "hongsam-candy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB23966",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "health-yuja-tea-set",
@@ -91523,7 +92043,7 @@
     {
      "id": "health-red-ginseng-candy-single",
      "slot": "slot-coupang-2413",
-     "image": "../assets/img/store/p-health-hongsam-candy.jpg",
+     "image": "../assets/img/store/real/real-hongsam-candy-1pack.jpg",
      "name": {
       "ko": "홍삼 캔디 100g",
       "en": "Red ginseng candy 100 g"
@@ -91549,16 +92069,20 @@
      "proxy_fallback": true,
      "base_price": 3900,
      "corner": "ginseng",
-     "photo_status": "reuse",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople 기존 스튜디오 컷 재사용",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
-     "pop_rank": 505
+     "pop_rank": 505,
+     "image_source": "ownerclan",
+     "real_photo_key": "hongsam-candy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB23966",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "health-red-ginseng-candy-2-pack",
      "slot": "slot-coupang-2414",
-     "image": "../assets/img/store/p-health-hongsam-candy.jpg",
+     "image": "../assets/img/store/real/real-hongsam-candy-2pack.jpg",
      "name": {
       "ko": "홍삼 캔디 2입 200g",
       "en": "Red ginseng candy 2-pack 200 g"
@@ -91584,19 +92108,23 @@
      "proxy_fallback": true,
      "base_price": 7600,
      "corner": "ginseng",
-     "photo_status": "reuse",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople 기존 스튜디오 컷 재사용",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3950,
-     "pop_rank": 507
+     "pop_rank": 507,
+     "image_source": "ownerclan",
+     "real_photo_key": "hongsam-candy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB23966",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "health-red-ginseng-candy-3-pack",
      "slot": "slot-coupang-2415",
-     "image": "../assets/img/store/p-health-hongsam-candy.jpg",
+     "image": "../assets/img/store/real/real-hongsam-candy-3pack.jpg",
      "name": {
       "ko": "홍삼 캔디 3입 300g",
       "en": "Red ginseng candy 3-pack 300 g"
@@ -91622,19 +92150,23 @@
      "proxy_fallback": true,
      "base_price": 11100,
      "corner": "ginseng",
-     "photo_status": "reuse",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople 기존 스튜디오 컷 재사용",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 3867,
-     "pop_rank": 510
+     "pop_rank": 510,
+     "image_source": "ownerclan",
+     "real_photo_key": "hongsam-candy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB23966",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "health-red-ginseng-candy-5-pack",
      "slot": "slot-coupang-2416",
-     "image": "../assets/img/store/p-health-hongsam-candy.jpg",
+     "image": "../assets/img/store/real/real-hongsam-candy-5pack.jpg",
      "name": {
       "ko": "홍삼 캔디 5입 500g",
       "en": "Red ginseng candy 5-pack 500 g"
@@ -91660,14 +92192,18 @@
      "proxy_fallback": true,
      "base_price": 17900,
      "corner": "ginseng",
-     "photo_status": "reuse",
+     "photo_status": "real_supplier",
      "generated": "2026-12-21",
-     "image_credit": "WorldPeople 기존 스튜디오 컷 재사용",
+     "image_credit": "오너클랜 판매회원 카탈로그 · 공급사 상품 실사 (2026-12-21)",
      "bulk": false,
      "unit_count": 5,
      "unit_label": "입",
      "unit_price": 3680,
-     "pop_rank": 513
+     "pop_rank": 513,
+     "image_source": "ownerclan",
+     "real_photo_key": "hongsam-candy",
+     "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WB23966",
+     "real_license": "오너클랜 판매회원 상품 이미지"
     },
     {
      "id": "health-red-ginseng-tea-bags-single",
