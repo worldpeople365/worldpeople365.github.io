@@ -1,8 +1,30 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="notranslate" translate="no">
 <head>
   <script src="/assets/order-webhook.js"></script>
 <meta charset="utf-8">
+<script>
+/* 2026-12-22: page language = ?lang= > home's saved wp-lang > browser language > ko.
+   Runs before deferred site.js / inquiry.js so the top menu and body use the same language. */
+(function () {
+  var LANGS = ['th','vi','en','id','km','my','lo','si','hi','uz','ru','ko'];
+  var MAP = { in: 'id' };
+  function norm(v) { if (!v) return ''; var c = String(v).toLowerCase().replace(/_/g, '-').split('-')[0]; c = MAP[c] || c; return LANGS.indexOf(c) >= 0 ? c : ''; }
+  var q = '';
+  try { q = norm(new URLSearchParams(location.search).get('lang')); } catch (e) {}
+  var l = q;
+  if (!l) { try { l = norm(localStorage.getItem('wp-lang')); } catch (e) {} }
+  if (!l) {
+    var prefs = [];
+    try { if (navigator.languages && navigator.languages.length) prefs = navigator.languages; else if (navigator.language) prefs = [navigator.language]; } catch (e) {}
+    for (var i = 0; i < prefs.length && !l; i++) l = norm(prefs[i]);
+  }
+  if (!l) l = 'ko';
+  document.documentElement.lang = l;
+  document.documentElement.setAttribute('data-wp-lang', l);
+})();
+</script>
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 정장 증명사진 — 비자·여권·이력서 3.5×4.5cm, 48시간 | WorldPeople 대구</title>
 <meta name="description" content="평상복 셀카 한 장으로 비자·여권·이력서용 정장 증명사진을 만들어 드립니다. 정장 5색(네이비·차콜·블랙·밝은 그레이·브라운), 3.5×4.5cm·35×45mm·413×531px 300dpi, 48시간 이내 이메일 발송. 디지털 $3.90, 실물 8컷 인화+배송 $16.99. 한국어·English·ไทย·Tiếng Việt 상담.">
@@ -112,7 +134,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2094129828399748" crossorigin="anonymous"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-idt="skip">본문으로 건너뛰기</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="https://worldpeople365.com/index.html">WORLD<span>PEOPLE</span></a>
@@ -139,21 +161,18 @@
   <div class="wrap">
     <div class="hero-split">
       <div class="hero-copy">
-        <p class="kicker">AI 정장 증명사진 · Photo ID · 48h</p>
-        <h1>평상복 셀카 한 장, <span class="mark">비자·취업용 정장 증명사진</span>으로</h1>
-        <p class="lead">Send one casual selfie. We put you in a suit, tidy the skin, set a clean
-        backdrop and crop it to 3.5 × 4.5 cm — 413 × 531 px at 300 dpi — and email the JPG within
-        48 hours. Five suit colours, three backdrop colours, no studio visit.</p>
-        <p class="lead ko">정장을 입고 사진관에 갈 필요 없습니다. 셀카 1장을 보내 주시면 정장 합성·피부 보정·규격 크롭까지
+        <p class="kicker" data-idt="kicker">AI 정장 증명사진 · 48시간</p>
+        <h1 data-idt-html="h1">평상복 셀카 한 장, <span class="mark">비자·취업용 정장 증명사진</span>으로</h1>
+        <p class="lead" data-idt="lead">정장을 입고 사진관에 갈 필요 없습니다. 셀카 1장을 보내 주시면 정장 합성·피부 보정·규격 크롭까지
         마쳐 48시간 안에 보내 드립니다. 얼굴은 원본 그대로 두고 옷과 배경만 바꿉니다.</p>
         <div class="tags">
-          <span>정장 5색</span><span>3.5×4.5cm · 300dpi</span><span>48시간</span><span>수정 1회 무료</span>
+          <span data-idt="tag1">정장 5색</span><span data-idt="tag2">3.5×4.5cm · 300dpi</span><span data-idt="tag3">48시간</span><span data-idt="tag4">수정 1회 무료</span>
         </div>
         <div class="cta">
           <button class="btn btn-primary" type="button" data-wpq-open data-wpq-type="photo"><span data-wpq-t="ctaPhoto">1초 문의 · 상담 신청</span></button>
-          <a class="btn btn-ghost" href="#apply">신청서 작성</a>
+          <a class="btn btn-ghost" href="#apply" data-idt="ctaGhost">신청서 작성</a>
         </div>
-        <p class="small" style="margin-top:14px">언어 · Language:
+        <p class="small" style="margin-top:14px"><span data-idt="langLabel">언어</span> · Language:
           <a href="#lang-ko" data-set-lang="ko">한국어</a> ·
           <a href="#lang-en" data-set-lang="en">English</a> ·
           <a href="#lang-th" data-set-lang="th">ไทย</a> ·
@@ -161,13 +180,13 @@
       </div>
       <div class="hero-art">
         <div class="ba" style="position:relative">
-          <figure><img src="https://worldpeople365.com/assets/img/idphoto/before.jpg" alt="평상복 셀카 원본" width="600" height="800"><figcaption>Before · 셀카</figcaption></figure>
-          <figure class="after"><img src="https://worldpeople365.com/assets/img/idphoto/suit-navy.jpg" alt="정장 증명사진 완성본 (네이비)" width="600" height="800"><figcaption>After · 완성</figcaption></figure>
+          <figure><img src="https://worldpeople365.com/assets/img/idphoto/before.jpg" alt="평상복 셀카 원본" width="600" height="800"><figcaption data-idt="before">Before · 셀카</figcaption></figure>
+          <figure class="after"><img src="https://worldpeople365.com/assets/img/idphoto/suit-navy.jpg" alt="정장 증명사진 완성본 (네이비)" width="600" height="800"><figcaption data-idt="after">After · 완성</figcaption></figure>
           <span class="ba-arrow" aria-hidden="true">→</span>
         </div>
         <div class="chip" style="position:static;margin-top:14px;display:inline-flex;gap:10px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 15px;box-shadow:var(--shadow)">
           <span class="t" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700">Digital</span>
-          <span class="v" style="font-size:17px;font-weight:800">$3.90<em style="font-style:normal;color:var(--coral);font-size:12px;margin-left:3px;font-weight:700">부터</em></span>
+          <span class="v" style="font-size:17px;font-weight:800">$3.90<em style="font-style:normal;color:var(--coral);font-size:12px;margin-left:3px;font-weight:700" data-idt="from">부터</em></span>
         </div>
       </div>
     </div>
@@ -177,16 +196,16 @@
 <!-- suit colour strip -->
 <section id="colors">
   <div class="wrap">
-    <h2>정장 5색 · Five suit colours</h2>
-    <p class="sub">모두 같은 얼굴, 같은 규격입니다. 옷 색만 바뀝니다. · Same face, same spec — only the suit colour changes.</p>
+    <h2 data-idt="colorsH">정장 5색</h2>
+    <p class="sub" data-idt="colorsSub">모두 같은 얼굴, 같은 규격입니다. 옷 색만 바뀝니다.</p>
     <div class="suits">
-      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-navy.jpg" alt="네이비 정장 증명사진" width="600" height="800" loading="lazy"><figcaption>네이비<small>Navy</small></figcaption></figure>
-      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-charcoal.jpg" alt="차콜 그레이 정장 증명사진" width="600" height="800" loading="lazy"><figcaption>차콜<small>Charcoal</small></figcaption></figure>
-      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-black.jpg" alt="블랙 정장 증명사진" width="600" height="800" loading="lazy"><figcaption>블랙<small>Black</small></figcaption></figure>
-      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-gray.jpg" alt="밝은 그레이 정장 증명사진" width="600" height="800" loading="lazy"><figcaption>밝은 그레이<small>Light gray</small></figcaption></figure>
-      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-brown.jpg" alt="브라운 정장 증명사진" width="600" height="800" loading="lazy"><figcaption>브라운<small>Brown</small></figcaption></figure>
+      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-navy.jpg" alt="네이비 정장 증명사진" width="600" height="800" loading="lazy"><figcaption data-idt="suit1">네이비</figcaption></figure>
+      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-charcoal.jpg" alt="차콜 그레이 정장 증명사진" width="600" height="800" loading="lazy"><figcaption data-idt="suit2">차콜</figcaption></figure>
+      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-black.jpg" alt="블랙 정장 증명사진" width="600" height="800" loading="lazy"><figcaption data-idt="suit3">블랙</figcaption></figure>
+      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-gray.jpg" alt="밝은 그레이 정장 증명사진" width="600" height="800" loading="lazy"><figcaption data-idt="suit4">밝은 그레이</figcaption></figure>
+      <figure><img src="https://worldpeople365.com/assets/img/idphoto/suit-brown.jpg" alt="브라운 정장 증명사진" width="600" height="800" loading="lazy"><figcaption data-idt="suit5">브라운</figcaption></figure>
     </div>
-    <p class="small">실제 작업 샘플입니다 · Real sample from an actual job. (사진은 샘플 제공용으로 받은 것이며, 요청 시 바로 내립니다.)</p>
+    <p class="small" data-idt="sampleNote">실제 작업 샘플입니다. (사진은 샘플 제공용으로 받은 것이며, 요청 시 바로 내립니다.)</p>
   </div>
 </section>
 
@@ -542,9 +561,8 @@
 <!-- ======================= application form ======================= -->
 <section id="apply">
   <div class="wrap">
-    <h2>상담 신청 · Request a quote</h2>
-    <p class="sub">규격과 배경색만 골라 주세요. 사진은 답장 메일로 보내시면 됩니다. ·
-    Pick a size and backdrop; send the selfie in your reply email.</p>
+    <h2 data-idt="applyH">상담 신청</h2>
+    <p class="sub" data-idt="applySub">규격과 배경색만 골라 주세요. 사진은 답장 메일로 보내시면 됩니다.</p>
     <form class="formcard" id="photoForm" novalidate>
       <div class="frow">
         <div class="field">
@@ -653,21 +671,109 @@
 <script>
 /* language panels + application form for this page */
 (function () {
-  var LANGS = ['ko', 'en', 'th', 'vi'];
+  var PAGE_LANGS = ['ko', 'en', 'th', 'vi'];
+  var SITE_LANGS = ['th', 'vi', 'en', 'id', 'km', 'my', 'lo', 'si', 'hi', 'uz', 'ru', 'ko'];
+  var LANG_MAP = { in: 'id' };
+  function normLang(v) {
+    if (!v) return '';
+    var c = String(v).toLowerCase().replace(/_/g, '-').split('-')[0];
+    c = LANG_MAP[c] || c;
+    return SITE_LANGS.indexOf(c) >= 0 ? c : '';
+  }
 
-  function showPanel(l) {
-    LANGS.forEach(function (x) {
-      var el = document.getElementById('lang-' + x);
-      if (el) el.hidden = (x !== l);
+  var IDT = {
+    ko: {
+      skip: '본문으로 건너뛰기',
+      kicker: 'AI 정장 증명사진 · 48시간',
+      h1: '평상복 셀카 한 장, <span class="mark">비자·취업용 정장 증명사진</span>으로',
+      lead: '정장을 입고 사진관에 갈 필요 없습니다. 셀카 1장을 보내 주시면 정장 합성·피부 보정·규격 크롭까지 마쳐 48시간 안에 보내 드립니다. 얼굴은 원본 그대로 두고 옷과 배경만 바꿉니다.',
+      tag1: '정장 5색', tag2: '3.5×4.5cm · 300dpi', tag3: '48시간', tag4: '수정 1회 무료',
+      ctaGhost: '신청서 작성', langLabel: '언어',
+      before: 'Before · 셀카', after: 'After · 완성', from: '부터',
+      colorsH: '정장 5색', colorsSub: '모두 같은 얼굴, 같은 규격입니다. 옷 색만 바뀝니다.',
+      suit1: '네이비', suit2: '차콜', suit3: '블랙', suit4: '밝은 그레이', suit5: '브라운',
+      sampleNote: '실제 작업 샘플입니다. (사진은 샘플 제공용으로 받은 것이며, 요청 시 바로 내립니다.)',
+      applyH: '상담 신청', applySub: '규격과 배경색만 골라 주세요. 사진은 답장 메일로 보내시면 됩니다.'
+    },
+    en: {
+      skip: 'Skip to content',
+      kicker: 'AI suit ID photo · 48h',
+      h1: 'One casual selfie → <span class="mark">a suit ID photo for visa &amp; job applications</span>',
+      lead: 'No need to put on a suit and visit a studio. Send one selfie and we handle the suit compositing, skin retouch and size crop, delivered within 48 hours. Your face stays as it is — only the clothes and backdrop change.',
+      tag1: '5 suit colours', tag2: '3.5×4.5cm · 300dpi', tag3: '48 hours', tag4: '1 free revision',
+      ctaGhost: 'Fill in the form', langLabel: 'Language',
+      before: 'Before · Selfie', after: 'After · Finished', from: 'from',
+      colorsH: 'Five suit colours', colorsSub: 'Same face, same spec — only the suit colour changes.',
+      suit1: 'Navy', suit2: 'Charcoal', suit3: 'Black', suit4: 'Light gray', suit5: 'Brown',
+      sampleNote: 'Real sample from an actual job. (Sample used with permission; removed on request.)',
+      applyH: 'Request a quote', applySub: 'Pick a size and backdrop; send the selfie in your reply email.'
+    },
+    th: {
+      skip: 'ข้ามไปที่เนื้อหา',
+      kicker: 'รูปติดบัตรชุดสูท AI · 48 ชั่วโมง',
+      h1: 'เซลฟี่ชุดลำลอง 1 รูป → <span class="mark">รูปติดบัตรชุดสูทสำหรับวีซ่าและสมัครงาน</span>',
+      lead: 'ไม่ต้องใส่สูทไปร้านถ่ายรูป ส่งเซลฟี่มา 1 รูป เราจะใส่สูท ปรับผิว และครอปตามขนาดให้เสร็จภายใน 48 ชั่วโมง ใบหน้าคงเดิม เปลี่ยนเฉพาะเสื้อผ้าและพื้นหลัง',
+      tag1: 'สูท 5 สี', tag2: '3.5×4.5 ซม. · 300dpi', tag3: '48 ชั่วโมง', tag4: 'แก้ไขฟรี 1 ครั้ง',
+      ctaGhost: 'กรอกใบสมัคร', langLabel: 'ภาษา',
+      before: 'Before · เซลฟี่', after: 'After · เสร็จแล้ว', from: 'เริ่มต้น',
+      colorsH: 'สูท 5 สี', colorsSub: 'หน้าเดียวกัน สเปกเดียวกัน เปลี่ยนแค่สีสูท',
+      suit1: 'เนวี่', suit2: 'ชาร์โคล', suit3: 'ดำ', suit4: 'เทาอ่อน', suit5: 'น้ำตาล',
+      sampleNote: 'ตัวอย่างงานจริง (รูปตัวอย่างได้รับอนุญาตจากเจ้าของภาพ ลบได้ทันทีเมื่อขอ)',
+      applyH: 'ขอใบเสนอราคา', applySub: 'เลือกขนาดและสีพื้นหลัง แล้วส่งรูปเซลฟี่ทางอีเมลตอบกลับ'
+    },
+    vi: {
+      skip: 'Chuyển đến nội dung',
+      kicker: 'Ảnh thẻ vest AI · 48 giờ',
+      h1: 'Một ảnh selfie thường → <span class="mark">ảnh thẻ vest cho visa và xin việc</span>',
+      lead: 'Không cần mặc vest đến tiệm ảnh. Gửi 1 ảnh selfie, chúng tôi ghép vest, chỉnh da và cắt đúng kích thước trong 48 giờ. Giữ nguyên khuôn mặt, chỉ đổi quần áo và nền.',
+      tag1: '5 màu vest', tag2: '3.5×4.5cm · 300dpi', tag3: '48 giờ', tag4: 'Sửa miễn phí 1 lần',
+      ctaGhost: 'Điền đơn', langLabel: 'Ngôn ngữ',
+      before: 'Before · Ảnh selfie', after: 'After · Hoàn chỉnh', from: 'từ',
+      colorsH: '5 màu vest', colorsSub: 'Cùng khuôn mặt, cùng kích thước — chỉ đổi màu vest.',
+      suit1: 'Navy', suit2: 'Than chì', suit3: 'Đen', suit4: 'Xám nhạt', suit5: 'Nâu',
+      sampleNote: 'Mẫu từ công việc thật. (Ảnh mẫu được chủ nhân cho phép; sẽ gỡ ngay khi được yêu cầu.)',
+      applyH: 'Yêu cầu báo giá', applySub: 'Chọn kích thước và màu nền; gửi ảnh selfie trong email trả lời.'
+    }
+  };
+
+  function panelFor(l) { return PAGE_LANGS.indexOf(l) >= 0 ? l : 'en'; }
+
+  function applyStatic(l) {
+    var d = IDT[l] || IDT.en;
+    document.querySelectorAll('[data-idt]').forEach(function (el) {
+      var k = el.getAttribute('data-idt');
+      if (d[k] != null) el.textContent = d[k];
     });
-    document.querySelectorAll('.langbar .lang-btn').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    document.querySelectorAll('[data-idt-html]').forEach(function (el) {
+      var k = el.getAttribute('data-idt-html');
+      if (d[k] != null) el.innerHTML = d[k];
     });
   }
 
+  function showPanel(l) {
+    var p = panelFor(l);
+    PAGE_LANGS.forEach(function (x) {
+      var el = document.getElementById('lang-' + x);
+      if (el) el.hidden = (x !== p);
+    });
+    document.querySelectorAll('.langbar .lang-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === p ? 'true' : 'false');
+    });
+  }
+
+  function currentLang() {
+    var l = normLang(document.documentElement.getAttribute('data-wp-lang')) || normLang(document.documentElement.lang);
+    return l || 'ko';
+  }
+
   function setLang(l, opts) {
-    if (LANGS.indexOf(l) < 0) return;
-    if (window.WPInquiry) window.WPInquiry.lang(l, opts);
+    l = normLang(l) || 'en';
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-wp-lang', l);
+    if (!opts || !opts.silent) { try { localStorage.setItem('wp-lang', l); } catch (e) {} }
+    if (window.WPInquiry) window.WPInquiry.lang(l, { silent: true });
+    if (window.WPNav && window.WPNav.apply) window.WPNav.apply(l);
+    applyStatic(l);
     showPanel(l);
   }
 
@@ -683,13 +789,15 @@
     });
   });
 
-  // start in the page language (ko) unless the visitor picked one earlier.
-  // Runs on load so the shared inquiry script (defer) is already there.
-  window.addEventListener('load', function () {
-    var saved = null;
-    try { saved = localStorage.getItem('wpq-lang'); } catch (e) {}
-    setLang(saved && LANGS.indexOf(saved) > -1 ? saved : 'ko', { silent: true });
-  });
+  // apply the language chosen on the home page (?lang= > wp-lang > browser > ko)
+  // draw the right language first (no Korean flash), then sync inquiry.js / site.js
+  // as soon as the deferred scripts are ready
+  var firstLang = currentLang();
+  applyStatic(firstLang);
+  showPanel(firstLang);
+  function initLang() { setLang(currentLang(), { silent: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLang);
+  else initLang();
 
   /* ---- application form → same FormSubmit pipeline as the modal ---- */
   var form = document.getElementById('photoForm');

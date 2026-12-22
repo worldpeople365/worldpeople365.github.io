@@ -327,6 +327,11 @@
 
   function getSaved() { try { return localStorage.getItem('wp-lang'); } catch (e) { return null; } }
   function detectLang() {
+    /* 2026-12-22: ?lang= wins (same order as inquiry.js / language pages) so a
+       link opened with ?lang=th keeps the top menu in Thai too. */
+    var q = '';
+    try { q = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase().replace(/_/g, '-').split('-')[0]; q = MAP[q] || q; } catch (e) {}
+    if (q && LANGS.indexOf(q) >= 0) return q;
     var saved = getSaved();
     if (saved && LANGS.indexOf(saved) >= 0) return saved;
     var bc = document.body && document.body.className || '';
