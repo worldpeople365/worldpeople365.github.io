@@ -657,7 +657,7 @@
     /* right under the sticky header, in normal flow → never collides with the bottom-right 1초 문의 FAB */
     var anchor = document.querySelector("header.site-header");
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
-    else if (document.querySelector("main")) document.body.insertBefore(bar, document.querySelector("main"));
+    else if (document.querySelector("main") && document.querySelector("main").parentNode) document.querySelector("main").parentNode.insertBefore(bar, document.querySelector("main"));
     else document.body.insertBefore(bar, document.body.firstChild);
 
     var veil = document.createElement("div");

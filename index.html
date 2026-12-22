@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <script src="/assets/order-webhook.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WorldPeople — 🛒 마트 · 쇼핑 · 🍗 음식 배달 · 📦 편의점 택배</title>
 <meta name="description" content="사진만 보내면 끝 — 없는 상품은 사진으로 주문하는 🛒 마트 · 쇼핑(건당 2,000원), 치킨·피자·자국 식당까지 🍗 음식 배달(건당 2,000원), ⚡ 편의점 당일배달, 📦 편의점 택배 예약 대행(전국 7,000원 정찰제). 월드피플 스토어, 유학·정착 대행, 출입국 방문예약 도우미, 교통·숙소 예약처까지 한곳에서.">
 <link rel="canonical" href="https://worldpeople365.github.io/">
@@ -24,8 +23,11 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Sans+Thai:wght@500;700;800&family=Noto+Sans+Khmer:wght@600;700&family=Noto+Sans+Myanmar:wght@600;700&family=Noto+Sans+Lao:wght@600;700&family=Noto+Sans+Devanagari:wght@600;700&family=Noto+Sans+Sinhala:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
-
+<script src="/assets/order-webhook.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -291,327 +293,424 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="WorldPeople">
 <!-- wppwa:end -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Manrope','Noto Sans KR','Noto Sans Thai','Noto Sans Khmer','Noto Sans Myanmar','Noto Sans Lao','Noto Sans Devanagari','Noto Sans Sinhala',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',Roboto,sans-serif;
+  background:var(--page);color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body[data-v="1"]{
+  --page:#ECEFF4;--ink:#18212F;
+  --topbar:#243147;--topbar-fg:#FFFFFF;--logo2:#C9F24D;--topbar-line:transparent;
+  --pill-bg:rgba(255,255,255,.13);--pill-fg:#FFFFFF;--pill-line:rgba(255,255,255,.14);
+  --wallet-bg:#C9F24D;--wallet-fg:#17220A;--wdot:#1C2321;
+  --banner-bg:#D6E7F7;--banner-fg:#14314E;--banner-btn-bg:#223A57;--banner-btn-fg:#FFFFFF;
+  --tab-bg:#FFFFFF;--tab-line:#DCE2EA;--tab-fg:#6C788B;--tab-on:#20344F;--tab-pill:#E4ECF7;
+  --sheet-bg:#FFFFFF;--muted:#6B7685;--soft:#F1F4F8;--soft-fg:#1B2533;--sel-bg:#EDF8CF;--sel-fg:#253500;
+  --dark-row:#223A57;
+}
+body[data-v="2b"]{
+  --page:#FFFFFF;--ink:#1C2321;
+  --topbar:#FFFFFF;--topbar-fg:#1C2321;--logo2:#1C2321;--topbar-line:#E8ECE8;
+  --pill-bg:#F2F5F1;--pill-fg:#1C2321;--pill-line:#E3E9E1;
+  --wallet-bg:#1C2321;--wallet-fg:#FFFFFF;--wdot:#C9F24D;
+  --banner-bg:#EDF8CF;--banner-fg:#2A3A00;--banner-btn-bg:#1C2321;--banner-btn-fg:#FFFFFF;
+  --tab-bg:#FFFFFF;--tab-line:#E7ECE7;--tab-fg:#75807B;--tab-on:#1C2321;--tab-pill:#C9F24D;
+  --sheet-bg:#FFFFFF;--muted:#6B7672;--soft:#F4F6F3;--soft-fg:#1C2321;--sel-bg:#EDF8CF;--sel-fg:#253500;
+  --dark-row:#1C2321;
+}
+
+.app{position:relative;width:100%;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+
+/* ---------- topbar ---------- */
+.topbar{position:relative;z-index:30;display:flex;align-items:center;gap:5px;height:54px;padding:0 12px;
+  background:var(--topbar);color:var(--topbar-fg);border-bottom:1px solid var(--topbar-line);}
+.icon-btn{appearance:none;border:0;background:transparent;color:inherit;width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.icon-btn svg{width:21px;height:21px;display:block}
+.logo{font-family:'Manrope','Noto Sans KR',sans-serif;font-weight:800;font-size:15.5px;letter-spacing:.02em;line-height:1.2;
+  text-decoration:none;color:var(--topbar-fg);display:inline-flex;align-items:center;white-space:nowrap;}
+.logo span{color:var(--logo2);}
+body[data-v="2b"] .logo span{background:#C9F24D;color:#1C2321;border-radius:7px;padding:2px 5px 2px;margin-left:2px;}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:5px;}
+.pill{appearance:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:999px;
+  border:1px solid var(--pill-line);background:var(--pill-bg);color:var(--pill-fg);font:inherit;font-size:12px;
+  font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;}
+.pill svg{width:14px;height:14px;flex:none;display:block}
+.pill .chev{width:11px;height:11px;opacity:.78}
+.wallet-pill{background:var(--wallet-bg);color:var(--wallet-fg);border-color:transparent;gap:5px;}
+.wdot{width:7px;height:7px;border-radius:50%;background:var(--wdot);flex:none;display:block}
+
+/* ---------- language dropdown ---------- */
+.lang-menu{position:absolute;top:49px;right:12px;width:178px;max-height:calc(100dvh - 128px);overflow:auto;
+  background:#FFFFFF;color:#16202B;border-radius:14px;padding:6px;z-index:60;
+  box-shadow:0 20px 44px -12px rgba(10,18,30,.38),0 0 0 1px rgba(10,18,30,.07);}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;width:100%;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:9px;
+  background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer;line-height:1.35;}
+.lang-menu button:hover{background:#F2F5F2}
+.lang-menu button[aria-selected="true"]{background:var(--sel-bg);color:var(--sel-fg);font-weight:800}
+
+/* ---------- notice banner ---------- */
+.banner{display:flex;align-items:center;gap:8px;margin:8px 12px 0;min-height:40px;padding:5px 6px 5px 12px;
+  border-radius:14px;background:var(--banner-bg);color:var(--banner-fg);flex:none;}
+.banner-txt{flex:1;min-width:0;margin:0;font-size:13px;font-weight:800;line-height:1.35;letter-spacing:-.02em;}
+.banner-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:29px;padding:0 11px;
+  border-radius:10px;background:var(--banner-btn-bg);color:var(--banner-btn-fg);font-size:12px;font-weight:800;
+  text-decoration:none;white-space:nowrap;letter-spacing:-.01em;}
+
+/* ---------- 3 x 5 tile grid ---------- */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(106px,1fr);
+  gap:8px;margin:10px 12px 10px;}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  padding:10px 11px 11px;border-radius:18px;text-decoration:none;overflow:hidden;isolation:isolate;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease;}
+.tile:active{transform:scale(.965)}
+.tile .chip{position:relative;z-index:1;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;}
+.tile .chip svg{width:19px;height:19px;display:block}
+.tile .lbl{position:relative;z-index:1;font-size:16.5px;font-weight:800;line-height:1.22;letter-spacing:-.035em;
+  word-break:keep-all;max-width:100%;}
+.tile .ghost{position:absolute;z-index:0;right:-13px;bottom:-15px;width:82px;height:82px;pointer-events:none;}
+.tile .ghost svg{width:100%;height:100%;display:block}
+.tile .ghost *{stroke-width:1.45}
+
+body[data-v="1"] .tile{background:linear-gradient(165deg,var(--v1a) 0%,var(--v1b) 100%);color:#FFFFFF;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 9px 16px -12px rgba(15,25,45,.55);}
+body[data-v="1"] .tile .chip{background:rgba(255,255,255,.19);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
+body[data-v="1"] .tile .ghost{color:#FFFFFF;opacity:.13;}
+body[data-v="1"] .tile .lbl{text-shadow:0 1px 1px rgba(0,0,0,.10);}
+
+body[data-v="2b"] .tile{background:linear-gradient(165deg,var(--v2a) 0%,var(--v2b) 100%);color:var(--v2fg);
+  box-shadow:inset 0 0 0 1px rgba(20,30,25,.035),0 10px 18px -14px rgba(20,30,25,.38);}
+body[data-v="2b"] .tile .chip{background:var(--v2chip);color:var(--v2chipfg);}
+body[data-v="2b"] .tile .ghost{color:var(--v2ghost);opacity:var(--v2go,.14);}
+
+/* long-script label sizing (only when the visitor switches away from Korean) */
+html[lang="en"] .tile .lbl{font-size:14px;letter-spacing:-.02em}
+html[lang="vi"] .tile .lbl,html[lang="id"] .tile .lbl,html[lang="uz"] .tile .lbl{font-size:13.5px;letter-spacing:-.02em}
+html[lang="ru"] .tile .lbl{font-size:13.5px;letter-spacing:-.01em;line-height:1.2}
+html[lang="th"] .tile .lbl{font-size:13.5px;line-height:1.3;letter-spacing:0}
+html[lang="hi"] .tile .lbl{font-size:13.5px;line-height:1.25;letter-spacing:0}
+html[lang="km"] .tile .lbl,html[lang="my"] .tile .lbl,html[lang="lo"] .tile .lbl{font-size:12.5px;line-height:1.4;letter-spacing:0}
+html[lang="si"] .tile .lbl{font-size:12px;line-height:1.3;letter-spacing:0}
+
+/* ---------- bottom tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--tab-bg);border-top:1px solid var(--tab-line);
+  padding-bottom:env(safe-area-inset-bottom,0px);}
+.tabbar-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:60px;align-items:center;}
+.tab{appearance:none;border:0;background:transparent;color:var(--tab-fg);font:inherit;font-size:11px;font-weight:800;
+  letter-spacing:-.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  height:100%;text-decoration:none;cursor:pointer;padding:0;}
+.tab .tic{width:46px;height:26px;border-radius:999px;display:grid;place-items:center;}
+.tab .tic svg{width:20px;height:20px;display:block}
+.tab.is-on{color:var(--tab-on);}
+.tab.is-on .tic{background:var(--tab-pill);}
+
+/* ---------- full menu sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:80;}
+.sheet-wrap[hidden]{display:none}
+.backdrop{position:absolute;inset:0;background:rgba(10,16,24,.46);}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;max-height:86dvh;
+  background:var(--sheet-bg);color:var(--ink);border-radius:22px 22px 0 0;display:flex;flex-direction:column;
+  overflow:hidden;box-shadow:0 -18px 50px -12px rgba(10,18,30,.35);}
+.grab{width:38px;height:4px;border-radius:99px;background:#D5DAD8;margin:9px auto 2px;flex:none;}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:2px 12px 6px 18px;flex:none;}
+.sheet-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em;}
+.sheet-x{font-size:22px;font-weight:700;line-height:1;color:var(--muted);}
+.sheet-scroll{overflow:auto;padding:0 14px 22px;-webkit-overflow-scrolling:touch;}
+.sheet-scroll h3{margin:13px 4px 6px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--muted);}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;border-radius:11px;
+  background:var(--soft);color:var(--soft-fg);text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.3;
+  letter-spacing:-.02em;}
+.srow::after{content:"\203A";font-weight:800;color:var(--muted);font-size:14px;line-height:1;flex:none;}
+.srow.hl{background:var(--dark-row);color:#FFFFFF;}
+.srow.hl::after{color:inherit;opacity:.7}
+.sgchips{display:flex;flex-wrap:wrap;gap:6px;}
+.sgchips a{padding:7px 11px;border-radius:999px;background:var(--soft);color:var(--soft-fg);
+  font-size:12px;font-weight:700;text-decoration:none;line-height:1.3;letter-spacing:-.02em;}
+
+
+/* ================= 시안 2b — vivid tints + bigger type ================= */
+body[data-v="2b"]{
+  --banner-bg:#E3F8B0;--banner-fg:#1E2D00;--banner-btn-bg:#1C2321;--banner-btn-fg:#FFFFFF;
+  --tab-fg:#5B6662;--tab-on:#1C2321;--tab-pill:#C9F24D;
+  --muted:#5F6A65;--sel-bg:#DDF59B;--sel-fg:#1F2D00;
+}
+
+/* header */
+.topbar{height:56px;padding:0 10px;gap:4px;}
+.icon-btn{width:34px;height:34px;border-radius:11px;}
+.icon-btn svg{width:22px;height:22px;}
+.logo{font-size:17.5px;letter-spacing:.01em;}
+body[data-v="2b"] .logo span{padding:2px 6px;border-radius:8px;margin-left:3px;}
+.pill{height:34px;padding:0 9px;gap:4px;font-size:13.5px;letter-spacing:-.015em;}
+.pill svg{width:15px;height:15px;}
+.pill .chev{width:11px;height:11px;}
+.wallet-pill{padding:0 10px;gap:5px;}
+.wdot{width:8px;height:8px;}
+.lang-menu{top:53px;right:10px;width:192px;border-radius:15px;padding:7px;}
+.lang-menu button{font-size:15px;padding:9px 11px;border-radius:10px;}
+
+/* notice banner */
+.banner{margin:8px 10px 0;min-height:50px;padding:7px 7px 7px 14px;border-radius:16px;gap:8px;}
+.banner-txt{font-size:14.5px;line-height:1.3;letter-spacing:-.03em;}
+.banner-btn{height:34px;padding:0 13px;border-radius:12px;font-size:13.5px;}
+
+/* 3 x 5 tile grid */
+.grid{margin:10px 10px;gap:8px;}
+.tile{padding:10px 10px 11px;border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(20,30,25,.045),inset 0 1px 0 rgba(255,255,255,.30),0 10px 18px -13px rgba(20,30,25,.48);}
+.tile .chip{width:34px;height:34px;border-radius:11px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 2px 3px rgba(15,25,20,.16);}
+.tile .chip svg{width:20px;height:20px;}
+.tile .lbl{font-size:18.5px;line-height:1.3;letter-spacing:-.045em;}
+.tile .ghost{width:88px;height:88px;right:-14px;bottom:-17px;}
+.tile .ghost *{stroke-width:1.55;}
+
+/* header fit for languages whose pill labels are longer (measured): keeps logo + both pills on one row */
+html[lang="en"] .topbar,html[lang="vi"] .topbar,html[lang="id"] .topbar,html[lang="my"] .topbar,html[lang="uz"] .topbar,html[lang="ru"] .topbar{padding-right:8px;gap:3px;}
+html[lang="en"] .top-right,html[lang="vi"] .top-right,html[lang="id"] .top-right,html[lang="my"] .top-right,html[lang="uz"] .top-right,html[lang="ru"] .top-right{gap:4px;}
+html[lang="en"] .pill,html[lang="vi"] .pill,html[lang="id"] .pill,html[lang="my"] .pill,html[lang="uz"] .pill,html[lang="ru"] .pill{padding:0 7px;font-size:13px;}
+html[lang="en"] .wallet-pill,html[lang="vi"] .wallet-pill,html[lang="id"] .wallet-pill,html[lang="my"] .wallet-pill,html[lang="uz"] .wallet-pill,html[lang="ru"] .wallet-pill{padding:0 7px;}
+html[lang="vi"] .lang-pill,html[lang="id"] .lang-pill,html[lang="my"] .lang-pill,html[lang="uz"] .lang-pill,html[lang="ru"] .lang-pill,html[lang="si"] .lang-pill{font-size:12.5px;}
+html[lang="my"] .logo,html[lang="uz"] .logo{font-size:16px;}
+
+/* long-script label sizing (bigger than v2 as well) */
+html[lang="en"] .tile .lbl{font-size:16px;letter-spacing:-.035em;}
+html[lang="en"] .tile{padding-left:8px;padding-right:8px;}
+html[lang="vi"] .tile .lbl,html[lang="id"] .tile .lbl,html[lang="uz"] .tile .lbl{font-size:15px;letter-spacing:-.02em;}
+html[lang="ru"] .tile .lbl{font-size:15px;letter-spacing:-.01em;line-height:1.2;}
+html[lang="th"] .tile .lbl{font-size:15px;line-height:1.26;letter-spacing:0;}
+html[lang="hi"] .tile .lbl{font-size:15px;line-height:1.25;letter-spacing:0;}
+html[lang="km"] .tile .lbl,html[lang="my"] .tile .lbl,html[lang="lo"] .tile .lbl{font-size:14px;line-height:1.35;letter-spacing:0;}
+html[lang="si"] .tile .lbl{font-size:13px;line-height:1.3;letter-spacing:0;}
+
+/* bottom tab bar */
+.app{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));}
+.tabbar-in{height:64px;}
+.tab{font-size:13px;gap:2px;letter-spacing:-.02em;}
+.tab .tic{width:50px;height:30px;}
+.tab .tic svg{width:22px;height:22px;}
+
+/* full menu sheet — slightly larger type */
+.sheet-head h2{font-size:18.5px;}
+.sheet-x{font-size:24px;}
+.sheet-scroll h3{margin:14px 4px 7px;font-size:12.5px;}
+.srow{padding:10px 11px;font-size:13.5px;border-radius:12px;}
+.srow::after{font-size:15px;}
+.sgchips a{padding:8px 12px;font-size:13px;}
+
+/* ================= live (worldpeople365.com) merge — 2026-12-22 =================
+   style.css는 먼저 로드되고 이 <style>이 뒤에 온다. */
+/* style.css의 body(17px·1.8·keep-all)가 2b 기하를 바꾸지 않게 앱 영역만 기본값 리셋 */
+body[data-v="2b"]{font-size:16px;}
+body[data-v="2b"] .app,body[data-v="2b"] .tabbar,body[data-v="2b"] .sheet-wrap{line-height:1.3;letter-spacing:normal;word-break:normal;}
+/* style.css의 a:hover{color:brand}가 타일·칩 색을 덮지 않게 */
+body[data-v="2b"] a.tile:hover{color:var(--v2fg);}
+body[data-v="2b"] a.logo:hover{color:var(--topbar-fg);}
+body[data-v="2b"] a.wallet-pill:hover{color:var(--wallet-fg);}
+body[data-v="2b"] a.banner-btn:hover{color:var(--banner-btn-fg);}
+body[data-v="2b"] a.tab:hover{color:var(--tab-fg);}
+body[data-v="2b"] a.tab.is-on:hover{color:var(--tab-on);}
+body[data-v="2b"] a.srow:hover{color:var(--soft-fg);}
+body[data-v="2b"] a.srow.hl:hover{color:#FFFFFF;}
+body[data-v="2b"] .sgchips a:hover{color:var(--soft-fg);}
+/* 리뷰 이벤트·사업자 푸터는 15타일(first screen 844px) 아래 → 살짝 스크롤하면 보인다 */
+body[data-v="2b"] .site-footer{margin-top:0;padding-bottom:calc(160px + env(safe-area-inset-bottom,0px));}
+/* 고정 하단 탭바(64px) 위로 플로팅 위젯을 올려 겹침 방지 */
+body[data-v="2b"] .wpq-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px));}
+body[data-v="2b"] .wpif-chip{bottom:calc(76px + env(safe-area-inset-bottom,0px) + var(--wpif-lift,0px));}
+body[data-v="2b"] .wpos-pill{bottom:calc(76px + env(safe-area-inset-bottom,0px));}
+/* 첫 화면 15타일을 가리지 않게: 스크롤 전에는 친구초대 칩 숨김(내려가면 표시) */
+body[data-v="2b"]:not(.is-scrolled) .wpif-chip{opacity:0;pointer-events:none;}
+/* 홈 화면 설치 바(z-index 70)가 언어 드롭다운(topbar 스태킹 컨텍스트 30)을 덮지 않게 */
+body[data-v="2b"] .topbar{z-index:75;}
+/* 리뷰 섹션: 2b 홈 흰 배경과 이어지게 */
+body[data-v="2b"] #wp-review-promo .wrap{padding-left:12px;padding-right:12px;max-width:504px;}
+/* PC(1280×800): 480px 앱 컬럼 유지 + 사이트 푸터는 전체 폭 */
+@media (min-width:640px){body[data-v="2b"] .app{box-shadow:0 0 0 1px #EDF0ED;}}
+/* PC의 짧은 화면(1280×800)에서도 15타일이 탭바 위에 다 보이게: 행 최소 높이만 낮추고 타일 여백을 좁힌다 */
+@media (min-width:640px) and (max-height:840px){
+  body[data-v="2b"] .grid{grid-auto-rows:minmax(92px,1fr);}
+  body[data-v="2b"] .tile{padding-top:8px;padding-bottom:9px;}
+}
+
+</style>
 </head>
-<body>
+<body data-v="2b">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/index.html">WORLD<span>PEOPLE</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-      <span class="nav-toggle-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nav-toggle-t" data-hx="nav.menu">Menu</span>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="전체 메뉴" aria-expanded="false" aria-controls="sheetWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="/" aria-label="WorldPeople 홈">WORLD<span>PEOPLE</span></a>
+    <div class="top-right">
+      <button class="pill lang-pill" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.7 3.7 5.7 3.7 9s-1.3 6.3-3.7 9c-2.4-2.7-3.7-5.7-3.7-9S9.6 5.7 12 3Z"/></svg><span id="langLabel">한국어</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <a class="pill wallet-pill" href="/life/wallet.html">
+        <i class="wdot" aria-hidden="true"></i><span data-t="walletPill">내 잔액</span>
+      </a>
+    </div>
+    <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden></div>
+  </header>
+
+  <div class="banner">
+    <p class="banner-txt" data-t="banner">사진만 보내면 끝 · 한곳에서 다 해 드려요</p>
+    <a class="banner-btn" href="/contact/" data-wpq-open data-t="bannerBtn">1초 문의</a>
+  </div>
+
+  <main class="grid" id="main" aria-label="월드피플 서비스">
+    <a class="tile" href="/life/buy.html?type=today" style="--v1a:#3E5578;--v1b:#2F4260;--v2a:#2A3C5C;--v2b:#152238;--v2fg:#FFFFFF;--v2chip:#C9F24D;--v2chipfg:#1C2321;--v2ghost:#FFFFFF;--v2go:.14" data-tile="today">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2Z"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2Z"/></svg></span>
+      <b class="lbl" data-t="today">편의점 당일배달</b>
+    </a>
+    <a class="tile" href="/life/buy.html?type=food" style="--v1a:#B45D29;--v1b:#9A4D20;--v2a:#D6F86A;--v2b:#BEEF35;--v2fg:#1C2321;--v2chip:#1C2321;--v2chipfg:#C9F24D;--v2ghost:#1C2321;--v2go:.13" data-tile="food">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7 19h10"/><path d="M9 5c0 1-1 2-1 3M12.5 4c0 1-1 2-1 3M16 5c0 1-1 2-1 3"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7 19h10"/><path d="M9 5c0 1-1 2-1 3M12.5 4c0 1-1 2-1 3M16 5c0 1-1 2-1 3"/></svg></span>
+      <b class="lbl" data-t="food">음식 배달</b>
+    </a>
+    <a class="tile" href="/life/buy.html" style="--v1a:#47599E;--v1b:#3A4A86;--v2a:#FFAF4F;--v2b:#FF982B;--v2fg:#1C2321;--v2chip:#B23A00;--v2chipfg:#FFFFFF;--v2ghost:#7A2A00;--v2go:.18" data-tile="buy">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0"/></svg></span>
+      <b class="lbl" data-t="buy">마트·쇼핑</b>
+    </a>
+    <a class="tile" href="/life/apply.html" style="--v1a:#2C7576;--v1b:#235E60;--v2a:#7FCFFF;--v2b:#54BDFB;--v2fg:#1C2321;--v2chip:#0B5AA3;--v2chipfg:#FFFFFF;--v2ghost:#084C8A;--v2go:.18" data-tile="parcel">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.2 6.9v10.2L12 21.2l7.8-4.1V6.9L12 2.8Z"/><path d="M4.2 6.9 12 11l7.8-4.1"/><path d="M12 11v10.2"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.2 6.9v10.2L12 21.2l7.8-4.1V6.9L12 2.8Z"/><path d="M4.2 6.9 12 11l7.8-4.1"/><path d="M12 11v10.2"/></svg></span>
+      <b class="lbl" data-t="parcel">편의점 택배</b>
+    </a>
+    <a class="tile" href="/life/charge.html" style="--v1a:#2C7A5B;--v1b:#236249;--v2a:#69E3AA;--v2b:#3ED392;--v2fg:#1C2321;--v2chip:#0C7446;--v2chipfg:#FFFFFF;--v2ghost:#075E38;--v2go:.18" data-tile="charge">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12 7v4M10 9h4"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12 7v4M10 9h4"/></svg></span>
+      <b class="lbl" data-t="charge">선불폰 충전</b>
+    </a>
+    <a class="tile" href="/life/wallet.html" style="--v1a:#9A6E16;--v1b:#835D11;--v2a:#FFD04E;--v2b:#FFBE1F;--v2fg:#1C2321;--v2chip:#7A5100;--v2chipfg:#FFFFFF;--v2ghost:#6B4400;--v2go:.18" data-tile="wallet">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 17.5v-10Z"/><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H16v2.5"/><path d="M20.5 12.2h-4a1.8 1.8 0 0 0 0 3.6h4"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 17.5v-10Z"/><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H16v2.5"/><path d="M20.5 12.2h-4a1.8 1.8 0 0 0 0 3.6h4"/></svg></span>
+      <b class="lbl" data-t="wallet">충전 머니</b>
+    </a>
+    <a class="tile" href="/life/taxi.html" style="--v1a:#A44862;--v1b:#88384F;--v2a:#FF8FB3;--v2b:#FF6B9A;--v2fg:#1C2321;--v2chip:#A6164A;--v2chipfg:#FFFFFF;--v2ghost:#8A0F3D;--v2go:.18" data-tile="taxi">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 16.5v-3.8l1.9-4.4A1.9 1.9 0 0 1 7.8 7.1h8.4a1.9 1.9 0 0 1 1.7 1.2l1.9 4.4v3.8"/><path d="M4.2 12.7h15.6"/><path d="M9.5 9.8h5"/><circle cx="7.4" cy="16.6" r="1.6"/><circle cx="16.6" cy="16.6" r="1.6"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 16.5v-3.8l1.9-4.4A1.9 1.9 0 0 1 7.8 7.1h8.4a1.9 1.9 0 0 1 1.7 1.2l1.9 4.4v3.8"/><path d="M4.2 12.7h15.6"/><path d="M9.5 9.8h5"/><circle cx="7.4" cy="16.6" r="1.6"/><circle cx="16.6" cy="16.6" r="1.6"/></svg></span>
+      <b class="lbl" data-t="taxi">24시 콜택시</b>
+    </a>
+    <a class="tile" href="/life/order.html" style="--v1a:#47678A;--v1b:#3A5573;--v2a:#A3ADFF;--v2b:#8493FF;--v2fg:#1C2321;--v2chip:#3541B5;--v2chipfg:#FFFFFF;--v2ghost:#2A3390;--v2go:.18" data-tile="order">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m15.8 15.8 4.7 4.7"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m15.8 15.8 4.7 4.7"/></svg></span>
+      <b class="lbl" data-t="order">주문 조회</b>
+    </a>
+    <a class="tile" href="/life/visit.html" style="--v1a:#6C5288;--v1b:#574170;--v2a:#DA9FFF;--v2b:#C681FF;--v2fg:#1C2321;--v2chip:#6B25BF;--v2chipfg:#FFFFFF;--v2ghost:#551A99;--v2go:.18" data-tile="visit">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.3 2.3 4.7-4.7"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.3 2.3 4.7-4.7"/></svg></span>
+      <b class="lbl" data-t="visit">출입국 예약</b>
+    </a>
+    <a class="tile" href="/study/" style="--v1a:#34578C;--v1b:#29466F;--v2a:#8FB0FF;--v2b:#6F98FF;--v2fg:#1C2321;--v2chip:#1F44B0;--v2chipfg:#FFFFFF;--v2ghost:#17338A;--v2go:.18" data-tile="study">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v5c3 1.9 8 1.9 11 0v-5"/><path d="M21.5 9v5.5"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v5c3 1.9 8 1.9 11 0v-5"/><path d="M21.5 9v5.5"/></svg></span>
+      <b class="lbl" data-t="study">유학·비자</b>
+    </a>
+    <a class="tile" href="/life/transport.html" style="--v1a:#2A6C8C;--v1b:#215871;--v2a:#55DAD3;--v2b:#26CCC5;--v2fg:#1C2321;--v2chip:#0B6B67;--v2chipfg:#FFFFFF;--v2ghost:#075450;--v2go:.18" data-tile="travel">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.4l7.2 2.6L12.8 21 21 3Z"/><path d="m10.2 13 4.4-4.4"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.4l7.2 2.6L12.8 21 21 3Z"/><path d="m10.2 13 4.4-4.4"/></svg></span>
+      <b class="lbl" data-t="travel">교통·숙소</b>
+    </a>
+    <a class="tile" href="/store/" style="--v1a:#566B33;--v1b:#455628;--v2a:#2A3C5C;--v2b:#152238;--v2fg:#FFFFFF;--v2chip:#C9F24D;--v2chipfg:#1C2321;--v2ghost:#FFFFFF;--v2go:.14" data-tile="store">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v9.3h15v-9.3"/><path d="M3.2 6.6 4.8 3.5h14.4l1.6 3.1a2.4 2.4 0 0 1-4.4 1.3 2.4 2.4 0 0 1-4.2 0 2.4 2.4 0 0 1-4.2 0 2.4 2.4 0 0 1-4.8-1.3Z"/><path d="M9.6 19.5v-5.2h4.8v5.2"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.2v9.3h15v-9.3"/><path d="M3.2 6.6 4.8 3.5h14.4l1.6 3.1a2.4 2.4 0 0 1-4.4 1.3 2.4 2.4 0 0 1-4.2 0 2.4 2.4 0 0 1-4.2 0 2.4 2.4 0 0 1-4.8-1.3Z"/><path d="M9.6 19.5v-5.2h4.8v5.2"/></svg></span>
+      <b class="lbl" data-t="store">월드피플 스토어</b>
+    </a>
+    <a class="tile" href="/photo-id/" style="--v1a:#6656A6;--v1b:#53448A;--v2a:#C0A6FF;--v2b:#A88DFF;--v2fg:#1C2321;--v2chip:#4F27AD;--v2chipfg:#FFFFFF;--v2ghost:#3E1D87;--v2go:.18" data-tile="idphoto">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="10.4" r="2"/><path d="M5.5 16.3c.8-1.7 2-2.4 3.1-2.4s2.3.7 3.1 2.4"/><path d="M14.4 9.5h4.1M14.4 13h3"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="10.4" r="2"/><path d="M5.5 16.3c.8-1.7 2-2.4 3.1-2.4s2.3.7 3.1 2.4"/><path d="M14.4 9.5h4.1M14.4 13h3"/></svg></span>
+      <b class="lbl" data-t="idphoto">AI 증명사진</b>
+    </a>
+    <a class="tile" href="/photo-book/" style="--v1a:#8A5A3A;--v1b:#70472C;--v2a:#F5AE7C;--v2b:#F0915A;--v2fg:#1C2321;--v2chip:#8A4418;--v2chipfg:#FFFFFF;--v2ghost:#6E3410;--v2go:.18" data-tile="photobook">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.6"/><circle cx="9" cy="8.6" r="1.7"/><path d="m4.6 17.2 4.4-4.4 3.4 3.4 2.4-2.4 4.6 4.6"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.6"/><circle cx="9" cy="8.6" r="1.7"/><path d="m4.6 17.2 4.4-4.4 3.4 3.4 2.4-2.4 4.6 4.6"/></svg></span>
+      <b class="lbl" data-t="photobook">사진책</b>
+    </a>
+    <a class="tile" href="/guides/" style="--v1a:#2F7366;--v1b:#245B51;--v2a:#8BE272;--v2b:#63D548;--v2fg:#1C2321;--v2chip:#1A743A;--v2chipfg:#FFFFFF;--v2ghost:#12582B;--v2go:.18" data-tile="guides">
+      <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 4.9 7.4 4.5 4 4.8v13.4c3.4-.3 6 .1 8 1.8 2-1.7 4.6-2.1 8-1.8V4.8c-3.4-.3-6 .1-8 1.8Z"/><path d="M12 6.6v13.4"/></svg></span>
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 4.9 7.4 4.5 4 4.8v13.4c3.4-.3 6 .1 8 1.8 2-1.7 4.6-2.1 8-1.8V4.8c-3.4-.3-6 .1-8 1.8Z"/><path d="M12 6.6v13.4"/></svg></span>
+      <b class="lbl" data-t="guides">가이드</b>
+    </a>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <div class="tabbar-in">
+    <a class="tab is-on" href="/" aria-current="page">
+      <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20h5v-5.4h3V20h5V9.8"/></svg></span><span data-t="tabHome">홈</span>
+    </a>
+    <a class="tab" href="/guides/">
+      <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 4.9 7.4 4.5 4 4.8v13.4c3.4-.3 6 .1 8 1.8 2-1.7 4.6-2.1 8-1.8V4.8c-3.4-.3-6 .1-8 1.8Z"/><path d="M12 6.6v13.4"/></svg></span><span data-t="tabGuides">가이드</span>
+    </a>
+    <a class="tab" href="/showcase/">
+      <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.3 5.6L20 10.8l-5.7 2.2L12 18.6l-2.3-5.6L4 10.8l5.7-2.2L12 3Z"/></svg></span><span data-t="tabStudio">스튜디오</span>
+    </a>
+    <button class="tab" id="allBtn" type="button">
+      <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></span><span data-t="tabAll">전체</span>
     </button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a href="/index.html" aria-current="page" data-hx="nav.home">홈</a>
-      <a href="/life/buy.html" data-hx="nav.buy">🛒 쇼핑</a>
-      <a href="/life/charge.html" data-hx="nav.charge">선불폰 충전</a>
-      <a href="/life/apply.html" data-hx="nav.parcel">택배</a>
-      <a href="/store/" data-hx="nav.store">🛒 마트 · 스토어</a>
-      <a href="/study/" data-hx="nav.study">유학</a>
-      <a href="/guides/" data-hx="nav.guides">가이드</a>
-      <a href="/products/" data-hx="nav.goods">굿즈</a>
-      <a href="/contact/" data-hx="nav.contact">문의</a>
-    </nav>
   </div>
-</header>
+</nav>
 
-<main id="main">
-
-<!-- ============ 1. HERO : 스토어 · 음식 배달 · 편의점 당일배달 · 편의점 택배 ============ -->
-<section class="hx-hero" aria-labelledby="hx-title">
-  <div class="wrap">
-
-    <div class="hx-top">
-      <p class="hx-kicker"><span data-hx="kicker">한국 생활 대행 · 외국인 손님 환영</span></p>
-      <div class="hx-lang" role="group" aria-label="Language">
-        <span class="hx-lang-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.7 3.7 5.7 3.7 9s-1.3 6.3-3.7 9c-2.4-2.7-3.7-5.7-3.7-9S9.6 5.7 12 3Z"/></svg></span>
-        <button type="button" class="hx-lang-btn" data-hx-lang="th" aria-pressed="true" lang="th">ไทย</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="vi" aria-pressed="false" lang="vi">Tiếng Việt</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="en" aria-pressed="false" lang="en">English</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="id" aria-pressed="false" lang="id">Bahasa Indonesia</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="km" aria-pressed="false" lang="km">ខ្មែរ</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="my" aria-pressed="false" lang="my">မြန်မာ</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="lo" aria-pressed="false" lang="lo">ລາວ</button><button type="button" class="hx-lang-btn" data-hx-lang="si" aria-pressed="false" lang="si">සිංහල</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="uz" aria-pressed="false" lang="uz">O'zbekcha</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="ru" aria-pressed="false" lang="ru">Русский</button>
-        <button type="button" class="hx-lang-btn" data-hx-lang="ko" aria-pressed="false" lang="ko">한국어</button>
-      </div>
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="backdrop" data-close></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle" data-t="sheetTitle">전체 메뉴</h2>
+      <button class="icon-btn sheet-x" type="button" data-close aria-label="닫기">×</button>
     </div>
-
-    <h1 id="hx-title"><span data-hx="h1">사진만 보내면, <span class="hl">다 해 드려요.</span></span></h1>
-    <p class="hx-sub" data-hx="sub">🛒 마트 · 쇼핑, 🍗 음식 배달, ⚡ 편의점 당일배달, 📦 편의점 택배 — 한글 입력 없이 사진 몇 장이면 끝. 가격은 미리 숫자로 알려 드려요.</p>
-
-    <div class="hx-cards">
-
-      <article class="hx-card hx-buy" aria-labelledby="hx-buy-t">
-        <span class="hx-wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></span>
-        <div class="hx-card-top">
-          <span class="hx-num" aria-hidden="true">1</span>
-          <span class="hx-tag" data-hx="shop.tag">한국 생필품 · 식품 · 기숙사 용품</span>
-          <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/><path d="M9.5 12.5a2.5 2.5 0 0 0 5 0"/></svg></span>
-        </div>
-        <h2 class="hx-card-title" id="hx-buy-t" data-hx="shop.title">월드피플 스토어</h2>
-        <p class="hx-price">
-          <strong class="hx-amt" data-hx="shop.price">한국 생필품·식품·기숙사 용품 한곳에</strong>
-          <span class="hx-psub" data-hx="shop.priceSub">스토어에 없는 물건은 사진 한 장으로 주문!</span>
-        </p>
-        <ul class="hx-points">
-          <li data-hx="shop.p1">한국 식료품 · 할랄 · 아시아마트 · 생활용품 · 뷰티 · 침구 · 주방</li>
-          <li data-hx="shop.p2">찾는 상품이 없으면 사진만 보내면 주문해 드려요</li>
-          <li data-hx="shop.p3">주문 접수 후 집 앞까지 배송 · 회원가입 없이 사진만</li>
-        </ul>
-        <div class="hx-card-cta">
-          <a class="hx-btn" href="/store/"><span data-hx="shop.cta">월드피플 스토어 가기</span><span aria-hidden="true">→</span></a>
-          <a class="hx-more" href="/store/" data-hx="shop.more">스토어 둘러보기</a>
-        </div>
-      </article>
-
-      <article class="hx-card hx-food" aria-labelledby="hx-food-t">
-        <span class="hx-wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7 19h10"/><path d="M9 5c0 1-1 2-1 3M12.5 4c0 1-1 2-1 3M16 5c0 1-1 2-1 3"/></svg></span>
-        <div class="hx-card-top">
-          <span class="hx-num" aria-hidden="true">2</span>
-          <span class="hx-tag" data-hx="food.tag">치킨 · 피자 · 자국 식당</span>
-          <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7 19h10"/><path d="M9 5c0 1-1 2-1 3M12.5 4c0 1-1 2-1 3M16 5c0 1-1 2-1 3"/></svg></span>
-        </div>
-        <h2 class="hx-card-title" id="hx-food-t" data-hx="food.title">🍗 음식 배달</h2>
-        <p class="hx-price">
-          <strong class="hx-amt" data-hx="food.price">최소 주문 15,000원</strong>
-          <span class="hx-psub" data-hx="food.priceSub">음식 15,000원 이상부터 주문할 수 있어요</span>
-        </p>
-        <p class="hx-promise" data-hx="svc.food.d">치킨·피자·야식은 물론 태국·베트남·할랄 등 자국 현지 식당도 사진 한 장이면 OK — 배달앱 대신 저희가 주문합니다.</p>
-        <ul class="hx-points">
-          <li data-hx="food.p1">사진 한 장만 보내면 OK — 메뉴·배달 주소·연락처</li>
-          <li data-hx="food.p2">수수료 건당 2,000원 + 실제 배달비 실비</li>
-          <li data-hx="food.p3">배달 주소·공동현관 비밀번호·연락처를 정확히 적어 주세요</li>
-        </ul>
-        <p class="hx-meat" data-hx="food.meat">🥩 정육·닭은 쿠팡 다음 날 배달 대행 — 주문 후 다음 날 도착 (퀵·당일배달 아님)</p>
-        <div class="hx-card-cta">
-          <a class="hx-btn" href="/life/buy.html?type=food"><span data-hx="svc.food.go">음식 배달 주문하기</span><span aria-hidden="true">→</span></a>
-          <a class="hx-more" href="/life/buy.html?type=food" data-hx="food.more">가격과 주문 순서</a>
-        </div>
-      </article>
-
-      <article class="hx-card hx-today" aria-labelledby="hx-today-t">
-        <span class="hx-wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2Z"/></svg></span>
-        <div class="hx-card-top">
-          <span class="hx-num" aria-hidden="true">3</span>
-          <span class="hx-tag" data-hx="today.tag">이마트24 · GS25 · CU</span>
-          <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2Z"/></svg></span>
-        </div>
-        <h2 class="hx-card-title" id="hx-today-t" data-hx="today.title">⚡ 편의점 당일배달</h2>
-        <p class="hx-price">
-          <strong class="hx-amt" data-hx="today.price">최소 주문 10,000원</strong>
-          <span class="hx-psub" data-hx="today.priceSub">상품 10,000원 이상 · 1시간 내 도착</span>
-        </p>
-        <p class="hx-promise" data-hx="today.hook">⚡ 집 근처 편의점(이마트24·GS25·CU 등) 재고·가격·배달비를 확인한 뒤 바로 배달 주문합니다 — 사진 한 장이면 OK!</p>
-        <ul class="hx-points">
-          <li data-hx="today.p1">사진 한 장만 보내면 OK — 상품·배달 주소·연락처</li>
-          <li data-hx="today.p2">수수료 건당 2,000원 + 실제 배달비 실비</li>
-          <li data-hx="today.p3">도시락·김밥 등 신선식품은 품절 시 같은 가격대의 비슷한 상품으로 대체될 수 있어요</li>
-        </ul>
-        <div class="hx-card-cta">
-          <a class="hx-btn" href="/life/buy.html?type=today"><span data-hx="today.cta">편의점 당일배달 주문하기</span><span aria-hidden="true">→</span></a>
-          <a class="hx-more" href="/life/buy.html?type=today" data-hx="today.more">가격과 주문 순서</a>
-        </div>
-      </article>
-
-      <article class="hx-card hx-parcel" aria-labelledby="hx-parcel-t">
-        <span class="hx-wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.2 6.9v10.2L12 21.2l7.8-4.1V6.9L12 2.8Z"/><path d="M4.2 6.9 12 11l7.8-4.1"/><path d="M12 11v10.2"/></svg></span>
-        <div class="hx-card-top">
-          <span class="hx-num" aria-hidden="true">4</span>
-          <span class="hx-tag" data-hx="parcel.tag">이마트24 · 세븐일레븐</span>
-          <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.2 6.9v10.2L12 21.2l7.8-4.1V6.9L12 2.8Z"/><path d="M4.2 6.9 12 11l7.8-4.1"/><path d="M12 11v10.2"/></svg></span>
-        </div>
-        <h2 class="hx-card-title" id="hx-parcel-t" data-hx="parcel.title">편의점 택배</h2>
-        <p class="hx-price">
-          <strong class="hx-amt" data-hx="parcel.price">전국 7,000원</strong>
-          <span class="hx-psub" data-hx="parcel.priceSub">정찰제 · 제주·도서산간 10,000원 · 택배비 포함</span>
-        </p>
-        <p class="hx-promise" data-hx="parcel.hook">📦 상자 포장만 해서 사진 보내 주시면 저희가 다 해 드립니다! 예약번호만 들고 이마트24·세븐일레븐 가서 기계에 누르기만 하면 끝 — 따로 하실 건 하나도 없어요.</p>
-        <ul class="hx-points">
-          <li data-hx="parcel.p1">사진만 보내면 OK — 보내는 분·받는 분 이름, 전화번호, 주소</li>
-          <li data-hx="parcel.p2">예약번호(바코드)를 보내 드려요 — 매장 기기에 번호만 누르면 끝</li>
-          <li data-hx="parcel.p3">한글 자판·회원가입 없이 · 20kg 이하</li>
-        </ul>
-        <div class="hx-card-cta">
-          <a class="hx-btn" href="/life/apply.html"><span data-hx="parcel.cta">택배 예약 신청하기</span><span aria-hidden="true">→</span></a>
-          <a class="hx-more" href="/life/apply.html" data-hx="parcel.more">가격과 매장 순서</a>
-        </div>
-      </article>
-
+    <div class="sheet-scroll">
+      <h3 data-t="secLife">생활 대행</h3>
+      <div class="sgrid">        <a class="srow" href="/life/" data-t="s_life">생활 대행 안내</a>
+        <a class="srow" href="/life/buy.html?type=today" data-t="today">편의점 당일배달</a>
+        <a class="srow" href="/life/buy.html?type=food" data-t="food">음식 배달</a>
+        <a class="srow" href="/life/buy.html" data-t="buy">마트·쇼핑</a>
+        <a class="srow" href="/life/apply.html" data-t="parcel">편의점 택배</a>
+        <a class="srow" href="/life/charge.html" data-t="charge">선불폰 충전</a>
+        <a class="srow" href="/life/wallet.html" data-t="wallet">충전 머니</a>
+        <a class="srow" href="/life/taxi.html" data-t="taxi">24시 콜택시</a>
+        <a class="srow" href="/life/order.html" data-t="order">주문 조회</a>
+        <a class="srow" href="/life/visit.html" data-t="visit">출입국 예약</a>
+        <a class="srow" href="/study/" data-t="study">유학·비자</a>
+        <a class="srow" href="/life/transport.html" data-t="travel">교통·숙소</a>
+        <a class="srow" href="/store/" data-t="store">월드피플 스토어</a></div>
+      <h3 data-t="secStudio">스튜디오 서비스</h3>
+      <div class="sgrid">        <a class="srow" href="/products/" data-t="s_goods">굿즈 · 스티커 & 티셔츠</a>
+        <a class="srow" href="/photo-id/" data-t="s_idphoto">AI 정장 증명사진</a>
+        <a class="srow" href="/showcase/" data-t="s_showcase">쇼케이스</a>
+        <a class="srow" href="/photo-book/" data-t="s_photobook">사진책 제작</a>
+        <a class="srow" href="/multilingual-content/" data-t="s_multi">다국어 콘텐츠</a>
+        <a class="srow" href="/music/" data-t="s_bgm">10시간 BGM</a></div>
+      <h3 data-t="secGuides">무료 가이드</h3>
+      <div class="sgchips">        <a href="/guides/korea-salary-year-end/" data-t="g1">급여·4대보험·연말정산</a>
+        <a href="/guides/korea-banking-remittance/" data-t="g2">은행·송금</a>
+        <a href="/guides/korea-hospital-insurance/" data-t="g3">병원·건강보험</a>
+        <a href="/guides/korea-visa-flow/" data-t="g4">비자·입국</a>
+        <a href="/guides/korea-etiquette/" data-t="g5">생활 에티켓</a></div>
+      <h3 data-t="secInfo">안내</h3>
+      <div class="sgrid">        <a class="srow" href="/guides/" data-t="tabGuides">가이드</a>
+        <a class="srow hl" href="/contact/" data-t="bannerBtn">1초 문의</a>
+        <a class="srow" href="/contact/" data-t="s_contact">문의</a>
+        <a class="srow" href="/worldpeople-myeongri/" data-t="s_myeongri">명리원 · 사주</a>
+        <a class="srow" href="/privacy/" data-t="s_privacy">개인정보처리방침</a>
+        <a class="srow" href="/llms.txt">llms.txt (for AI agents)</a>
+        <a class="srow" href="mailto:pash1111111111@gmail.com">메일 문의</a>
+        <a class="srow" href="tel:+82-10-3938-6464">전화 상담 010-3938-6464</a></div>
     </div>
+  </section>
+</div>
 
-    <p class="hx-note" data-hx="note">결제는 계좌이체만 · 접수 사진은 예약번호(주문 확인)를 보낸 뒤 7일 안에 파기 · 100만 원 이상 주문은 본인 확인 후 진행 · 12개 언어 지원 (한국어 · English · ไทย · Tiếng Việt · සිංහල 외 7개)</p>
-
-  </div>
-</section>
-
-<!-- ============ 2. 한국 생활 서비스 2×2 ============ -->
-<section class="hx-svcs" aria-labelledby="hx-svcs-h">
-  <div class="wrap">
-    <p class="hx-eyebrow" data-hx="svc.kicker">한국 생활 한곳에</p>
-    <h2 class="hx-h2" id="hx-svcs-h" data-hx="svc.title">이것도 다 해 드려요</h2>
-    <p class="sub" data-hx="svc.sub">선불폰 충전, 스토어, 유학·정착, 출입국 예약, 교통·숙소까지 — 필요할 때 바로 눌러 보세요.</p>
-
-    <div class="hx-tiles">
-
-      <a class="hx-tile" href="/life/buy.html">
-        <span class="hx-tile-ico hx-ic-buy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></span>
-        <span class="hx-tile-body">
-          <strong class="hx-tile-t" data-hx="buy.title">🛒 마트 · 쇼핑</strong>
-          <span class="hx-tile-d" data-hx="buy.p3">없는 상품 사진 주문 — 한국 계좌·본인인증 없이 주문해 드려요</span>
-          <span class="hx-tile-go" data-hx="buy.cta">🛒 주문 신청하기</span>
-        </span>
-      </a>
-
-      <a class="hx-tile" href="/life/charge.html">
-        <span class="hx-tile-ico hx-ic-charge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M12 7v4M10 9h4"/></svg></span>
-        <span class="hx-tile-body">
-          <strong class="hx-tile-t" data-hx="svc.charge.t">선불폰 충전</strong>
-          <span class="hx-tile-d" data-hx="svc.charge.d">정가 그대로 · 수수료 0원 — 통신사·금액·전화번호만 보내면 충전 완료</span>
-          <span class="hx-tile-go" data-hx="svc.charge.go">충전 신청하기</span>
-        </span>
-      </a>
-
-
-      <a class="hx-tile" href="/store/">
-        <span class="hx-tile-ico hx-ic-store" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1.2 12.2H4.3L5.5 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></span>
-        <span class="hx-tile-body">
-          <strong class="hx-tile-t" data-hx="svc.store.t">월드피플 스토어</strong>
-          <span class="hx-tile-d" data-hx="svc.store.d">한국 식료품 · 할랄 · 아시아마트 · 생활용품 · 뷰티 · 침구 · 주방</span>
-          <span class="hx-tile-go" data-hx="svc.store.go">스토어 둘러보기</span>
-        </span>
-      </a>
-
-      <a class="hx-tile" href="/study/">
-        <span class="hx-tile-ico hx-ic-study" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v5c3 1.9 8 1.9 11 0v-5"/><path d="M21.5 9v5.5"/></svg></span>
-        <span class="hx-tile-body">
-          <strong class="hx-tile-t" data-hx="svc.study.t">유학 · 정착 대행</strong>
-          <span class="hx-tile-d" data-hx="svc.study.d">태국 학생 한국 유학(D-4·D-2) 입학 지원부터 공항 픽업·통장·외국인등록 동행까지</span>
-          <span class="hx-tile-go" data-hx="svc.study.go">유학 대행 보기</span>
-        </span>
-      </a>
-
-      <a class="hx-tile" href="/life/visit.html">
-        <span class="hx-tile-ico hx-ic-visit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.5 15 2.3 2.3 4.7-4.7"/></svg></span>
-        <span class="hx-tile-body">
-          <strong class="hx-tile-t" data-hx="svc.visit.t">출입국 방문예약 도우미</strong>
-          <span class="hx-tile-d" data-hx="svc.visit.d">하이코리아 · 주민센터 · 정부24 방문예약 화면 입력을 무료로 도와드려요</span>
-          <span class="hx-tile-go" data-hx="svc.visit.go">무료 도우미 신청</span>
-        </span>
-      </a>
-
-      <a class="hx-tile" href="/life/transport.html">
-        <span class="hx-tile-ico hx-ic-travel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.4l7.2 2.6L12.8 21 21 3Z"/><path d="m10.2 13 4.4-4.4"/></svg></span>
-        <span class="hx-tile-body">
-          <strong class="hx-tile-t" data-hx="svc.travel.t">교통 · 숙소 예약처</strong>
-          <span class="hx-tile-d" data-hx="svc.travel.d">KTX · 버스 · 항공 · 숙소 공식 예약처 16곳과 한국어 화면 순서 안내 · 수수료 0원</span>
-          <span class="hx-tile-go" data-hx="svc.travel.go">예약처 보기</span>
-        </span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ 3. 월드피플 스튜디오 ============ -->
-<section class="hx-studio" aria-labelledby="hx-studio-h">
-  <div class="wrap">
-    <p class="hx-eyebrow">WorldPeople Studio</p>
-    <h2 class="hx-h2" id="hx-studio-h" data-hx="studio.title">스튜디오 서비스</h2>
-    <p class="sub" data-hx="studio.sub">굿즈, 증명사진, 사진책, 다국어 콘텐츠, 10시간 음악 — 월드피플이 직접 만드는 것들.</p>
-
-    <div class="hx-stgrid">
-
-      <a class="hx-stcard" href="/products/">
-        <span class="hx-stimg"><img src="/assets/img/scenes/svc-goods.jpg" alt="동물 캐릭터 티셔츠 아트워크" width="520" height="520" loading="lazy"></span>
-        <span class="hx-stbody">
-          <strong class="hx-stt" data-hx="studio.goods.t">굿즈 · 스티커 &amp; 티셔츠</strong>
-          <span class="hx-std" data-hx="studio.goods.d">직업 스티커 30종 · 양면 티셔츠 15종 · 컬러링북 — $3.55부터</span>
-          <span class="hx-stgo" data-hx="studio.goods.go">굿즈 보기</span>
-        </span>
-      </a>
-
-      <a class="hx-stcard" href="/photo-id/">
-        <span class="hx-stimg"><img src="/assets/img/idphoto/card-ba.jpg" alt="평상복 셀카에서 정장 증명사진으로" width="1200" height="825" loading="lazy"></span>
-        <span class="hx-stbody">
-          <strong class="hx-stt" data-hx="studio.idphoto.t">AI 정장 증명사진</strong>
-          <span class="hx-std" data-hx="studio.idphoto.d">셀카 한 장 → 비자·여권·이력서용 정장 사진 · 48시간 · $3.90부터</span>
-          <span class="hx-stgo" data-hx="studio.idphoto.go">증명사진 보기</span>
-        </span>
-      </a>
-
-      <a class="hx-stcard" href="/showcase/">
-        <span class="hx-stimg"><img src="/assets/img/showcase/card-showcase.jpg" alt="KDP 책 표지와 쇼츠 썸네일" width="1200" height="825" loading="lazy"></span>
-        <span class="hx-stbody">
-          <strong class="hx-stt" data-hx="studio.showcase.t">쇼케이스</strong>
-          <span class="hx-std" data-hx="studio.showcase.d">유튜브 쇼츠 · 아마존 KDP 책 · 굿즈를 한 화면에</span>
-          <span class="hx-stgo" data-hx="studio.showcase.go">쇼케이스 보기</span>
-        </span>
-      </a>
-
-      <a class="hx-stcard" href="/photo-book/">
-        <span class="hx-stimg"><img src="/assets/img/scenes/svc-photobook.jpg" alt="빛이 드는 성당 내부" width="620" height="457" loading="lazy"></span>
-        <span class="hx-stbody">
-          <strong class="hx-stt" data-hx="studio.photobook.t">사진책 · 포토북</strong>
-          <span class="hx-std" data-hx="studio.photobook.d">내 사진으로 만드는 30~80쪽 사진책 · 60,000원부터 · 5일</span>
-          <span class="hx-stgo" data-hx="studio.photobook.go">사진책 보기</span>
-        </span>
-      </a>
-
-      <a class="hx-stcard" href="/multilingual-content/">
-        <span class="hx-stimg"><img src="/assets/img/scenes/svc-multilingual.jpg" alt="야간 광장의 아치와 사람들" width="620" height="465" loading="lazy"></span>
-        <span class="hx-stbody">
-          <strong class="hx-stt" data-hx="studio.multi.t">다국어 콘텐츠</strong>
-          <span class="hx-std" data-hx="studio.multi.d">태국어·베트남어 안전·매장 카드뉴스와 60초 영상 · 59,000원부터</span>
-          <span class="hx-stgo" data-hx="studio.multi.go">패키지 보기</span>
-        </span>
-      </a>
-
-      <a class="hx-stcard" href="/music/">
-        <span class="hx-stimg hx-music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2.2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b>10:00:00</b></span>
-        <span class="hx-stbody">
-          <strong class="hx-stt" data-hx="studio.bgm.t">10시간 BGM</strong>
-          <span class="hx-std" data-hx="studio.bgm.d">광고 없는 10시간 수면·명상·카페·클럽 음악 6편</span>
-          <span class="hx-stgo" data-hx="studio.bgm.go">음악 보기</span>
-        </span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4. 무료 가이드 ============ -->
-<section class="hx-guide-sec" aria-labelledby="hx-guide-h">
-  <div class="wrap">
-    <div class="hx-guideband">
-      <p class="hx-eyebrow" data-hx="guide.kicker">무료 가이드</p>
-      <h2 class="hx-h2" id="hx-guide-h" data-hx="guide.title">한국 생활, 미리 읽고 시작하세요</h2>
-      <p class="hx-gsub" data-hx="guide.sub">급여·4대보험·연말정산, 은행·해외송금, 병원·건강보험, 비자·입국, 생활 에티켓 — 한국어·English·ไทย·Tiếng Việt로 정리한 무료 가이드.</p>
-      <div class="hx-gchips">
-        <a href="/guides/korea-salary-year-end/" data-hx="guide.c1">급여·4대보험·연말정산</a>
-        <a href="/guides/korea-banking-remittance/" data-hx="guide.c2">은행·송금</a>
-        <a href="/guides/korea-hospital-insurance/" data-hx="guide.c3">병원·건강보험</a>
-        <a href="/guides/korea-visa-flow/" data-hx="guide.c4">비자·입국</a>
-        <a href="/guides/korea-etiquette/" data-hx="guide.c5">생활 에티켓</a>
-      </div>
-      <p class="hx-gcta"><a class="hx-btn hx-btn-dark" href="/guides/"><span data-hx="guide.cta">가이드 전체 보기</span><span aria-hidden="true">→</span></a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 5. 문의 ============ -->
-<section id="contact-strip">
-  <div class="wrap">
-    <h2 data-hx="contact.title">무엇이든 물어보세요</h2>
-    <p class="sub" data-hx="contact.sub">가격이나 일정이 궁금하면 <a href="mailto:pash1111111111@gmail.com">pash1111111111@gmail.com</a>로 메일을 보내 주세요 — 영업일 기준 하루 안에 답장합니다. 오른쪽 아래 <strong>1초 문의</strong> 버튼으로 바로 보내셔도 됩니다. 더 자세한 연락처는 <a href="/contact/">문의 페이지</a>에 있어요.</p>
-    <p style="margin:18px 0 0"><button class="btn btn-ghost" type="button" data-wpq-open data-wpq-type="other" data-hx="contact.btn" style="background:#fff;color:var(--brand-d);border-color:transparent">1초 문의 열기 · Quick inquiry</button></p>
-  </div>
-</section>
-
-</main>
 <section id="wp-review-promo" data-wp-review aria-label="Honest review event"></section>
-
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
@@ -661,15 +760,109 @@
     Goods are produced and shipped by Zazzle; WorldPeople is the designer and seller of the artwork.</p>
   </div>
 </footer>
+
 <script src="/assets/inquiry.js" defer></script>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/home.js" defer></script>
 <script src="/assets/review.js" defer></script>
-<!-- wppwa:start (home-screen install bar + guide, added by pwa-icon-draft/apply_pwa.py) -->
+<!-- wppwa:start (home-screen install bar + guide) -->
 <script src="/assets/pwa-install.js" defer></script>
 <!-- wppwa:end -->
-<!-- wpif:start (🎁 친구 초대하기 chip + invite sheet, draft 2026-12-21) -->
+<!-- wpif:start (🎁 친구 초대하기 chip + invite sheet) -->
 <script src="/assets/invite-friend.js" defer></script>
 <!-- wpif:end -->
+<script>
+window.WP_T = {"food": {"th": "ส่งอาหาร", "vi": "Giao đồ ăn", "en": "Food delivery", "id": "Antar makanan", "km": "ដឹកអាហារ", "my": "အစားအစာ ပို့ဆောင်", "lo": "ສົ່ງອາຫານ", "si": "ආහාර බෙදාහැරීම", "hi": "खाना डिलीवरी", "uz": "Ovqat yetkazib berish", "ru": "Доставка еды", "ko": "음식 배달"}, "charge": {"th": "เติมเงินมือถือ", "vi": "Nạp tiền điện thoại", "en": "Phone top-up", "id": "Isi pulsa", "km": "បញ្ចូលលុយទូរស័ព្ទ", "my": "ဖုန်းငွေဖြည့်", "lo": "ເຕີມເງິນມືຖື", "si": "දුරකථන ටොප්-අප්", "hi": "फ़ोन रीचार्ज", "uz": "Telefon to'ldirish", "ru": "Пополнение телефона", "ko": "선불폰 충전"}, "store": {"th": "ร้านค้า WorldPeople", "vi": "Cửa hàng WorldPeople", "en": "WorldPeople Store", "id": "Toko WorldPeople", "km": "ហាង WorldPeople", "my": "WorldPeople ဆိုင်", "lo": "ຮ້ານ WorldPeople", "si": "WorldPeople ස්ටෝර්", "hi": "WorldPeople स्टोर", "uz": "WorldPeople do'koni", "ru": "Магазин WorldPeople", "ko": "월드피플 스토어"}, "guides": {"th": "คู่มือ", "vi": "Hướng dẫn", "en": "Guides", "id": "Panduan", "km": "មគ្គុទ្ទេសក៍", "my": "လမ်းညွှန်", "lo": "ຄູ່ມື", "si": "මාර්ගෝපදේශ", "hi": "गाइड", "uz": "Qo'llanmalar", "ru": "Гайды", "ko": "가이드"}, "tabHome": {"th": "หน้าแรก", "vi": "Trang chủ", "en": "Home", "id": "Beranda", "km": "ទំព័រដើម", "my": "ပင်မစာမျက်နှာ", "lo": "ໜ້າຫຼັກ", "si": "මුල් පිටුව", "hi": "होम", "uz": "Bosh sahifa", "ru": "Главная", "ko": "홈"}, "tabGuides": {"th": "คู่มือ", "vi": "Hướng dẫn", "en": "Guides", "id": "Panduan", "km": "មគ្គុទ្ទេសក៍", "my": "လမ်းညွှန်", "lo": "ຄູ່ມື", "si": "මාර්ගෝපදේශ", "hi": "गाइड", "uz": "Qo'llanmalar", "ru": "Гайды", "ko": "가이드"}, "secStudio": {"th": "บริการของสตูดิโอ", "vi": "Dịch vụ studio", "en": "Studio services", "id": "Layanan studio", "km": "សេវាស្ទូឌីយោ", "my": "စတူဒီယို ဝန်ဆောင်မှုများ", "lo": "ບໍລິການສະຕູດິໂອ", "si": "ස්ටුඩියෝ සේවා", "hi": "स्टूडियो सेवाएँ", "uz": "Studiya xizmatlari", "ru": "Услуги студии", "ko": "스튜디오 서비스"}, "secGuides": {"th": "คู่มือฟรี", "vi": "Hướng dẫn miễn phí", "en": "Free guides", "id": "Panduan gratis", "km": "មគ្គុទ្ទេសក៍ឥតគិតថ្លៃ", "my": "အခမဲ့ လမ်းညွှန်များ", "lo": "ຄູ່ມືຟຣີ", "si": "නොමිලේ මාර්ගෝපදේශ", "hi": "मुफ़्त गाइड", "uz": "Bepul qo'llanmalar", "ru": "Бесплатные гайды", "ko": "무료 가이드"}, "s_goods": {"th": "สินค้า · สติกเกอร์และเสื้อยืด", "vi": "Hàng hóa · Sticker & Áo thun", "en": "Goods · Stickers & T-shirts", "id": "Barang · Stiker & Kaos", "km": "ទំនិញ · ស្ទីកគ័រ និងអាវ", "my": "ပစ္စည်းများ · စတီကာနှင့် တီရှပ်အင်္ကျီ", "lo": "ສິນຄ້າ · ສະຕິກເກີ ແລະ ເສື້ອຍືດ", "si": "භාණ්ඩ · ස්ටිකර් සහ ටී-ෂර්ට්", "hi": "गुड्स · स्टिकर और टी-शर्ट", "uz": "Buyumlar · Stikerlar va futbolkalar", "ru": "Товары · Стикеры и футболки", "ko": "굿즈 · 스티커 & 티셔츠"}, "s_idphoto": {"th": "รูปติดบัตรชุดสูท AI", "vi": "Ảnh thẻ vest AI", "en": "AI suit ID photo", "id": "Foto ID jas AI", "km": "រូបថតអត្តសញ្ញាណពាក់អាវឈុត AI", "my": "AI ဝတ်စုံ ဓာတ်ပုံ", "lo": "ຮູບຕິດບັດໃສ່ຊຸດ AI", "si": "AI ඇඳුම් හැඳුනුම්පත් ඡායාරූපය", "hi": "AI सूट आईडी फ़ोटो", "uz": "AI kostyumli ID-rasm", "ru": "AI-фото на документы в костюме", "ko": "AI 정장 증명사진"}, "s_showcase": {"th": "โชว์เคส", "vi": "Showcase", "en": "Showcase", "id": "Showcase", "km": "ការបង្ហាញ", "my": "ပြခန်း", "lo": "ໂຊເຄສ", "si": "ප්‍රදර්ශනය", "hi": "शोकेस", "uz": "Showcase", "ru": "Витрина работ", "ko": "쇼케이스"}, "s_photobook": {"th": "ผลิตสมุดภาพ", "vi": "Làm sách ảnh", "en": "Photo book production", "id": "Pembuatan buku foto", "km": "ផលិតសៀវភៅរូបថត", "my": "ဓာတ်ပုံစာအုပ် ပြုလုပ်ခြင်း", "lo": "ຜະລິດປຶ້ມຮູບ", "si": "ඡායාරූප පොත් නිෂ්පාදනය", "hi": "फ़ोटो बुक निर्माण", "uz": "Foto kitob tayyorlash", "ru": "Изготовление фотокниг", "ko": "사진책 제작"}, "s_multi": {"th": "คอนเทนต์หลายภาษา", "vi": "Nội dung đa ngôn ngữ", "en": "Multilingual content", "id": "Konten multibahasa", "km": "ខ្លឹមសារពហុភាសា", "my": "ဘာသာစကားစုံ အကြောင်းအရာ", "lo": "ເນື້ອຫາຫຼາຍພາສາ", "si": "බහුභාෂා අන්තර්ගත", "hi": "बहुभाषी कंटेंट", "uz": "Ko'p tilli kontent", "ru": "Мультиязычный контент", "ko": "다국어 콘텐츠"}, "s_bgm": {"th": "BGM 10 ชั่วโมง", "vi": "Nhạc nền 10 giờ", "en": "10-hour BGM", "id": "BGM 10 jam", "km": "BGM 10 ម៉ោង", "my": "၁၀ နာရီ BGM", "lo": "BGM 10 ຊົ່ວໂມງ", "si": "පැය 10ක BGM", "hi": "10 घंटे का BGM", "uz": "10 soatlik BGM", "ru": "10-часовой BGM", "ko": "10시간 BGM"}, "s_contact": {"th": "ติดต่อ", "vi": "Liên hệ", "en": "Contact", "id": "Kontak", "km": "ទំនាក់ទំនង", "my": "ဆက်သွယ်ရန်", "lo": "ຕິດຕໍ່", "si": "විමසීම්", "hi": "संपर्क", "uz": "Aloqa", "ru": "Контакты", "ko": "문의"}, "s_privacy": {"th": "นโยบายความเป็นส่วนตัว", "vi": "Chính sách riêng tư", "en": "Privacy policy", "id": "Kebijakan privasi", "km": "គោលនយោបាយឯកជនភាព", "my": "ကိုယ်ရေးကိုယ်တာ မူဝါဒ", "lo": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ", "si": "රහස්‍යතා ප්‍රතිපත්තිය", "hi": "गोपनीयता नीति", "uz": "Maxfiylik siyosati", "ru": "Политика конфиденциальности", "ko": "개인정보처리방침"}, "s_life": {"th": "บริการชีวิตในเกาหลี", "vi": "Dịch vụ đời sống", "en": "Life services", "id": "Layanan hidup", "km": "សេវាជីវិត", "my": "နေ့စဉ်ဝန်ဆောင်မှု", "lo": "ບໍລິການຊີວິດ", "si": "ජීවිත සේවා", "hi": "रोज़मर्रा सेवाएँ", "uz": "Kundalik xizmatlar", "ru": "Сервисы для жизни", "ko": "생활 대행 안내"}, "g1": {"th": "เงินเดือน-ประกัน-ภาษี", "vi": "Lương & thuế", "en": "Salary & tax", "id": "Gaji & pajak", "km": "ប្រាក់ខែ · ពន្ធ", "my": "လစာ · အခွန်", "lo": "ເງິນເດືອນ · ພາສີ", "si": "වැටුප් සහ බදු", "hi": "वेतन और टैक्स", "uz": "Ish haqi va soliq", "ru": "Зарплата и налоги", "ko": "급여·4대보험·연말정산"}, "g2": {"th": "ธนาคาร-โอนเงิน", "vi": "Ngân hàng & chuyển tiền", "en": "Banking & remittance", "id": "Bank & transfer", "km": "ធនាគារ · ផ្ញើប្រាក់", "my": "ဘဏ် · ငွေလွှဲ", "lo": "ທະນາຄານ · ໂອນເງິນ", "si": "බැංකු සහ මුදල් යැවීම", "hi": "बैंक और रेमिटेंस", "uz": "Bank va pul o'tkazmasi", "ru": "Банк и переводы", "ko": "은행·송금"}, "g3": {"th": "โรงพยาบาล-ประกัน", "vi": "Bệnh viện & bảo hiểm", "en": "Hospitals & insurance", "id": "Rumah sakit & asuransi", "km": "មន្ទីរពេទ្យ · ធានារ៉ាប់រង", "my": "ဆေးရုံ · အာမခံ", "lo": "ໂຮງໝໍ · ປະກັນ", "si": "රෝහල් සහ රක්ෂණය", "hi": "अस्पताल और बीमा", "uz": "Shifoxona va sug'urta", "ru": "Больница и страховка", "ko": "병원·건강보험"}, "g4": {"th": "วีซ่า-เข้าประเทศ", "vi": "Visa & nhập cảnh", "en": "Visa & entry", "id": "Visa & masuk", "km": "ទិដ្ឋាការ · ចូលប្រទេស", "my": "ဗီဇာ · ဝင်ရောက်ခြင်း", "lo": "ວີຊາ · ເຂົ້າເມືອງ", "si": "වීසා සහ පැමිණීම", "hi": "वीज़ा और प्रवेश", "uz": "Viza va kirish", "ru": "Виза и въезд", "ko": "비자·입국"}, "g5": {"th": "มารยาทในเกาหลี", "vi": "Phép tắc hằng ngày", "en": "Everyday etiquette", "id": "Etika sehari-hari", "km": "មរយាទប្រចាំថ្ងៃ", "my": "နေ့စဉ် အမူအကျင့်", "lo": "ມາລະຍາດປະຈຳວັນ", "si": "දෛනික ආචාරධර්ම", "hi": "रोज़मर्रा के शिष्टाचार", "uz": "Kundalik odob", "ru": "Бытовой этикет", "ko": "생활 에티켓"}, "buy": {"th": "มาร์ท · ช้อปปิ้ง", "vi": "Mart · Mua sắm", "en": "Mart · Shopping", "id": "Mart · Belanja", "km": "ម៉ាត · ទិញទំនិញ", "my": "မားတ် · ဈေးဝယ်", "lo": "ມາດ · ຊື້ເຄື່ອງ", "si": "මාර්ට් · සාප්පු සවාරි", "hi": "मार्ट · शॉपिंग", "uz": "Mart · Xarid", "ru": "Маркет · Покупки", "ko": "마트·쇼핑"}, "today": {"th": "ส่งด่วน 1 ชม.", "vi": "Giao nhanh 1 giờ", "en": "1-hour delivery", "id": "Kirim cepat 1 jam", "km": "ដឹករហ័ស ១ ម៉ោង", "my": "၁ နာရီ ပို့ဆောင်", "lo": "ສົ່ງດ່ວນ 1 ຊມ.", "si": "පැය 1 බෙදාහැරීම", "hi": "1 घंटे में डिलीवरी", "uz": "1 soatda yetkazish", "ru": "Доставка за час", "ko": "편의점 당일배달"}, "parcel": {"th": "จองส่งพัสดุ", "vi": "Gửi bưu kiện", "en": "Parcel booking", "id": "Kirim paket", "km": "កក់ផ្ញើកញ្ចប់", "my": "ပါဆယ်ပို့", "lo": "ຈອງສົ່ງພັດສະດຸ", "si": "පාර්සල් බුකිං", "hi": "पार्सल बुकिंग", "uz": "Posilka jo'natish", "ru": "Посылка", "ko": "편의점 택배"}, "wallet": {"th": "กระเป๋าเงินเติม", "vi": "Ví tiền nạp", "en": "Prepaid wallet", "id": "Saldo isi ulang", "km": "កាបូបប្រាក់បញ្ចូល", "my": "ဖြည့်ငွေပိုက်ဆံအိတ်", "lo": "ກະເປົາເງິນເຕີມ", "si": "පෙරගෙවුම් පසුම්බිය", "hi": "प्रीपेड वॉलेट", "uz": "Hamyon balansi", "ru": "Кошелёк", "ko": "충전 머니"}, "taxi": {"th": "เรียกแท็กซี่ 24 ชม.", "vi": "Gọi taxi 24h", "en": "24h taxi", "id": "Taksi 24 jam", "km": "ហៅតាក់ស៊ី ២៤ ម៉ោង", "my": "၂၄ နာရီ တက္ကစီ", "lo": "ເອີ້ນແທັກຊີ 24 ຊມ.", "si": "24 පැය ටැක්සි", "hi": "24 घंटे टैक्सी", "uz": "24 soat taksi", "ru": "Такси 24/7", "ko": "24시 콜택시"}, "order": {"th": "ตรวจสอบคำสั่งซื้อ", "vi": "Tra cứu đơn hàng", "en": "Track order", "id": "Lacak pesanan", "km": "ពិនិត្យការបញ្ជាទិញ", "my": "အော်ဒါ စစ်ဆေး", "lo": "ກວດສອບຄຳສັ່ງຊື້", "si": "ඇණවුම් සොයන්න", "hi": "ऑर्डर ट्रैक", "uz": "Buyurtmani tekshirish", "ru": "Статус заказа", "ko": "주문 조회"}, "visit": {"th": "จองคิวตรวจคนเข้าเมือง", "vi": "Đặt lịch xuất nhập cảnh", "en": "Immigration booking", "id": "Booking imigrasi", "km": "កក់ជួបអន្តោប្រវេសន៍", "my": "လူဝင်မှု ဘွတ်ကင်", "lo": "ຈອງຄິວກົມຄົນເຂົ້າເມືອງ", "si": "ආගමන බුකිං", "hi": "इमिग्रेशन बुकिंग", "uz": "Immigratsiya navbati", "ru": "Запись в миграцию", "ko": "출입국 예약"}, "study": {"th": "เรียนต่อ · วีซ่า", "vi": "Du học · Visa", "en": "Study & visa", "id": "Kuliah · Visa", "km": "សិក្សា · ទិដ្ឋាការ", "my": "ပညာသင်း · ဗီဇာ", "lo": "ຮຽນຕໍ່ · ວີຊາ", "si": "අධ්‍යාපන · වීසා", "hi": "पढ़ाई · वीज़ा", "uz": "O'qish · Viza", "ru": "Учёба · Виза", "ko": "유학·비자"}, "travel": {"th": "เดินทาง · ที่พัก", "vi": "Di chuyển · Lưu trú", "en": "Transport & stays", "id": "Transportasi · Hotel", "km": "ដឹកជញ្ជូន · ស្នាក់នៅ", "my": "သွားလာရေး · တည်းခိုရန်", "lo": "ການເດີນທາງ · ທີ່ພັກ", "si": "ප්‍රවාහන · නවාතැන්", "hi": "यातायात · होटल", "uz": "Transport · Turar joy", "ru": "Транспорт · Жильё", "ko": "교통·숙소"}, "idphoto": {"th": "รูปติดบัตร AI", "vi": "Ảnh thẻ AI", "en": "AI ID photo", "id": "Foto ID AI", "km": "រូបថត AI", "my": "AI ဓာတ်ပုံ", "lo": "ຮູບຖ່າຍ AI", "si": "AI හැඳුනුම් ඡායාරූප", "hi": "AI आईडी फोटो", "uz": "AI ID foto", "ru": "AI фото", "ko": "AI 증명사진"}, "photobook": {"th": "สมุดภาพ", "vi": "Sách ảnh", "en": "Photo book", "id": "Buku foto", "km": "សៀវភៅរូបថត", "my": "ဓာတ်ပုံစာအုပ်", "lo": "ປຶ້ມຮູບ", "si": "ඡායාරූප පොත", "hi": "फोटो बुक", "uz": "Foto kitob", "ru": "Фотокнига", "ko": "사진책"}, "banner": {"th": "ส่งแค่รูป ที่เหลือเราจัดการ", "vi": "Chỉ cần gửi ảnh — chúng tôi làm hết", "en": "Just send a photo — we do the rest", "id": "Cukup kirim foto — kami urus sisanya", "km": "គ្រាន់តែផ្ញើរូបថត — យើងធ្វើឱ្យទាំងអស់", "my": "ဓာတ်ပုံပဲ ပို့ပါ — ကျန်တာ ကျွန်ုပ်တို့လုပ်ပေးမယ်", "lo": "ສົ່ງແຕ່ຮູບ — ທີ່ເຫຼືອເຮົາຈັດການໃຫ້", "si": "ඡායාරූපයක් එවන්න — ඉතිරිය අපි කරමු", "hi": "बस फ़ोटो भेजिए — बाकी हम संभालेंगे", "uz": "Shunchaki rasm yuboring — qolganini biz qilamiz", "ru": "Просто пришлите фото — остальное мы сделаем", "ko": "사진만 보내면 끝 · 한곳에서 다 해 드려요"}, "bannerBtn": {"th": "ถามด่วน", "vi": "Hỏi nhanh", "en": "Quick ask", "id": "Tanya cepat", "km": "សួររហ័ស", "my": "အမြန်မေးရန်", "lo": "ຖາມດ່ວນ", "si": "ඉක්මන් ප්‍රශ්නය", "hi": "तुरंत पूछें", "uz": "Tez savol", "ru": "Быстрый вопрос", "ko": "1초 문의"}, "walletPill": {"th": "ยอดเงิน", "vi": "Số dư", "en": "Balance", "id": "Saldo", "km": "សមតុល្យ", "my": "လက်ကျန်ငွေ", "lo": "ຍອດເງິນ", "si": "ශේෂය", "hi": "बैलेंस", "uz": "Balans", "ru": "Баланс", "ko": "내 잔액"}, "tabStudio": {"th": "สตูดิโอ", "vi": "Studio", "en": "Studio", "id": "Studio", "km": "ស្ទូឌីយោ", "my": "စတူဒီယို", "lo": "ສະຕູດິໂອ", "si": "ස්ටූඩියෝ", "hi": "स्टूडियो", "uz": "Studiya", "ru": "Студия", "ko": "스튜디오"}, "tabAll": {"th": "ทั้งหมด", "vi": "Tất cả", "en": "All", "id": "Semua", "km": "ទាំងអស់", "my": "အားလုံး", "lo": "ທັງໝົດ", "si": "සියල්ල", "hi": "सभी", "uz": "Barchasi", "ru": "Всё", "ko": "전체"}, "sheetTitle": {"th": "เมนูทั้งหมด", "vi": "Tất cả menu", "en": "All menu", "id": "Semua menu", "km": "ម៉ឺនុយទាំងអស់", "my": "မီနူးအားလုံး", "lo": "ເມນູທັງໝົດ", "si": "සියලු මෙනුව", "hi": "पूरा मेनू", "uz": "Barcha menyu", "ru": "Все разделы", "ko": "전체 메뉴"}, "secLife": {"th": "บริการชีวิต", "vi": "Dịch vụ đời sống", "en": "Life services", "id": "Layanan hidup", "km": "សេវាជីវិត", "my": "နေ့စဉ်ဘဝ ဝန်ဆောင်မှု", "lo": "ບໍລິການຊີວິດ", "si": "ජීවන සේවා", "hi": "दैनिक सेवाएँ", "uz": "Kundalik xizmatlar", "ru": "Бытовые услуги", "ko": "생활 대행"}, "secInfo": {"th": "ข้อมูล", "vi": "Thông tin", "en": "Info", "id": "Info", "km": "ព័ត៌មាន", "my": "အချက်အလက်", "lo": "ຂໍ້ມູນ", "si": "තොරතුරු", "hi": "जानकारी", "uz": "Ma'lumot", "ru": "Инфо", "ko": "안내"}, "s_myeongri": {"th": "มยองรี · ซาจู", "vi": "Myeongri · Tử vi", "en": "Myeongri · Saju", "id": "Myeongri · Saju", "km": "Myeongri · Saju", "my": "Myeongri · Saju", "lo": "Myeongri · Saju", "si": "Myeongri · Saju", "hi": "Myeongri · Saju", "uz": "Myeongri · Saju", "ru": "Мёнри · Саджу", "ko": "명리원 · 사주"}};
+(function () {
+  var LANGS = [
+    {c:"th", n:"ไทย", s:"ไทย"},
+    {c:"vi", n:"Tiếng Việt", s:"Tiếng Việt"},
+    {c:"en", n:"English", s:"English"},
+    {c:"id", n:"Bahasa Indonesia", s:"Indonesia"},
+    {c:"km", n:"ខ្មែរ", s:"ខ្មែរ"},
+    {c:"my", n:"မြန်မာ", s:"မြန်မာ"},
+    {c:"lo", n:"ລາວ", s:"ລາວ"},
+    {c:"si", n:"සිංහල", s:"සිංහල"},
+    {c:"hi", n:"हिन्दी", s:"हिन्दी"},
+    {c:"uz", n:"O'zbekcha", s:"O'zbekcha"},
+    {c:"ru", n:"Русский", s:"Русский"},
+    {c:"ko", n:"한국어", s:"한국어"}
+  ];
+  var T = window.WP_T, cur = "ko";
+  var langBtn = document.getElementById("langBtn"), langMenu = document.getElementById("langMenu"),
+      langLabel = document.getElementById("langLabel"), menuBtn = document.getElementById("menuBtn"),
+      sheetWrap = document.getElementById("sheetWrap"), allBtn = document.getElementById("allBtn");
+
+  function apply(lang, save) {
+    if (!T.today[lang]) lang = "ko";
+    cur = lang;
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-t");
+      var row = T[k];
+      if (!row) continue;
+      var v = row[lang] != null ? row[lang] : row.ko;
+      if (v != null) nodes[i].textContent = v;
+    }
+    var found = LANGS.filter(function (x) { return x.c === lang; })[0];
+    langLabel.textContent = found ? found.s : lang;
+    var bs = langMenu.querySelectorAll("button");
+    for (var j = 0; j < bs.length; j++) bs[j].setAttribute("aria-selected", bs[j].getAttribute("data-lang") === lang ? "true" : "false");
+    if (save) { try { localStorage.setItem("wp-lang", lang); } catch (e) {} }
+  }
+  LANGS.forEach(function (l) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("data-lang", l.c);
+    b.textContent = l.n;
+    b.addEventListener("click", function () { apply(l.c, true); closeLang(); });
+    langMenu.appendChild(b);
+  });
+  function closeLang() { langMenu.hidden = true; langBtn.setAttribute("aria-expanded", "false"); }
+  langBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = langMenu.hidden;
+    langMenu.hidden = !open;
+    langBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", function (e) { if (!langMenu.hidden && !langMenu.contains(e.target)) closeLang(); });
+  function openSheet() { sheetWrap.hidden = false; menuBtn.setAttribute("aria-expanded", "true"); }
+  function closeSheet() { sheetWrap.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); }
+  menuBtn.addEventListener("click", function (e) { e.stopPropagation(); closeLang(); openSheet(); });
+  allBtn.addEventListener("click", function () { closeLang(); openSheet(); });
+  var closers = document.querySelectorAll("[data-close]");
+  for (var c = 0; c < closers.length; c++) closers[c].addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeLang(); closeSheet(); }
+  });
+
+  /* live init: ?lang= > wp-lang (same key the /life/ pages read) > navigator.languages > th (old home default) */
+  var q = null;
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  var saved = null;
+  try { saved = localStorage.getItem("wp-lang"); } catch (e) {}
+  var MAP = { in: "id" };
+  var init = "";
+  if (q) init = q;
+  if (!init && saved && LANGS.some(function (x) { return x.c === saved; })) init = saved;
+  if (!init) {
+    var prefs = [];
+    try {
+      if (navigator.languages && navigator.languages.length) prefs = navigator.languages;
+      else if (navigator.language) prefs = [navigator.language];
+    } catch (e) {}
+    for (var pi = 0; pi < prefs.length && !init; pi++) {
+      var bl = String(prefs[pi] || "").toLowerCase().split("-")[0];
+      bl = MAP[bl] || bl;
+      if (LANGS.some(function (x) { return x.c === bl; })) init = bl;
+    }
+  }
+  if (!init) init = "th";
+  apply(init);
+  /* 첫 화면(15타일)에서는 친구초대 칩을 숨기고, 스크롤하면 보이게 (inquiry FAB과 같은 동작) */
+  function homeScrollState() { document.body.classList.toggle("is-scrolled", (window.scrollY || document.documentElement.scrollTop || 0) > 40); }
+  window.addEventListener("scroll", homeScrollState, { passive: true });
+  homeScrollState();
+})();
+</script>
 </body>
 </html>
