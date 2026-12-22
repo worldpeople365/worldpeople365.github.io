@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 편의점·우체국 택배 — 이마트24 매장, 택배 상자, 운송장 바코드, 해외 EMS 비행기">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22366B"/>
+      <stop offset="1" stop-color="#14224A"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF3E6"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="722" cy="70" r="118" fill="#C9F24D" opacity="0.36"/>
+  <circle cx="80" cy="452" r="96" fill="#C9F24D" opacity="0.26"/>
+  <path d="M0 392 C 150 352, 260 436, 410 400 C 550 366, 668 418, 800 380 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Emart24-style storefront (white + lime + navy) -->
+  <g filter="url(#soft)">
+    <rect x="58" y="150" width="252" height="256" rx="22" fill="#FFFFFF" stroke="#DCE3EE"/>
+    <rect x="58" y="150" width="252" height="74" rx="22" fill="url(#navy)"/>
+    <rect x="58" y="198" width="252" height="26" fill="url(#navy)"/>
+    <rect x="58" y="224" width="252" height="12" fill="url(#lime)"/>
+  </g>
+  <!-- sign 24 -->
+  <circle cx="112" cy="187" r="25" fill="url(#lime)"/>
+  <text x="112" y="197" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="25" fill="#14224A">24</text>
+  <rect x="148" y="172" width="128" height="12" rx="6" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="148" y="192" width="84" height="9" rx="4.5" fill="#C9F24D" opacity="0.9"/>
+  <!-- window + door -->
+  <rect x="80" y="256" width="120" height="104" rx="12" fill="#EAF2F8" stroke="#DCE3EE"/>
+  <path d="M80 308 h120 M140 256 v104" stroke="#FFFFFF" stroke-width="6"/>
+  <rect x="218" y="256" width="70" height="126" rx="12" fill="url(#navy)"/>
+  <rect x="228" y="268" width="50" height="64" rx="7" fill="#DCE9F5"/>
+  <circle cx="276" cy="324" r="4.5" fill="#C9F24D"/>
+  <rect x="80" y="374" width="208" height="12" rx="6" fill="#E8EEE2"/>
+  <!-- parcel box on the ground next to store -->
+  <g filter="url(#soft2)">
+    <rect x="104" y="392" width="118" height="58" rx="10" fill="#F3E9D2" stroke="#E2D3B0"/>
+    <rect x="148" y="392" width="26" height="58" fill="#C9F24D" opacity="0.85"/>
+    <rect x="114" y="404" width="34" height="22" rx="4" fill="#FFFFFF" stroke="#D9C9A8"/>
+    <path d="M120 410 v10 M126 410 v10 M132 410 v10 M140 410 v10" stroke="#14224A" stroke-width="1.8" opacity="0.7"/>
+  </g>
+
+  <!-- main parcel box -->
+  <g filter="url(#soft)">
+    <path d="M330 236 L452 196 L574 236 L452 276 Z" fill="url(#lime)"/>
+    <path d="M330 236 L452 276 L452 412 L330 372 Z" fill="url(#box)" stroke="#DCE3EE"/>
+    <path d="M574 236 L452 276 L452 412 L574 372 Z" fill="#FFFFFF" stroke="#DCE3EE"/>
+    <path d="M391 216 L513 256 L513 278 L391 238 Z" fill="#FFFFFF" opacity="0.65"/>
+    <rect x="476" y="300" width="76" height="66" rx="8" fill="#FFFFFF" stroke="#14224A" stroke-width="3" transform="skewY(17) translate(0,-150)"/>
+    <path d="M482 330 h64 M482 340 h64 M482 350 h44" stroke="#14224A" stroke-width="4" stroke-linecap="round"/>
+    <rect x="482" y="358" width="44" height="10" rx="3" fill="#C9F24D"/>
+  </g>
+
+  <!-- tracking label + barcode on the box front-right -->
+  <g transform="translate(474,286) skewY(17)">
+    <rect x="0" y="0" width="86" height="72" rx="9" fill="#FFFFFF" stroke="#22366B" stroke-width="3"/>
+    <path d="M10 16 h50 M10 26 h34" stroke="#22366B" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#14224A">
+      <rect x="10" y="40" width="4" height="22"/><rect x="18" y="40" width="2" height="22"/>
+      <rect x="24" y="40" width="6" height="22"/><rect x="34" y="40" width="2" height="22"/>
+      <rect x="40" y="40" width="4" height="22"/><rect x="48" y="40" width="2" height="22"/>
+      <rect x="54" y="40" width="6" height="22"/><rect x="64" y="40" width="3" height="22"/>
+      <rect x="71" y="40" width="2" height="22"/>
+    </g>
+  </g>
+
+  <!-- courier route: convenience store -> parcel -> plane (EMS) -->
+  <path d="M318 226 C 300 172, 356 128, 430 122" fill="none" stroke="#22366B" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" opacity="0.7"/>
+  <path d="M596 232 C 650 206, 690 170, 704 128" fill="none" stroke="#22366B" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- EMS plane badge -->
+  <g transform="translate(618,58)" filter="url(#soft2)">
+    <circle cx="62" cy="62" r="60" fill="url(#navy)"/>
+    <circle cx="62" cy="62" r="48" fill="none" stroke="#C9F24D" stroke-width="3" opacity="0.65"/>
+    <path d="M28 66 L96 38 L76 84 L62 70 L48 78 Z" fill="#C9F24D"/>
+    <text x="62" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF" letter-spacing="1.5">EMS</text>
+  </g>
+
+  <!-- right side: Korea Post / postbox shape -->
+  <g transform="translate(636,262)" filter="url(#soft)">
+    <rect x="0" y="0" width="110" height="84" rx="18" fill="url(#navy)"/>
+    <rect x="16" y="16" width="78" height="10" rx="5" fill="#C9F24D"/>
+    <rect x="16" y="36" width="78" height="30" rx="8" fill="#FFFFFF" opacity="0.95"/>
+    <path d="M26 51 h58" stroke="#14224A" stroke-width="5" stroke-linecap="round"/>
+    <rect x="96" y="60" width="10" height="24" rx="5" fill="#C9F24D"/>
+  </g>
+  <g transform="translate(636,358)">
+    <rect x="0" y="0" width="110" height="52" rx="16" fill="#FFFFFF" stroke="#DCE3EE"/>
+    <circle cx="30" cy="26" r="12" fill="url(#lime)"/>
+    <path d="M24 26 l5 6 l9 -11" fill="none" stroke="#14224A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="17" width="44" height="8" rx="4" fill="#22366B"/>
+    <rect x="52" y="30" width="28" height="6" rx="3" fill="#B7C2D8"/>
+  </g>
+</svg>
