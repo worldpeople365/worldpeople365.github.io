@@ -7590,7 +7590,7 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
   window.WP_MAP_DEFER = { whenOffscreen: whenMapOffscreen, flush: flushMapDefer, onScreen: mapBoxOnScreen };
 
   /* 테스트/디버그용 핸들 */
-  window.WP_ADDR_MAP_API = { show: showMap, pick: pickByMap, openPicker: openPicker, getMap: function(){ return map; }, keepField: keepFieldAboveBar, setBig: setBigView, isBig: function(){ return isBigView; }, search: doMapSearch, mode: function(){ return mapMode; }, mapType: function(){ return mapType; }, setType: setMapType, zoom: function(){ return map ? map.getZoom() : 0; } };
+  window.WP_ADDR_MAP_API = { show: showMap, pick: pickByMap, openPicker: openPicker, getMap: function(){ return map; }, getKakao: function(){ return kmap; }, keepField: keepFieldAboveBar, setBig: setBigView, isBig: function(){ return isBigView; }, search: doMapSearch, mode: function(){ return mapMode; }, mapType: function(){ return mapType; }, setType: setMapType, zoom: function(){ return map ? map.getZoom() : 0; } };
 })();
 </script>
 <script src="/assets/pwa-install.js" defer></script>
