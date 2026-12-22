@@ -319,7 +319,7 @@
     clear.addEventListener('click', function () { clearCart(); });
     row.appendChild(clear);
     var link = el('a', 'wpc-link', '주문 안내 보기 →');
-    link.href = 'https://worldpeople365.github.io/life/buy.html';
+    link.href = 'https://worldpeople365.com/life/buy.html';
     row.appendChild(link);
     foot.appendChild(row);
   }
@@ -960,7 +960,7 @@
       '        <textarea id="wpc-f-req" name="request" rows="2" placeholder="예: 할랄 인증 확인, 배송 요청 시간, 문 앞 보관"></textarea></div>' +
       '      <label class="wpc-consent"><input type="checkbox" id="wpc-f-consent">' +
       '        <span>주문을 위해 이름·연락처·배송지·요청사항(또는 첨부한 사진)을 수집·이용하고 이메일로 전달하는 데 동의합니다. ' +
-      '        <a href="https://worldpeople365.github.io/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></span></label>' +
+      '        <a href="https://worldpeople365.com/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></span></label>' +
       '      <div class="wpc-actions">' +
       '        <button type="submit" class="wpc-send" data-wpc-send>주문 신청 보내기</button>' +
       '        <a class="wpc-mailto" data-wpc-mailto href="#">이메일 앱으로 보내기</a>' +

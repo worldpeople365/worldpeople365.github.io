@@ -643,7 +643,7 @@
 
   /* 결과 화면 배너 링크 (실제 공개 주소) */
   var LINKS = {
-    saju: "https://worldpeople365.github.io/worldpeople-myeongri/",
+    saju: "https://worldpeople365.com/worldpeople-myeongri/",
     job: "https://payhip.com/b/2AzBM"
   };
 

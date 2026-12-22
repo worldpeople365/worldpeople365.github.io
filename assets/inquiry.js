@@ -9,7 +9,7 @@
    mailto: link so nothing is ever lost.
 
    Usage on any page:
-     <script src="https://worldpeople365.github.io/assets/inquiry.js" defer></script>
+     <script src="https://worldpeople365.com/assets/inquiry.js" defer></script>
    Optional triggers anywhere in the page:
      <button data-wpq-open>1초 문의</button>
      <a data-wpq-open data-wpq-type="photo">증명사진 상담</a>
@@ -526,7 +526,7 @@
       + '      <div class="wpq-f"><label for="wpq-message"><span data-wpq-t="message"></span> <span class="wpq-req">*</span></label>'
       + '        <textarea id="wpq-message" name="message" required data-wpq-ph="messagePh"></textarea></div>'
       + '      <label class="wpq-consent"><input id="wpq-consent" type="checkbox" name="consent" required>'
-      + '        <span><span data-wpq-t="consent"></span> <a href="https://worldpeople365.github.io/privacy/" target="_blank" rel="noopener">Privacy</a></span></label>'
+      + '        <span><span data-wpq-t="consent"></span> <a href="https://worldpeople365.com/privacy/" target="_blank" rel="noopener">Privacy</a></span></label>'
       + '      <div class="wpq-actions">'
       + '        <button type="submit" class="wpq-send" data-wpq-send data-wpq-t="submit"></button>'
       + '        <a class="wpq-alt" data-wpq-mailto href="#" data-wpq-t="mailto"></a>'

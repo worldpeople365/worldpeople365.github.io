@@ -22,11 +22,11 @@
         language live whenever the page switches it (<html lang> / body class /
         data-store-lang mutation, or a click/change on a language control).
 
-   Shared install link  ?install=1  (e.g. https://worldpeople365.github.io/?install=1)
+   Shared install link  ?install=1  (e.g. https://worldpeople365.com/?install=1)
      • Inside an Android in-app browser (KakaoTalk, LINE, Facebook/Instagram,
        Naver, Band, WhatsApp, WeChat, Android WebView …) a modal opens at once
        with a big 1-tap button:
-         intent://worldpeople365.github.io/?install=1#Intent;scheme=https;package=com.android.chrome;end
+         intent://worldpeople365.com/?install=1#Intent;scheme=https;package=com.android.chrome;end
        which re-opens the same link in Chrome, where the native install prompt
        is available. On iOS in-app browsers it shows the 2-step “open in Safari”
        guide instead.
@@ -538,7 +538,7 @@
   }
   function intentUrl() {
     var host = location.hostname || "";
-    if (!host || /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(host)) host = "worldpeople365.github.io";
+    if (!host || /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(host)) host = "worldpeople365.com";
     return "intent://" + host + "/?install=1#Intent;scheme=https;package=com.android.chrome;end";
   }
 

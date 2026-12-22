@@ -74,4 +74,4 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: https://worldpeople365.github.io/sitemap.xml
+Sitemap: https://worldpeople365.com/sitemap.xml

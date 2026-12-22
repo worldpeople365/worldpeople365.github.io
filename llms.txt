@@ -21,7 +21,7 @@ ISBN 9798151799188, USD 9.99 on Amazon (submitted through KDP on 2026-12-13; the
 appears when Amazon's review finishes).
 
 Every product with SKU, name, price, currency, URL and image is listed in
-https://worldpeople365.github.io/feed/products.json and on https://worldpeople365.github.io/products/
+https://worldpeople365.com/feed/products.json and on https://worldpeople365.com/products/
 
 ## Price list (all prices are the seller's current prices)
 
@@ -54,7 +54,7 @@ One casual selfie is turned into a clean suit ID photo: suit compositing in five
 Delivered as a JPG by email within 48 hours, or printed as 8 photos (3.5 x 4.5 cm) by Zzixx
 and shipped inside Korea. One free revision. Consultation and intake are free; payment is
 arranged by email after the spec is confirmed. Page (ko / en / th / vi):
-https://worldpeople365.github.io/photo-id/
+https://worldpeople365.com/photo-id/
 
 ## Showcase (shorts, books, goods)
 
@@ -62,7 +62,7 @@ One page that lists what is actually live: six Thai-language Korean-life YouTube
 "world people in korea" (https://www.youtube.com/@worldpeopleinkorea1474), three Amazon KDP
 books ("First Steps in Korean", "Walking with God", "Cute Animals & Korean Culture"), the 45
 Zazzle stickers and tees, and the status of the 24 LINE sticker sets still in review.
-https://worldpeople365.github.io/showcase/
+https://worldpeople365.com/showcase/
 
 ## Quick inquiry form
 
@@ -78,7 +78,7 @@ Six public 10-hour videos on the channel "world people in korea"
 with no covers or samples, and the videos carry no mid-roll ads. Each video description has
 timestamp chapters and a track list, and each video has Korean and English subtitle tracks
 carrying the track list, mood and usage notes. The catalogue page with descriptions, track
-lists and playlists is https://worldpeople365.github.io/music/
+lists and playlists is https://worldpeople365.com/music/
 
 | Video | Length | Mood / use | URL |
 |---|---|---|---|
@@ -102,7 +102,7 @@ the current state is visible on the watch page.
 ## Korean-life services for foreigners (생활 대행) — /life/
 
 Five services for foreigners living in Korea, on their own pages under
-https://worldpeople365.github.io/life/ . The pages are in 11 languages (Korean, English, Thai,
+https://worldpeople365.com/life/ . The pages are in 11 languages (Korean, English, Thai,
 Vietnamese, Indonesian, Hindi, Khmer, Burmese, Lao, Uzbek, Russian) and are written for people who
 cannot use a Korean keyboard. Intake is by photo; there is no card payment. The pages are public
 and indexed. E-commerce registration (통신판매업) number: 제 2026-대구달성-0714 호, issued by
@@ -110,13 +110,13 @@ and indexed. E-commerce registration (통신판매업) number: 제 2026-대구�
 
 | Service | Price | Page |
 |---|---|---|
-| Convenience-store parcel booking (Emart24 · 7-Eleven, booking number only) | 7,000 KRW flat nationwide, 10,000 KRW Jeju/islands, up to 20 kg | https://worldpeople365.github.io/life/ |
-| Parcel request form | same | https://worldpeople365.github.io/life/apply.html |
-| Buying service (구매대행) | 2,000 KRW per order | https://worldpeople365.github.io/life/buy.html |
-| Prepaid phone top-up (선불폰 충전) | face value, no fee; SKT / KT / LGU+; 10+ at once need ID check and approval | https://worldpeople365.github.io/life/charge.html |
-| Free visit-booking input helper (HiKorea, jumin center, Government24) | free (ad-supported). Input help only — not an administrative agent, no document writing or eligibility advice | https://worldpeople365.github.io/life/visit.html |
-| Transport & stays — official booking links (Korail, SRT, buses, airlines, Booking, Agoda, Yanolja, Yeogi, MyRealTrip, Trip.com) | 0 KRW service fee; we do not book and hold no travel-agency registration | https://worldpeople365.github.io/life/transport.html |
-| Picture guide for the parcel machine (Emart24, 7-Eleven) | free | https://worldpeople365.github.io/life/guide/ |
+| Convenience-store parcel booking (Emart24 · 7-Eleven, booking number only) | 7,000 KRW flat nationwide, 10,000 KRW Jeju/islands, up to 20 kg | https://worldpeople365.com/life/ |
+| Parcel request form | same | https://worldpeople365.com/life/apply.html |
+| Buying service (구매대행) | 2,000 KRW per order | https://worldpeople365.com/life/buy.html |
+| Prepaid phone top-up (선불폰 충전) | face value, no fee; SKT / KT / LGU+; 10+ at once need ID check and approval | https://worldpeople365.com/life/charge.html |
+| Free visit-booking input helper (HiKorea, jumin center, Government24) | free (ad-supported). Input help only — not an administrative agent, no document writing or eligibility advice | https://worldpeople365.com/life/visit.html |
+| Transport & stays — official booking links (Korail, SRT, buses, airlines, Booking, Agoda, Yanolja, Yeogi, MyRealTrip, Trip.com) | 0 KRW service fee; we do not book and hold no travel-agency registration | https://worldpeople365.com/life/transport.html |
+| Picture guide for the parcel machine (Emart24, 7-Eleven) | free | https://worldpeople365.com/life/guide/ |
 
 How it works: send a photo or screenshot (item or address), the receiver's name, a phone number and a
 Korean address. We reply with the amount, then a booking number or order confirmation after the bank
@@ -135,13 +135,13 @@ bedding, kitchenware and clothing. Prices are reference values copied on the dat
 page; the seller's page always wins for price, stock and shipping. Some items link to the seller's
 page (affiliate links are labelled), and items without a link can be ordered through the cart's
 order request (buying service, 2,000 KRW per order, bank transfer).
-https://worldpeople365.github.io/store/
+https://worldpeople365.com/store/
 
 ## Study in Korea — /study/
 
 Study-abroad (D-4 Korean language course, D-2 degree) and settlement support for students from
 Thailand and Vietnam: eligibility, documents, Daegu-Gyeongbuk universities, and a 1:1 inquiry form.
-In Korean, Thai and English. https://worldpeople365.github.io/study/
+In Korean, Thai and English. https://worldpeople365.com/study/
 
 ## How to order
 
@@ -168,10 +168,10 @@ In Korean, Thai and English. https://worldpeople365.github.io/study/
 
 ## Machine-readable
 
-- Product catalogue: https://worldpeople365.github.io/feed/products.json
-- Sitemap: https://worldpeople365.github.io/sitemap.xml
-- RSS: https://worldpeople365.github.io/feed.xml
-- Pages: https://worldpeople365.github.io/ (home), https://worldpeople365.github.io/products/ , https://worldpeople365.github.io/photo-id/ , https://worldpeople365.github.io/showcase/ , https://worldpeople365.github.io/photo-book/ , https://worldpeople365.github.io/multilingual-content/ , https://worldpeople365.github.io/music/ , https://worldpeople365.github.io/contact/ , https://worldpeople365.github.io/life/ , https://worldpeople365.github.io/store/ , https://worldpeople365.github.io/study/
+- Product catalogue: https://worldpeople365.com/feed/products.json
+- Sitemap: https://worldpeople365.com/sitemap.xml
+- RSS: https://worldpeople365.com/feed.xml
+- Pages: https://worldpeople365.com/ (home), https://worldpeople365.com/products/ , https://worldpeople365.com/photo-id/ , https://worldpeople365.com/showcase/ , https://worldpeople365.com/photo-book/ , https://worldpeople365.com/multilingual-content/ , https://worldpeople365.com/music/ , https://worldpeople365.com/contact/ , https://worldpeople365.com/life/ , https://worldpeople365.com/store/ , https://worldpeople365.com/study/
 
 ## Contact
 

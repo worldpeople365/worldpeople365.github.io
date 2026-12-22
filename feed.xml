@@ -2,36 +2,36 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>WorldPeople — new products and services</title>
-    <link>https://worldpeople365.github.io/</link>
+    <link>https://worldpeople365.com/</link>
     <description>Catalogue and service updates from WorldPeople (WorldPeople365), Daegu, Korea.</description>
     <language>en</language>
     <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0000</lastBuildDate>
-    <atom:link href="https://worldpeople365.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://worldpeople365.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>WorldPeople — occupation goods, photo books, multilingual content</title>
-      <link>https://worldpeople365.github.io/</link>
-      <guid isPermaLink="true">https://worldpeople365.github.io/</guid>
+      <link>https://worldpeople365.com/</link>
+      <guid isPermaLink="true">https://worldpeople365.com/</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <description>What WorldPeople sells and what it costs: stickers, tees, photo books, Thai/Vietnamese content.</description>
     </item>
     <item>
       <title>Products — 30 occupation stickers and 15 two-sided tees</title>
-      <link>https://worldpeople365.github.io/products/</link>
-      <guid isPermaLink="true">https://worldpeople365.github.io/products/</guid>
+      <link>https://worldpeople365.com/products/</link>
+      <guid isPermaLink="true">https://worldpeople365.com/products/</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <description>Prices, specifications and buy links for all 45 live products.</description>
     </item>
     <item>
       <title>사진책 제작 대행 — 60,000원부터</title>
-      <link>https://worldpeople365.github.io/photo-book/</link>
-      <guid isPermaLink="true">https://worldpeople365.github.io/photo-book/</guid>
+      <link>https://worldpeople365.com/photo-book/</link>
+      <guid isPermaLink="true">https://worldpeople365.com/photo-book/</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <description>Photo book production: selection, Korean captions, correction, print-ready book.</description>
     </item>
     <item>
       <title>다국어 안전·매장 콘텐츠 — 59,000원부터</title>
-      <link>https://worldpeople365.github.io/multilingual-content/</link>
-      <guid isPermaLink="true">https://worldpeople365.github.io/multilingual-content/</guid>
+      <link>https://worldpeople365.com/multilingual-content/</link>
+      <guid isPermaLink="true">https://worldpeople365.com/multilingual-content/</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <description>Thai and Vietnamese card news and 60-second videos for Korean workplaces.</description>
     </item>

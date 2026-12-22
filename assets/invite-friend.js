@@ -19,7 +19,7 @@
           • 내 이름 또는 전화번호 뒤 4자리 (선택)  → invite link + message regenerate
                 · name text      → ?ref=<name>
                 · phone-like     → last 4 digits  ?ref=6464
-                · empty          → plain https://worldpeople365.github.io/
+                · empty          → plain https://worldpeople365.com/
           • 내 초대 링크 (read-only)
           • 초대 메시지 (read-only, generated in the visitor's language)
           • 받을 친구 휴대폰 번호 (선택 · SMS)  → used by the SMS button
@@ -56,7 +56,7 @@
   if (window.__WPIF_LOADED) return;
   window.__WPIF_LOADED = true;
 
-  var SITE = "https://worldpeople365.github.io/";
+  var SITE = "https://worldpeople365.com/";
   var K_REF = "wp-invite-ref";       /* { code, at } — friend who invited this visitor */
   var K_NAME = "wp-invite-name";     /* my own name / phone tail (so the link stays stable) */
 
