@@ -1457,7 +1457,7 @@ body.lang-th .fg-addbtn,body.lang-lo .fg-addbtn,body.lang-km .fg-addbtn,body.lan
 .tt-storeopt-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt-storeopt-km{flex:none;font-size:12px;font-weight:800;color:#5F7464}
 .tt-storeopt-ck{flex:none;color:#1F6B33;font-weight:900}
-.tt-stock-live{margin:6px 2px 0;font-size:12.5px;font-weight:800;line-height:1.4;color:#1C5A2C;letter-spacing:0}
+.tt-stock-live{margin:6px 2px 0;min-height:35px;font-size:12.5px;font-weight:800;line-height:1.4;color:#1C5A2C;letter-spacing:0}
 .tt-stock-live:empty{display:none}
 .tt-stock-live.off{color:#8A6A3A}
 .tt-stock-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;margin:6px 0 0;padding:0 10px;border-radius:12px;border:1.5px solid #D8E4C6;background:#FBFDF7;color:#213D27;font:inherit;font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1982,7 +1982,6 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
               <span class="addr-lab"><span data-t="l.addr">집 주소 (한국어)</span><b class="req" id="addrReq">*</b></span>
               <button type="button" class="addr-abtn addr-abtn-gps addr-mini" id="addrGpsBtn"><span data-t="addr.gps.short">📍 내 위치</span></button>
             </div>
-            <p class="addr-status" id="addrStatus" hidden aria-live="polite"></p>
             <input type="text" id="addrInput" name="addr" autocomplete="street-address" data-ph="addr.ph" placeholder="도로명·동/호수 또는 아래 주소 사진">
             <div class="addr-map" id="addrMapBox" hidden>
               <div class="addr-map-head">
@@ -2009,6 +2008,8 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
               <p class="addr-map-coord" id="addrMapCoord" aria-live="off"></p>
               <a class="addr-rv" id="addrRoadview" href="https://map.kakao.com/" target="_blank" rel="noopener"><span data-t="addr.roadview">📸 로드뷰로 건물 앞 확인하기</span><span aria-hidden="true">↗</span></a>
             </div>
+            <!-- 2026-12-22: 상태줄을 지도 아래로 이동 — 지도 드래그/클릭을 놓는 순간 상태줄이 위에 생기며 지도가 화면 아래로 밀려 내려가던 버그 수정 -->
+            <p class="addr-status" id="addrStatus" hidden aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -5234,7 +5235,7 @@ body.lang-th .fg-radbtn,body.lang-lo .fg-radbtn,body.lang-km .fg-radbtn,body.lan
 .addr-map[hidden]{display:none!important}
 .addr-map-lab{margin:0 0 5px;font-size:12.5px;font-weight:900;color:#3E5A2C}
 .addr-map-tip{margin:0 0 6px;font-size:11.5px;font-weight:800;color:#5C6B54;line-height:1.4;word-break:keep-all}
-.addr-map-wrap{position:relative;z-index:0;isolation:isolate;height:360px;border-radius:14px;overflow:hidden;border:1.5px solid #DDE2E0;background:#EEF1E8}
+.addr-map-wrap{position:relative;z-index:0;isolation:isolate;height:360px;border-radius:14px;overflow:hidden;border:1.5px solid #DDE2E0;background:#EEF1E8;touch-action:none;overscroll-behavior:contain}
 .addr-map-canvas{width:100%;height:360px;background:#EEF1E8;outline:none}
 @media (min-width:768px){.addr-map-wrap{height:420px}.addr-map-canvas{height:420px}}
 /* 2026-12-22: 지도 크게 보기(전체 화면) · 44px 줌 버튼 · 동네/건물명/도로명 빠른 검색 */
@@ -6453,9 +6454,16 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
     gps.addr = d.addr || ''; gps.acc = null; gps.errorKey = null;
     gps.mapUrl = fgMapUrl(gps.lat, gps.lng);
     renderGps();
-    searchNear(gps.lat, gps.lng, 'gps', '', '');
     if (d.addr) matchRegion({ display_name: d.addr });
     updateRequest();
+    /* 2026-12-22: 지도에서 위치를 고른 직후 위쪽 주변 식당 목록(#fgList)을 곧바로 다시 그리면
+       목록 높이가 바뀌며 지도가 화면 아래로 밀려 내려간다 → 좌표는 바로 반영하고, 목록 검색·렌더는
+       지도가 화면 밖으로 나가면(또는 닫히면) 실행한다. */
+    near.lat = gps.lat; near.lng = gps.lng;
+    var _nearLat = gps.lat, _nearLng = gps.lng;
+    var _runNear = function(){ searchNear(_nearLat, _nearLng, 'gps', '', ''); };
+    if (window.WP_MAP_DEFER && window.WP_MAP_DEFER.whenOffscreen) window.WP_MAP_DEFER.whenOffscreen(_runNear);
+    else _runNear();
   });
   /* 디버그/검증용 핸들 */
   window.WP_FOOD_GPS_API = { get: function(){ return { lat: gps.lat, lng: gps.lng, addr: gps.addr, nearLat: near.lat, nearLng: near.lng }; } };
@@ -6695,7 +6703,9 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
         map = LF.map(mapEl, {
           center: [lat, lng], zoom: 15, minZoom: 12, maxZoom: 19,
           zoomControl: false, attributionControl: true, scrollWheelZoom: true,
-          dragging: true, touchZoom: true, doubleClickZoom: true, boxZoom: false, keyboard: true
+          dragging: true, touchZoom: true, doubleClickZoom: true, boxZoom: false, keyboard: false
+          /* 2026-12-22: keyboard:false — Leaflet 이 지도에 tabindex=0 을 박고 클릭 시 .focus() 를 불러
+             포커스 스크롤·focusin 핸들러가 화면을 아래로 내려 버리던 버그를 원천 차단 */
         });
         if (map.attributionControl) map.attributionControl.setPrefix(false);
         LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -6743,7 +6753,7 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
   var zoomOutBtn = document.getElementById('addrMapZoomOut');
   var zoomAllBtn = document.getElementById('addrMapZoomAll');
   var ZOOM_OVERVIEW = 13;   /* 🌐 축소해서 보기 — 동네 전체가 한눈에 */
-  var isBigView = false, bigScrollY = 0;
+  var isBigView = false, bigScrollY = 0, bigAnchorTop = 0;
 
   function updateZoomBtns(){
     if (!map) return;
@@ -6759,6 +6769,7 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
     isBigView = on;
     if (on){
       bigScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      bigAnchorTop = mapBox.getBoundingClientRect().top;
       mapBox.classList.add('is-big');
       try { document.body.classList.add('addr-map-big-open'); } catch(e){}
     } else {
@@ -6771,7 +6782,12 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
     function inv(){ if (map){ try { map.invalidateSize(); } catch(e){} } updateZoomBtns(); }
     inv(); setTimeout(inv, 60); setTimeout(inv, 220); setTimeout(inv, 420);
     if (!on){
-      try { window.scrollTo(0, bigScrollY); } catch(e){}
+      /* 2026-12-22: 크게 보기 전 지도 박스가 화면에서 있던 높이로 정확히 복귀 —
+         그사이 위쪽 패널 높이가 바뀌었어도 지도가 제자리에 있게 (닫을 때 화면 점프 방지) */
+      try {
+        var curTop = mapBox.getBoundingClientRect().top;
+        window.scrollTo(0, Math.max(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + (curTop - bigAnchorTop)));
+      } catch(e){ try { window.scrollTo(0, bigScrollY); } catch(e2){} }
       /* 닫기 = 이 위치로 확정 — 대기 중인 디바운스를 건너뛰고 바로 주소 갱신 */
       if (map){ clearTimeout(pickTimer); pickByMap(); }
     }
@@ -7058,6 +7074,11 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
   document.addEventListener('focusin', function(ev){
     var t = ev.target;
     if (!t || !t.closest || !t.closest('#apply')) return;
+    /* 2026-12-22: 입력칸만 끌어올린다 — 지도(#addrMapBox)는 포커스돼도 keepFieldAboveBar 를 타지 않게.
+       지도를 클릭/드래그해 놓을 때 이 핸들러가 window.scrollTo 로 화면을 아래로 내려 버리던 버그의 원인 */
+    if (t.closest('#addrMapBox')) return;
+    var _tag = (t.tagName || '').toLowerCase();
+    if (!(_tag === 'input' || _tag === 'textarea' || _tag === 'select' || t.isContentEditable)) return;
     setTimeout(function(){ keepFieldAboveBar(t); }, 280);
   });
   try {
@@ -7078,6 +7099,30 @@ body.fg-has-cart #wpif-chip,body.has-cart #wpif-chip,body.cart-open #wpif-chip,b
     try { mapBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){ try { mapBox.scrollIntoView(); } catch(e2){} }
     setTimeout(function(){ if (map){ try { map.invalidateSize(); } catch(e){} } }, 650);
   }
+
+  /* ---- 2026-12-22: 지도 조작 중 '위쪽 패널'이 다시 그려지며 지도가 아래로 밀려 내려가던 버그 방지 ----
+     지도가 화면에 보이는 동안에는 위쪽 패널 갱신(주변 식당 목록 등)을 보류하고,
+     지도가 화면 밖으로 나가거나 닫힐 때 실행한다. */
+  var mapDeferQ = [];
+  function mapBoxOnScreen(){
+    if (!mapBox || mapBox.hidden) return false;
+    var r = mapBox.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    return r.height > 0 && r.bottom > 0 && r.top < vh;
+  }
+  function flushMapDefer(){
+    if (!mapDeferQ.length || mapBoxOnScreen()) return;
+    var q = mapDeferQ; mapDeferQ = [];
+    for (var i = 0; i < q.length; i++){ try { q[i](); } catch(e){} }
+  }
+  function whenMapOffscreen(cb){
+    if (typeof cb !== 'function') return;
+    if (!mapBoxOnScreen()){ try { cb(); } catch(e){} return; }
+    mapDeferQ.push(cb);
+  }
+  window.addEventListener('scroll', flushMapDefer, { passive: true });
+  window.addEventListener('resize', flushMapDefer);
+  window.WP_MAP_DEFER = { whenOffscreen: whenMapOffscreen, flush: flushMapDefer, onScreen: mapBoxOnScreen };
 
   /* 테스트/디버그용 핸들 */
   window.WP_ADDR_MAP_API = { show: showMap, pick: pickByMap, openPicker: openPicker, getMap: function(){ return map; }, keepField: keepFieldAboveBar, setBig: setBigView, isBig: function(){ return isBigView; }, search: doMapSearch };
