@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="notranslate" translate="no">
 <head>
   <script src="/assets/order-webhook.js"></script>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>เรียนต่อเกาหลี · 한국 유학·어학연수·정착 지원 대행 (D-4 · D-2) | WorldPeople</title>
 <meta name="description" content="태국 유학생을 위한 한국 유학·어학연수(D-4)·대학(D-2) 입학 지원과 입국 후 정착 동행 서비스. 학교 매칭 상담, 원서·서류 체크리스트, 태국어↔한국어 번역, 인천공항 픽업·기숙사·유심·통장·외국인등록(ARC) 동행. 합격·비자 보장 없음, 등록금은 학교 공식 계좌로 학생이 직접 송금. 월드피플(201-13-06650).">
@@ -2353,7 +2354,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     document.querySelectorAll('.hero [data-hero]').forEach(function (el) {
       el.hidden = el.getAttribute('data-hero') !== l;
     });
-    if (window.WPNav && window.WPNav.apply) window.WPNav.apply();
+    if (window.WPNav && window.WPNav.apply) window.WPNav.apply(l);
   }
 
   /* mobile menu (brand + เมนู button; links open as a panel) */
@@ -2381,7 +2382,7 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
     showPanel(l);
     applyFormLang(l);
     document.documentElement.lang = l;
-    if (window.WPNav && window.WPNav.apply) window.WPNav.apply();
+    if (window.WPNav && window.WPNav.apply) window.WPNav.apply(l);
   }
 
   document.querySelectorAll('.langbar .lang-btn').forEach(function (b) {
@@ -2389,9 +2390,20 @@ body .panel-title{color:var(--ink);font-size:clamp(21px,2.4vw,30px);letter-spaci
   });
 
   window.addEventListener('load', function () {
-    var saved = null;
-    try { saved = localStorage.getItem('wpq-lang'); } catch (e) {}
-    setLang(saved && LANGS.indexOf(saved) > -1 ? saved : 'th', { silent: true });
+    // 2026-12-22: follow the site-wide language picked on the home page first
+    // (?lang= > wp-lang > wpq-lang > browser language of the 3 panels > th),
+    // so the top menu and this page no longer mix (e.g. Korean menu + Thai body).
+    var cand = [];
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q) cand.push(String(q).toLowerCase().replace(/_/g, '-').split('-')[0]); } catch (e) {}
+    try { var w = localStorage.getItem('wp-lang'); if (w) cand.push(w); } catch (e) {}
+    try { var s = localStorage.getItem('wpq-lang'); if (s) cand.push(s); } catch (e) {}
+    try {
+      var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) cand.push(String(prefs[i] || '').toLowerCase().replace(/_/g, '-').split('-')[0]);
+    } catch (e) {}
+    var l = 'th';
+    for (var j = 0; j < cand.length; j++) { if (LANGS.indexOf(cand[j]) > -1) { l = cand[j]; break; } }
+    setLang(l, { silent: true });
   });
 
   /* ---- application form → same FormSubmit pipeline as the modal ---- */
