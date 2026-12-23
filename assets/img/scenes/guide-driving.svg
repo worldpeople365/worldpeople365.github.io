@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 운전면허 — 면허증 카드, 도로, 신호등, 제한속도 50 표지, IDP 책자, 핸들">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3532"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4F8EC"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3A4642"/>
+      <stop offset="1" stop-color="#1C2321"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="722" cy="70" r="118" fill="#C9F24D" opacity="0.36"/>
+  <circle cx="80" cy="452" r="96" fill="#C9F24D" opacity="0.26"/>
+  <path d="M0 392 C 150 352, 260 436, 410 400 C 550 366, 668 418, 800 380 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- road sweeping across the lower right -->
+  <g filter="url(#soft2)">
+    <path d="M330 500 C 430 400, 560 380, 800 404 L 800 470 C 600 446, 510 470, 448 500 Z" fill="url(#road)"/>
+  </g>
+  <path d="M372 494 C 470 414, 590 398, 790 420" fill="none" stroke="#C9F24D" stroke-width="7" stroke-dasharray="22 18" stroke-linecap="round" opacity="0.9"/>
+  <path d="M430 500 C 500 452, 620 430, 800 448 L 800 468 C 630 450, 530 470, 470 500 Z" fill="#FFFFFF" opacity="0.16"/>
+
+  <!-- driver's licence card -->
+  <g transform="rotate(-7 225 215)" filter="url(#soft)">
+    <rect x="62" y="104" width="330" height="214" rx="20" fill="url(#card)" stroke="#DCE3EE" stroke-width="2"/>
+    <path d="M62 124 a20 20 0 0 1 20 -20 h290 a20 20 0 0 1 20 20 v34 h-330 z" fill="url(#dark)"/>
+    <rect x="62" y="158" width="330" height="8" fill="url(#lime)"/>
+    <text x="86" y="131" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="14" letter-spacing="1.2" fill="#FFFFFF">DRIVER'S LICENCE</text>
+    <text x="86" y="147" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" letter-spacing="1.6" fill="#C9F24D">REPUBLIC OF KOREA</text>
+
+    <!-- photo -->
+    <rect x="86" y="188" width="86" height="102" rx="10" fill="#EAF1E1" stroke="#D3DDC8"/>
+    <circle cx="129" cy="224" r="20" fill="#B9C6BE"/>
+    <path d="M97 278 C 99 250, 159 250, 161 278 Z" fill="#B9C6BE"/>
+    <!-- text lines -->
+    <rect x="190" y="192" width="128" height="11" rx="5.5" fill="#26302D"/>
+    <rect x="190" y="214" width="96" height="8" rx="4" fill="#9AA8A2"/>
+    <rect x="190" y="232" width="112" height="8" rx="4" fill="#9AA8A2"/>
+    <rect x="190" y="250" width="80" height="8" rx="4" fill="#9AA8A2"/>
+    <rect x="190" y="274" width="60" height="16" rx="8" fill="url(#lime)"/>
+    <!-- chip -->
+    <rect x="318" y="192" width="42" height="32" rx="6" fill="#F1E6B8" stroke="#D8C888"/>
+    <path d="M329 192 v32 M339 192 v32 M349 192 v32 M318 201 h42 M318 214 h42" stroke="#C9B472" stroke-width="1.5"/>
+    <!-- signature -->
+    <path d="M300 266 c 8 -10, 14 8, 22 -2 c 6 -7, 12 6, 22 -4" fill="none" stroke="#26302D" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- steering wheel -->
+  <g transform="translate(232 392)" filter="url(#soft2)">
+    <circle r="54" fill="#1C2321"/>
+    <circle r="54" fill="none" stroke="url(#lime)" stroke-width="12"/>
+    <circle r="16" fill="url(#lime)"/>
+    <path d="M-14 -8 L-46 -22 L-46 -8 Z M14 -8 L46 -22 L46 -8 Z M0 16 L0 44 L-10 40 L-10 16 Z" fill="#1C2321"/>
+    <circle r="54" fill="none" stroke="#26302D" stroke-width="2" opacity="0.35"/>
+  </g>
+
+  <!-- speed limit sign -->
+  <g transform="translate(596 182)" filter="url(#soft)">
+    <rect x="-5" y="38" width="10" height="118" rx="5" fill="#3A4642"/>
+    <circle r="48" fill="#FFFFFF" stroke="#E5484D" stroke-width="11"/>
+    <text x="0" y="15" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="45" fill="#1C2321">50</text>
+  </g>
+
+  <!-- traffic light -->
+  <g transform="translate(700 150)" filter="url(#soft)">
+    <rect x="-6" y="60" width="12" height="190" rx="6" fill="#3A4642"/>
+    <rect x="-34" y="-46" width="68" height="124" rx="18" fill="url(#dark)"/>
+    <circle cx="0" cy="-22" r="13" fill="#FF7A70"/>
+    <circle cx="0" cy="8" r="13" fill="#FFCB5C"/>
+    <circle cx="0" cy="38" r="13" fill="#9BE564"/>
+    <circle cx="0" cy="38" r="20" fill="#9BE564" opacity="0.22"/>
+  </g>
+
+  <!-- IDP booklet -->
+  <g transform="translate(430 108) rotate(6)" filter="url(#soft2)">
+    <rect x="0" y="0" width="122" height="152" rx="12" fill="#C9F24D"/>
+    <rect x="10" y="10" width="102" height="132" rx="8" fill="none" stroke="#1C2321" stroke-width="2" opacity="0.35"/>
+    <circle cx="61" cy="52" r="24" fill="#1C2321"/>
+    <path d="M61 36 a16 16 0 1 0 0 32 a16 16 0 1 0 0 -32 M45 52 h32 M61 36 c 8 8, 8 24, 0 32 M61 36 c -8 8, -8 24, 0 32" fill="none" stroke="#C9F24D" stroke-width="2.2"/>
+    <text x="61" y="104" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="25" fill="#1C2321">IDP</text>
+    <rect x="32" y="116" width="58" height="7" rx="3.5" fill="#1C2321" opacity="0.75"/>
+  </g>
+
+  <!-- check badge -->
+  <g transform="translate(548 330)" filter="url(#soft2)">
+    <circle r="34" fill="#1C2321"/>
+    <circle r="34" fill="none" stroke="url(#lime)" stroke-width="5"/>
+    <path d="M-14 1 L-4 12 L16 -10" fill="none" stroke="#C9F24D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
