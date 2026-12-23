@@ -3144,7 +3144,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     var out = rest.slice();
     if (want){
       var txt = dmChipClean(msg('dm.chip.' + want));
-      var pos = 0, auto = ['📍 GPS 위치:', '🏪 식당:', '📍 식당 주소:'];
+      var pos = 0, auto = ['📍 GPS 위치:', '🏪 희망 매장:', '🏪 배정 기준:', '🏪 식당:', '📍 식당 주소:'];
       while (pos < out.length){
         var ln = out[pos].trim(), isAuto = false;
         for (var a = 0; a < auto.length; a++){ if (ln.indexOf(auto[a]) === 0){ isAuto = true; break; } }
