@@ -59,7 +59,7 @@
   try {
     if (document.currentScript && document.currentScript.src) ROOT = new URL("../", document.currentScript.src).href;
   } catch (e) {}
-  var ICON_URL = ROOT + "icons/icon-192.png";
+  var ICON_URL = ROOT + "icons/icon-192.png?v=20261223e3a";
 
   /* ---------- 12 languages ---------- */
   var LANGS = ["ko", "en", "th", "vi", "id", "km", "my", "lo", "si", "hi", "uz", "ru"];
