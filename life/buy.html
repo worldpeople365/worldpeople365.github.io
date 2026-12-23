@@ -3523,6 +3523,11 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     for (var i = 0; i < BRAND_ORDER.length; i++){ var g = BRAND_GROUPS[BRAND_ORDER[i]]; if (curCat === 'all' || g.cat === curCat) out.push(g.key); }
     return out;
   }
+  function clearSearchState(){
+    if (searchInput) searchInput.value = '';
+    query = '';
+    if (searchWrap) searchWrap.classList.remove('has');
+  }
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function t(k, vars){
@@ -3773,6 +3778,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     var b = ev.target.closest('.fm-cat'); if (!b) return;
     curCat = b.getAttribute('data-cat');
     openBrand = null;
+    clearSearchState();
     menuShown = MENU_SHOWN_INIT; brandShown = BRAND_SHOWN_INIT;
     applyFilter();
     /* 2026-12-23: 하단 카테고리 → 상단 카테고리 역연동 */
@@ -3787,10 +3793,9 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
   });
   if (searchClear) searchClear.addEventListener('click', function(){
     if (!searchInput) return;
-    searchInput.value = ''; query = '';
+    clearSearchState();
     openBrand = null;
     menuShown = MENU_SHOWN_INIT;
-    if (searchWrap) searchWrap.classList.remove('has');
     applyFilter(); searchInput.focus();
   });
   var fmMoreBtn = document.getElementById('fmMoreBtn');
@@ -3864,6 +3869,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
         if (!ok) cat = 'all';
         curCat = cat;
         openBrand = null;
+        clearSearchState();
         menuShown = MENU_SHOWN_INIT; brandShown = BRAND_SHOWN_INIT;
         applyFilter();
       }
