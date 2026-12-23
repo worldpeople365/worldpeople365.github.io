@@ -9,11 +9,22 @@
             `beforeinstallprompt`  → the browser's native install dialog opens
             immediately (`deferredPrompt.prompt()`);
           • iPhone / iPad Safari, Samsung Internet, Firefox or any other
-            browser → a 2-step illustrated guide opens
-            (Share → Add to Home Screen  /  ⋮ menu → Add to Home screen).
-     3) Hidden in app mode (display-mode: standalone / navigator.standalone),
-        after `appinstalled`, and for 14 days after the visitor taps ×
-        (localStorage: wp-pwa-dismiss-until, wp-pwa-installed).
+            browser → a 2-step illustrated guide opens, with the menu location
+            of the browser we detect:
+              – Samsung Internet (SamsungBrowser): bottom-right ⋮ (or ≡)
+                → '페이지 추가 / Add page' → '홈 화면 / Home screen'
+              – iOS Safari: Share (↑ at the bottom) → '홈 화면에 추가'
+              – Chrome / Android default: top-right ⋮ → '홈 화면에 추가' / '앱 설치'
+     3) Hidden 100% when the app is opened from the home screen icon
+        (display-mode: standalone / fullscreen / minimal-ui, navigator.standalone,
+        or the manifest start_url ./?source=pwa). The first time that happens we
+        remember it (localStorage: wp-pwa-opened-from-icon) so the bar also stays
+        hidden when the site is later visited in the regular browser.
+        × only hides the bar for the current browser session (sessionStorage
+        wp-pwa-dismissed) and the sheet's 확인 just closes the guide — the banner
+        keeps showing in the browser until the app is installed and actually
+        opened from the home screen icon. `appinstalled` hides it for the rest
+        of that session only (sessionStorage wp-pwa-just-installed).
      4) Follows the site's language setting for all 12 languages
         (ko en th vi id km my lo si hi uz ru): ?lang= > body[data-store-lang] >
         body.hx-xx / body.lang-xx > <html lang> > localStorage wp-lang >
@@ -35,7 +46,7 @@
        automatically — no need to notice the top banner first.
 
    Any element with [data-wppwa-open] opens the same flow (manual triggers).
-   Public API: window.WPPWA = { open, close, prompt, hide, refresh, lang, platform, inApp, installLink, intentUrl }.
+   Public API: window.WPPWA = { open, close, prompt, hide, refresh, lang, platform, browser, standalone, inApp, installLink, intentUrl }.
    Styles are injected here, so no stylesheet change is needed.
    ------------------------------------------------------------------------- */
 (function () {
@@ -152,6 +163,20 @@
       hi: "ब्राउज़र मेन्यू {dots} → 'होम स्क्रीन में जोड़ें' — बस दो टैप।",
       uz: "Brauzerdagi {dots} menyu → 'Asosiy ekranga qo'shish' — atigi 2 marta bosish.",
       ru: "Меню {dots} в браузере → «Добавить на главный экран» — всего два нажатия."
+    },
+    "m.sub.samsung": {
+      ko: "삼성 인터넷 오른쪽 아래 {dots} 메뉴 → '페이지 추가' → '홈 화면' — 세 번이면 돼요.",
+      en: "Samsung Internet: {dots} menu at the bottom right → 'Add page' → 'Home screen' — just three taps.",
+      th: "Samsung Internet: เมนู {dots} มุมขวาล่าง → 'เพิ่มหน้า' → 'หน้าจอหลัก' — แค่ 3 แตะ",
+      vi: "Samsung Internet: menu {dots} ở góc dưới bên phải → 'Thêm trang' → 'Màn hình chính' — chỉ 3 chạm.",
+      id: "Samsung Internet: menu {dots} di kanan bawah → 'Tambahkan halaman' → 'Layar utama' — cukup 3 ketukan.",
+      km: "Samsung Internet៖ ម៉ឺនុយ {dots} នៅខាងស្តាំខាងក្រោម → 'បន្ថែមទំព័រ' → 'អេក្រង់ដើម' — ចុចតែ 3 ដង",
+      my: "Samsung Internet- ညာဘက်အောက် {dots} မီနူး → 'စာမျက်နှာထည့်ရန်' → 'ပင်မစခရင်' — သုံးချက်နှိပ်ရုံ",
+      lo: "Samsung Internet: ເມນູ {dots} ຢູ່ລຸ່ມຂວາ → 'ເພີ່ມໜ້າ' → 'ໜ້າຈໍຫຼັກ' — ພຽງ 3 ແຕະ",
+      si: "Samsung Internet: පහළ දකුණේ {dots} මෙනුව → 'පිටුව එක් කරන්න' → 'මුල් තිරය' — ස්පර්ශ තුනක් පමණි",
+      hi: "Samsung Internet: नीचे दाएँ {dots} मेन्यू → 'पेज जोड़ें' → 'होम स्क्रीन' — बस तीन टैप।",
+      uz: "Samsung Internet: pastki o'ngdagi {dots} menyu → 'Sahifa qo'shish' → 'Asosiy ekran' — atigi 3 marta bosish.",
+      ru: "Samsung Internet: меню {dots} внизу справа → «Добавить страницу» → «На экран „Домой“» — всего три нажатия."
     },
     "m.sub.desktop": {
       ko: "주소창 오른쪽 설치 아이콘이나 {dots} 메뉴 → '앱 설치'를 누르면 돼요.",
@@ -278,6 +303,62 @@
       hi: "'जोड़ें' दबाते ही होम स्क्रीन पर WorldPeople आइकन दिख जाएगा।",
       uz: "'Qo'shish'ni bossangiz, asosiy ekranda WorldPeople belgisi paydo bo'ladi.",
       ru: "Нажмите «Добавить» — значок WorldPeople появится на главном экране."
+    },
+    "step.sam1.t": {
+      ko: "오른쪽 아래 {dots} 메뉴 누르기",
+      en: "Tap the {dots} menu at the bottom right",
+      th: "แตะเมนู {dots} ที่มุมขวาล่าง",
+      vi: "Nhấn menu {dots} ở góc dưới bên phải",
+      id: "Ketuk menu {dots} di kanan bawah",
+      km: "ចុចម៉ឺនុយ {dots} នៅខាងស្តាំខាងក្រោម",
+      my: "ညာဘက်အောက်က {dots} မီနူးကို နှိပ်ပါ",
+      lo: "ແຕະເມນູ {dots} ຢູ່ລຸ່ມຂວາ",
+      si: "පහළ දකුණේ {dots} මෙනුව ඔබන්න",
+      hi: "नीचे दाएँ {dots} मेन्यू दबाएँ",
+      uz: "Pastki o'ngdagi {dots} menyuni bosing",
+      ru: "Нажмите меню {dots} внизу справа"
+    },
+    "step.sam1.s": {
+      ko: "삼성 인터넷 오른쪽 아래의 점 3개({dots}) 또는 ≡ 메뉴를 누르세요.",
+      en: "Tap the three dots ({dots}) or ≡ menu at the bottom right of Samsung Internet.",
+      th: "แตะเมนูจุดสามจุด ({dots}) หรือ ≡ ที่มุมขวาล่างของ Samsung Internet",
+      vi: "Nhấn menu ba chấm ({dots}) hoặc ≡ ở góc dưới bên phải của Samsung Internet.",
+      id: "Ketuk menu tiga titik ({dots}) atau ≡ di kanan bawah Samsung Internet.",
+      km: "ចុចម៉ឺនុយបីចំណុច ({dots}) ឬ ≡ នៅខាងស្តាំខាងក្រោមនៃ Samsung Internet",
+      my: "Samsung Internet ၏ ညာဘက်အောက်ရှိ အစက်သုံးစက်မီနူး ({dots}) သို့မဟုတ် ≡ ကို နှိပ်ပါ",
+      lo: "ແຕະເມນູສາມຈຸດ ({dots}) ຫຼື ≡ ຢູ່ລຸ່ມຂວາຂອງ Samsung Internet",
+      si: "Samsung Internet හි පහළ දකුණේ තිත් තුනේ මෙනුව ({dots}) හෝ ≡ ඔබන්න.",
+      hi: "Samsung Internet के नीचे दाएँ तीन बिंदुओं वाला मेन्यू ({dots}) या ≡ दबाएँ।",
+      uz: "Samsung Internet'ning pastki o'ng qismidagi uch nuqtali menyu ({dots}) yoki ≡ ni bosing.",
+      ru: "Нажмите меню из трёх точек ({dots}) или ≡ внизу справа в Samsung Internet."
+    },
+    "step.sam2.t": {
+      ko: "'페이지 추가' → '홈 화면' 선택",
+      en: "Choose 'Add page' → 'Home screen'",
+      th: "เลือก 'เพิ่มหน้า' → 'หน้าจอหลัก'",
+      vi: "Chọn 'Thêm trang' → 'Màn hình chính'",
+      id: "Pilih 'Tambahkan halaman' → 'Layar utama'",
+      km: "ជ្រើសរើស 'បន្ថែមទំព័រ' → 'អេក្រង់ដើម'",
+      my: "'စာမျက်နှာထည့်ရန်' → 'ပင်မစခရင်' ကို ရွေးပါ",
+      lo: "ເລືອກ 'ເພີ່ມໜ້າ' → 'ໜ້າຈໍຫຼັກ'",
+      si: "'පිටුව එක් කරන්න' → 'මුල් තිරය' තෝරන්න",
+      hi: "'पेज जोड़ें' → 'होम स्क्रीन' चुनें",
+      uz: "'Sahifa qo'shish' → 'Asosiy ekran'ni tanlang",
+      ru: "Выберите «Добавить страницу» → «На экран „Домой“»"
+    },
+    "step.sam2.s": {
+      ko: "'페이지 추가'(또는 '현재 페이지 추가')를 누른 다음 '홈 화면' → '추가'를 누르면 끝!",
+      en: "Tap 'Add page' (or 'Add current page'), then 'Home screen', then 'Add' — done!",
+      th: "แตะ 'เพิ่มหน้า' (หรือ 'เพิ่มหน้าปัจจุบัน') แล้ว 'หน้าจอหลัก' → 'เพิ่ม' ก็เสร็จ!",
+      vi: "Nhấn 'Thêm trang' (hoặc 'Thêm trang hiện tại'), rồi 'Màn hình chính' → 'Thêm' là xong!",
+      id: "Ketuk 'Tambahkan halaman' (atau 'Tambahkan halaman saat ini'), lalu 'Layar utama' → 'Tambahkan' — selesai!",
+      km: "ចុច 'បន្ថែមទំព័រ' (ឬ 'បន្ថែមទំព័របច្ចុប្បន្ន') រួច 'អេក្រង់ដើម' → 'បន្ថែម' គឺរួចរាល់!",
+      my: "'စာမျက်နှာထည့်ရန်' (သို့မဟုတ် 'လက်ရှိစာမျက်နှာထည့်ရန်') ကို နှိပ်ပြီး 'ပင်မစခရင်' → 'ထည့်ရန်' ကို နှိပ်ပါ — ပြီးပါပြီ!",
+      lo: "ແຕະ 'ເພີ່ມໜ້າ' (ຫຼື 'ເພີ່ມໜ້າປັດຈຸບັນ') ແລ້ວ 'ໜ້າຈໍຫຼັກ' → 'ເພີ່ມ' ກໍສຳເລັດ!",
+      si: "'පිටුව එක් කරන්න' (හෝ 'වත්මන් පිටුව එක් කරන්න') ඔබා 'මුල් තිරය' → 'එක් කරන්න' ඔබන්න — අවසන්!",
+      hi: "'पेज जोड़ें' (या 'मौजूदा पेज जोड़ें') दबाएँ, फिर 'होम स्क्रीन' → 'जोड़ें' — हो गया!",
+      uz: "'Sahifa qo'shish' (yoki 'Joriy sahifani qo'shish') ni, so'ng 'Asosiy ekran' → 'Qo'shish'ni bosing — tayyor!",
+      ru: "Нажмите «Добавить страницу» (или «Добавить текущую страницу»), затем «На экран „Домой“» → «Добавить» — готово!"
     },
     "step.desktop1.t": {
       ko: "설치 아이콘이나 {dots} 메뉴 누르기",
@@ -464,10 +545,14 @@
   };
 
   /* ---------- storage keys ---------- */
-  var K_DISMISS = "wp-pwa-dismiss-until";
-  var K_INSTALLED = "wp-pwa-installed";
-  var DISMISS_DAYS = 14;
-  var DAY = 24 * 60 * 60 * 1000;
+  /* × is session-only (sessionStorage) so the bar keeps showing in the browser until the
+     app is installed and actually opened from the home screen icon. */
+  var K_DISMISS_S = "wp-pwa-dismissed";                 // sessionStorage — × pressed (this browser session only)
+  var K_JUST_INSTALLED_S = "wp-pwa-just-installed";     // sessionStorage — appinstalled fired (this session only)
+  var K_OPENED_FROM_ICON = "wp-pwa-opened-from-icon";   // localStorage  — set the first time the app runs from the home screen icon
+  /* 2026-12-21 build: × hid the bar for 14 days and appinstalled hid it forever (localStorage) — cleared on load */
+  var K_LEGACY_DISMISS = "wp-pwa-dismiss-until";
+  var K_LEGACY_INSTALLED = "wp-pwa-installed";
 
   /* ---------- state ---------- */
   var deferredPrompt = null;
@@ -523,6 +608,14 @@
     return "desktop";
   }
 
+  /* the guide actually shown: ios (Safari) / samsung (Samsung Internet) / android (Chrome & co.) / desktop */
+  function browserName() {
+    var ua = navigator.userAgent || "";
+    if (platform() === "ios") return "ios";
+    if (/SamsungBrowser/i.test(ua)) return "samsung";
+    return platform();
+  }
+
   /* ---------- in-app browser detection & shared ?install=1 link ---------- */
   var IN_APP_RE = /KAKAOTALK|Line\/|FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|NAVER\(|NAVER inapp|NAVER\/|DaumApps|BAND\/|WhatsApp|MicroMessenger|; wv\)| wv;|GSA\//i;
   function inApp() {
@@ -548,13 +641,18 @@
     dots: '<svg viewBox="0 0 24 24" fill="#c8f542" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg>',
     homeadd: '<svg viewBox="0 0 24 24" fill="none" stroke="#c8f542" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="2.5" width="12.5" height="19" rx="3"/><path d="M6.6 12.2 9.75 9l3.15 3.2"/><path d="M7.4 11.4v3.8h4.7v-3.8"/><circle cx="18.2" cy="17.6" r="4.1" fill="#c8f542" stroke="#181a17" stroke-width="1.4"/><path d="M18.2 15.7v3.8M16.3 17.6h3.8" stroke="#181a17" stroke-width="1.7"/></svg>',
     install: '<svg viewBox="0 0 24 24" fill="none" stroke="#c8f542" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v6"/><path d="M9.3 10.3 12 13l2.7-2.7"/><path d="M8 20h8"/></svg>',
-    chrome: '<svg viewBox="0 0 24 24" fill="none" stroke="#181a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>'
+    chrome: '<svg viewBox="0 0 24 24" fill="none" stroke="#181a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>',
+    /* Samsung Internet: ⋮ sits at the bottom-right corner of the toolbar */
+    sam: '<svg viewBox="0 0 24 24" fill="none" stroke="#c8f542" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="2.5" width="17" height="19" rx="3"/><circle cx="17.2" cy="18.4" r="1.15" fill="#c8f542" stroke="none"/><circle cx="17.2" cy="15.2" r="1.15" fill="#c8f542" stroke="none"/><circle cx="17.2" cy="12" r="1.15" fill="#c8f542" stroke="none"/></svg>'
   };
-  function stepsFor(plat) {
-    if (plat === "ios") {
+  function stepsFor(mode) {
+    if (mode === "ios") {
       return [[ILL.share, "step.ios1.t", "step.ios1.s"], [ILL.homeadd, "step.ios2.t", "step.ios2.s"]];
     }
-    if (plat === "android") {
+    if (mode === "samsung") {
+      return [[ILL.sam, "step.sam1.t", "step.sam1.s"], [ILL.homeadd, "step.sam2.t", "step.sam2.s"]];
+    }
+    if (mode === "android") {
       return [[ILL.dots, "step.and1.t", "step.and1.s"], [ILL.homeadd, "step.and2.t", "step.and2.s"]];
     }
     return [[ILL.install, "step.desktop1.t", "step.desktop1.s"], [ILL.dots, "step.desktop2.t", "step.desktop2.s"]];
@@ -603,9 +701,13 @@
     + ".wppwa-stx{min-width:0;flex:1}"
     + ".wppwa-stt{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}"
     + ".wppwa-num{flex:none;width:22px;height:22px;border-radius:50%;background:#c8f542;color:#181a17;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}"
-    /* inline ⋮ (three dots) drawn with CSS instead of a font glyph, so it looks the same on every phone/PC */
-    + ".wppwa-dots{display:inline-flex;flex-direction:column;justify-content:center;gap:1.5px;width:3.5px;height:12px;vertical-align:-1px;margin:0 .28em 0 .14em}"
-    + ".wppwa-dots i{display:block;width:3.5px;height:3.5px;border-radius:50%;background:currentColor}"
+    /* inline ⋮ (three dots) drawn with CSS instead of a font glyph, so it looks the same on every phone/PC.
+       It is an inline-block (an inline-flex's baseline is its first dot, which dropped the ⋮ below the text)
+       whose 1em box is shifted so its middle sits at the middle of the glyphs (~.34em above the baseline). */
+    + ".wppwa-dots{display:inline-block;position:relative;width:.34em;height:1em;vertical-align:-.16em;margin:0 .22em 0 .12em}"
+    + ".wppwa-dots i{position:absolute;left:50%;top:50%;width:.28em;height:.28em;margin:-.14em 0 0 -.14em;border-radius:50%;background:currentColor}"
+    + ".wppwa-dots i:first-child{top:14%}"
+    + ".wppwa-dots i:last-child{top:86%}"
     + ".wppwa-sts{margin:3px 0 0;font-size:12.5px;line-height:1.55;color:#57605D;overflow-wrap:anywhere}"
     + ".wppwa-inapp{padding:16px 22px 4px}"
     + ".wppwa-inapp[hidden],.wppwa-steps[hidden]{display:none!important}"
@@ -755,13 +857,14 @@
     if (!els) return;
     var ia = inApp();
     var ios = platform() === "ios";
+    var mode = browserName();
     setRich(els.title, ia ? "inapp.title" : "m.title");
     if (ia) {
       els.steps.innerHTML = ios
         ? stepsHtml([[ILL.share, "inapp.ios1.t", "inapp.ios1.s"], [ILL.homeadd, "step.ios2.t", "step.ios2.s"]])
         : "";
     } else {
-      els.steps.innerHTML = renderSteps(platform());
+      els.steps.innerHTML = renderSteps(mode);
     }
     els.steps.hidden = ia && !ios;
     els.inapp.hidden = !(ia && !ios);
@@ -772,7 +875,7 @@
     var arias = [].slice.call(document.querySelectorAll("[data-wppwa-aria]"));
     arias.forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-wppwa-aria"))); });
     els.bar.setAttribute("aria-label", t("bar.title"));
-    setRich(els.sub, ia ? (ios ? "inapp.sub.ios" : "inapp.sub.android") : ("m.sub." + platform()));
+    setRich(els.sub, ia ? (ios ? "inapp.sub.ios" : "inapp.sub.android") : ("m.sub." + mode));
     if (els.toast.getAttribute("data-on") === "1") els.toast.textContent = t("toast.installed");
   }
   function stepsHtml(list) {
@@ -804,25 +907,51 @@
         if (matchMedia("(display-mode: minimal-ui)").matches) return true;
       }
     } catch (e) {}
+    /* the manifest start_url is ./?source=pwa → the app was opened from the home screen icon */
+    try { if (/(?:^|[?&])source=pwa(?:&|=|$)/.test(location.search || "")) return true; } catch (e) {}
     return false;
   }
-  function isInstalled() {
-    try { return localStorage.getItem(K_INSTALLED) === "1"; } catch (e) { return false; }
+  function isOpenedFromIcon() {
+    /* remembered the first time the app ran from the home screen icon (standalone) */
+    try { return localStorage.getItem(K_OPENED_FROM_ICON) === "1"; } catch (e) { return false; }
+  }
+  function isJustInstalled() {
+    try { return sessionStorage.getItem(K_JUST_INSTALLED_S) === "1"; } catch (e) { return false; }
   }
   function isDismissed() {
+    /* × hides the bar for this browser session only — never permanently */
+    try { return sessionStorage.getItem(K_DISMISS_S) === "1"; } catch (e) { return false; }
+  }
+  function clearLegacyStorage() {
+    /* the 12-21 build kept × hidden for 14 days and appinstalled hidden forever (localStorage).
+       Drop those keys so the bar shows again in the browser until the app is opened from its icon. */
     try {
-      var until = parseInt(localStorage.getItem(K_DISMISS) || "0", 10) || 0;
-      return Date.now() < until;
-    } catch (e) { return false; }
+      localStorage.removeItem(K_LEGACY_DISMISS);
+      localStorage.removeItem(K_LEGACY_INSTALLED);
+    } catch (e) {}
+  }
+  function markOpenedFromIcon() {
+    if (!isStandalone()) return;
+    try { localStorage.setItem(K_OPENED_FROM_ICON, "1"); } catch (e) {}
   }
   function refresh() {
     if (!els) return;
-    var show = !isStandalone() && !isInstalled() && !isDismissed();
+    var show = !isStandalone() && !isOpenedFromIcon() && !isJustInstalled() && !isDismissed();
     els.bar.hidden = !show;
   }
   function dismiss() {
-    try { localStorage.setItem(K_DISMISS, String(Date.now() + DISMISS_DAYS * DAY)); } catch (e) {}
+    /* × = this session only. The sheet's 확인 (m.ok) and its × just close the guide. */
+    try { sessionStorage.setItem(K_DISMISS_S, "1"); } catch (e) {}
     refresh();
+  }
+  function watchDisplayMode() {
+    try {
+      var mq = window.matchMedia("(display-mode: standalone)");
+      if (!mq) return;
+      var on = function () { markOpenedFromIcon(); refresh(); };
+      if (mq.addEventListener) mq.addEventListener("change", on);
+      else if (mq.addListener) mq.addListener(on);
+    } catch (e) {}
   }
   function showToast() {
     if (!els) return;
@@ -894,7 +1023,7 @@
   function autoInstall() {
     if (autoOpened || !isInstallLink()) return;
     autoOpened = true;
-    if (isStandalone() || isInstalled()) return;
+    if (isStandalone() || isOpenedFromIcon() || isJustInstalled()) return;
     if (inApp()) { openModal(); return; }
     if (firePrompt()) return;
     var tries = 0;
@@ -913,10 +1042,14 @@
   /* ---------- init ---------- */
   function init() {
     lang = detect();
+    clearLegacyStorage();
+    markOpenedFromIcon();
     build();
     applyLang();
     refresh();
     watchLang();
+    watchDisplayMode();
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
     setTimeout(autoInstall, 0);
   }
 
@@ -926,7 +1059,9 @@
     deferredPrompt = e;
   });
   window.addEventListener("appinstalled", function () {
-    try { localStorage.setItem(K_INSTALLED, "1"); } catch (e) {}
+    /* installed from the native prompt: hide for the rest of this session only.
+       The bar still stays hidden for good once the app is opened from its icon (isStandalone). */
+    try { sessionStorage.setItem(K_JUST_INSTALLED_S, "1"); } catch (e) {}
     deferredPrompt = null;
     closeModal();
     if (els) { els.bar.hidden = true; showToast(); }
@@ -941,6 +1076,8 @@
     refresh: refresh,
     lang: function () { return lang; },
     platform: platform,
+    browser: browserName,
+    standalone: isStandalone,
     inApp: inApp,
     installLink: isInstallLink,
     intentUrl: intentUrl
