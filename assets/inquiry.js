@@ -1,12 +1,14 @@
 /* ============================================================
    WorldPeople — 1초 간편 문의 / Quick inquiry (static, no backend)
    ------------------------------------------------------------
-   A floating button + modal form that sends the message straight to
-   pash1111111111@gmail.com through FormSubmit (https://formsubmit.co),
-   which works on a static GitHub Pages site without any signup on our
-   side. If the automatic send fails (offline, blocked, first-time
-   activation pending), the same answer is offered as a prefilled
-   mailto: link so nothing is ever lost.
+   A floating button + modal form. 2026-12-23 v19 — 사진 1~3장 + 팝업 답장 Q&A:
+   · 모달의 문의는 Google Apps Script 웹훅(GAS_URL)으로 직접 POST(action:'inquiry_send').
+     (Content-Type 헤더 없이 JSON 문자열 = text/plain → CORS 사전요청 없음)
+   · 📷 사진은 최대 3장(canvas 1280px JPEG q0.8, HEIC 등 실패 시 2MB 이하 원본).
+   · 보낸 문의는 localStorage['wp_inq_threads_v1'] 에 {id,key,at} 로 기억하고,
+     [내 문의 · 답장] 탭이 GET ?action=inquiry_list&id=…&key=… 로 25~30초마다 답장을 확인한다.
+   · WPInquiry.submit() 은 종전과 같은 '일반 메일 경로'(action 없음) 그대로 —
+     store-cart.js · photo-id · study 화면이 계속 이 함수를 쓴다.
 
    Usage on any page:
      <script src="https://worldpeople365.com/assets/inquiry.js" defer></script>
@@ -23,25 +25,34 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://formsubmit.co/ajax/pash1111111111@gmail.com';
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbyIPvWdcNWAoL95NptSfte1NaHc68bt3XLojuezWhTfJimzhIaYLJs3MHYalfC-8fl9/exec';
+  var GAS_TOKEN = 'wp365-order-2026';
   var MAIL = 'pash1111111111@gmail.com';
   var LANGS = ['ko', 'en', 'th', 'vi', 'id', 'km', 'my', 'lo', 'si', 'hi', 'uz', 'ru'];
+  var THREADS_KEY = 'wp_inq_threads_v1';   /* [{id, key, at, info?, unseen?}] — 최대 10개 · 60일 */
+  var MAX_THREADS = 10;
+  var THREAD_TTL_MS = 60 * 24 * 60 * 60 * 1000;
+  var MAX_PHOTOS = 3;
+  var MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+  var MAX_TOTAL_BYTES = 5 * 1024 * 1024;
+  var POLL_MS = 28000;
+  var REQ_TIMEOUT_MS = 30000;
 
   /* ---------- strings ---------- */
   var T = {
     ko: {
       fab: '1초 문의', fabSub: '빠른 상담', ctaPhoto: '1초 문의 · 상담 신청',
       title: '1초 간편 문의',
-      subtitle: '이름과 연락처, 하실 말씀만 적으면 됩니다. 영업일 기준 1일 안에 이메일로 답장드립니다.',
+      subtitle: '사진을 찍어 올리고 한마디만 적으면 됩니다. 팝업의 [내 문의 · 답장]에서 답장을 바로 확인하세요.',
       name: '이름', namePh: '예: Somchai / 김민수',
       email: '이메일', emailPh: '답장 받으실 이메일',
       phone: '전화 · LINE · Zalo ID (선택)', phonePh: '예: 010-1234-5678 / line: somchai',
-      type: '문의 유형', message: '문의 내용', messagePh: '궁금한 점을 편하게 적어 주세요. 사진·서류는 답장 메일로 보내실 수 있습니다.',
-      consent: '답변을 위해 이름·연락처·문의 내용을 수집·이용하고 이메일로 전달하는 데 동의합니다.',
-      photoNote: '증명사진은 접수 후 답장 메일로 셀카 1~2장을 보내 주시면 됩니다.',
+      type: '문의 유형', message: '문의 내용', messagePh: '궁금한 점을 편하게 적어 주세요. \"이거 얼마야?\"처럼 짧아도 좋아요.',
+      consent: '답변을 위해 이름·연락처·문의 내용·사진을 수집·이용하고 이메일로 전달하는 데 동의합니다.',
+      photoNote: '증명사진은 위 📷 사진 칸에 셀카 1~2장을 바로 올려 주시면 됩니다.',
       spec: '사진 규격', backdrop: '배경색', receipt: '수령 방식',
       submit: '문의 보내기', sending: '보내는 중…',
-      success: '문의가 접수되었습니다!\n영업일 기준 1일 안에 이메일로 답장드립니다.',
+      success: '문의가 접수되었습니다!\n문의번호: {id}\n답장은 [내 문의 · 답장]에서 보실 수 있어요.',
       fail: '자동 전송이 되지 않았습니다. 아래 버튼으로 이메일 앱에서 보내 주세요.',
       mailto: '이메일 앱으로 보내기', copy: '내용 복사', copied: '복사되었습니다',
       close: '닫기', required: '필수',
@@ -50,21 +61,44 @@
       specResume: '이력서·구직 3.5×4.5cm', specVisa: '비자 3.5×4.5cm', specPassport: '여권 35×45mm', specOther: '기타(내용에 기재)',
       bgWhite: '흰색', bgBlue: '연파랑', bgGray: '연회색',
       rcDigital: '디지털 JPG만 (이메일)', rcPrint: '실물 인화 + 집으로 배송',
-      byEmail: '이메일', byPhone: '전화·메신저'
+      byEmail: '이메일', byPhone: '전화·메신저',
+      photoAdd: '📷 사진 추가 (최대 3장)',
+      photoHint: '사진을 찍거나 골라서 올려 주세요. \"이거 얼마야?\" 할 때 좋아요.',
+      photoCount: '사진 {n}/3',
+      photoMax: '사진은 최대 3장까지예요.',
+      photoBig: '사진이 너무 커요. 다시 찍어 주세요.',
+      photoRemove: '사진 빼기',
+      emailOpt: '이메일 (선택)',
+      contactOpt: '전화 · LINE · Zalo (선택)',
+      contactReq: '이메일 또는 전화·LINE·Zalo 중 하나는 꼭 적어 주세요.',
+      emailBad: '이메일 주소를 확인해 주세요.',
+      needOne: '사진을 올리거나 문의 내용을 적어 주세요.',
+      nameReq: '이름을 적어 주세요.',
+      tabNew: '새 문의',
+      tabMy: '내 문의 · 답장',
+      myEmpty: '이 브라우저에서 보낸 문의가 없어요.',
+      myWaiting: '답장 준비 중이에요…',
+      myReplied: '답장 도착!',
+      myReply: '월드피클 답장',
+      myRefresh: '새로고침',
+      myPhotos: '사진 {n}장',
+      sentId: '문의번호',
+      soon: '답장이 오면 여기에 바로 보여요.',
+      netFail: '전송 실패. 잠시 뒤 다시 시도해 주세요.'
     },
     en: {
       fab: 'Quick inquiry', fabSub: '1 second', ctaPhoto: 'Quick inquiry · ask for a quote',
       title: 'Quick inquiry',
-      subtitle: 'Your name. How to reach you. What you need. We reply by email within one business day.',
+      subtitle: 'Add a photo and a line — that is all. Check the reply right here in [My inquiries · replies].',
       name: 'Your name', namePh: 'e.g. Somchai / Min-su',
       email: 'Email', emailPh: 'Where we send the answer',
       phone: 'Phone · LINE · Zalo ID (optional)', phonePh: 'e.g. +84 90 123 4567 / line: somchai',
-      type: 'Topic', message: 'Your message', messagePh: 'Ask anything. You can send photos or documents by replying to our email.',
-      consent: 'I agree that my name, contact and message are collected and sent by email to answer this inquiry.',
-      photoNote: 'For an ID photo, reply to our answer email with 1–2 casual selfies.',
+      type: 'Topic', message: 'Your message', messagePh: 'Ask anything — even a short \"How much is this?\" is fine.',
+      consent: 'I agree that my name, contact, message and photos are collected and sent by email to answer this inquiry.',
+      photoNote: 'For an ID photo, add 1–2 casual selfies right in the 📷 photo box above.',
       spec: 'Photo size', backdrop: 'Backdrop', receipt: 'Delivery',
       submit: 'Send inquiry', sending: 'Sending…',
-      success: 'Your inquiry has been received!\nWe answer by email within one business day.',
+      success: 'Your inquiry has been received!\nInquiry no.: {id}\nSee the reply in [My inquiries · replies].',
       fail: 'The automatic send did not go through. Please use the button below to send it from your email app.',
       mailto: 'Send from my email app', copy: 'Copy message', copied: 'Copied',
       close: 'Close', required: 'required',
@@ -73,21 +107,44 @@
       specResume: 'Resume 3.5×4.5 cm', specVisa: 'Visa 3.5×4.5 cm', specPassport: 'Passport 35×45 mm', specOther: 'Other (write below)',
       bgWhite: 'White', bgBlue: 'Light blue', bgGray: 'Light gray',
       rcDigital: 'Digital JPG only (email)', rcPrint: 'Prints + home delivery',
-      byEmail: 'Email', byPhone: 'Phone / messenger'
+      byEmail: 'Email', byPhone: 'Phone / messenger',
+      photoAdd: '📷 Add photos (up to 3)',
+      photoHint: 'Take or pick a photo. Great for \"How much is this?\"',
+      photoCount: 'Photos {n}/3',
+      photoMax: 'Up to 3 photos.',
+      photoBig: 'The photo is too large. Please take another one.',
+      photoRemove: 'Remove photo',
+      emailOpt: 'Email (optional)',
+      contactOpt: 'Phone · LINE · Zalo (optional)',
+      contactReq: 'Please enter an email or a phone / LINE / Zalo ID.',
+      emailBad: 'Please check your email address.',
+      needOne: 'Add a photo or write your message.',
+      nameReq: 'Please enter your name.',
+      tabNew: 'New inquiry',
+      tabMy: 'My inquiries · replies',
+      myEmpty: 'No inquiries sent from this browser yet.',
+      myWaiting: 'Waiting for a reply…',
+      myReplied: 'Reply arrived',
+      myReply: 'WorldPickle reply',
+      myRefresh: 'Refresh',
+      myPhotos: '{n} photo(s)',
+      sentId: 'Inquiry no.',
+      soon: 'Your reply will show here.',
+      netFail: 'Sending failed. Please try again shortly.'
     },
     th: {
       fab: 'สอบถาม 1 วินาที', fabSub: 'ถามเร็ว', ctaPhoto: 'สอบถาม 1 วินาที · ขอใบเสนอราคา',
       title: 'สอบถามด่วน',
-      subtitle: 'บอกชื่อ ช่องทางติดต่อ และเรื่องที่ต้องการ เราจะตอบกลับทางอีเมลภายใน 1 วันทำการ',
+      subtitle: 'แนบรูปแล้วพิมพ์สักประโยคก็พอ ดูคำตอบได้ที่นี่ใน [คำถามของฉัน · คำตอบ]',
       name: 'ชื่อ', namePh: 'เช่น สมชาย',
       email: 'อีเมล', emailPh: 'อีเมลสำหรับรับคำตอบ',
       phone: 'โทรศัพท์ · LINE · Zalo (ไม่บังคับ)', phonePh: 'เช่น +66 81 234 5678 / line: somchai',
-      type: 'ประเภทคำถาม', message: 'รายละเอียด', messagePh: 'พิมพ์คำถามได้เลย ส่งรูปหรือเอกสารมาทางอีเมลตอบกลับได้',
-      consent: 'ยินยอมให้เก็บและใช้ชื่อ ช่องทางติดต่อ และข้อความนี้เพื่อตอบคำถาม และส่งทางอีเมล',
-      photoNote: 'สำหรับรูปติดบัตร ส่งเซลฟี่ชุดธรรมดา 1–2 รูปมาทางอีเมลตอบกลับได้เลย',
+      type: 'ประเภทคำถาม', message: 'รายละเอียด', messagePh: 'พิมพ์คำถามได้เลย แม้จะสั้น ๆ อย่าง \"อันนี้เท่าไหร่?\" ก็ได้',
+      consent: 'ยินยอมให้เก็บและใช้ชื่อ ช่องทางติดต่อ ข้อความ และรูปภาพนี้เพื่อตอบคำถาม และส่งทางอีเมล',
+      photoNote: 'สำหรับรูปติดบัตร เพิ่มเซลฟี่ชุดธรรมดา 1–2 รูปในช่อง 📷 ด้านบนได้เลย',
       spec: 'ขนาดรูป', backdrop: 'สีพื้นหลัง', receipt: 'การรับสินค้า',
       submit: 'ส่งคำถาม', sending: 'กำลังส่ง…',
-      success: 'ได้รับคำถามแล้ว!\nเราจะตอบกลับทางอีเมลภายใน 1 วันทำการ',
+      success: 'ได้รับคำถามแล้ว!\nเลขที่คำถาม: {id}\nดูคำตอบได้ที่ [คำถามของฉัน · คำตอบ]',
       fail: 'ส่งอัตโนมัติไม่สำเร็จ กรุณากดปุ่มด้านล่างเพื่อส่งจากแอปอีเมลของคุณ',
       mailto: 'เปิดแอปอีเมล', copy: 'คัดลอกข้อความ', copied: 'คัดลอกแล้ว',
       close: 'ปิด', required: 'จำเป็น',
@@ -96,21 +153,44 @@
       specResume: 'เรซูเม่ 3.5×4.5 ซม.', specVisa: 'วีซ่า 3.5×4.5 ซม.', specPassport: 'หนังสือเดินทาง 35×45 มม.', specOther: 'อื่น ๆ (ระบุในข้อความ)',
       bgWhite: 'ขาว', bgBlue: 'ฟ้าอ่อน', bgGray: 'เทาอ่อน',
       rcDigital: 'ไฟล์ JPG ทางอีเมล', rcPrint: 'พิมพ์ 8 รูป + ส่งถึงบ้าน',
-      byEmail: 'อีเมล', byPhone: 'โทรศัพท์ / เมสเซนเจอร์'
+      byEmail: 'อีเมล', byPhone: 'โทรศัพท์ / เมสเซนเจอร์',
+      photoAdd: '📷 เพิ่มรูป (สูงสุด 3 รูป)',
+      photoHint: 'ถ่ายหรือเลือกรูปได้เลย เหมาะกับ \"อันนี้เท่าไหร่?\"',
+      photoCount: 'รูป {n}/3',
+      photoMax: 'เพิ่มรูปได้สูงสุด 3 รูป',
+      photoBig: 'รูปใหญ่เกินไป กรุณาถ่ายใหม่อีกครั้ง',
+      photoRemove: 'ลบรูป',
+      emailOpt: 'อีเมล (ไม่บังคับ)',
+      contactOpt: 'โทรศัพท์ · LINE · Zalo (ไม่บังคับ)',
+      contactReq: 'กรุณากรอกอีเมล หรือโทรศัพท์ / LINE / Zalo อย่างใดอย่างหนึ่ง',
+      emailBad: 'กรุณาตรวจสอบอีเมลของคุณ',
+      needOne: 'กรุณาเพิ่มรูปหรือพิมพ์คำถาม',
+      nameReq: 'กรุณากรอกชื่อ',
+      tabNew: 'สอบถามใหม่',
+      tabMy: 'คำถามของฉัน · คำตอบ',
+      myEmpty: 'ยังไม่มีคำถามที่ส่งจากเบราว์เซอร์นี้',
+      myWaiting: 'กำลังรอคำตอบ…',
+      myReplied: 'ได้รับคำตอบแล้ว',
+      myReply: 'คำตอบจาก WorldPickle',
+      myRefresh: 'รีเฟรช',
+      myPhotos: 'รูป {n} รูป',
+      sentId: 'เลขที่คำถาม',
+      soon: 'คำตอบจะแสดงที่นี่',
+      netFail: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'
     },
     vi: {
       fab: 'Hỏi trong 1 giây', fabSub: 'Hỏi nhanh', ctaPhoto: 'Hỏi trong 1 giây · nhận báo giá',
       title: 'Hỏi nhanh',
-      subtitle: 'Chỉ cần tên, cách liên hệ và điều bạn cần. Chúng tôi trả lời qua email trong 1 ngày làm việc.',
+      subtitle: 'Thêm ảnh và một dòng là đủ. Xem trả lời ngay tại [Câu hỏi · Trả lời của tôi].',
       name: 'Họ tên', namePh: 'Ví dụ: Somchai / Minh',
       email: 'Email', emailPh: 'Email nhận câu trả lời',
       phone: 'Điện thoại · LINE · Zalo (không bắt buộc)', phonePh: 'Ví dụ: +84 90 123 4567 / line: somchai',
-      type: 'Loại câu hỏi', message: 'Nội dung', messagePh: 'Hỏi bất cứ điều gì. Bạn có thể gửi ảnh, giấy tờ qua email trả lời.',
-      consent: 'Tôi đồng ý cho thu thập và sử dụng tên, cách liên hệ và nội dung này để trả lời, gửi qua email.',
-      photoNote: 'Với ảnh thẻ, hãy trả lời email của chúng tôi kèm 1–2 ảnh selfie thường.',
+      type: 'Loại câu hỏi', message: 'Nội dung', messagePh: 'Hỏi bất cứ điều gì — ngắn gọn như \"Cái này bao nhiêu?\" cũng được.',
+      consent: 'Tôi đồng ý cho thu thập và sử dụng tên, cách liên hệ, nội dung và ảnh này để trả lời, gửi qua email.',
+      photoNote: 'Với ảnh thẻ, hãy thêm 1–2 ảnh selfie thường vào ô 📷 ở trên.',
       spec: 'Kích thước ảnh', backdrop: 'Màu nền', receipt: 'Cách nhận',
       submit: 'Gửi câu hỏi', sending: 'Đang gửi…',
-      success: 'Đã nhận câu hỏi của bạn!\nChúng tôi sẽ trả lời qua email trong 1 ngày làm việc.',
+      success: 'Đã nhận câu hỏi!\nMã câu hỏi: {id}\nXem trả lời tại [Câu hỏi · Trả lời của tôi].',
       fail: 'Gửi tự động chưa thành công. Vui lòng dùng nút bên dưới để gửi từ ứng dụng email.',
       mailto: 'Mở ứng dụng email', copy: 'Sao chép nội dung', copied: 'Đã sao chép',
       close: 'Đóng', required: 'bắt buộc',
@@ -119,21 +199,44 @@
       specResume: 'CV 3.5×4.5 cm', specVisa: 'Visa 3.5×4.5 cm', specPassport: 'Hộ chiếu 35×45 mm', specOther: 'Khác (ghi bên dưới)',
       bgWhite: 'Trắng', bgBlue: 'Xanh nhạt', bgGray: 'Xám nhạt',
       rcDigital: 'Chỉ file JPG (email)', rcPrint: 'In 8 ảnh + giao tận nhà',
-      byEmail: 'Email', byPhone: 'Điện thoại / messenger'
+      byEmail: 'Email', byPhone: 'Điện thoại / messenger',
+      photoAdd: '📷 Thêm ảnh (tối đa 3 ảnh)',
+      photoHint: 'Chụp hoặc chọn ảnh. Dùng khi hỏi \"Cái này bao nhiêu?\"',
+      photoCount: 'Ảnh {n}/3',
+      photoMax: 'Tối đa 3 ảnh.',
+      photoBig: 'Ảnh quá lớn. Vui lòng chụp lại.',
+      photoRemove: 'Xóa ảnh',
+      emailOpt: 'Email (không bắt buộc)',
+      contactOpt: 'Điện thoại · LINE · Zalo (không bắt buộc)',
+      contactReq: 'Vui lòng nhập email hoặc điện thoại / LINE / Zalo.',
+      emailBad: 'Vui lòng kiểm tra email.',
+      needOne: 'Vui lòng thêm ảnh hoặc nhập nội dung.',
+      nameReq: 'Vui lòng nhập tên.',
+      tabNew: 'Hỏi mới',
+      tabMy: 'Câu hỏi · Trả lời của tôi',
+      myEmpty: 'Chưa có câu hỏi nào gửi từ trình duyệt này.',
+      myWaiting: 'Đang chờ trả lời…',
+      myReplied: 'Đã có trả lời',
+      myReply: 'Trả lời từ WorldPickle',
+      myRefresh: 'Tải lại',
+      myPhotos: '{n} ảnh',
+      sentId: 'Mã câu hỏi',
+      soon: 'Trả lời sẽ hiện ở đây.',
+      netFail: 'Gửi thất bại. Vui lòng thử lại sau.'
     },
     id: {
       fab: 'Tanya cepat 1 detik', fabSub: 'Balasan cepat', ctaPhoto: 'Tanya cepat 1 detik · minta penawaran',
       title: 'Tanya cepat',
-      subtitle: 'Cukup nama, cara menghubungi, dan apa yang Anda butuhkan. Kami balas lewat email dalam 1 hari kerja.',
+      subtitle: 'Tambah foto dan satu baris saja. Lihat balasan di sini, di [Tanya · Jawaban saya].',
       name: 'Nama', namePh: 'mis. Somchai / Min-su',
       email: 'Email', emailPh: 'Email untuk menerima balasan',
       phone: 'Telepon · LINE · Zalo (opsional)', phonePh: 'mis. +62 812 3456 7890 / line: somchai',
-      type: 'Jenis pertanyaan', message: 'Pesan', messagePh: 'Tanyakan apa saja. Anda bisa mengirim foto atau dokumen lewat email balasan kami.',
-      consent: 'Saya setuju nama, kontak, dan pesan ini dikumpulkan dan dikirim lewat email untuk menjawab pertanyaan ini.',
-      photoNote: 'Untuk foto ID, balas email kami dengan 1–2 selfie biasa.',
+      type: 'Jenis pertanyaan', message: 'Pesan', messagePh: 'Tanyakan apa saja — singkat seperti \"Ini berapa harganya?\" juga boleh.',
+      consent: 'Saya setuju nama, kontak, pesan, dan foto ini dikumpulkan dan dikirim lewat email untuk menjawab pertanyaan ini.',
+      photoNote: 'Untuk foto ID, tambahkan 1–2 selfie biasa di kotak 📷 di atas.',
       spec: 'Ukuran foto', backdrop: 'Latar', receipt: 'Pengiriman',
       submit: 'Kirim pertanyaan', sending: 'Mengirim…',
-      success: 'Pertanyaan Anda sudah kami terima!\nKami balas lewat email dalam 1 hari kerja.',
+      success: 'Pertanyaan diterima!\nNo. pertanyaan: {id}\nLihat balasan di [Tanya · Jawaban saya].',
       fail: 'Pengiriman otomatis gagal. Silakan gunakan tombol di bawah untuk mengirim dari aplikasi email Anda.',
       mailto: 'Kirim dari aplikasi email', copy: 'Salin pesan', copied: 'Disalin',
       close: 'Tutup', required: 'wajib',
@@ -142,21 +245,44 @@
       specResume: 'CV 3,5×4,5 cm', specVisa: 'Visa 3,5×4,5 cm', specPassport: 'Paspor 35×45 mm', specOther: 'Lainnya (tulis di bawah)',
       bgWhite: 'Putih', bgBlue: 'Biru muda', bgGray: 'Abu-abu muda',
       rcDigital: 'Hanya file JPG (email)', rcPrint: 'Cetak + kirim ke rumah',
-      byEmail: 'Email', byPhone: 'Telepon / pesan'
+      byEmail: 'Email', byPhone: 'Telepon / pesan',
+      photoAdd: '📷 Tambah foto (maks. 3)',
+      photoHint: 'Ambil atau pilih foto. Cocok untuk \"Ini berapa harganya?\"',
+      photoCount: 'Foto {n}/3',
+      photoMax: 'Maksimal 3 foto.',
+      photoBig: 'Foto terlalu besar. Silakan ambil ulang.',
+      photoRemove: 'Hapus foto',
+      emailOpt: 'Email (opsional)',
+      contactOpt: 'Telepon · LINE · Zalo (opsional)',
+      contactReq: 'Isi email atau telepon / LINE / Zalo.',
+      emailBad: 'Periksa alamat email Anda.',
+      needOne: 'Tambah foto atau tulis pesan Anda.',
+      nameReq: 'Isi nama Anda.',
+      tabNew: 'Tanya baru',
+      tabMy: 'Tanya · Jawaban saya',
+      myEmpty: 'Belum ada pertanyaan dari browser ini.',
+      myWaiting: 'Menunggu balasan…',
+      myReplied: 'Balasan sudah datang',
+      myReply: 'Balasan WorldPickle',
+      myRefresh: 'Muat ulang',
+      myPhotos: '{n} foto',
+      sentId: 'No. pertanyaan',
+      soon: 'Balasan akan muncul di sini.',
+      netFail: 'Gagal mengirim. Coba lagi sebentar lagi.'
     },
     km: {
       fab: 'សួរត្រឹម 1 វិនាទី', fabSub: 'ឆ្លើយលឿន', ctaPhoto: 'សួរត្រឹម 1 វិនាទី · សុំតម្លៃ',
       title: 'សួររហ័ស',
-      subtitle: 'ប្រាប់ឈ្មោះ វិធីទាក់ទង និងអ្វីដែលអ្នកត្រូវការ។ យើងនឹងឆ្លើយតាមអ៊ីមែលក្នុងរយៈពេល 1 ថ្ងៃធ្វើការ។',
+      subtitle: 'បន្ថែមរូបថត និងសរសេរបន្ទាត់មួយគឺគ្រប់គ្រាន់។ មើលចម្លើយនៅទីនេះក្នុង [សំណួរ · ចម្លើយរបស់ខ្ញុំ]។',
       name: 'ឈ្មោះ', namePh: 'ឧ. Somchai / Min-su',
       email: 'អ៊ីមែល', emailPh: 'អ៊ីមែលសម្រាប់ទទួលចម្លើយ',
       phone: 'ទូរស័ព្ទ · LINE · Zalo (ស្រេចចិត្ត)', phonePh: 'ឧ. +855 12 345 678 / line: somchai',
-      type: 'ប្រភេទសំណួរ', message: 'សារ', messagePh: 'សួរអ្វីក៏បាន។ អ្នកអាចផ្ញើរូបថត ឬឯកសារមកតាមអ៊ីមែលឆ្លើយតបរបស់យើង។',
-      consent: 'ខ្ញុំយល់ព្រមឲ្យប្រមូល និងប្រើឈ្មោះ ទំនាក់ទំនង និងសារនេះ ដើម្បីឆ្លើយសំណួរ ហើយផ្ញើតាមអ៊ីមែល។',
-      photoNote: 'សម្រាប់រូបថតអត្តសញ្ញាណ សូមឆ្លើយតបអ៊ីមែលរបស់យើងជាមួយរូប selfie 1–2 សន្លឹក។',
+      type: 'ប្រភេទសំណួរ', message: 'សារ', messagePh: 'សួរអ្វីក៏បាន — សូម្បីខ្លីៗដូចជា \"នេះតម្លៃប៉ុន្មាន?\" ក៏បាន។',
+      consent: 'ខ្ញុំយល់ព្រមឲ្យប្រមូល និងប្រើឈ្មោះ ទំនាក់ទំនង សារ និងរូបថតនេះ ដើម្បីឆ្លើយសំណួរ ហើយផ្ញើតាមអ៊ីមែល។',
+      photoNote: 'សម្រាប់រូបថតអត្តសញ្ញាណ សូមបន្ថែមរូប selfie 1–2 នៅប្រអប់ 📷 ខាងលើ។',
       spec: 'ទំហំរូបថត', backdrop: 'ផ្ទៃខាងក្រោយ', receipt: 'ការទទួល',
       submit: 'ផ្ញើសំណួរ', sending: 'កំពុងផ្ញើ…',
-      success: 'បានទទួលសំណួររបស់អ្នកហើយ!\nយើងនឹងឆ្លើយតាមអ៊ីមែលក្នុងរយៈពេល 1 ថ្ងៃធ្វើការ។',
+      success: 'បានទទួលសំណួរហើយ!\nលេខសំណួរ: {id}\nមើលចម្លើយនៅ [សំណួរ · ចម្លើយរបស់ខ្ញុំ]។',
       fail: 'ការផ្ញើស្វ័យប្រវត្តិមិនបានសម្រេច។ សូមប្រើប៊ូតុងខាងក្រោមដើម្បីផ្ញើពីកម្មវិធីអ៊ីមែលរបស់អ្នក។',
       mailto: 'បើកកម្មវិធីអ៊ីមែល', copy: 'ចម្លងសារ', copied: 'បានចម្លង',
       close: 'បិទ', required: 'ចាំបាច់',
@@ -165,21 +291,44 @@
       specResume: 'ប្រវត្តិរូប 3.5×4.5 សម', specVisa: 'ទិដ្ឋាការ 3.5×4.5 សម', specPassport: 'លិខិតឆ្លងដែន 35×45 មម', specOther: 'ផ្សេងៗ (សរសេរខាងក្រោម)',
       bgWhite: 'ស', bgBlue: 'ខៀវស្រាល', bgGray: 'ប្រផេះស្រាល',
       rcDigital: 'តែឯកសារ JPG (អ៊ីមែល)', rcPrint: 'បោះពុម្ព + ដឹកជញ្ជូនដល់ផ្ទះ',
-      byEmail: 'អ៊ីមែល', byPhone: 'ទូរស័ព្ទ / អ្នកនាំសារ'
+      byEmail: 'អ៊ីមែល', byPhone: 'ទូរស័ព្ទ / អ្នកនាំសារ',
+      photoAdd: '📷 បន្ថែមរូបថត (យ៉ាងច្រើន 3)',
+      photoHint: 'ថត ឬជ្រើសរើសរូបថត។ ល្អសម្រាប់សួរ \"នេះតម្លៃប៉ុន្មាន?\"',
+      photoCount: 'រូបថត {n}/3',
+      photoMax: 'រូបថតយ៉ាងច្រើន 3។',
+      photoBig: 'រូបថតធំពេក។ សូមថតម្ដងទៀត។',
+      photoRemove: 'លុបរូបថត',
+      emailOpt: 'អ៊ីមែល (ស្រេចចិត្ត)',
+      contactOpt: 'ទូរស័ព្ទ · LINE · Zalo (ស្រេចចិត្ត)',
+      contactReq: 'សូមបញ្ចូលអ៊ីមែល ឬទូរស័ព្ទ / LINE / Zalo។',
+      emailBad: 'សូមពិនិត្យអ៊ីមែលរបស់អ្នក។',
+      needOne: 'សូមបន្ថែមរូបថត ឬសរសេរសារ។',
+      nameReq: 'សូមបញ្ចូលឈ្មោះ។',
+      tabNew: 'សំណួរថ្មី',
+      tabMy: 'សំណួរ · ចម្លើយរបស់ខ្ញុំ',
+      myEmpty: 'មិនទាន់មានសំណួរពីកម្មវិធីរុករកនេះទេ។',
+      myWaiting: 'កំពុងរង់ចាំចម្លើយ…',
+      myReplied: 'បានទទួលចម្លើយ',
+      myReply: 'ចម្លើយពី WorldPickle',
+      myRefresh: 'ផ្ទុកឡើងវិញ',
+      myPhotos: 'រូបថត {n}',
+      sentId: 'លេខសំណួរ',
+      soon: 'ចម្លើយនឹងបង្ហាញនៅទីនេះ។',
+      netFail: 'ផ្ញើមិនបាន។ សូមព្យាយាមម្ដងទៀត។'
     },
     my: {
       fab: '၁ စက္ကန့် မေးခွန်း', fabSub: 'အမြန်ဖြေကြား', ctaPhoto: '၁ စက္ကန့် မေးခွန်း · စျေးနှုန်းမေးရန်',
       title: 'အမြန်မေးခွန်း',
-      subtitle: 'နာမည်၊ ဆက်သွယ်နည်းနဲ့ လိုအပ်တာကို ရေးပေးပါ။ အလုပ်ရက် ၁ ရက်အတွင်း အီးမေးလ်နဲ့ ပြန်ဖြေပါမည်။',
+      subtitle: 'ဓာတ်ပုံတစ်ပုံနဲ့ စာတစ်ကြောင်း ရေးရုံပါပဲ။ အဖြေကို ဒီမှာ [ကျွန်ုပ်၏မေးခွန်း · အဖြေ] မှာ ကြည့်ပါ။',
       name: 'နာမည်', namePh: 'ဥပမာ Somchai / Min-su',
       email: 'အီးမေးလ်', emailPh: 'အဖြေလက်ခံမည့် အီးမေးလ်',
       phone: 'ဖုန်း · LINE · Zalo (မဖြည့်လည်းရ)', phonePh: 'ဥပမာ +95 9 123 456 789 / line: somchai',
-      type: 'မေးခွန်းအမျိုးအစား', message: 'မက်ဆေ့ချ်', messagePh: 'ဘာမဆို မေးနိုင်ပါသည်။ ဓာတ်ပုံ သို့မဟုတ် စာရွက်စာတမ်းများကို ကျွန်ုပ်တို့အဖြေအီးမေးလ်သို့ ပို့နိုင်ပါသည်။',
-      consent: 'ဤမေးခွန်းကို ဖြေရန် ကျွန်ုပ်၏နာမည်၊ ဆက်သွယ်ရန်အချက်အလက်နှင့် မက်ဆေ့ချ်ကို စုဆောင်း၍ အီးမေးလ်ဖြင့် ပို့ဆောင်ရန် သဘောတူပါသည်။',
-      photoNote: 'ID ဓာတ်ပုံအတွက် ကျွန်ုပ်တို့အဖြေအီးမေးလ်သို့ သာမန် selfie ၁–၂ ပုံ ပြန်ပို့ပေးပါ။',
+      type: 'မေးခွန်းအမျိုးအစား', message: 'မက်ဆေ့ချ်', messagePh: 'ဘာမဆို မေးနိုင်ပါတယ် — ဒါ ဘယ်လောက်လဲ? လို တိုတောင်းတာလည်း ရပါတယ်။',
+      consent: 'ဤမေးခွန်းကို ဖြေရန် ကျွန်ုပ်၏နာမည်၊ ဆက်သွယ်ရန်အချက်အလက်၊ မက်ဆေ့ချ်နှင့် ဓာတ်ပုံကို စုဆောင်း၍ အီးမေးလ်ဖြင့် ပို့ဆောင်ရန် သဘောတူပါသည်။',
+      photoNote: 'ID ဓာတ်ပုံအတွက် အပေါ်က 📷 ဓာတ်ပုံအကွက်ထဲမှာ သာမန် selfie ၁–၂ ပုံ ထည့်ပေးပါ။',
       spec: 'ဓာတ်ပုံအရွယ်အစား', backdrop: 'နောက်ခံအရောင်', receipt: 'လက်ခံပုံ',
       submit: 'မေးခွန်းပို့ရန်', sending: 'ပို့နေသည်…',
-      success: 'သင့်မေးခွန်းကို လက်ခံရရှိပါပြီ!\nအလုပ်ရက် ၁ ရက်အတွင်း အီးမေးလ်ဖြင့် ပြန်ဖြေပါမည်။',
+      success: 'မေးခွန်း လက်ခံရရှိပါပြီ!\nမေးခွန်းနံပါတ်: {id}\nအဖြေကို [ကျွန်ုပ်၏မေးခွန်း · အဖြေ] တွင် ကြည့်ပါ။',
       fail: 'အလိုအလျောက်ပို့ရန် မအောင်မြင်ပါ။ အောက်ပါခလုတ်ဖြင့် သင့်အီးမေးလ်အက်ပ်မှ ပို့ပေးပါ။',
       mailto: 'အီးမေးလ်အက်ပ်ဖွင့်ရန်', copy: 'စာကို ကူးယူရန်', copied: 'ကူးယူပြီး',
       close: 'ပိတ်ရန်', required: 'လိုအပ်သည်',
@@ -188,21 +337,44 @@
       specResume: 'CV 3.5×4.5 စင်တီမီတာ', specVisa: 'ဗီဇာ 3.5×4.5 စင်တီမီတာ', specPassport: 'ပတ်စ်ပို့ 35×45 မီလီမီတာ', specOther: 'အခြား (အောက်တွင်ရေးပါ)',
       bgWhite: 'အဖြူ', bgBlue: 'အပြာနု', bgGray: 'မီးခိုးနု',
       rcDigital: 'JPG ဖိုင်သာ (အီးမေးလ်)', rcPrint: 'ပရင့်ထုတ် + အိမ်အထိပို့',
-      byEmail: 'အီးမေးလ်', byPhone: 'ဖုန်း / မက်ဆင်ဂျာ'
+      byEmail: 'အီးမေးလ်', byPhone: 'ဖုန်း / မက်ဆင်ဂျာ',
+      photoAdd: '📷 ဓာတ်ပုံထည့်ရန် (အများဆုံး ၃ ပုံ)',
+      photoHint: 'ဓာတ်ပုံ ရိုက်ပါ သို့မဟုတ် ရွေးပါ။ \"ဒါ ဘယ်လောက်လဲ?\" မေးရာမှာ ကောင်းပါတယ်။',
+      photoCount: 'ဓာတ်ပုံ {n}/3',
+      photoMax: 'ဓာတ်ပုံ အများဆုံး ၃ ပုံ။',
+      photoBig: 'ဓာတ်ပုံ ကြီးလွန်းပါတယ်။ ပြန်ရိုက်ပေးပါ။',
+      photoRemove: 'ဓာတ်ပုံ ဖယ်ရန်',
+      emailOpt: 'အီးမေးလ် (မဖြည့်လည်းရ)',
+      contactOpt: 'ဖုန်း · LINE · Zalo (မဖြည့်လည်းရ)',
+      contactReq: 'အီးမေးလ် သို့မဟုတ် ဖုန်း / LINE / Zalo ထဲက တစ်ခု ထည့်ပေးပါ။',
+      emailBad: 'အီးမေးလ်လိပ်စာကို ပြန်စစ်ပေးပါ။',
+      needOne: 'ဓာတ်ပုံထည့်ပါ သို့မဟုတ် မက်ဆေ့ချ်ရေးပါ။',
+      nameReq: 'နာမည် ထည့်ပေးပါ။',
+      tabNew: 'မေးခွန်းအသစ်',
+      tabMy: 'ကျွန်ုပ်၏မေးခွန်း · အဖြေ',
+      myEmpty: 'ဒီဘရောက်ဇာကနေ ပို့ထားတဲ့ မေးခွန်း မရှိသေးပါ။',
+      myWaiting: 'အဖြေ စောင့်နေသည်…',
+      myReplied: 'အဖြေရောက်ပါပြီ',
+      myReply: 'WorldPickle အဖြေ',
+      myRefresh: 'ပြန်လည်စတင်ရန်',
+      myPhotos: 'ဓာတ်ပုံ {n} ပုံ',
+      sentId: 'မေးခွန်းနံပါတ်',
+      soon: 'အဖြေရလာရင် ဒီမှာ ပေါ်ပါမည်။',
+      netFail: 'ပို့ရန် မအောင်မြင်ပါ။ ခဏနေရင် ပြန်စမ်းပါ။'
     },
     lo: {
       fab: 'ຖາມ 1 ວິນາທີ', fabSub: 'ຕອບໄວ', ctaPhoto: 'ຖາມ 1 ວິນາທີ · ຂໍລາຄາ',
       title: 'ຖາມດ່ວນ',
-      subtitle: 'ບອກຊື່, ຊ່ອງທາງຕິດຕໍ່ ແລະ ເລື່ອງທີ່ຕ້ອງການ. ພວກເຮົາຕອບທາງອີເມວພາຍໃນ 1 ວັນທຳການ.',
+      subtitle: 'ເພີ່ມຮູບ ແລະ ຂຽນສັ້ນໆ ພໍເທົ່າໃດ. ເບິ່ງຄຳຕອບໄດ້ນີ້ໃນ [ຄຳຖາມ · ຄຳຕອບຂອງຂ້ອຍ].',
       name: 'ຊື່', namePh: 'ເຊັ່ນ: Somchai / Min-su',
       email: 'ອີເມວ', emailPh: 'ອີເມວສຳລັບຮັບຄຳຕອບ',
       phone: 'ໂທລະສັບ · LINE · Zalo (ບໍ່ບັງຄັບ)', phonePh: 'ເຊັ່ນ: +856 20 1234 5678 / line: somchai',
-      type: 'ປະເພດຄຳຖາມ', message: 'ຂໍ້ຄວາມ', messagePh: 'ພິມຄຳຖາມໄດ້ເລີຍ. ສົ່ງຮູບ ຫຼື ເອກະສານມາທາງອີເມວຕອບກັບໄດ້.',
-      consent: 'ຂ້ອຍຍິນຍອມໃຫ້ເກັບ ແລະ ໃຊ້ຊື່, ຊ່ອງທາງຕິດຕໍ່ ແລະ ຂໍ້ຄວາມນີ້ ເພື່ອຕອບຄຳຖາມ ແລະ ສົ່ງທາງອີເມວ.',
-      photoNote: 'ສຳລັບຮູບຕິດບັດ ສົ່ງຮູບເຊວຟີທຳມະດາ 1–2 ຮູບມາທາງອີເມວຕອບກັບໄດ້ເລີຍ.',
+      type: 'ປະເພດຄຳຖາມ', message: 'ຂໍ້ຄວາມ', messagePh: 'ພິມຄຳຖາມໄດ້ເລີຍ — ສັ້ນໆ ເຊັ່ນ \"ອັນນີ້ລາຄາເທົ່າໃດ?\" ກໍໄດ້.',
+      consent: 'ຂ້ອຍຍິນຍອມໃຫ້ເກັບ ແລະ ໃຊ້ຊື່, ຊ່ອງທາງຕິດຕໍ່, ຂໍ້ຄວາມ ແລະ ຮູບນີ້ ເພື່ອຕອບຄຳຖາມ ແລະ ສົ່ງທາງອີເມວ.',
+      photoNote: 'ສຳລັບຮູບຕິດບັດ ໃສ່ຮູບເຊວຟີທຳມະດາ 1–2 ຮູບໃນຊ່ອງ 📷 ດ້ານເທິງໄດ້ເລີຍ.',
       spec: 'ຂະໜາດຮູບ', backdrop: 'ສີພື້ນຫຼັງ', receipt: 'ການຮັບສິນຄ້າ',
       submit: 'ສົ່ງຄຳຖາມ', sending: 'ກຳລັງສົ່ງ…',
-      success: 'ໄດ້ຮັບຄຳຖາມແລ້ວ!\nພວກເຮົາຈະຕອບທາງອີເມວພາຍໃນ 1 ວັນທຳການ.',
+      success: 'ໄດ້ຮັບຄຳຖາມແລ້ວ!\nເລກທີຄຳຖາມ: {id}\nເບິ່ງຄຳຕອບທີ່ [ຄຳຖາມ · ຄຳຕອບຂອງຂ້ອຍ].',
       fail: 'ສົ່ງອັດຕະໂນມັດບໍ່ສຳເລັດ. ກະລຸນາກົດປຸ່ມຂ້າງລຸ່ມເພື່ອສົ່ງຈາກແອັບອີເມວຂອງທ່ານ.',
       mailto: 'ເປີດແອັບອີເມວ', copy: 'ຄັດລອກຂໍ້ຄວາມ', copied: 'ຄັດລອກແລ້ວ',
       close: 'ປິດ', required: 'ຈຳເປັນ',
@@ -211,21 +383,44 @@
       specResume: 'ເຣຊູເມ 3.5×4.5 ຊມ', specVisa: 'ວີຊາ 3.5×4.5 ຊມ', specPassport: 'ໜັງສືຜ່ານແດນ 35×45 ມມ', specOther: 'ອື່ນໆ (ລະບຸຂ້າງລຸ່ມ)',
       bgWhite: 'ຂາວ', bgBlue: 'ຟ້າອ່ອນ', bgGray: 'ເທົາອ່ອນ',
       rcDigital: 'ໄຟລ໌ JPG ທາງອີເມວ', rcPrint: 'ພິມ + ສົ່ງເຖິງບ້ານ',
-      byEmail: 'ອີເມວ', byPhone: 'ໂທລະສັບ / ເມັສເຊັນເຈີ'
+      byEmail: 'ອີເມວ', byPhone: 'ໂທລະສັບ / ເມັສເຊັນເຈີ',
+      photoAdd: '📷 ເພີ່ມຮູບ (ສູງສຸດ 3 ຮູບ)',
+      photoHint: 'ຖ່າຍ ຫຼື ເລືອກຮູບ. ເໝາະກັບຄຳຖາມ \"ອັນນີ້ລາຄາເທົ່າໃດ?\"',
+      photoCount: 'ຮູບ {n}/3',
+      photoMax: 'ເພີ່ມໄດ້ສູງສຸດ 3 ຮູບ.',
+      photoBig: 'ຮູບໃຫຍ່ເກີນໄປ. ກະລຸນາຖ່າຍໃໝ່.',
+      photoRemove: 'ເອົາຮູບອອກ',
+      emailOpt: 'ອີເມວ (ບໍ່ບັງຄັບ)',
+      contactOpt: 'ໂທລະສັບ · LINE · Zalo (ບໍ່ບັງຄັບ)',
+      contactReq: 'ກະລຸນາໃສ່ອີເມວ ຫຼື ໂທລະສັບ / LINE / Zalo ຢ່າງໜຶ່ງ.',
+      emailBad: 'ກະລຸນາກວດອີເມວຂອງທ່ານ.',
+      needOne: 'ກະລຸນາເພີ່ມຮູບ ຫຼື ພິມຄຳຖາມ.',
+      nameReq: 'ກະລຸນາໃສ່ຊື່.',
+      tabNew: 'ຖາມໃໝ່',
+      tabMy: 'ຄຳຖາມ · ຄຳຕອບຂອງຂ້ອຍ',
+      myEmpty: 'ຍັງບໍ່ມີຄຳຖາມທີ່ສົ່ງຈາກເບຣົາເຊີນີ້.',
+      myWaiting: 'ກຳລັງລໍຖ້າຄຳຕອບ…',
+      myReplied: 'ໄດ້ຮັບຄຳຕອບແລ້ວ',
+      myReply: 'ຄຳຕອບຈາກ WorldPickle',
+      myRefresh: 'ໂຫຼດຄືນ',
+      myPhotos: 'ຮູບ {n} ຮູບ',
+      sentId: 'ເລກທີຄຳຖາມ',
+      soon: 'ຄຳຕອບຈະສະແດງຢູ່ນີ້.',
+      netFail: 'ສົ່ງບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.'
     },
     si: {
       fab: 'තත්පර 1ක විමසීම', fabSub: 'ඉක්මන් පිළිතුර', ctaPhoto: 'තත්පර 1ක විමසීම · මිල ඉල්ලන්න',
       title: 'ඉක්මන් විමසීම',
-      subtitle: 'ඔබේ නම, සම්බන්ධ වන ක්‍රමය සහ අවශ්‍ය දේ ලියන්න. එක් වැඩ කරන දිනක් ඇතුළත ඊමේල් මගින් පිළිතුරු දෙමු.',
+      subtitle: 'ඡායාරූපයක් එකතු කර වාක්‍යයක් ලියන්න. පිළිතුර මෙහි [මගේ විමසීම් · පිළිතුරු] තුළ බලන්න.',
       name: 'නම', namePh: 'උදා: Somchai / Min-su',
       email: 'ඊමේල්', emailPh: 'පිළිතුර ලැබෙන ඊමේල් ලිපිනය',
       phone: 'දුරකථන · LINE · Zalo (අත්‍යවශ්‍ය නැත)', phonePh: 'උදා: +94 71 234 5678 / line: somchai',
-      type: 'ප්‍රශ්න වර්ගය', message: 'පණිවිඩය', messagePh: 'ඕනෑම දෙයක් අහන්න. ඡායාරූප හෝ ලේඛන අපගේ පිළිතුරු ඊමේල් වෙත එවිය හැක.',
-      consent: 'මෙම විමසීමට පිළිතුරු දීම සඳහා මගේ නම, සම්බන්ධතා සහ පණිවිඩය එක්රැස් කර ඊමේල් මගින් යැවීමට මම එකඟ වෙමි.',
-      photoNote: 'හැඳුනුම්පත් ඡායාරූපය සඳහා අපගේ පිළිතුරු ඊමේල් වෙත සාමාන්‍ය selfie 1–2ක් යවන්න.',
+      type: 'ප්‍රශ්න වර්ගය', message: 'පණිවිඩය', messagePh: 'ඕනෑම දෙයක් අහන්න — \"මේක කීයද?\" වගේ කෙටියෙන් අසන්නත් පුළුවන්.',
+      consent: 'මෙම විමසීමට පිළිතුරු දීම සඳහා මගේ නම, සම්බන්ධතා, පණිවිඩය සහ ඡායාරූප එක්රැස් කර ඊමේල් මගින් යැවීමට මම එකඟ වෙමි.',
+      photoNote: 'හැඳුනුම්පත් ඡායාරූපය සඳහා ඉහත 📷 කොටුවේ සාමාන්‍ය selfie 1–2ක් එකතු කරන්න.',
       spec: 'ඡායාරූප ප්‍රමාණය', backdrop: 'පසුබිම් වර්ණය', receipt: 'ලබාගැනීමේ ක්‍රමය',
       submit: 'විමසීම යවන්න', sending: 'යවමින්…',
-      success: 'ඔබේ විමසීම ලැබුණි!\nඑක් වැඩ කරන දිනක් ඇතුළත ඊමේල් මගින් පිළිතුරු දෙමු.',
+      success: 'ඔබේ විමසීම ලැබුණි!\nවිමසීම් අංකය: {id}\nපිළිතුර [මගේ විමසීම් · පිළිතුරු] තුළ බලන්න.',
       fail: 'ස්වයංක්‍රීයව යැවීම සාර්ථක නොවීය. කරුණාකර පහත බොත්තමෙන් ඔබේ ඊමේල් යෙදුමෙන් යවන්න.',
       mailto: 'ඊමේල් යෙදුමෙන් යවන්න', copy: 'පණිවිඩය පිටපත් කරන්න', copied: 'පිටපත් විය',
       close: 'වසන්න', required: 'අවශ්‍යයි',
@@ -234,21 +429,44 @@
       specResume: 'CV 3.5×4.5 සෙ.මී.', specVisa: 'වීසා 3.5×4.5 සෙ.මී.', specPassport: 'විදේශ ගමන් බලපත්‍රය 35×45 මි.මී.', specOther: 'වෙනත් (පහත ලියන්න)',
       bgWhite: 'සුදු', bgBlue: 'ලා නිල්', bgGray: 'ලා අළු',
       rcDigital: 'JPG ගොනුව පමණක් (ඊමේල්)', rcPrint: 'මුද්‍රණය + නිවසට බෙදාහැරීම',
-      byEmail: 'ඊමේල්', byPhone: 'දුරකථන / පණිවිඩ'
+      byEmail: 'ඊමේල්', byPhone: 'දුරකථන / පණිවිඩ',
+      photoAdd: '📷 ඡායාරූප එකතු කරන්න (උපරිම 3)',
+      photoHint: 'ඡායාරූපයක් ගන්න හෝ තෝරන්න. \"මේක කීයද?\" අසන විට හොඳයි.',
+      photoCount: 'ඡායාරූප {n}/3',
+      photoMax: 'උපරිම ඡායාරූප 3ක්.',
+      photoBig: 'ඡායාරූපය විශාල වැඩියි. නැවත ගන්න.',
+      photoRemove: 'ඡායාරූපය ඉවත් කරන්න',
+      emailOpt: 'ඊමේල් (අත්‍යවශ්‍ය නැත)',
+      contactOpt: 'දුරකථන · LINE · Zalo (අත්‍යවශ්‍ය නැත)',
+      contactReq: 'කරුණාකර ඊමේල් හෝ දුරකථන / LINE / Zalo එකක් ලියන්න.',
+      emailBad: 'ඊමේල් ලිපිනය පරීක්ෂා කරන්න.',
+      needOne: 'ඡායාරූපයක් එකතු කරන්න හෝ පණිවිඩය ලියන්න.',
+      nameReq: 'කරුණාකර නම ලියන්න.',
+      tabNew: 'නව විමසීම',
+      tabMy: 'මගේ විමසීම් · පිළිතුරු',
+      myEmpty: 'මෙම බ්‍රවුසරයෙන් යැවූ විමසීම් නැත.',
+      myWaiting: 'පිළිතුර එනතුරු බලා සිටී…',
+      myReplied: 'පිළිතුර ලැබුණි',
+      myReply: 'WorldPickle පිළිතුර',
+      myRefresh: 'නැවුම් කරන්න',
+      myPhotos: 'ඡායාරූප {n}',
+      sentId: 'විමසීම් අංකය',
+      soon: 'පිළිතුර මෙහි පෙන්වයි.',
+      netFail: 'යැවීම අසාර්ථකයි. ටික වේලාවකින් නැවත උත්සාහ කරන්න.'
     },
     hi: {
       fab: '1 सेकंड पूछताछ', fabSub: 'झटपट जवाब', ctaPhoto: '1 सेकंड पूछताछ · रेट पूछें',
       title: 'झटपट पूछताछ',
-      subtitle: 'नाम, संपर्क का तरीका और अपनी बात लिख दीजिए। हम 1 कार्यदिवस में ईमेल से जवाब देते हैं।',
+      subtitle: 'फ़ोटो जोड़िए और एक पंक्ति लिखिए — बस इतना ही। जवाब यहीं [मेरी पूछताछ · जवाब] में देखें।',
       name: 'नाम', namePh: 'जैसे Somchai / Min-su',
       email: 'ईमेल', emailPh: 'जवाब पाने का ईमेल',
       phone: 'फ़ोन · LINE · Zalo ID (वैकल्पिक)', phonePh: 'जैसे +91 98765 43210 / line: somchai',
-      type: 'विषय', message: 'संदेश', messagePh: 'कुछ भी पूछिए। फ़ोटो या दस्तावेज़ हमारे जवाब ईमेल पर भेज सकते हैं।',
-      consent: 'मैं सहमत हूँ कि मेरा नाम, संपर्क और संदेश इस पूछताछ का जवाब देने के लिए एकत्र कर ईमेल से भेजा जाए।',
-      photoNote: 'आईडी फ़ोटो के लिए हमारे जवाब ईमेल पर 1–2 साधारण सेल्फ़ी भेज दीजिए।',
+      type: 'विषय', message: 'संदेश', messagePh: 'कुछ भी पूछिए — \"यह कितने का है?\" जैसा छोटा भी चलेगा।',
+      consent: 'मैं सहमत हूँ कि मेरा नाम, संपर्क, संदेश और फ़ोटो इस पूछताछ का जवाब देने के लिए एकत्र कर ईमेल से भेजे जाएँ।',
+      photoNote: 'आईडी फ़ोटो के लिए ऊपर के 📷 फ़ोटो बॉक्स में 1–2 साधारण सेल्फ़ी जोड़ दीजिए।',
       spec: 'फ़ोटो का साइज़', backdrop: 'बैकग्राउंड', receipt: 'प्राप्ति का तरीका',
       submit: 'पूछताछ भेजें', sending: 'भेजा जा रहा है…',
-      success: 'आपकी पूछताछ मिल गई!\nहम 1 कार्यदिवस में ईमेल से जवाब देंगे।',
+      success: 'आपकी पूछताछ मिल गई!\nपूछताछ नं.: {id}\nजवाब [मेरी पूछताछ · जवाब] में देखें।',
       fail: 'स्वतः भेजना नहीं हुआ। कृपया नीचे दिए बटन से अपने ईमेल ऐप से भेजें।',
       mailto: 'ईमेल ऐप से भेजें', copy: 'संदेश कॉपी करें', copied: 'कॉपी हो गया',
       close: 'बंद करें', required: 'ज़रूरी',
@@ -257,21 +475,44 @@
       specResume: 'रिज़्यूमे 3.5×4.5 सेमी', specVisa: 'वीज़ा 3.5×4.5 सेमी', specPassport: 'पासपोर्ट 35×45 मिमी', specOther: 'अन्य (नीचे लिखें)',
       bgWhite: 'सफ़ेद', bgBlue: 'हल्का नीला', bgGray: 'हल्का स्लेटी',
       rcDigital: 'सिर्फ़ JPG (ईमेल)', rcPrint: 'प्रिंट + घर डिलीवरी',
-      byEmail: 'ईमेल', byPhone: 'फ़ोन / मैसेंजर'
+      byEmail: 'ईमेल', byPhone: 'फ़ोन / मैसेंजर',
+      photoAdd: '📷 फ़ोटो जोड़ें (अधिकतम 3)',
+      photoHint: 'फ़ोटो खींचें या चुनें। \"यह कितने का है?\" पूछने के लिए बढ़िया।',
+      photoCount: 'फ़ोटो {n}/3',
+      photoMax: 'अधिकतम 3 फ़ोटो।',
+      photoBig: 'फ़ोटो बहुत बड़ी है। कृपया दोबारा खींचें।',
+      photoRemove: 'फ़ोटो हटाएँ',
+      emailOpt: 'ईमेल (वैकल्पिक)',
+      contactOpt: 'फ़ोन · LINE · Zalo (वैकल्पिक)',
+      contactReq: 'कृपया ईमेल या फ़ोन / LINE / Zalo में से एक लिखें।',
+      emailBad: 'कृपया ईमेल पता जाँचें।',
+      needOne: 'कृपया फ़ोटो जोड़ें या संदेश लिखें।',
+      nameReq: 'कृपया नाम लिखें।',
+      tabNew: 'नई पूछताछ',
+      tabMy: 'मेरी पूछताछ · जवाब',
+      myEmpty: 'इस ब्राउज़र से भेजी कोई पूछताछ नहीं है।',
+      myWaiting: 'जवाब का इंतज़ार…',
+      myReplied: 'जवाब आ गया',
+      myReply: 'WorldPickle का जवाब',
+      myRefresh: 'रीफ़्रेश',
+      myPhotos: '{n} फ़ोटो',
+      sentId: 'पूछताछ नं.',
+      soon: 'जवाब यहाँ दिखेगा।',
+      netFail: 'भेजना नहीं हुआ। कृपया थोड़ी देर बाद फिर कोशिश करें।'
     },
     uz: {
       fab: '1 soniyalik savol', fabSub: 'Tez javob', ctaPhoto: '1 soniyalik savol · narx so\'rash',
       title: 'Tez savol',
-      subtitle: 'Ismingiz, aloqa usulingiz va savolingizni yozing. 1 ish kuni ichida email orqali javob beramiz.',
+      subtitle: 'Rasm qo\'shing va bir qator yozing — tamom. Javobni shu yerda [Savollarim · javoblar] da ko\'ring.',
       name: 'Ism', namePh: 'masalan: Somchai / Min-su',
       email: 'Email', emailPh: 'Javob yuboriladigan email',
       phone: 'Telefon · LINE · Zalo (ixtiyoriy)', phonePh: 'masalan: +998 90 123 45 67 / line: somchai',
-      type: 'Mavzu', message: 'Xabar', messagePh: 'Har qanday savolingizni yozing. Rasm yoki hujjatlarni javob xatimizga ilova qilib yuborishingiz mumkin.',
-      consent: 'Ismim, aloqa ma\'lumotlarim va xabarim savolga javob berish uchun to\'planib, email orqali yuborilishiga roziman.',
-      photoNote: 'ID rasm uchun javob xatimizga 1–2 ta oddiy selfi ilova qilib yuboring.',
+      type: 'Mavzu', message: 'Xabar', messagePh: 'Har qanday savolingizni yozing — \"Bu qancha turadi?\" kabi qisqasi ham bo\'ladi.',
+      consent: 'Ismim, aloqa ma\'lumotlarim, xabarim va rasmlarim savolga javob berish uchun to\'planib, email orqali yuborilishiga roziman.',
+      photoNote: 'ID rasm uchun yuqoridagi 📷 rasm katagiga 1–2 ta oddiy selfi qo\'shing.',
       spec: 'Rasm o\'lchami', backdrop: 'Fon', receipt: 'Yetkazib berish',
       submit: 'Savol yuborish', sending: 'Yuborilmoqda…',
-      success: 'Savolingiz qabul qilindi!\n1 ish kuni ichida email orqali javob beramiz.',
+      success: 'Savolingiz qabul qilindi!\nSavol raqami: {id}\nJavobni [Savollarim · javoblar] da ko\'ring.',
       fail: 'Avtomatik yuborish amalga oshmadi. Iltimos, quyidagi tugma orqali email ilovangizdan yuboring.',
       mailto: 'Email ilovasidan yuborish', copy: 'Matnni nusxalash', copied: 'Nusxalandi',
       close: 'Yopish', required: 'majburiy',
@@ -280,21 +521,44 @@
       specResume: 'Rezyume 3,5×4,5 sm', specVisa: 'Viza 3,5×4,5 sm', specPassport: 'Pasport 35×45 mm', specOther: 'Boshqa (quyida yozing)',
       bgWhite: 'Oq', bgBlue: 'Och ko\'k', bgGray: 'Och kulrang',
       rcDigital: 'Faqat JPG (email)', rcPrint: 'Chop etish + uyga yetkazish',
-      byEmail: 'Email', byPhone: 'Telefon / messenjer'
+      byEmail: 'Email', byPhone: 'Telefon / messenjer',
+      photoAdd: '📷 Rasm qo\'shish (ko\'pi bilan 3 ta)',
+      photoHint: 'Rasmga oling yoki tanlang. \"Bu qancha turadi?\" deb so\'rash uchun qulay.',
+      photoCount: 'Rasm {n}/3',
+      photoMax: 'Ko\'pi bilan 3 ta rasm.',
+      photoBig: 'Rasm juda katta. Qaytadan oling.',
+      photoRemove: 'Rasmni olib tashlash',
+      emailOpt: 'Email (ixtiyoriy)',
+      contactOpt: 'Telefon · LINE · Zalo (ixtiyoriy)',
+      contactReq: 'Email yoki telefon / LINE / Zalo dan birini yozing.',
+      emailBad: 'Email manzilni tekshiring.',
+      needOne: 'Rasm qo\'shing yoki xabar yozing.',
+      nameReq: 'Ismingizni yozing.',
+      tabNew: 'Yangi savol',
+      tabMy: 'Savollarim · javoblar',
+      myEmpty: 'Bu brauzerdan yuborilgan savol yo\'q.',
+      myWaiting: 'Javob kutilmoqda…',
+      myReplied: 'Javob keldi',
+      myReply: 'WorldPickle javobi',
+      myRefresh: 'Yangilash',
+      myPhotos: '{n} rasm',
+      sentId: 'Savol raqami',
+      soon: 'Javob shu yerda ko\'rinadi.',
+      netFail: 'Yuborilmadi. Birozdan so\'ng qayta urinib ko\'ring.'
     },
     ru: {
       fab: 'Вопрос за 1 секунду', fabSub: 'Быстрый ответ', ctaPhoto: 'Вопрос за 1 секунду · запросить цену',
       title: 'Быстрый вопрос',
-      subtitle: 'Достаточно имени, способа связи и вашего вопроса. Ответим по email в течение 1 рабочего дня.',
+      subtitle: 'Добавьте фото и пару слов — этого достаточно. Ответ смотрите здесь в [Мои вопросы · ответы].',
       name: 'Имя', namePh: 'напр. Сомчай / Минсу',
       email: 'Эл. почта', emailPh: 'Куда отправить ответ',
       phone: 'Телефон · LINE · Zalo (необязательно)', phonePh: 'напр. +7 900 123 45 67 / line: somchai',
-      type: 'Тема', message: 'Сообщение', messagePh: 'Спрашивайте что угодно. Фото и документы можно прислать в ответ на наше письмо.',
-      consent: 'Я согласен(на) на сбор и отправку по email моего имени, контактов и сообщения для ответа на этот вопрос.',
-      photoNote: 'Для фото на документы ответьте на наше письмо и приложите 1–2 обычных селфи.',
+      type: 'Тема', message: 'Сообщение', messagePh: 'Спрашивайте что угодно — даже короткое «Сколько это стоит?» подойдёт.',
+      consent: 'Я согласен(на) на сбор и отправку по email моего имени, контактов, сообщения и фото для ответа на этот вопрос.',
+      photoNote: 'Для фото на документы добавьте 1–2 обычных селфи в поле 📷 выше.',
       spec: 'Размер фото', backdrop: 'Фон', receipt: 'Получение',
       submit: 'Отправить вопрос', sending: 'Отправка…',
-      success: 'Ваш вопрос получен!\nОтветим по email в течение 1 рабочего дня.',
+      success: 'Ваш вопрос получен!\nНомер вопроса: {id}\nОтвет смотрите в [Мои вопросы · ответы].',
       fail: 'Автоотправка не удалась. Пожалуйста, отправьте через кнопку ниже из вашего почтового приложения.',
       mailto: 'Отправить из почтового приложения', copy: 'Копировать текст', copied: 'Скопировано',
       close: 'Закрыть', required: 'обязательно',
@@ -303,7 +567,30 @@
       specResume: 'Резюме 3,5×4,5 см', specVisa: 'Виза 3,5×4,5 см', specPassport: 'Паспорт 35×45 мм', specOther: 'Другое (указать ниже)',
       bgWhite: 'Белый', bgBlue: 'Светло-синий', bgGray: 'Светло-серый',
       rcDigital: 'Только JPG (email)', rcPrint: 'Печать + доставка домой',
-      byEmail: 'Email', byPhone: 'Телефон / мессенджер'
+      byEmail: 'Email', byPhone: 'Телефон / мессенджер',
+      photoAdd: '📷 Добавить фото (до 3)',
+      photoHint: 'Сфотографируйте или выберите фото. Удобно для «Сколько это стоит?»',
+      photoCount: 'Фото {n}/3',
+      photoMax: 'Максимум 3 фото.',
+      photoBig: 'Фото слишком большое. Сделайте новое.',
+      photoRemove: 'Убрать фото',
+      emailOpt: 'Эл. почта (необязательно)',
+      contactOpt: 'Телефон · LINE · Zalo (необязательно)',
+      contactReq: 'Укажите эл. почту или телефон / LINE / Zalo.',
+      emailBad: 'Проверьте адрес эл. почты.',
+      needOne: 'Добавьте фото или напишите сообщение.',
+      nameReq: 'Укажите имя.',
+      tabNew: 'Новый вопрос',
+      tabMy: 'Мои вопросы · ответы',
+      myEmpty: 'В этом браузере ещё нет отправленных вопросов.',
+      myWaiting: 'Ждём ответ…',
+      myReplied: 'Ответ пришёл',
+      myReply: 'Ответ WorldPickle',
+      myRefresh: 'Обновить',
+      myPhotos: '{n} фото',
+      sentId: 'Номер вопроса',
+      soon: 'Ответ появится здесь.',
+      netFail: 'Отправка не удалась. Попробуйте чуть позже.'
     }
   };
 
@@ -434,6 +721,36 @@
     + '.wpq-msg[data-kind="err"]{display:block;background:#FCEDEA;border:1px solid #F0D0CA;color:#9A3427}'
     + '.wpq-msg[data-kind="info"]{display:block;background:#F6F8F4;border:1px solid #DDE2E0;color:#4B5551}'
     + '@media (max-width:600px){.wpq-card{border-radius:22px 22px 0 0}.wpq-head{padding:18px 18px 0 20px}.wpq-head h2{font-size:22px}.wpq-langs{padding:12px 18px 0}.wpq-langs button{font-size:13.5px;padding:8px 13px}.wpq-body{padding:14px 18px calc(20px + env(safe-area-inset-bottom))}.wpq-f label{font-size:14.5px}.wpq-f input,.wpq-f select,.wpq-f textarea{font-size:17px;min-height:48px}.wpq-consent{font-size:14px}.wpq-send{min-height:52px;font-size:17px}.wpq-alt{min-height:48px;font-size:15px}.wpq-msg{font-size:15px}.wpq-head .wpq-x{width:44px;height:44px}.wpq-langs button{min-height:40px}}'
+    + '.wpq-tabs{display:flex;gap:8px;padding:12px 22px 0}'
+    + '.wpq-tab{font:800 13px/1.2 inherit;font-family:inherit;flex:1;padding:10px 10px;border-radius:999px;border:1.5px solid var(--wpq-line);background:#fff;color:var(--wpq-muted);cursor:pointer;min-height:42px}'
+    + '.wpq-tab[aria-selected="true"]{background:var(--wpq-ink);border-color:var(--wpq-ink);color:#fff}'
+    + '.wpq-tabdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5484D;margin-left:6px;vertical-align:middle}'
+    + '.wpq-tabdot[hidden]{display:none}'
+    + '.wpq-photos{border:1.5px dashed #CBD4D0;border-radius:14px;padding:12px;margin:0 0 12px;background:var(--wpq-cream2)}'
+    + '.wpq-photo-add{font:800 14px/1.25 inherit;font-family:inherit;width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--wpq-coral);background:#fff;color:var(--wpq-ink);cursor:pointer;min-height:48px}'
+    + '.wpq-photo-add:hover{background:#F1F6EA}'
+    + '.wpq-photo-hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--wpq-muted)}'
+    + '.wpq-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}'
+    + '.wpq-thumb{position:relative;width:78px;height:78px;border-radius:12px;overflow:hidden;border:1px solid var(--wpq-line);background:#fff;flex:none}'
+    + '.wpq-thumb img{width:100%;height:100%;object-fit:cover;display:block}'
+    + '.wpq-thumb button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(18,22,21,.8);color:#fff;font-size:13px;line-height:1;cursor:pointer;padding:0}'
+    + '.wpq-photo-count{margin-top:6px;font-size:12px;font-weight:700;color:var(--wpq-muted)}'
+    + '.wpq-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}'
+    + '.wpq-thread{border:1px solid var(--wpq-line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}'
+    + '.wpq-thread h4{margin:0 0 3px;font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}'
+    + '.wpq-tid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.02em}'
+    + '.wpq-badge{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:#EAEFE6;color:#333B39}'
+    + '.wpq-badge.on{background:#C9F24D;color:#121615}'
+    + '.wpq-meta{font-size:11.5px;color:var(--wpq-muted)}'
+    + '.wpq-qtext{margin:6px 0 0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}'
+    + '.wpq-reply{margin-top:10px;border-radius:12px;background:#F1F6EA;border:1px solid #D5E1C6;padding:10px 12px}'
+    + '.wpq-rlabel{margin:0 0 4px;font-size:12px;font-weight:800;color:#3F5600}'
+    + '.wpq-rtext{font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}'
+    + '.wpq-rtext a{color:#1F4FD6;word-break:break-all}'
+    + '.wpq-empty{font-size:13.5px;color:var(--wpq-muted);margin:6px 2px 10px}'
+    + '.wpq-mine{padding:2px 0 0}'
+    + '.wpq-mymsg{margin:8px 0 0;font-size:13px;color:var(--wpq-muted)}'
+    + '@media (max-width:600px){.wpq-tabs{padding:12px 18px 0}.wpq-tab{min-height:46px;font-size:14.5px}.wpq-photo-add{font-size:16px;min-height:52px}.wpq-photo-hint{font-size:13px}.wpq-thumb{width:84px;height:84px}.wpq-thumb button{width:30px;height:30px;font-size:15px}.wpq-thread .wpq-qtext,.wpq-reply .wpq-rtext{font-size:15px}}'
     + 'body.wpq-lock{overflow:hidden}'
     + '@media (prefers-reduced-motion:reduce){.wpq-veil,.wpq-card,.wpq-fab{transition:none!important}}';
 
@@ -447,6 +764,10 @@
 
   /* ---------- DOM ---------- */
   var built = false, fab, veil, card, form, msgBox, sendBtn, typeSel, photoBox, lastFocus;
+  var photoInput = null, photoAddBtn = null, myMsgBox = null;
+  var photos = [];            /* 답장 Q&A 모달의 사진 dataURL (최대 3장) */
+  var currentTab = 'new';
+  var refreshBusy = false;
 
   function build() {
     if (built) return;
@@ -480,13 +801,24 @@
       + '  <div class="wpq-langs" role="group" aria-label="Language">'
       +      LANGS.map(function (l) { return '<button type="button" data-wpq-lang="' + l + '">' + l.toUpperCase() + '</button>'; }).join('')
       + '  </div>'
+      + '  <div class="wpq-tabs" role="tablist">'
+      + '    <button type="button" class="wpq-tab" role="tab" data-wpq-tab="new" aria-selected="true" data-wpq-t="tabNew"></button>'
+      + '    <button type="button" class="wpq-tab" role="tab" data-wpq-tab="my" aria-selected="false"><span data-wpq-t="tabMy"></span><span class="wpq-tabdot" data-wpq-dot hidden></span></button>'
+      + '  </div>'
       + '  <div class="wpq-body">'
-      + '    <form novalidate>'
+      + '    <form novalidate data-wpq-pane="new">'
+      + '      <div class="wpq-photos" data-wpq-photos>'
+      + '        <button type="button" class="wpq-photo-add" data-wpq-photo-add><span data-wpq-t="photoAdd"></span></button>'
+      + '        <input class="wpq-photo-input" id="wpq-photo-input" type="file" accept="image/*" multiple hidden>'
+      + '        <p class="wpq-photo-hint" data-wpq-t="photoHint"></p>'
+      + '        <div class="wpq-thumbs" data-wpq-thumbs></div>'
+      + '        <div class="wpq-photo-count" data-wpq-photo-count></div>'
+      + '      </div>'
       + '      <div class="wpq-row">'
-      + '        <div class="wpq-f"><label for="wpq-name"><span data-wpq-t="name"></span> <span class="wpq-req">*</span></label>'
-      + '          <input id="wpq-name" name="name" type="text" autocomplete="name" required data-wpq-ph="namePh"></div>'
-      + '        <div class="wpq-f"><label for="wpq-email"><span data-wpq-t="email"></span> <span class="wpq-req">*</span></label>'
-      + '          <input id="wpq-email" name="email" type="email" inputmode="email" autocomplete="email" required data-wpq-ph="emailPh"></div>'
+      + '        <div class="wpq-f"><label for="wpq-name" data-wpq-t="name"></label>'
+      + '          <input id="wpq-name" name="name" type="text" autocomplete="name" data-wpq-ph="namePh"></div>'
+      + '        <div class="wpq-f"><label for="wpq-email" data-wpq-t="emailOpt"></label>'
+      + '          <input id="wpq-email" name="email" type="email" inputmode="email" autocomplete="email" data-wpq-ph="emailPh"></div>'
       + '      </div>'
       + '      <div class="wpq-row">'
       + '        <div class="wpq-f"><label for="wpq-phone" data-wpq-t="phone"></label>'
@@ -523,8 +855,9 @@
       + '            <option value="print" data-wpq-t="rcPrint"></option>'
       + '          </select></div>'
       + '      </div>'
-      + '      <div class="wpq-f"><label for="wpq-message"><span data-wpq-t="message"></span> <span class="wpq-req">*</span></label>'
-      + '        <textarea id="wpq-message" name="message" required data-wpq-ph="messagePh"></textarea></div>'
+      + '      <div class="wpq-f"><label for="wpq-message" data-wpq-t="message"></label>'
+      + '        <textarea id="wpq-message" name="message" data-wpq-ph="messagePh"></textarea></div>'
+      + '      <div class="wpq-hp" aria-hidden="true"><label>Website <input id="wpq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>'
       + '      <label class="wpq-consent"><input id="wpq-consent" type="checkbox" name="consent" required>'
       + '        <span><span data-wpq-t="consent"></span> <a href="https://worldpeople365.com/privacy/" target="_blank" rel="noopener">Privacy</a></span></label>'
       + '      <div class="wpq-actions">'
@@ -533,6 +866,13 @@
       + '      </div>'
       + '      <div class="wpq-msg" role="status" aria-live="polite"></div>'
       + '    </form>'
+      + '    <div class="wpq-mine" data-wpq-pane="my" hidden>'
+      + '      <div class="wpq-threads" data-wpq-threads></div>'
+      + '      <div class="wpq-actions">'
+      + '        <button type="button" class="wpq-alt" data-wpq-refresh data-wpq-t="myRefresh"></button>'
+      + '      </div>'
+      + '      <div class="wpq-mymsg" role="status" aria-live="polite"></div>'
+      + '    </div>'
       + '  </div>'
       + '</div>';
     document.body.appendChild(veil);
@@ -543,6 +883,19 @@
     sendBtn = veil.querySelector('[data-wpq-send]');
     typeSel = veil.querySelector('#wpq-type');
     photoBox = veil.querySelector('[data-wpq-photo]');
+    photoInput = veil.querySelector('#wpq-photo-input');
+    photoAddBtn = veil.querySelector('[data-wpq-photo-add]');
+    myMsgBox = veil.querySelector('.wpq-mymsg');
+
+    photoAddBtn.addEventListener('click', function () { if (photoInput) photoInput.click(); });
+    photoInput.addEventListener('change', onPhotoPick);
+    veil.querySelector('[data-wpq-refresh]').addEventListener('click', function () {
+      if (myMsgBox) myMsgBox.textContent = '';
+      refreshThreads();
+    });
+    veil.querySelectorAll('[data-wpq-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-wpq-tab')); });
+    });
 
     veil.addEventListener('click', function (e) { if (e.target === veil) close(); });
     veil.querySelector('[data-wpq-close]').addEventListener('click', close);
@@ -579,6 +932,8 @@
     veil.querySelector('[data-wpq-close]').setAttribute('aria-label', t().close);
     document.documentElement.setAttribute('data-wpq-lang', lang);
     if (userPicked) { try { localStorage.setItem('wpq-lang', lang); } catch (e) {} }
+    renderThumbs();
+    if (currentTab === 'my') renderMy();
     updateMailto();
   }
 
@@ -619,11 +974,13 @@
     lastFocus = document.activeElement;
     if (opts.type) typeSel.value = opts.type;
     syncPhotoBox();
+    setTab(opts.tab === 'my' ? 'my' : 'new');
     veil.setAttribute('data-open', '1');
     document.body.classList.add('wpq-lock');
+    if (loadThreads().length) { updateDot(); refreshThreads(); }
     setTimeout(function () {
       var first = veil.querySelector('#wpq-name');
-      if (first) first.focus();
+      if (first && currentTab === 'new') first.focus();
     }, 60);
   }
 
@@ -680,14 +1037,59 @@
     if (!built) return;
     var a = veil.querySelector('[data-wpq-mailto]');
     var f = readForm();
-    a.setAttribute('href', f.name || f.message ? mailtoHref(f) : '#');
+    a.setAttribute('href', (f.name || f.message || photos.length) ? mailtoHref(f) : '#');
   }
 
   /* ---------- sending ---------- */
+  function refCode() {
+    try {
+      var j = JSON.parse(localStorage.getItem('wp-invite-ref') || 'null');
+      return (j && j.code) ? String(j.code) : '';
+    } catch (e) { return ''; }
+  }
+
+  function honeyValue() {
+    var el = form && form.querySelector('#wpq-honey');
+    return el ? String(el.value || '') : '';
+  }
+
+  /* GAS 웹훅은 Content-Type 헤더 없이 JSON 문자열(text/plain)로 보내 CORS 사전요청(OPTIONS)을 피한다.
+     응답은 항상 HTTP 200 + JSON {ok, success, error, message, ...}. */
+  function gasFetch(url, opts, timeoutMs) {
+    opts = opts || {};
+    var ctrl = null;
+    try {
+      if (typeof AbortController !== 'undefined') {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+      }
+    } catch (e0) {}
+    var tId = 0;
+    if (ctrl) tId = setTimeout(function () { try { ctrl.abort(); } catch (e1) {} }, timeoutMs || REQ_TIMEOUT_MS);
+    function done() { if (tId) { clearTimeout(tId); tId = 0; } }
+    return fetch(url, opts).then(function (r) {
+      return r.text().then(function (txt) { done(); return { status: r.status, text: txt }; },
+        function (e2) { done(); throw e2; });
+    }, function (err) { done(); throw err; });
+  }
+
+  function postGAS(payload) {
+    return gasFetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) }).then(function (out) {
+      var j = {};
+      try { j = JSON.parse(out.text) || {}; } catch (e) {}
+      return { status: out.status, raw: j };
+    }).catch(function (err) {
+      return { status: 0, raw: {}, error: String(err) };
+    });
+  }
+
+  /* 다른 화면(store-cart · photo-id · study)이 쓰는 공용 API — 종전 그대로 "일반 메일 경로"(action 없음).
+     이제 formsubmit.co 대신 GAS 웹훅으로 직접 보내고, 추천코드(localStorage['wp-invite-ref'])를 직접 붙인다. */
   function submitFields(fields) {
     var f = fields || {};
     var typeName = (TYPE_LABEL[lang] && TYPE_LABEL[lang][f.type]) || f.type || '';
     var payload = {
+      token: GAS_TOKEN,
       name: f.name || '',
       email: f.email || '',
       phone: f.phone || '',
@@ -697,54 +1099,411 @@
       language: lang,
       _subject: '[WorldPeople] ' + (typeName || 'Inquiry') + ' — ' + (f.name || ''),
       _replyto: f.email || '',
-      _template: 'table',
-      _captcha: 'false',
       _honey: ''
     };
     if (f.photo_spec) payload.photo_size = f.photo_spec;
     if (f.backdrop) payload.backdrop = f.backdrop;
     if (f.delivery) payload.delivery = f.delivery;
-
-    return fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) {
-        // FormSubmit answers {"success":"true"} once the address is activated;
-        // anything else (activation pending, quota, blocked) falls back to mailto.
-        var ok = r.ok && (j.success === true || j.success === 'true' || j.success === 'success');
-        return { ok: !!ok, status: r.status, raw: j };
-      });
-    }).catch(function (err) {
-      return { ok: false, status: 0, error: String(err) };
+    var ref = refCode();
+    if (ref) {
+      payload.referral_code = ref;
+      if (String(payload.message).indexOf(ref) < 0) payload.message = payload.message + '\n\n■ 추천인(친구 초대 코드): ' + ref;
+    }
+    return postGAS(payload).then(function (out) {
+      var j = out.raw || {};
+      var ok = out.status >= 200 && out.status < 300 && j.ok === true && j.success !== false;
+      return { ok: !!ok, status: out.status, raw: j };
     });
+  }
+
+  /* 모달 전용 — action:'inquiry_send' (사진 1~3장 + 팝업 답장 Q&A) */
+  function submitQA(f) {
+    var typeName = (TYPE_LABEL[lang] && TYPE_LABEL[lang][f.type]) || f.type || '';
+    var msg = f.message || '';
+    if (f.type === 'photo') {
+      var extra = [];
+      if (f.photo_spec) extra.push(f.photo_spec);
+      if (f.backdrop) extra.push(f.backdrop);
+      if (f.delivery) extra.push(f.delivery);
+      if (extra.length) msg = (msg ? msg + '\n' : '') + '[' + extra.join(' · ') + ']';
+    }
+    var payload = {
+      token: GAS_TOKEN,
+      action: 'inquiry_send',
+      name: f.name || '',
+      email: f.email || '',
+      contact: f.phone || '',
+      inquiry_type: typeName,
+      language: lang,
+      message: msg,
+      page: location.href,
+      _honey: honeyValue()
+    };
+    for (var i = 0; i < photos.length && i < MAX_PHOTOS; i++) payload['photo' + (i + 1)] = photos[i];
+    var ref = refCode();
+    if (ref) payload.referral_code = ref;
+    return postGAS(payload).then(function (out) {
+      var j = out.raw || {};
+      if (out.status >= 200 && out.status < 300 && j.ok === true && j.id && j.key) {
+        return { ok: true, id: j.id, key: j.key, at: j.at || '', photos: j.photos || 0, raw: j };
+      }
+      return { ok: false, error: (j && j.error) || 'net', message: (j && j.message) || '', raw: j || {} };
+    });
+  }
+
+  function qaErrorText(res) {
+    var code = (res && res.error) || '';
+    if (code === 'contact_required') return t().contactReq;
+    if (code === 'message_required') return t().needOne;
+    if (code === 'photo_too_large') return t().photoBig;
+    if (code === 'email_invalid') return t().emailBad;
+    return t().netFail;
+  }
+
+  /* ---------- photos (📷 사진 1~3장) ---------- */
+  function dataUrlBytes(u) {
+    var s = String(u || '');
+    var i = s.indexOf(',');
+    var n = i >= 0 ? s.length - i - 1 : s.length;
+    var pad = 0;
+    if (s.charAt(s.length - 1) === '=') pad++;
+    if (s.length > 1 && s.charAt(s.length - 2) === '=') pad++;
+    return Math.max(0, Math.floor(n * 3 / 4) - pad);
+  }
+
+  function photoBytes() {
+    var tot = 0;
+    for (var i = 0; i < photos.length; i++) tot += dataUrlBytes(photos[i]);
+    return tot;
+  }
+
+  /* canvas 1280px JPEG q0.8 로 줄인다. 디코드 실패(데스크톱 Chrome 의 HEIC 등)면 원본이 2MB 이하일 때만 원본 그대로. */
+  function compressPhoto(file, cb) {
+    var MAXDIM = 1280;
+    var finished = false;
+    function fin(du) { if (finished) return; finished = true; cb(du || ''); }
+    function rawFallback() {
+      try {
+        if (file && file.size && file.size <= MAX_PHOTO_BYTES) {
+          var fr = new FileReader();
+          fr.onload = function () {
+            var du = String(fr.result || '');
+            if (dataUrlBytes(du) > MAX_PHOTO_BYTES) fin(''); else fin(du);
+          };
+          fr.onerror = function () { fin(''); };
+          fr.readAsDataURL(file);
+        } else fin('');
+      } catch (e0) { fin(''); }
+    }
+    var url = '';
+    try { url = URL.createObjectURL(file); } catch (e1) { rawFallback(); return; }
+    var im = new Image();
+    im.onload = function () {
+      var out = '';
+      try {
+        var w = im.naturalWidth || im.width || 0, h = im.naturalHeight || im.height || 0;
+        if (w > 0 && h > 0) {
+          var sc = Math.min(1, MAXDIM / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d');
+          if (cx) { cx.drawImage(im, 0, 0, w, h, 0, 0, cw, ch); out = cv.toDataURL('image/jpeg', 0.8); }
+          try { cv.width = 1; cv.height = 1; } catch (e2) {}
+        }
+      } catch (e3) { out = ''; }
+      im.onload = im.onerror = null;
+      if (url) { try { URL.revokeObjectURL(url); } catch (e4) {} }
+      if (!out) { rawFallback(); return; }
+      if (dataUrlBytes(out) > MAX_PHOTO_BYTES) { rawFallback(); return; }
+      fin(out);
+    };
+    im.onerror = function () {
+      im.onload = im.onerror = null;
+      if (url) { try { URL.revokeObjectURL(url); } catch (e5) {} }
+      rawFallback();
+    };
+    im.src = url;
+  }
+
+  function renderThumbs() {
+    if (!built) return;
+    var box = veil.querySelector('[data-wpq-thumbs]');
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    for (var i = 0; i < photos.length; i++) {
+      (function (idx) {
+        var d = document.createElement('div');
+        d.className = 'wpq-thumb';
+        var img = document.createElement('img');
+        img.alt = 'photo ' + (idx + 1);
+        img.src = photos[idx];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = '✕';
+        b.setAttribute('aria-label', t().photoRemove);
+        b.addEventListener('click', function () { photos.splice(idx, 1); renderThumbs(); updateMailto(); });
+        d.appendChild(img);
+        d.appendChild(b);
+        box.appendChild(d);
+      })(i);
+    }
+    var cnt = veil.querySelector('[data-wpq-photo-count]');
+    if (cnt) cnt.textContent = photos.length ? t().photoCount.replace('{n}', String(photos.length)) : '';
+  }
+
+  function onPhotoPick() {
+    if (!photoInput) return;
+    var files = Array.prototype.slice.call(photoInput.files || []);
+    try { photoInput.value = ''; } catch (e0) {}
+    if (!files.length) return;
+    if (photos.length >= MAX_PHOTOS) { setMsg('err', t().photoMax); return; }
+    var room = MAX_PHOTOS - photos.length;
+    if (files.length > room) { setMsg('info', t().photoMax); files = files.slice(0, room); }
+    var i = 0;
+    function next() {
+      if (i >= files.length) { renderThumbs(); updateMailto(); return; }
+      var file = files[i++];
+      compressPhoto(file, function (du) {
+        if (!du) { setMsg('err', t().photoBig); next(); return; }
+        if (photoBytes() + dataUrlBytes(du) > MAX_TOTAL_BYTES) { setMsg('err', t().photoBig); next(); return; }
+        if (photos.length < MAX_PHOTOS) photos.push(du);
+        renderThumbs();
+        next();
+      });
+    }
+    next();
+  }
+
+  /* ---------- my inquiries · replies (localStorage + GET inquiry_list) ---------- */
+  function loadThreads() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(THREADS_KEY) || '[]');
+      if (!Array.isArray(arr)) arr = [];
+      var now = Date.now();
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var x = arr[i];
+        if (!x || !x.id || !x.key) continue;
+        if (now - Number(x.at || 0) > THREAD_TTL_MS) continue;
+        out.push(x);
+      }
+      return out.slice(0, MAX_THREADS);
+    } catch (e) { return []; }
+  }
+  function saveThreads(arr) {
+    try { localStorage.setItem(THREADS_KEY, JSON.stringify((arr || []).slice(0, MAX_THREADS))); } catch (e) {}
+  }
+  function addThread(id, key) {
+    if (!id || !key) return;
+    var arr = loadThreads();
+    var out = [{ id: String(id), key: String(key), at: Date.now() }];
+    for (var i = 0; i < arr.length; i++) if (arr[i].id !== id) out.push(arr[i]);
+    saveThreads(out);
+  }
+
+  function fetchThread(th) {
+    var url = GAS_URL + '?action=inquiry_list&id=' + encodeURIComponent(th.id) + '&key=' + encodeURIComponent(th.key) + '&_=' + Date.now();
+    return gasFetch(url, { method: 'GET', redirect: 'follow', credentials: 'omit', cache: 'no-store' }).then(function (out) {
+      var j = null;
+      try { j = JSON.parse(out.text); } catch (e) { j = null; }
+      if (!j || j.ok !== true || j.found !== true || !j.inquiry) return null;
+      return j.inquiry;
+    }).catch(function () { return null; });
+  }
+
+  function refreshThreads() {
+    if (refreshBusy) return Promise.resolve();
+    var list = loadThreads();
+    if (!list.length) { updateDot(); renderMy(); return Promise.resolve(); }
+    refreshBusy = true;
+    var jobs = list.map(function (th) {
+      return fetchThread(th).then(function (inq) {
+        if (!inq) return;
+        var prev = th.info || {};
+        if (inq.status === 'replied' && inq.reply && String(inq.reply_at || '') !== String(prev.reply_at || '')) th.unseen = true;
+        th.info = inq;
+      });
+    });
+    return Promise.all(jobs).then(function () {
+      refreshBusy = false;
+      if (currentTab === 'my') { for (var i = 0; i < list.length; i++) list[i].unseen = false; }
+      saveThreads(list);
+      renderMy();
+      updateDot();
+    }, function () { refreshBusy = false; });
+  }
+
+  function fmtStamp(s) {
+    s = String(s || '');
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (m) return m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5];
+    return s;
+  }
+  function fmtLocal(ms) {
+    try {
+      var d = new Date(Number(ms) || Date.now());
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+
+  /* 답장 글은 textContent 로만 그린다(XSS 방지). https:// 링크만 새 창 링크로. */
+  function appendLinkified(container, text) {
+    var re = /(https:\/\/[^\s<>"']+)/g;
+    var last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement('a');
+      a.href = m[1];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = m[1];
+      container.appendChild(a);
+      last = m.index + m[1].length;
+    }
+    if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function buildThreadCard(th) {
+    var info = th.info || null;
+    var card = document.createElement('div');
+    card.className = 'wpq-thread';
+
+    var h = document.createElement('h4');
+    var idEl = document.createElement('span');
+    idEl.className = 'wpq-tid';
+    idEl.textContent = th.id;
+    h.appendChild(idEl);
+    var replied = !!(info && info.status === 'replied' && info.reply);
+    var badge = document.createElement('span');
+    badge.className = 'wpq-badge' + (replied ? ' on' : '');
+    badge.textContent = replied ? t().myReplied : t().myWaiting;
+    h.appendChild(badge);
+    card.appendChild(h);
+
+    var meta = document.createElement('div');
+    meta.className = 'wpq-meta';
+    var stamp = (info && info.received_at) ? fmtStamp(info.received_at) : fmtLocal(th.at);
+    var bits = [stamp];
+    if (info && info.photos) bits.push(t().myPhotos.replace('{n}', String(info.photos)));
+    if (info && info.type) bits.push(String(info.type));
+    meta.textContent = bits.join(' · ');
+    card.appendChild(meta);
+
+    if (info && info.message) {
+      var q = document.createElement('div');
+      q.className = 'wpq-qtext';
+      q.textContent = String(info.message);
+      card.appendChild(q);
+    }
+
+    if (replied) {
+      var r = document.createElement('div');
+      r.className = 'wpq-reply';
+      var rl = document.createElement('p');
+      rl.className = 'wpq-rlabel';
+      rl.textContent = t().myReply + (info.reply_at ? ' · ' + fmtStamp(info.reply_at) : '');
+      r.appendChild(rl);
+      var rt = document.createElement('div');
+      rt.className = 'wpq-rtext';
+      appendLinkified(rt, String(info.reply));
+      r.appendChild(rt);
+      card.appendChild(r);
+    }
+    return card;
+  }
+
+  function renderMy() {
+    if (!built) return;
+    var box = veil.querySelector('[data-wpq-threads]');
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var list = loadThreads();
+    if (!list.length) {
+      var em = document.createElement('p');
+      em.className = 'wpq-empty';
+      em.textContent = t().myEmpty;
+      box.appendChild(em);
+      return;
+    }
+    for (var i = 0; i < list.length; i++) box.appendChild(buildThreadCard(list[i]));
+  }
+
+  function updateDot() {
+    if (!built) return;
+    var dot = veil.querySelector('[data-wpq-dot]');
+    if (!dot) return;
+    var list = loadThreads();
+    var un = false;
+    for (var i = 0; i < list.length; i++) if (list[i].unseen) { un = true; break; }
+    if (un) dot.removeAttribute('hidden'); else dot.setAttribute('hidden', '');
+  }
+
+  function setTab(name) {
+    if (!built) return;
+    if (name !== 'my') name = 'new';
+    currentTab = name;
+    veil.querySelectorAll('[data-wpq-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-wpq-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var pn = veil.querySelector('[data-wpq-pane="new"]'), pm = veil.querySelector('[data-wpq-pane="my"]');
+    if (pn) pn.hidden = name !== 'new';
+    if (pm) pm.hidden = name !== 'my';
+    if (name === 'my') {
+      renderMy();
+      var list = loadThreads();
+      var ch = false;
+      for (var i = 0; i < list.length; i++) if (list[i].unseen) { list[i].unseen = false; ch = true; }
+      if (ch) saveThreads(list);
+      updateDot();
+      refreshThreads();
+    } else {
+      clearMsg();
+    }
+  }
+
+  function pollTick() {
+    if (!built) return;
+    if (veil.getAttribute('data-open') !== '1') return;
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
+    if (currentTab !== 'my') return;
+    refreshThreads();
   }
 
   function doSubmit() {
     var f = readForm();
-    if (!form.querySelector('#wpq-name').value.trim()) { form.querySelector('#wpq-name').focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) { form.querySelector('#wpq-email').focus(); setMsg('err', t().email + ' ✕'); return; }
-    if (!f.message) { form.querySelector('#wpq-message').focus(); return; }
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (f.email && !emailRe.test(f.email)) { form.querySelector('#wpq-email').focus(); setMsg('err', t().emailBad); return; }
+    if (!f.email && !f.phone) { form.querySelector('#wpq-phone').focus(); setMsg('err', t().contactReq); return; }
+    if (!photos.length) {
+      if (!f.name) { form.querySelector('#wpq-name').focus(); setMsg('err', t().nameReq); return; }
+      if (!f.message) { form.querySelector('#wpq-message').focus(); setMsg('err', t().needOne); return; }
+    }
     if (!form.querySelector('#wpq-consent').checked) { setMsg('err', t().consent); return; }
 
     sendBtn.disabled = true;
     var label = sendBtn.textContent;
     sendBtn.textContent = t().sending;
     clearMsg();
-    submitFields(f).then(function (res) {
+    submitQA(f).then(function (res) {
       sendBtn.disabled = false;
       sendBtn.textContent = label;
-      if (res.ok) {
-        setMsg('ok', t().success);
-        form.querySelector('[data-wpq-mailto]').setAttribute('href', mailtoHref(f));
+      if (res && res.ok) {
+        addThread(res.id, res.key);
+        setMsg('ok', t().success.replace('{id}', res.id));
         try { form.reset(); } catch (e) {}
         typeSel.value = 'other';
+        photos = [];
+        renderThumbs();
         syncPhotoBox();
+        updateMailto();
+        updateDot();
       } else {
-        setMsg('err', t().fail);
+        setMsg('err', qaErrorText(res));
         var a = form.querySelector('[data-wpq-mailto]');
-        a.setAttribute('href', mailtoHref(f));
+        if (a) a.setAttribute('href', mailtoHref(f));
       }
     });
   }
@@ -771,6 +1530,10 @@
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     } catch (e) {}
     window.addEventListener('pageshow', syncFromPage);
+    setInterval(pollTick, POLL_MS);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && built && currentTab === 'my' && veil.getAttribute('data-open') === '1') refreshThreads();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -780,6 +1543,12 @@
     open: open,
     close: close,
     submit: submitFields,
+    ask: function (fields) {
+      var f = fields || {};
+      return submitQA({ name: f.name || '', email: f.email || '', phone: f.phone || '', type: f.type || 'other',
+        message: f.message || '', photo_spec: f.photo_spec, backdrop: f.backdrop, delivery: f.delivery });
+    },
+    threads: function () { return loadThreads(); },
     mailto: function (f) { return mailtoHref(f || {}); },
     lang: function (l, opts) { if (l) { pageChosen = true; setLang(l, opts); } return lang; },
     strings: function () { return t(); }
