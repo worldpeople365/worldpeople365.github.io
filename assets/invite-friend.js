@@ -60,6 +60,23 @@
   var K_REF = "wp-invite-ref";       /* { code, at } — friend who invited this visitor */
   var K_NAME = "wp-invite-name";     /* my own name / phone tail (so the link stays stable) */
 
+  /* ---------- order / application form pages: no floating chip (2026-12-23) ----------
+     The fixed bottom-left pill sat on top of form fields on order / application pages
+     (받는 분 이름 on buy.html, 카페/디저트 chip on ?type=food, 요청사항 textarea on taxi,
+     희망 과정 select on study, 충전 수량 on charge …). Only the chip is suppressed there;
+     ?ref= capture, the stored invitation code and the order/inquiry wrappers still run,
+     and the welcome toast still appears. A page can also opt out with
+     <html data-wpif-nochip> / <body data-wpif-nochip>. */
+  var NO_CHIP_PATHS = /^\/life\/(?:buy|apply|visit|order|charge|taxi)\.html$/i;
+  function isFormPage() {
+    try {
+      if (document.documentElement.hasAttribute("data-wpif-nochip")) return true;
+      if (document.body && document.body.hasAttribute("data-wpif-nochip")) return true;
+      var p = String(location.pathname || "").replace(/\/index\.html?$/i, "/");
+      return p === "/study/" || NO_CHIP_PATHS.test(p);
+    } catch (e) { return false; }
+  }
+
   /* ---------- 12 languages ---------- */
   var LANGS = ["ko", "en", "th", "vi", "id", "km", "my", "lo", "si", "hi", "uz", "ru"];
   var MAP = { ko: "ko", en: "en", th: "th", vi: "vi", id: "id", in: "id", km: "km", my: "my", lo: "lo", si: "si", hi: "hi", uz: "uz", ru: "ru" };
@@ -602,6 +619,8 @@
     toast.setAttribute("data-kind", "plain");
     toast.innerHTML = '<strong class="wpif-toast-t" id="wpif-toast-t"></strong><span class="wpif-toast-s" id="wpif-toast-s"></span>';
 
+    if (isFormPage()) chip.hidden = true;   /* hidden[hidden]{display:none!important} keeps it out of view, focus and layout */
+
     document.body.appendChild(chip);
     document.body.appendChild(veil);
     document.body.appendChild(toast);
@@ -918,13 +937,14 @@
   /* ---------- init ---------- */
   function init() {
     lang = detect();
+    var hideChip = isFormPage();
     build();
     applyLang();
     wrapFetch();
     wrapInquiryMailto();
     watchLang();
     watchLayout();
-    placeChip();
+    if (!hideChip) placeChip();
     if (welcomeCode) {
       showToast(t("welcome"), t("welcomeSub").replace(/\{code\}/g, welcomeCode), "welcome", 7000);
     }
