@@ -318,9 +318,6 @@
     clear.type = 'button';
     clear.addEventListener('click', function () { clearCart(); });
     row.appendChild(clear);
-    var link = el('a', 'wpc-link', '주문 안내 보기 →');
-    link.href = 'https://worldpeople365.com/life/buy.html';
-    row.appendChild(link);
     foot.appendChild(row);
   }
 
