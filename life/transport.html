@@ -516,7 +516,6 @@ body.lang-si{line-height:1.9;font-size:19px}
 <body class="lang-th">
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="lang-banner" id="langBanner" hidden><span id="lbText"></span><button type="button" class="yes" id="lbYes"></button><button type="button" class="no" id="lbNo">English</button><button type="button" class="x" id="lbX" aria-label="close">×</button></div>
 <header class="site-header">
   <div class="wrap">
     <button type="button" class="wp-back" onclick="if(history.length>1){history.back();}else{location.href='/';}"><span aria-hidden="true">←</span> <span data-t="back">뒤로가기</span></button>
@@ -688,18 +687,6 @@ body.lang-si{line-height:1.9;font-size:19px}
   var det = detect();
   apply(det.lang, !!det.saved);
 
-  // 감지된 언어가 영어가 아니고, 아직 사용자가 직접 고른 적이 없으면 한 줄 배너
-  var banner = document.getElementById('langBanner');
-  if(banner && !det.saved && det.lang !== 'en' && !get('wp-banner-off')){
-    var q = (dict['banner.q'] && dict['banner.q'][det.lang]) || '';
-    var v = (dict['banner.view'] && dict['banner.view'][det.lang]) || '';
-    document.getElementById('lbText').textContent = q;
-    document.getElementById('lbYes').textContent = v;
-    banner.hidden = false;
-    document.getElementById('lbYes').addEventListener('click', function(){ apply(det.lang, true); banner.hidden = true; });
-    document.getElementById('lbNo').addEventListener('click', function(){ apply('en', true); banner.hidden = true; });
-    document.getElementById('lbX').addEventListener('click', function(){ banner.hidden = true; set('wp-banner-off', '1'); });
-  }
 
   var sel = document.getElementById('langSelect');
   if(sel) sel.addEventListener('change', function(){ apply(sel.value, true); });

@@ -1495,7 +1495,6 @@ body.lang-th .tt-storebtn,body.lang-lo .tt-storebtn,body.lang-km .tt-storebtn,bo
 <script>try{var t_=new URLSearchParams(location.search).get("type");if(t_==="food")document.body.classList.add("food-mode");else if(t_==="today")document.body.classList.add("today-mode");}catch(e){}</script>
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="lang-banner" id="langBanner" hidden><span id="lbText"></span><button type="button" class="yes" id="lbYes"></button><button type="button" class="no" id="lbNo">English</button><button type="button" class="x" id="lbX" aria-label="close">×</button></div>
 <header class="site-header" id="site-header">
   <div class="wrap">
     <button type="button" class="wp-back" onclick="if(history.length>1){history.back();}else{location.href='/';}"><span aria-hidden="true">←</span> <span data-t="back">뒤로가기</span></button>
@@ -2526,18 +2525,6 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
   var det = detect();
   apply(det.lang, !!det.saved);
 
-  // 감지된 언어가 영어가 아니고, 아직 사용자가 직접 고른 적이 없으면 한 줄 배너
-  var banner = document.getElementById('langBanner');
-  if(banner && !det.saved && det.lang !== 'en' && !get('wp-banner-off')){
-    var q = (dict['banner.q'] && dict['banner.q'][det.lang]) || '';
-    var v = (dict['banner.view'] && dict['banner.view'][det.lang]) || '';
-    document.getElementById('lbText').textContent = q;
-    document.getElementById('lbYes').textContent = v;
-    banner.hidden = false;
-    document.getElementById('lbYes').addEventListener('click', function(){ apply(det.lang, true); banner.hidden = true; });
-    document.getElementById('lbNo').addEventListener('click', function(){ apply('en', true); banner.hidden = true; });
-    document.getElementById('lbX').addEventListener('click', function(){ banner.hidden = true; set('wp-banner-off', '1'); });
-  }
 
   var sel = document.getElementById('langSelect');
   if(sel) sel.addEventListener('change', function(){ apply(sel.value, true); });
@@ -8399,5 +8386,35 @@ body:not(.food-mode):not(.today-mode) #quickBar{display:none!important}
   };
 })();
 </script>
+<style id="header-superclean-20261223">
+/* ==== 2026-12-23 상단 정리 — /life/buy.html 전 모드(구매대행 · ?type=today · ?type=food) ====
+   1) 8버튼 서비스 메뉴 줄(쇼핑/음식배달/마트 스토어/편의점/택배/선불폰충전/출입국 방문예약/교통 숙소) 제거
+   2) ← 뒤로가기 버튼을 크게(17px·800·48px 높이) + WorldPeople + 언어 선택 한 줄로 깔끔하게
+   3) 기본 구매대행 모드의 연한 초록 히어로 띠("사고 싶은 물건, 사진 한 장이면 됩니다") 숨김 → 바로 구매대행·접수 시 결제 0원·사진 박스 ============================================== */
+.site-header .site-nav{display:none!important}
+.site-header .nav-toggle{display:none!important}
+@media (min-width:641px){
+  .site-header .wrap{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"back brand lang"!important;align-items:center!important}
+  .site-header .wp-back{min-height:46px}
+}
+@media (max-width:640px){
+  .site-header .wrap{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"back brand lang"!important;gap:8px 8px!important;padding:8px 10px!important;align-items:center!important}
+  .site-header .wp-back{min-height:48px!important;padding:11px 18px!important;font-size:17px!important;font-weight:800!important;gap:6px!important;line-height:1.1!important;border-radius:999px!important}
+  .site-header .wp-back>span[aria-hidden="true"]{font-size:1.15em!important;font-weight:800!important}
+  .site-header .brand{grid-area:brand!important;font-size:16px!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .site-header .lang-pick{grid-area:lang!important;justify-self:end!important}
+  .site-header .lang-pick select{max-width:104px!important;min-height:42px!important;font-size:14px!important;padding:7px 22px 7px 9px!important}
+}
+/* 좁은 화면(360px대)·크메르어 긴 「ត្រឡប់ក្រោយ」 라벨에서도 WorldPeople 이 잘리지 않게 */
+@media (max-width:380px){
+  .site-header .wp-back{padding:11px 12px!important;font-size:16px!important}
+  .site-header .brand{font-size:15px!important}
+  .site-header .lang-pick select{max-width:96px!important}
+}
+body.lang-km .site-header .wp-back{font-size:15px!important;padding:11px 12px!important}
+body.lang-km .site-header .lang-pick select{max-width:92px!important}
+/* 기본 구매대행 모드: 연한 초록 히어로 띠 숨김 (today/food 는 원래 #top 이 숨겨져 있음) */
+body:not(.food-mode):not(.today-mode) #top.hero{display:none!important}
+</style>
 </body>
 </html>
