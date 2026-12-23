@@ -3589,6 +3589,9 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     }
     function showSuccess(res){
       cfClose();
+      /* 2026-12-23 (사용자): 주문 접수 완료 → 하단 [주문하기 →] 바(fgBar·fmBar·ttBar) 즉시 숨김 + 장바구니(메모리·저장소) 비움 */
+      document.body.classList.add('order-done');
+      try { if (window.WP_CART_RESET) window.WP_CART_RESET(); } catch(e){}
       /* 2026-12-22: 📍 지난번 집 주소 그대로 쓰기 — 주문 접수 성공 시 이 폰(localStorage)에 최근 주소 1건만 기억 */
       try { if (window.WP_LAST_ADDR && window.WP_LAST_ADDR.save) window.WP_LAST_ADDR.save(f.name.value.trim(), f.phone.value.trim(), addrBaseVal, addrDetailVal); } catch(e){}
       var rawj = (res && res.raw) || {};
@@ -3666,6 +3669,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
   });
 
   document.getElementById('backBtn').addEventListener('click', function(){
+    document.body.classList.remove('order-done');
     document.getElementById('result').hidden = true;
     document.getElementById('buyForm').hidden = false;
     var bqRefB = document.getElementById('bqRef'); if (bqRefB) bqRefB.style.removeProperty('display');
@@ -3680,6 +3684,36 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
 <script src="../assets/inquiry.js" defer></script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/review.js" defer></script>
+<!-- 2026-12-23 (사용자): 장바구니는 페이지를 나갔다가 다시 들어오면 비어 있어야 한다 — 매 로드마다 저장된 장바구니 키를 지우고 메모리에만 유지 · 주문 접수 완료/뒤로가기 복원 시에도 비움 -->
+<script id="cart-reset-20261223">
+(function(){
+  var CART_KEYS = ['wp-food-cart-v2', 'wp-today-cart-v1', 'wp-food-fgcart-v1'];
+  function wipeKeys(){
+    for (var i = 0; i < CART_KEYS.length; i++){
+      try { localStorage.removeItem(CART_KEYS[i]); } catch(e){}
+      try { sessionStorage.removeItem(CART_KEYS[i]); } catch(e){}
+    }
+  }
+  wipeKeys();   /* 새 로드(재진입·새로고침) → 장바구니 0개 */
+  window.WP_CART_RESET = function(){
+    try { if (window.WP_FG_CART && window.WP_FG_CART.clear) window.WP_FG_CART.clear(); } catch(e){}
+    try { if (window.WP_FOOD_CART && window.WP_FOOD_CART.clear) window.WP_FOOD_CART.clear(); } catch(e){}
+    try { if (window.WP_TODAY_CART && window.WP_TODAY_CART.clear) window.WP_TODAY_CART.clear(); } catch(e){}
+    wipeKeys();
+    try { document.body.classList.remove('has-cart', 'fg-has-cart', 'cart-in-order', 'cart-open'); } catch(e){}
+    var bars = ['fgBar', 'fmBar', 'ttBar'];
+    for (var i = 0; i < bars.length; i++){
+      var b = document.getElementById(bars[i]);
+      if (b) b.hidden = true;
+    }
+  };
+  /* 뒤로가기로 돌아올 때 브라우저가 페이지를 그대로 복원(bfcache)한 경우에도 장바구니를 비운다 */
+  window.addEventListener('pageshow', function(ev){
+    if (!ev.persisted) return;
+    try { window.WP_CART_RESET(); } catch(e){}
+  });
+})();
+</script>
 <script id="food-mode-js">
 (function(){
   var dictNode = document.getElementById('i18n');
@@ -3712,7 +3746,8 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
   var curCat = 'all', query = '';
   var MENU_SHOWN_INIT = 12, menuShown = MENU_SHOWN_INIT;   /* 2026-12-22: 571종을 한 번에 다 그리지 않고 12개씩 → 더 보기 */
   var cart = {};
-  try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { cart = {}; }
+  /* 2026-12-23 (사용자): 페이지를 나갔다 들어오면 장바구니는 비어 있어야 한다 → 저장본 복원 없이 메모리에만 유지 */
+  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e) {}
 
   /* 2026-12-23: 브랜드(가게) 카드 탐색 — 브랜드별 메뉴 묶음 · 가게를 누르면 그 가게 메뉴만 펼침 */
   var openBrand = null, BRAND_SHOWN_INIT = 12, brandShown = BRAND_SHOWN_INIT;
@@ -3752,7 +3787,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     return s;
   }
   function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e) {} }
+  function save(){ try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e) {} }
   function ids(){ return Object.keys(cart).filter(function(id){ return BY_ID[id] && cart[id] > 0; }); }
   function total(){ var s = 0; ids().forEach(function(id){ s += BY_ID[id].price * cart[id]; }); return s; }
   function count(){ var n = 0; ids().forEach(function(id){ n += cart[id]; }); return n; }
@@ -3952,7 +3987,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     if (sheet && !sheet.hidden) renderSheet();
   }
 
-  function addItem(id){ if (!BY_ID[id]) return; document.body.classList.remove('cart-in-order'); try { if (window.WP_FG_CART && window.WP_FG_CART.count && window.WP_FG_CART.count() > 0) window.WP_FG_CART.clear(); } catch(e){} cart[id] = Math.min(20, (cart[id] || 0) + 1); save(); paintCards(); updateBar(); updateEcho(); if (sheet && !sheet.hidden) renderSheet(); }
+  function addItem(id){ if (!BY_ID[id]) return; document.body.classList.remove('cart-in-order', 'order-done'); try { if (window.WP_FG_CART && window.WP_FG_CART.count && window.WP_FG_CART.count() > 0) window.WP_FG_CART.clear(); } catch(e){} cart[id] = Math.min(20, (cart[id] || 0) + 1); save(); paintCards(); updateBar(); updateEcho(); if (sheet && !sheet.hidden) renderSheet(); }
   function openSheet(){ if (!sheet || !back) return; renderSheet(); back.hidden = false; sheet.hidden = false; document.body.classList.add('cart-open'); var c = document.getElementById('fmClose'); if (c) c.focus(); }
   function closeSheet(){ if (!sheet || !back) return; sheet.hidden = true; back.hidden = true; document.body.classList.remove('cart-open'); }
 
@@ -4191,7 +4226,8 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
   var chainBar = document.getElementById('ttChains');
   var chainNote = document.getElementById('ttChainNote');
   var cart = {};
-  try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { cart = {}; }
+  /* 2026-12-23 (사용자): 페이지를 나갔다 들어오면 장바구니는 비어 있어야 한다 → 저장본 복원 없이 메모리에만 유지 */
+  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e) {}
   var loc = { region: null, storeKey: null };
   var CORNERS = ['drink','lunch','cup','snack','ice','life'];
   var CORNER_ICON = {drink:'🥤', lunch:'🍱', cup:'🍜', snack:'🍪', ice:'🍦', life:'🧴'};
@@ -4956,7 +4992,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     return s;
   }
   function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e) {} }
+  function save(){ try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e) {} }
   function ids(){ return Object.keys(cart).filter(function(id){ return BY_ID[id] && cart[id] > 0; }); }
   function total(){ var s = 0; ids().forEach(function(id){ s += BY_ID[id].price * cart[id]; }); return s; }
   function count(){ var n = 0; ids().forEach(function(id){ n += cart[id]; }); return n; }
@@ -5203,7 +5239,7 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
     if (sheet && !sheet.hidden) renderSheet();
   }
 
-  function addItem(id){ if (!BY_ID[id]) return; document.body.classList.remove('cart-in-order'); cart[id] = Math.min(20, (cart[id] || 0) + 1); save(); paintCards(); updateBar(); updateEcho(); if (sheet && !sheet.hidden) renderSheet(); }
+  function addItem(id){ if (!BY_ID[id]) return; document.body.classList.remove('cart-in-order', 'order-done'); cart[id] = Math.min(20, (cart[id] || 0) + 1); save(); paintCards(); updateBar(); updateEcho(); if (sheet && !sheet.hidden) renderSheet(); }
   function openSheet(){ if (!sheet || !back) return; renderSheet(); back.hidden = false; sheet.hidden = false; document.body.classList.add('cart-open'); var c = document.getElementById('ttClose'); if (c) c.focus(); }
   function closeSheet(){ if (!sheet || !back) return; sheet.hidden = true; back.hidden = true; document.body.classList.remove('cart-open'); }
 
@@ -6118,10 +6154,8 @@ body.lang-si .addr-map-lockbtn,body.lang-hi .addr-map-lockbtn,body.lang-ru .addr
   var picked = null, viewItems = [], cache = {}, lastAutoItem = '', lastAutoAmount = '', lastAutoAddr = '';
   var locOpen = true, openKey = null, swapKey = null;
   var fgCart = { shopKey: null, shop: null, lines: [] };
-  try {
-    var savedCart = JSON.parse(localStorage.getItem(FG_CART_KEY) || 'null');
-    if (savedCart && savedCart.shop && savedCart.lines && savedCart.lines.length) fgCart = savedCart;
-  } catch(e){ fgCart = { shopKey: null, shop: null, lines: [] }; }
+  /* 2026-12-23 (사용자): 페이지를 나갔다 들어오면 장바구니는 비어 있어야 한다 → 저장본 복원 없이 메모리에만 유지 */
+  try { localStorage.removeItem(FG_CART_KEY); sessionStorage.removeItem(FG_CART_KEY); } catch(e){}
   var REQ_MARK = ['📍 GPS 위치: ', '🏪 식당: ', '📍 식당 주소: '];
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
@@ -6572,7 +6606,7 @@ body.lang-si .addr-map-lockbtn,body.lang-hi .addr-map-lockbtn,body.lang-ru .addr
   /* ---- 장바구니 (한 가게 단위 · localStorage 유지) ---- */
   function cartCount(){ var n = 0; fgCart.lines.forEach(function(l){ n += l.qty; }); return n; }
   function cartTotal(){ var s = 0; fgCart.lines.forEach(function(l){ s += l.price * l.qty; }); return s; }
-  function saveCart(){ try { localStorage.setItem(FG_CART_KEY, JSON.stringify(fgCart)); } catch(e){} }
+  function saveCart(){ try { localStorage.removeItem(FG_CART_KEY); sessionStorage.removeItem(FG_CART_KEY); } catch(e){} }
   function fgCartClear(){
     fgCart = { shopKey: null, shop: null, lines: [] };
     saveCart(); writeOrder(); renderPick(); updateFgBar(); updateRequest();
@@ -6615,6 +6649,7 @@ body.lang-si .addr-map-lockbtn,body.lang-hi .addr-map-lockbtn,body.lang-ru .addr
   }
   function fgAdd(it, mi){
     var menus = menuOf(it), item = menus.items[mi]; if (!item) return;
+    document.body.classList.remove('order-done');
     var key = shopKey(it), note = '';
     if (fgCart.shopKey && fgCart.shopKey !== key){ swapKey = key; note = 'swap'; } else if (swapKey !== key) swapKey = null;
     if (swapKey === key && fgCart.shopKey && fgCart.shopKey !== key){ fgCart = { shopKey: null, shop: null, lines: [] }; }
@@ -8908,6 +8943,8 @@ body:not(.food-mode):not(.today-mode) #top.hero{display:none!important}
 <style id="fgbar-autohide-20261223">
 /* ==== 2026-12-23 [신청서 보내기]가 화면에 보이면 하단 [주문하기 →] 바(fgBar·fmBar·ttBar) 자동 숨김 + 3초 토스트 힌트(12개 국어) ==== */
 body.submit-visible #fgBar,body.submit-visible #fmBar,body.submit-visible #ttBar{display:none!important}
+/* 2026-12-23: 주문 접수 완료 화면에서는 하단 [주문하기 →] 바(fgBar·fmBar·ttBar)를 항상 숨긴다 */
+body.order-done #fgBar,body.order-done #fmBar,body.order-done #ttBar{display:none!important}
 /* 2026-12-23: [신청서 보내기]가 화면에 보이면 하단 바가 숨겨지므로 #apply 아래 110px 빈 흰 여백(하단 바 가림 방지용)을 12px로 줄여 후기 카드와의 빈 여백 정리 */
 body.food-mode #apply,body.today-mode #apply{padding-bottom:12px!important}
 #fgHintToast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px) scale(.97);z-index:2147483660;width:max-content;max-width:min(94vw,520px);padding:12px 18px;border-radius:16px;background:#C9F24D;color:#121615;border:2px solid #121615;box-shadow:0 18px 36px -14px rgba(0,0,0,.62);font-size:15px;font-weight:900;line-height:1.42;letter-spacing:-.01em;text-align:center;word-break:keep-all;overflow-wrap:anywhere;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
