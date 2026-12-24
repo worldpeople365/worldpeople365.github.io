@@ -1594,6 +1594,12 @@
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible' && built && currentTab === 'my' && veil.getAttribute('data-open') === '1') refreshThreads();
     });
+    /* 2026-12-24 v26: 문자(SMS) 링크 https://worldpeople365.com/?inq=INQ-… 로 들어오면 [내 문의 · 답장] 탭을 바로 연다 */
+    try {
+      var qsInq = new URLSearchParams(location.search);
+      var qInq = String(qsInq.get('inq') || '').trim().toUpperCase();
+      if (/^INQ-[0-9]{8}-[0-9]{6}-[A-Z0-9]{4}$/.test(qInq)) open({ tab: 'my' });
+    } catch (eInq) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
