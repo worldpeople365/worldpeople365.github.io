@@ -68387,7 +68387,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 1
+     "pop_rank": 1,
+     "type": "noodle"
     },
     {
      "id": "mart-fishsauce",
@@ -68423,7 +68424,8 @@
      "real_photo_key": "real-fishsauce",
      "real_source_url": "https://world.openfoodfacts.org/product/8850213102006",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 8
+     "pop_rank": 8,
+     "type": "sauce"
     },
     {
      "id": "mart-sriracha",
@@ -68460,7 +68462,8 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 12
+     "pop_rank": 12,
+     "type": "sauce"
     },
     {
      "id": "mart-padthai-sauce",
@@ -68506,7 +68509,8 @@
      "real_photo_key": "real-padthai-sauce",
      "real_source_url": "https://world.openfoodfacts.org/product/0070650800213",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 15
+     "pop_rank": 15,
+     "type": "sauce"
     },
     {
      "id": "mart-tomyam-paste",
@@ -68556,7 +68560,8 @@
      "real_photo_key": "real-tomyam-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0016229906450",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 18
+     "pop_rank": 18,
+     "type": "sauce"
     },
     {
      "id": "mart-pho",
@@ -68592,7 +68597,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 22
+     "pop_rank": 22,
+     "type": "grain"
     },
     {
      "id": "mart-ricepaper",
@@ -68628,7 +68634,8 @@
      "real_photo_key": "real-ricepaper",
      "real_source_url": "https://world.openfoodfacts.org/product/0074410361372",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 25
+     "pop_rank": 25,
+     "type": "grain"
     },
     {
      "id": "mart-nuocmam",
@@ -68664,7 +68671,8 @@
      "real_photo_key": "real-nuocmam",
      "real_source_url": "https://world.openfoodfacts.org/product/9322335003527",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 29
+     "pop_rank": 29,
+     "type": "sauce"
     },
     {
      "id": "mart-sambal",
@@ -68702,7 +68710,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 125
+     "pop_rank": 125,
+     "type": "sauce"
     },
     {
      "id": "mart-condensed-milk",
@@ -68750,7 +68759,8 @@
      "real_photo_key": "real-condensed-milk",
      "real_source_url": "https://world.openfoodfacts.org/product/8934673208369",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 127
+     "pop_rank": 127,
+     "type": "drink"
     },
     {
      "id": "mart-thai-tea",
@@ -68798,7 +68808,8 @@
      "real_photo_key": "real-thai-tea",
      "real_source_url": "https://world.openfoodfacts.org/product/8850643033611",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 130
+     "pop_rank": 130,
+     "type": "drink"
     },
     {
      "id": "mart-sweet-chili",
@@ -68846,7 +68857,8 @@
      "real_photo_key": "real-sweet-chili",
      "real_source_url": "https://world.openfoodfacts.org/product/0711464506860",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 133
+     "pop_rank": 133,
+     "type": "sauce"
     },
     {
      "id": "mart-green-curry-paste",
@@ -68891,7 +68903,8 @@
      "real_photo_key": "real-green-curry-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0044738102353",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 135
+     "pop_rank": 135,
+     "type": "sauce"
     },
     {
      "id": "mart-jasmine",
@@ -68927,7 +68940,8 @@
      "real_photo_key": "real-jasmine-rice",
      "real_source_url": "https://world.openfoodfacts.org/product/8853969006222",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 136
+     "pop_rank": 136,
+     "type": "grain"
     },
     {
      "id": "mart-coconut-cream",
@@ -68971,7 +68985,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 138
+     "pop_rank": 138,
+     "type": "drink"
     },
     {
      "id": "mart-hoisin",
@@ -69020,7 +69035,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/18206579",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "중국 호이신 소스 등 공용",
-     "pop_rank": 261
+     "pop_rank": 261,
+     "type": "sauce"
     },
     {
      "id": "mart-oyster-sauce",
@@ -69068,7 +69084,8 @@
      "real_photo_key": "real-oyster",
      "real_source_url": "https://world.openfoodfacts.org/product/0078895129960",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 270
+     "pop_rank": 270,
+     "type": "sauce"
     },
     {
      "id": "mart-glutinous1",
@@ -69104,7 +69121,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 279
+     "pop_rank": 279,
+     "type": "grain"
     },
     {
      "id": "mart-mama-cup",
@@ -69159,7 +69177,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 288
+     "pop_rank": 288,
+     "type": "noodle"
     },
     {
      "id": "mart-tamarind",
@@ -69203,7 +69222,8 @@
      "corner": "th",
      "photo_status": "studio",
      "bulk": false,
-     "pop_rank": 466
+     "pop_rank": 466,
+     "type": "sauce"
     },
     {
      "id": "asianmart-mama-instant-noodles-tom-yum-single",
@@ -69244,7 +69264,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 533
+     "pop_rank": 533,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-tom-yum-2-pack",
@@ -69287,7 +69308,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 538
+     "pop_rank": 538,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-tom-yum-3-pack",
@@ -69330,7 +69352,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 543
+     "pop_rank": 543,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-chicken-single",
@@ -69371,7 +69394,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 549
+     "pop_rank": 549,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-chicken-2-pack",
@@ -69414,7 +69438,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 555
+     "pop_rank": 555,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-chicken-3-pack",
@@ -69457,7 +69482,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 561
+     "pop_rank": 561,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-pork-single",
@@ -69498,7 +69524,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 567
+     "pop_rank": 567,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-pork-2-pack",
@@ -69541,7 +69568,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 573
+     "pop_rank": 573,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-pork-3-pack",
@@ -69584,7 +69612,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 582
+     "pop_rank": 582,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-tom-yum-single",
@@ -69625,7 +69654,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 591
+     "pop_rank": 591,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-tom-yum-2-pack",
@@ -69668,7 +69698,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 599
+     "pop_rank": 599,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-tom-yum-3-pack",
@@ -69711,7 +69742,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 607
+     "pop_rank": 607,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-chicken-single",
@@ -69752,7 +69784,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 615
+     "pop_rank": 615,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-chicken-2-pack",
@@ -69795,7 +69828,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 622
+     "pop_rank": 622,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-chicken-3-pack",
@@ -69838,7 +69872,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 630
+     "pop_rank": 630,
+     "type": "noodle"
     },
     {
      "id": "asianmart-nam-pla-fish-sauce-single",
@@ -69877,7 +69912,8 @@
      "real_photo_key": "real-fishsauce",
      "real_source_url": "https://world.openfoodfacts.org/product/8850213102006",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 638
+     "pop_rank": 638,
+     "type": "sauce"
     },
     {
      "id": "asianmart-nam-pla-fish-sauce-2-pack",
@@ -69919,7 +69955,8 @@
      "real_photo_key": "real-fishsauce",
      "real_source_url": "https://world.openfoodfacts.org/product/8850213102006",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 646
+     "pop_rank": 646,
+     "type": "sauce"
     },
     {
      "id": "asianmart-nam-pla-fish-sauce-3-pack",
@@ -69961,7 +69998,8 @@
      "real_photo_key": "real-fishsauce",
      "real_source_url": "https://world.openfoodfacts.org/product/8850213102006",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 655
+     "pop_rank": 655,
+     "type": "sauce"
     },
     {
      "id": "asianmart-tom-yum-paste-single",
@@ -70000,7 +70038,8 @@
      "real_photo_key": "real-tomyam-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0016229906450",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 664
+     "pop_rank": 664,
+     "type": "sauce"
     },
     {
      "id": "asianmart-tom-yum-paste-2-pack",
@@ -70042,7 +70081,8 @@
      "real_photo_key": "real-tomyam-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0016229906450",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 674
+     "pop_rank": 674,
+     "type": "sauce"
     },
     {
      "id": "asianmart-pad-thai-sauce-2-pack",
@@ -70084,7 +70124,8 @@
      "real_photo_key": "real-padthai-sauce",
      "real_source_url": "https://world.openfoodfacts.org/product/0070650800213",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 685
+     "pop_rank": 685,
+     "type": "sauce"
     },
     {
      "id": "asianmart-green-curry-paste-single",
@@ -70123,7 +70164,8 @@
      "real_photo_key": "real-green-curry-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0044738102353",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 696
+     "pop_rank": 696,
+     "type": "sauce"
     },
     {
      "id": "asianmart-green-curry-paste-2-pack",
@@ -70165,7 +70207,8 @@
      "real_photo_key": "real-green-curry-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0044738102353",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 707
+     "pop_rank": 707,
+     "type": "sauce"
     },
     {
      "id": "asianmart-thai-coconut-milk-single",
@@ -70206,7 +70249,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 718
+     "pop_rank": 718,
+     "type": "drink"
     },
     {
      "id": "asianmart-thai-coconut-milk-2-pack",
@@ -70249,7 +70293,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 729
+     "pop_rank": 729,
+     "type": "drink"
     },
     {
      "id": "asianmart-thai-coconut-milk-3-pack",
@@ -70292,7 +70337,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 740
+     "pop_rank": 740,
+     "type": "drink"
     },
     {
      "id": "asianmart-coconut-cream-2-pack",
@@ -70335,7 +70381,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 750
+     "pop_rank": 750,
+     "type": "drink"
     },
     {
      "id": "asianmart-coconut-cream-3-pack",
@@ -70378,7 +70425,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 760
+     "pop_rank": 760,
+     "type": "drink"
     },
     {
      "id": "asianmart-thai-jasmine-rice-single",
@@ -70417,7 +70465,8 @@
      "real_photo_key": "real-jasmine-rice",
      "real_source_url": "https://world.openfoodfacts.org/product/8853969006222",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 769
+     "pop_rank": 769,
+     "type": "grain"
     },
     {
      "id": "asianmart-sweet-chili-sauce-single",
@@ -70456,7 +70505,8 @@
      "real_photo_key": "real-sweet-chili",
      "real_source_url": "https://world.openfoodfacts.org/product/0711464506860",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 778
+     "pop_rank": 778,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-chili-sauce-2-pack",
@@ -70498,7 +70548,8 @@
      "real_photo_key": "real-sweet-chili",
      "real_source_url": "https://world.openfoodfacts.org/product/0711464506860",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 787
+     "pop_rank": 787,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sriracha-chili-sauce-single",
@@ -70537,7 +70588,8 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 796
+     "pop_rank": 796,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sriracha-chili-sauce-2-pack",
@@ -70579,7 +70631,8 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 805
+     "pop_rank": 805,
+     "type": "sauce"
     },
     {
      "id": "asianmart-palm-sugar-single",
@@ -70619,7 +70672,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273000767",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "인도네시아 팜슈가 등 공용",
-     "pop_rank": 814
+     "pop_rank": 814,
+     "type": "spice"
     },
     {
      "id": "asianmart-palm-sugar-2-pack",
@@ -70662,7 +70716,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273000767",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "인도네시아 팜슈가 등 공용",
-     "pop_rank": 823
+     "pop_rank": 823,
+     "type": "spice"
     },
     {
      "id": "asianmart-pho-bo-rice-noodles-2-pack",
@@ -70704,7 +70759,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 833
+     "pop_rank": 833,
+     "type": "grain"
     },
     {
      "id": "asianmart-pho-bo-rice-noodles-3-pack",
@@ -70746,7 +70802,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 843
+     "pop_rank": 843,
+     "type": "grain"
     },
     {
      "id": "asianmart-nuoc-mam-fish-sauce-single",
@@ -70785,7 +70842,8 @@
      "real_photo_key": "real-nuocmam",
      "real_source_url": "https://world.openfoodfacts.org/product/9322335003527",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 853
+     "pop_rank": 853,
+     "type": "sauce"
     },
     {
      "id": "asianmart-nuoc-mam-fish-sauce-2-pack",
@@ -70827,7 +70885,8 @@
      "real_photo_key": "real-nuocmam",
      "real_source_url": "https://world.openfoodfacts.org/product/9322335003527",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 863
+     "pop_rank": 863,
+     "type": "sauce"
     },
     {
      "id": "asianmart-hoisin-sauce-2-pack",
@@ -70870,7 +70929,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/18206579",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "중국 호이신 소스 등 공용",
-     "pop_rank": 873
+     "pop_rank": 873,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sa-ri-racha-chili-sauce-single",
@@ -70909,7 +70969,8 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 883
+     "pop_rank": 883,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sa-ri-racha-chili-sauce-2-pack",
@@ -70951,7 +71012,8 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 893
+     "pop_rank": 893,
+     "type": "sauce"
     },
     {
      "id": "asianmart-rice-paper-2-pack",
@@ -70993,7 +71055,8 @@
      "real_photo_key": "real-ricepaper",
      "real_source_url": "https://world.openfoodfacts.org/product/0074410361372",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 903
+     "pop_rank": 903,
+     "type": "grain"
     },
     {
      "id": "asianmart-rice-paper-3-pack",
@@ -71035,7 +71098,8 @@
      "real_photo_key": "real-ricepaper",
      "real_source_url": "https://world.openfoodfacts.org/product/0074410361372",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 913
+     "pop_rank": 913,
+     "type": "grain"
     },
     {
      "id": "asianmart-ca-phe-sua-da-instant-coffee-stick-single",
@@ -71074,7 +71138,8 @@
      "real_photo_key": "real-suada",
      "real_source_url": "https://world.openfoodfacts.org/product/0086382043125",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 923
+     "pop_rank": 923,
+     "type": "drink"
     },
     {
      "id": "asianmart-vietnamese-condensed-milk-2-pack",
@@ -71116,7 +71181,8 @@
      "real_photo_key": "real-condensed-milk",
      "real_source_url": "https://world.openfoodfacts.org/product/8934673208369",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 933
+     "pop_rank": 933,
+     "type": "drink"
     },
     {
      "id": "asianmart-vietnamese-condensed-milk-3-pack",
@@ -71158,7 +71224,8 @@
      "real_photo_key": "real-condensed-milk",
      "real_source_url": "https://world.openfoodfacts.org/product/8934673208369",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 943
+     "pop_rank": 943,
+     "type": "drink"
     },
     {
      "id": "asianmart-coconut-water-single",
@@ -71198,7 +71265,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 953
+     "pop_rank": 953,
+     "type": "drink"
     },
     {
      "id": "asianmart-coconut-water-2-pack",
@@ -71241,7 +71309,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 963
+     "pop_rank": 963,
+     "type": "drink"
     },
     {
      "id": "asianmart-coconut-water-3-pack",
@@ -71284,7 +71353,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 971
+     "pop_rank": 971,
+     "type": "drink"
     },
     {
      "id": "asianmart-vietnamese-glutinous-rice-single",
@@ -71324,7 +71394,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 979
+     "pop_rank": 979,
+     "type": "grain"
     },
     {
      "id": "asianmart-dried-rice-noodles-single",
@@ -71363,7 +71434,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 987
+     "pop_rank": 987,
+     "type": "grain"
     },
     {
      "id": "asianmart-dried-rice-noodles-2-pack",
@@ -71405,7 +71477,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 995
+     "pop_rank": 995,
+     "type": "grain"
     },
     {
      "id": "asianmart-dried-rice-noodles-3-pack",
@@ -71447,7 +71520,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 1003
+     "pop_rank": 1003,
+     "type": "grain"
     },
     {
      "id": "asianmart-stir-fry-rice-noodles-single",
@@ -71486,7 +71560,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 1011
+     "pop_rank": 1011,
+     "type": "grain"
     },
     {
      "id": "asianmart-stir-fry-rice-noodles-2-pack",
@@ -71528,7 +71603,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 1020
+     "pop_rank": 1020,
+     "type": "grain"
     },
     {
      "id": "asianmart-stir-fry-rice-noodles-3-pack",
@@ -71570,7 +71646,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 1029
+     "pop_rank": 1029,
+     "type": "grain"
     },
     {
      "id": "asianmart-indomie-mi-goreng-single",
@@ -71611,7 +71688,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1037
+     "pop_rank": 1037,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-mi-goreng-2-pack",
@@ -71654,7 +71732,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1045
+     "pop_rank": 1045,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-mi-goreng-3-pack",
@@ -71697,7 +71776,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1053
+     "pop_rank": 1053,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-soto-single",
@@ -71738,7 +71818,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1061
+     "pop_rank": 1061,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-soto-2-pack",
@@ -71781,7 +71862,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1070
+     "pop_rank": 1070,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-soto-3-pack",
@@ -71824,7 +71906,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1079
+     "pop_rank": 1079,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-chicken-onion-single",
@@ -71865,7 +71948,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1088
+     "pop_rank": 1088,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-chicken-onion-2-pack",
@@ -71908,7 +71992,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1097
+     "pop_rank": 1097,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-chicken-onion-3-pack",
@@ -71951,7 +72036,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 1106
+     "pop_rank": 1106,
+     "type": "noodle"
     },
     {
      "id": "asianmart-sambal-pedas-single",
@@ -71991,7 +72077,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 1115
+     "pop_rank": 1115,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sambal-pedas-2-pack",
@@ -72034,7 +72121,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 1124
+     "pop_rank": 1124,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sambal-pedas-3-pack",
@@ -72077,7 +72165,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 1133
+     "pop_rank": 1133,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sambal-matah-single",
@@ -72117,7 +72206,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 1142
+     "pop_rank": 1142,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sambal-matah-2-pack",
@@ -72160,7 +72250,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 1151
+     "pop_rank": 1151,
+     "type": "sauce"
     },
     {
      "id": "asianmart-indonesian-palm-sugar-single",
@@ -72200,7 +72291,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273000767",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "인도네시아 팜슈가 등 공용",
-     "pop_rank": 1159
+     "pop_rank": 1159,
+     "type": "spice"
     },
     {
      "id": "asianmart-indonesian-palm-sugar-2-pack",
@@ -72243,7 +72335,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273000767",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "인도네시아 팜슈가 등 공용",
-     "pop_rank": 1167
+     "pop_rank": 1167,
+     "type": "spice"
     },
     {
      "id": "asianmart-oyster-sauce-2-pack",
@@ -72285,7 +72378,8 @@
      "real_photo_key": "real-oyster",
      "real_source_url": "https://world.openfoodfacts.org/product/0078895129960",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 1175
+     "pop_rank": 1175,
+     "type": "sauce"
     },
     {
      "id": "asianmart-lao-sticky-rice-single",
@@ -72325,7 +72419,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 1183
+     "pop_rank": 1183,
+     "type": "grain"
     },
     {
      "id": "asianmart-sri-lankan-coconut-milk-single",
@@ -72366,7 +72461,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 1191
+     "pop_rank": 1191,
+     "type": "drink"
     },
     {
      "id": "asianmart-sri-lankan-coconut-milk-2-pack",
@@ -72409,7 +72505,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 1199
+     "pop_rank": 1199,
+     "type": "drink"
     },
     {
      "id": "asianmart-sri-lankan-coconut-milk-3-pack",
@@ -72452,7 +72549,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 1207
+     "pop_rank": 1207,
+     "type": "drink"
     },
     {
      "id": "asianmart-nam-prik-pao-chili-paste-single",
@@ -72487,7 +72585,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1440
+     "pop_rank": 1440,
+     "type": "sauce"
     },
     {
      "id": "asianmart-red-curry-paste-single",
@@ -72522,7 +72621,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1445
+     "pop_rank": 1445,
+     "type": "sauce"
     },
     {
      "id": "asianmart-red-curry-paste-2-pack",
@@ -72560,7 +72660,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1450
+     "pop_rank": 1450,
+     "type": "sauce"
     },
     {
      "id": "asianmart-yellow-curry-paste-single",
@@ -72595,7 +72696,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1455
+     "pop_rank": 1455,
+     "type": "sauce"
     },
     {
      "id": "asianmart-yellow-curry-paste-2-pack",
@@ -72633,7 +72735,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1460
+     "pop_rank": 1460,
+     "type": "sauce"
     },
     {
      "id": "asianmart-laksa-paste-single",
@@ -72668,7 +72771,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1465
+     "pop_rank": 1465,
+     "type": "sauce"
     },
     {
      "id": "asianmart-laksa-paste-2-pack",
@@ -72706,7 +72810,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3900,
-     "pop_rank": 1470
+     "pop_rank": 1470,
+     "type": "sauce"
     },
     {
      "id": "asianmart-thai-milk-tea-stick-single",
@@ -72741,7 +72846,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1475
+     "pop_rank": 1475,
+     "type": "drink"
     },
     {
      "id": "asianmart-thai-rice-noodle-cup-single",
@@ -72777,7 +72883,8 @@
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1480
+     "pop_rank": 1480,
+     "type": "noodle"
     },
     {
      "id": "asianmart-thai-rice-noodle-cup-2-pack",
@@ -72815,7 +72922,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1400,
-     "pop_rank": 1485
+     "pop_rank": 1485,
+     "type": "noodle"
     },
     {
      "id": "asianmart-thai-rice-noodle-cup-3-pack",
@@ -72853,7 +72961,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1300,
-     "pop_rank": 1490
+     "pop_rank": 1490,
+     "type": "noodle"
     },
     {
      "id": "asianmart-tamarind-paste-2-pack",
@@ -72891,7 +73000,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1495
+     "pop_rank": 1495,
+     "type": "sauce"
     },
     {
      "id": "asianmart-dried-mango-single",
@@ -72930,7 +73040,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "dried-mango",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1F",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-banana-chips-single",
@@ -72969,7 +73080,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "banana-chips",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1C",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-banana-chips-2-pack",
@@ -73011,7 +73123,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "banana-chips",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1C",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-thai-fish-cake-dipping-sauce-single",
@@ -73046,7 +73159,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1515
+     "pop_rank": 1515,
+     "type": "sauce"
     },
     {
      "id": "asianmart-thai-fish-cake-dipping-sauce-2-pack",
@@ -73084,7 +73198,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2600,
-     "pop_rank": 1520
+     "pop_rank": 1520,
+     "type": "sauce"
     },
     {
      "id": "asianmart-thai-fish-cake-dipping-sauce-3-pack",
@@ -73122,7 +73237,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2633,
-     "pop_rank": 1525
+     "pop_rank": 1525,
+     "type": "sauce"
     },
     {
      "id": "asianmart-mi-goi-egg-noodles-single",
@@ -73158,7 +73274,8 @@
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1530
+     "pop_rank": 1530,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mi-goi-egg-noodles-2-pack",
@@ -73196,7 +73313,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1000,
-     "pop_rank": 1535
+     "pop_rank": 1535,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mi-goi-egg-noodles-3-pack",
@@ -73234,7 +73352,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 933,
-     "pop_rank": 1540
+     "pop_rank": 1540,
+     "type": "noodle"
     },
     {
      "id": "asianmart-bun-cha-dipping-sauce-single",
@@ -73269,7 +73388,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1545
+     "pop_rank": 1545,
+     "type": "sauce"
     },
     {
      "id": "asianmart-bun-cha-dipping-sauce-2-pack",
@@ -73307,7 +73427,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1550
+     "pop_rank": 1550,
+     "type": "sauce"
     },
     {
      "id": "asianmart-dried-lemongrass-single",
@@ -73342,7 +73463,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1555
+     "pop_rank": 1555,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-lemongrass-2-pack",
@@ -73380,7 +73502,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1560
+     "pop_rank": 1560,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-lemongrass-3-pack",
@@ -73418,7 +73541,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1565
+     "pop_rank": 1565,
+     "type": "spice"
     },
     {
      "id": "asianmart-kaffir-lime-leaves-single",
@@ -73453,7 +73577,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1570
+     "pop_rank": 1570,
+     "type": "spice"
     },
     {
      "id": "asianmart-kaffir-lime-leaves-2-pack",
@@ -73491,7 +73616,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1575
+     "pop_rank": 1575,
+     "type": "spice"
     },
     {
      "id": "asianmart-kaffir-lime-leaves-3-pack",
@@ -73529,7 +73655,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1580
+     "pop_rank": 1580,
+     "type": "spice"
     },
     {
      "id": "asianmart-vietnamese-chili-sauce-single",
@@ -73564,7 +73691,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1585
+     "pop_rank": 1585,
+     "type": "sauce"
     },
     {
      "id": "asianmart-vietnamese-chili-sauce-2-pack",
@@ -73602,7 +73730,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1590
+     "pop_rank": 1590,
+     "type": "sauce"
     },
     {
      "id": "asianmart-vietnamese-drip-bag-coffee-single",
@@ -73637,7 +73766,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1595
+     "pop_rank": 1595,
+     "type": "drink"
     },
     {
      "id": "asianmart-vietnamese-rice-flour-single",
@@ -73672,7 +73802,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1600
+     "pop_rank": 1600,
+     "type": "grain"
     },
     {
      "id": "asianmart-vietnamese-rice-flour-2-pack",
@@ -73710,7 +73841,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2250,
-     "pop_rank": 1605
+     "pop_rank": 1605,
+     "type": "grain"
     },
     {
      "id": "asianmart-vietnamese-rice-flour-3-pack",
@@ -73748,7 +73880,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2267,
-     "pop_rank": 1610
+     "pop_rank": 1610,
+     "type": "grain"
     },
     {
      "id": "asianmart-pho-bouillon-cube-single",
@@ -73783,7 +73916,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1615
+     "pop_rank": 1615,
+     "type": "spice"
     },
     {
      "id": "asianmart-pho-bouillon-cube-2-pack",
@@ -73821,7 +73955,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2600,
-     "pop_rank": 1620
+     "pop_rank": 1620,
+     "type": "spice"
     },
     {
      "id": "asianmart-pho-bouillon-cube-3-pack",
@@ -73859,7 +73994,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2633,
-     "pop_rank": 1625
+     "pop_rank": 1625,
+     "type": "spice"
     },
     {
      "id": "asianmart-vietnamese-mung-beans-single",
@@ -73894,7 +74030,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1629
+     "pop_rank": 1629,
+     "type": "grain"
     },
     {
      "id": "asianmart-vietnamese-mung-beans-2-pack",
@@ -73932,7 +74069,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 1633
+     "pop_rank": 1633,
+     "type": "grain"
     },
     {
      "id": "asianmart-vietnamese-mung-beans-3-pack",
@@ -73970,7 +74108,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 1637
+     "pop_rank": 1637,
+     "type": "grain"
     },
     {
      "id": "asianmart-kecap-manis-sweet-soy-sauce-single",
@@ -74005,7 +74144,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1641
+     "pop_rank": 1641,
+     "type": "sauce"
     },
     {
      "id": "asianmart-kecap-manis-sweet-soy-sauce-2-pack",
@@ -74043,7 +74183,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1645
+     "pop_rank": 1645,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-soy-sauce-single",
@@ -74078,7 +74219,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1649
+     "pop_rank": 1649,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-soy-sauce-2-pack",
@@ -74116,7 +74258,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 1653
+     "pop_rank": 1653,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-soy-sauce-3-pack",
@@ -74154,7 +74297,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 1657
+     "pop_rank": 1657,
+     "type": "sauce"
     },
     {
      "id": "asianmart-indonesian-coffee-stick-single",
@@ -74189,7 +74333,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1661
+     "pop_rank": 1661,
+     "type": "drink"
     },
     {
      "id": "asianmart-indonesian-coffee-stick-2-pack",
@@ -74227,7 +74372,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1665
+     "pop_rank": 1665,
+     "type": "drink"
     },
     {
      "id": "asianmart-indonesian-coffee-stick-3-pack",
@@ -74265,7 +74411,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1669
+     "pop_rank": 1669,
+     "type": "drink"
     },
     {
      "id": "asianmart-teh-tarik-milk-tea-stick-single",
@@ -74300,7 +74447,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1673
+     "pop_rank": 1673,
+     "type": "drink"
     },
     {
      "id": "asianmart-teh-tarik-milk-tea-stick-2-pack",
@@ -74338,7 +74486,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1677
+     "pop_rank": 1677,
+     "type": "drink"
     },
     {
      "id": "asianmart-rendang-paste-single",
@@ -74373,7 +74522,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1681
+     "pop_rank": 1681,
+     "type": "sauce"
     },
     {
      "id": "asianmart-rendang-paste-2-pack",
@@ -74411,7 +74561,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3600,
-     "pop_rank": 1685
+     "pop_rank": 1685,
+     "type": "sauce"
     },
     {
      "id": "asianmart-satay-paste-single",
@@ -74446,7 +74597,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1689
+     "pop_rank": 1689,
+     "type": "sauce"
     },
     {
      "id": "asianmart-satay-paste-2-pack",
@@ -74484,7 +74636,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3600,
-     "pop_rank": 1693
+     "pop_rank": 1693,
+     "type": "sauce"
     },
     {
      "id": "asianmart-nasi-goreng-paste-single",
@@ -74519,7 +74672,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1697
+     "pop_rank": 1697,
+     "type": "sauce"
     },
     {
      "id": "asianmart-nasi-goreng-paste-2-pack",
@@ -74557,7 +74711,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1701
+     "pop_rank": 1701,
+     "type": "sauce"
     },
     {
      "id": "asianmart-krupuk-crackers-single",
@@ -74596,7 +74751,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "krupuk",
      "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-krupuk-crackers-2-pack",
@@ -74638,7 +74794,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "krupuk",
      "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-krupuk-crackers-3-pack",
@@ -74680,7 +74837,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "krupuk",
      "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-indonesian-rice-single",
@@ -74715,7 +74873,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1717
+     "pop_rank": 1717,
+     "type": "grain"
     },
     {
      "id": "asianmart-instant-bubur-ayam-single",
@@ -74750,7 +74909,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1721
+     "pop_rank": 1721,
+     "type": "instant"
     },
     {
      "id": "asianmart-instant-bubur-ayam-2-pack",
@@ -74788,7 +74948,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1725
+     "pop_rank": 1725,
+     "type": "instant"
     },
     {
      "id": "asianmart-instant-bubur-ayam-3-pack",
@@ -74826,7 +74987,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1729
+     "pop_rank": 1729,
+     "type": "instant"
     },
     {
      "id": "asianmart-basmati-rice-single",
@@ -74861,7 +75023,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1733
+     "pop_rank": 1733,
+     "type": "grain"
     },
     {
      "id": "asianmart-atta-whole-wheat-flour-2-pack",
@@ -74899,7 +75062,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1737
+     "pop_rank": 1737,
+     "type": "grain"
     },
     {
      "id": "asianmart-red-lentil-dal-single",
@@ -74934,7 +75098,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1741
+     "pop_rank": 1741,
+     "type": "grain"
     },
     {
      "id": "asianmart-red-lentil-dal-2-pack",
@@ -74972,7 +75137,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 1745
+     "pop_rank": 1745,
+     "type": "grain"
     },
     {
      "id": "asianmart-red-lentil-dal-3-pack",
@@ -75010,7 +75176,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 1748
+     "pop_rank": 1748,
+     "type": "grain"
     },
     {
      "id": "asianmart-chickpeas-2-pack",
@@ -75048,7 +75215,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 1751
+     "pop_rank": 1751,
+     "type": "grain"
     },
     {
      "id": "asianmart-chickpeas-3-pack",
@@ -75086,7 +75254,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 1754
+     "pop_rank": 1754,
+     "type": "grain"
     },
     {
      "id": "asianmart-curry-masala-single",
@@ -75121,7 +75290,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1757
+     "pop_rank": 1757,
+     "type": "spice"
     },
     {
      "id": "asianmart-curry-masala-2-pack",
@@ -75159,7 +75329,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1760
+     "pop_rank": 1760,
+     "type": "spice"
     },
     {
      "id": "asianmart-curry-masala-3-pack",
@@ -75197,7 +75368,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1763
+     "pop_rank": 1763,
+     "type": "spice"
     },
     {
      "id": "asianmart-biryani-masala-2-pack",
@@ -75235,7 +75407,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1765
+     "pop_rank": 1765,
+     "type": "spice"
     },
     {
      "id": "asianmart-biryani-masala-3-pack",
@@ -75273,7 +75446,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1767
+     "pop_rank": 1767,
+     "type": "spice"
     },
     {
      "id": "asianmart-cumin-powder-2-pack",
@@ -75311,7 +75485,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1769
+     "pop_rank": 1769,
+     "type": "spice"
     },
     {
      "id": "asianmart-cumin-powder-3-pack",
@@ -75349,7 +75524,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1771
+     "pop_rank": 1771,
+     "type": "spice"
     },
     {
      "id": "asianmart-turmeric-powder-2-pack",
@@ -75387,7 +75563,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1773
+     "pop_rank": 1773,
+     "type": "spice"
     },
     {
      "id": "asianmart-turmeric-powder-3-pack",
@@ -75425,7 +75602,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1775
+     "pop_rank": 1775,
+     "type": "spice"
     },
     {
      "id": "asianmart-nepali-chili-powder-single",
@@ -75460,7 +75638,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1777
+     "pop_rank": 1777,
+     "type": "spice"
     },
     {
      "id": "asianmart-nepali-chili-powder-2-pack",
@@ -75498,7 +75677,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1779
+     "pop_rank": 1779,
+     "type": "spice"
     },
     {
      "id": "asianmart-nepali-chili-powder-3-pack",
@@ -75536,7 +75716,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1781
+     "pop_rank": 1781,
+     "type": "spice"
     },
     {
      "id": "asianmart-chai-masala-single",
@@ -75571,7 +75752,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1783
+     "pop_rank": 1783,
+     "type": "spice"
     },
     {
      "id": "asianmart-chai-masala-2-pack",
@@ -75609,7 +75791,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2250,
-     "pop_rank": 1785
+     "pop_rank": 1785,
+     "type": "spice"
     },
     {
      "id": "asianmart-chai-masala-3-pack",
@@ -75647,7 +75830,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2267,
-     "pop_rank": 1787
+     "pop_rank": 1787,
+     "type": "spice"
     },
     {
      "id": "asianmart-nepali-black-tea-single",
@@ -75682,7 +75866,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1789
+     "pop_rank": 1789,
+     "type": "drink"
     },
     {
      "id": "asianmart-nepali-black-tea-2-pack",
@@ -75720,7 +75905,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1791
+     "pop_rank": 1791,
+     "type": "drink"
     },
     {
      "id": "asianmart-papad-crisp-single",
@@ -75759,7 +75945,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-papad-crisp-2-pack",
@@ -75801,7 +75988,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-papad-crisp-3-pack",
@@ -75843,7 +76031,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-wai-wai-noodles-single",
@@ -75879,7 +76068,8 @@
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1799
+     "pop_rank": 1799,
+     "type": "noodle"
     },
     {
      "id": "asianmart-wai-wai-noodles-2-pack",
@@ -75917,7 +76107,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1000,
-     "pop_rank": 1801
+     "pop_rank": 1801,
+     "type": "noodle"
     },
     {
      "id": "asianmart-wai-wai-noodles-3-pack",
@@ -75955,7 +76146,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 933,
-     "pop_rank": 1803
+     "pop_rank": 1803,
+     "type": "noodle"
     },
     {
      "id": "asianmart-tandoori-masala-single",
@@ -75990,7 +76182,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1805
+     "pop_rank": 1805,
+     "type": "spice"
     },
     {
      "id": "asianmart-tandoori-masala-2-pack",
@@ -76028,7 +76221,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1807
+     "pop_rank": 1807,
+     "type": "spice"
     },
     {
      "id": "asianmart-tandoori-masala-3-pack",
@@ -76066,7 +76260,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1810
+     "pop_rank": 1810,
+     "type": "spice"
     },
     {
      "id": "asianmart-gram-flour-besan-single",
@@ -76101,7 +76296,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1813
+     "pop_rank": 1813,
+     "type": "grain"
     },
     {
      "id": "asianmart-gram-flour-besan-2-pack",
@@ -76139,7 +76335,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 1816
+     "pop_rank": 1816,
+     "type": "grain"
     },
     {
      "id": "asianmart-gram-flour-besan-3-pack",
@@ -76177,7 +76374,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 1819
+     "pop_rank": 1819,
+     "type": "grain"
     },
     {
      "id": "asianmart-doubanjiang-chili-bean-paste-single",
@@ -76212,7 +76410,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1822
+     "pop_rank": 1822,
+     "type": "sauce"
     },
     {
      "id": "asianmart-doubanjiang-chili-bean-paste-2-pack",
@@ -76250,7 +76449,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1825
+     "pop_rank": 1825,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-bean-sauce-single",
@@ -76285,7 +76485,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1828
+     "pop_rank": 1828,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-bean-sauce-2-pack",
@@ -76323,7 +76524,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1831
+     "pop_rank": 1831,
+     "type": "sauce"
     },
     {
      "id": "asianmart-chinese-chili-oil-single",
@@ -76358,7 +76560,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1834
+     "pop_rank": 1834,
+     "type": "sauce"
     },
     {
      "id": "asianmart-chinese-chili-oil-2-pack",
@@ -76396,7 +76599,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1837
+     "pop_rank": 1837,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sichuan-peppercorn-single",
@@ -76431,7 +76635,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1840
+     "pop_rank": 1840,
+     "type": "spice"
     },
     {
      "id": "asianmart-sichuan-peppercorn-2-pack",
@@ -76469,7 +76674,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1843
+     "pop_rank": 1843,
+     "type": "spice"
     },
     {
      "id": "asianmart-sichuan-peppercorn-3-pack",
@@ -76507,7 +76713,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1846
+     "pop_rank": 1846,
+     "type": "spice"
     },
     {
      "id": "asianmart-star-anise-single",
@@ -76542,7 +76749,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1849
+     "pop_rank": 1849,
+     "type": "spice"
     },
     {
      "id": "asianmart-star-anise-2-pack",
@@ -76580,7 +76788,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1852
+     "pop_rank": 1852,
+     "type": "spice"
     },
     {
      "id": "asianmart-star-anise-3-pack",
@@ -76618,7 +76827,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1855
+     "pop_rank": 1855,
+     "type": "spice"
     },
     {
      "id": "asianmart-cassia-bark-single",
@@ -76653,7 +76863,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1858
+     "pop_rank": 1858,
+     "type": "spice"
     },
     {
      "id": "asianmart-cassia-bark-2-pack",
@@ -76691,7 +76902,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1861
+     "pop_rank": 1861,
+     "type": "spice"
     },
     {
      "id": "asianmart-cassia-bark-3-pack",
@@ -76729,7 +76941,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1864
+     "pop_rank": 1864,
+     "type": "spice"
     },
     {
      "id": "asianmart-five-spice-powder-single",
@@ -76764,7 +76977,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1867
+     "pop_rank": 1867,
+     "type": "spice"
     },
     {
      "id": "asianmart-five-spice-powder-2-pack",
@@ -76802,7 +77016,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1870
+     "pop_rank": 1870,
+     "type": "spice"
     },
     {
      "id": "asianmart-five-spice-powder-3-pack",
@@ -76840,7 +77055,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1873
+     "pop_rank": 1873,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-shiitake-single",
@@ -76875,7 +77091,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1876
+     "pop_rank": 1876,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-shiitake-2-pack",
@@ -76913,7 +77130,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1879
+     "pop_rank": 1879,
+     "type": "spice"
     },
     {
      "id": "asianmart-wood-ear-mushrooms-single",
@@ -76948,7 +77166,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1882
+     "pop_rank": 1882,
+     "type": "spice"
     },
     {
      "id": "asianmart-wood-ear-mushrooms-2-pack",
@@ -76986,7 +77205,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 1885
+     "pop_rank": 1885,
+     "type": "spice"
     },
     {
      "id": "asianmart-wood-ear-mushrooms-3-pack",
@@ -77024,7 +77244,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 1888
+     "pop_rank": 1888,
+     "type": "spice"
     },
     {
      "id": "asianmart-wonton-wrappers-single",
@@ -77059,7 +77280,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1891
+     "pop_rank": 1891,
+     "type": "grain"
     },
     {
      "id": "asianmart-wonton-wrappers-2-pack",
@@ -77097,7 +77319,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1894
+     "pop_rank": 1894,
+     "type": "grain"
     },
     {
      "id": "asianmart-wonton-wrappers-3-pack",
@@ -77135,7 +77358,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1897
+     "pop_rank": 1897,
+     "type": "grain"
     },
     {
      "id": "asianmart-spring-roll-wrappers-single",
@@ -77170,7 +77394,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1900
+     "pop_rank": 1900,
+     "type": "grain"
     },
     {
      "id": "asianmart-spring-roll-wrappers-2-pack",
@@ -77208,7 +77433,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1903
+     "pop_rank": 1903,
+     "type": "grain"
     },
     {
      "id": "asianmart-spring-roll-wrappers-3-pack",
@@ -77246,7 +77472,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1906
+     "pop_rank": 1906,
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-rock-sugar-single",
@@ -77281,7 +77508,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1909
+     "pop_rank": 1909,
+     "type": "spice"
     },
     {
      "id": "asianmart-chinese-rock-sugar-2-pack",
@@ -77319,7 +77547,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2250,
-     "pop_rank": 1912
+     "pop_rank": 1912,
+     "type": "spice"
     },
     {
      "id": "asianmart-chinese-rock-sugar-3-pack",
@@ -77357,7 +77586,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2267,
-     "pop_rank": 1914
+     "pop_rank": 1914,
+     "type": "spice"
     },
     {
      "id": "asianmart-corn-starch-single",
@@ -77392,7 +77622,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1916
+     "pop_rank": 1916,
+     "type": "grain"
     },
     {
      "id": "asianmart-corn-starch-2-pack",
@@ -77430,7 +77661,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1918
+     "pop_rank": 1918,
+     "type": "grain"
     },
     {
      "id": "asianmart-corn-starch-3-pack",
@@ -77468,7 +77700,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1920
+     "pop_rank": 1920,
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-green-tea-single",
@@ -77503,7 +77736,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1922
+     "pop_rank": 1922,
+     "type": "drink"
     },
     {
      "id": "asianmart-chinese-green-tea-2-pack",
@@ -77541,7 +77775,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3600,
-     "pop_rank": 1924
+     "pop_rank": 1924,
+     "type": "drink"
     },
     {
      "id": "asianmart-chinese-instant-noodle-cup-single",
@@ -77577,7 +77812,8 @@
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 1926
+     "pop_rank": 1926,
+     "type": "noodle"
     },
     {
      "id": "asianmart-chinese-instant-noodle-cup-2-pack",
@@ -77615,7 +77851,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1300,
-     "pop_rank": 1928
+     "pop_rank": 1928,
+     "type": "noodle"
     },
     {
      "id": "asianmart-chinese-instant-noodle-cup-3-pack",
@@ -77653,7 +77890,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1233,
-     "pop_rank": 1930
+     "pop_rank": 1930,
+     "type": "noodle"
     },
     {
      "id": "asianmart-devzira-rice-single",
@@ -77688,7 +77926,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1932
+     "pop_rank": 1932,
+     "type": "grain"
     },
     {
      "id": "asianmart-buckwheat-groats-single",
@@ -77723,7 +77962,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1934
+     "pop_rank": 1934,
+     "type": "grain"
     },
     {
      "id": "asianmart-buckwheat-groats-2-pack",
@@ -77761,7 +78001,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1936
+     "pop_rank": 1936,
+     "type": "grain"
     },
     {
      "id": "asianmart-sunflower-oil-single",
@@ -77796,7 +78037,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1938
+     "pop_rank": 1938,
+     "type": "spice"
     },
     {
      "id": "asianmart-lagman-sauce-single",
@@ -77831,7 +78073,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1940
+     "pop_rank": 1940,
+     "type": "sauce"
     },
     {
      "id": "asianmart-lagman-sauce-2-pack",
@@ -77869,7 +78112,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1942
+     "pop_rank": 1942,
+     "type": "sauce"
     },
     {
      "id": "asianmart-flour-for-plov-single",
@@ -77904,7 +78148,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1944
+     "pop_rank": 1944,
+     "type": "grain"
     },
     {
      "id": "asianmart-flour-for-plov-2-pack",
@@ -77942,7 +78187,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2250,
-     "pop_rank": 1946
+     "pop_rank": 1946,
+     "type": "grain"
     },
     {
      "id": "asianmart-flour-for-plov-3-pack",
@@ -77980,7 +78226,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2267,
-     "pop_rank": 1948
+     "pop_rank": 1948,
+     "type": "grain"
     },
     {
      "id": "asianmart-pickled-cucumbers-single",
@@ -78015,7 +78262,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1950
+     "pop_rank": 1950,
+     "type": "etc"
     },
     {
      "id": "asianmart-pickled-cucumbers-2-pack",
@@ -78053,7 +78301,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1952
+     "pop_rank": 1952,
+     "type": "etc"
     },
     {
      "id": "asianmart-pickled-tomatoes-single",
@@ -78088,7 +78337,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1954
+     "pop_rank": 1954,
+     "type": "etc"
     },
     {
      "id": "asianmart-pickled-tomatoes-2-pack",
@@ -78126,7 +78376,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1956
+     "pop_rank": 1956,
+     "type": "etc"
     },
     {
      "id": "asianmart-lamb-stock-cube-single",
@@ -78161,7 +78412,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1958
+     "pop_rank": 1958,
+     "type": "spice"
     },
     {
      "id": "asianmart-lamb-stock-cube-2-pack",
@@ -78199,7 +78451,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1960
+     "pop_rank": 1960,
+     "type": "spice"
     },
     {
      "id": "asianmart-lamb-stock-cube-3-pack",
@@ -78237,7 +78490,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1962
+     "pop_rank": 1962,
+     "type": "spice"
     },
     {
      "id": "asianmart-uzbek-curry-powder-single",
@@ -78272,7 +78526,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1964
+     "pop_rank": 1964,
+     "type": "spice"
     },
     {
      "id": "asianmart-uzbek-curry-powder-2-pack",
@@ -78310,7 +78565,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1966
+     "pop_rank": 1966,
+     "type": "spice"
     },
     {
      "id": "asianmart-uzbek-curry-powder-3-pack",
@@ -78348,7 +78604,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1968
+     "pop_rank": 1968,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-apricots-single",
@@ -78383,7 +78640,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1970
+     "pop_rank": 1970,
+     "type": "snack"
     },
     {
      "id": "asianmart-dried-apricots-2-pack",
@@ -78421,7 +78679,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1972
+     "pop_rank": 1972,
+     "type": "snack"
     },
     {
      "id": "asianmart-raisins-single",
@@ -78456,7 +78715,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1974
+     "pop_rank": 1974,
+     "type": "snack"
     },
     {
      "id": "asianmart-raisins-2-pack",
@@ -78494,7 +78754,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1976
+     "pop_rank": 1976,
+     "type": "snack"
     },
     {
      "id": "asianmart-uzbek-green-tea-single",
@@ -78529,7 +78790,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1978
+     "pop_rank": 1978,
+     "type": "drink"
     },
     {
      "id": "asianmart-uzbek-green-tea-2-pack",
@@ -78567,7 +78829,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 1979
+     "pop_rank": 1979,
+     "type": "drink"
     },
     {
      "id": "asianmart-mongolian-flour-single",
@@ -78602,7 +78865,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1980
+     "pop_rank": 1980,
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-flour-2-pack",
@@ -78640,7 +78904,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2250,
-     "pop_rank": 1981
+     "pop_rank": 1981,
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-flour-3-pack",
@@ -78678,7 +78943,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2267,
-     "pop_rank": 1982
+     "pop_rank": 1982,
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-milk-tea-powder-single",
@@ -78713,7 +78979,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1983
+     "pop_rank": 1983,
+     "type": "drink"
     },
     {
      "id": "asianmart-mongolian-milk-tea-powder-2-pack",
@@ -78751,7 +79018,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1985
+     "pop_rank": 1985,
+     "type": "drink"
     },
     {
      "id": "asianmart-mongolian-tea-leaves-single",
@@ -78786,7 +79054,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1987
+     "pop_rank": 1987,
+     "type": "drink"
     },
     {
      "id": "asianmart-mongolian-tea-leaves-2-pack",
@@ -78824,7 +79093,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1989
+     "pop_rank": 1989,
+     "type": "drink"
     },
     {
      "id": "asianmart-dried-bean-curd-single",
@@ -78859,7 +79129,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1991
+     "pop_rank": 1991,
+     "type": "etc"
     },
     {
      "id": "asianmart-dried-bean-curd-2-pack",
@@ -78897,7 +79168,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 1993
+     "pop_rank": 1993,
+     "type": "etc"
     },
     {
      "id": "asianmart-mutton-stock-cube-single",
@@ -78932,7 +79204,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 1995
+     "pop_rank": 1995,
+     "type": "spice"
     },
     {
      "id": "asianmart-mutton-stock-cube-2-pack",
@@ -78970,7 +79243,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 1997
+     "pop_rank": 1997,
+     "type": "spice"
     },
     {
      "id": "asianmart-mutton-stock-cube-3-pack",
@@ -79008,7 +79282,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 1999
+     "pop_rank": 1999,
+     "type": "spice"
     },
     {
      "id": "asianmart-mongolian-rice-single",
@@ -79043,7 +79318,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2001
+     "pop_rank": 2001,
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-rice-2-pack",
@@ -79081,7 +79357,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3600,
-     "pop_rank": 2003
+     "pop_rank": 2003,
+     "type": "grain"
     },
     {
      "id": "asianmart-dried-mushrooms-single",
@@ -79116,7 +79393,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2005
+     "pop_rank": 2005,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-mushrooms-2-pack",
@@ -79154,7 +79432,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2007
+     "pop_rank": 2007,
+     "type": "spice"
     },
     {
      "id": "asianmart-mongolian-style-beef-jerky-single",
@@ -79189,7 +79468,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2009
+     "pop_rank": 2009,
+     "type": "snack"
     },
     {
      "id": "asianmart-mongolian-milk-candy-single",
@@ -79224,7 +79504,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2011
+     "pop_rank": 2011,
+     "type": "snack"
     },
     {
      "id": "asianmart-mongolian-milk-candy-2-pack",
@@ -79262,7 +79543,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2013
+     "pop_rank": 2013,
+     "type": "snack"
     },
     {
      "id": "asianmart-salted-butter-tea-powder-single",
@@ -79297,7 +79579,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2015
+     "pop_rank": 2015,
+     "type": "drink"
     },
     {
      "id": "asianmart-salted-butter-tea-powder-2-pack",
@@ -79335,7 +79618,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2017
+     "pop_rank": 2017,
+     "type": "drink"
     },
     {
      "id": "asianmart-indian-basmati-rice-single",
@@ -79370,7 +79654,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2019
+     "pop_rank": 2019,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-curry-powder-single",
@@ -79405,7 +79690,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2021
+     "pop_rank": 2021,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-curry-powder-2-pack",
@@ -79443,7 +79729,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 2023
+     "pop_rank": 2023,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-curry-powder-3-pack",
@@ -79481,7 +79768,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 2025
+     "pop_rank": 2025,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-chai-masala-single",
@@ -79516,7 +79804,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2027
+     "pop_rank": 2027,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-chai-masala-2-pack",
@@ -79554,7 +79843,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2250,
-     "pop_rank": 2029
+     "pop_rank": 2029,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-chai-masala-3-pack",
@@ -79592,7 +79882,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2267,
-     "pop_rank": 2031
+     "pop_rank": 2031,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-red-lentils-single",
@@ -79627,7 +79918,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2033
+     "pop_rank": 2033,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-red-lentils-2-pack",
@@ -79665,7 +79957,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 2035
+     "pop_rank": 2035,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-red-lentils-3-pack",
@@ -79703,7 +79996,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 2037
+     "pop_rank": 2037,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-chickpeas-single",
@@ -79738,7 +80032,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2039
+     "pop_rank": 2039,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-chickpeas-2-pack",
@@ -79776,7 +80071,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 2041
+     "pop_rank": 2041,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-chickpeas-3-pack",
@@ -79814,7 +80110,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 2043
+     "pop_rank": 2043,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-atta-single",
@@ -79849,7 +80146,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2045
+     "pop_rank": 2045,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-atta-2-pack",
@@ -79887,7 +80185,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2047
+     "pop_rank": 2047,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-tandoori-masala-single",
@@ -79922,7 +80221,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2049
+     "pop_rank": 2049,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-tandoori-masala-2-pack",
@@ -79960,7 +80260,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 2051
+     "pop_rank": 2051,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-tandoori-masala-3-pack",
@@ -79998,7 +80299,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 2053
+     "pop_rank": 2053,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-black-tea-single",
@@ -80033,7 +80335,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2055
+     "pop_rank": 2055,
+     "type": "drink"
     },
     {
      "id": "asianmart-indian-black-tea-2-pack",
@@ -80071,7 +80374,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 2057
+     "pop_rank": 2057,
+     "type": "drink"
     },
     {
      "id": "asianmart-indian-papad-single",
@@ -80110,7 +80414,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-indian-papad-2-pack",
@@ -80152,7 +80457,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-indian-papad-3-pack",
@@ -80194,7 +80500,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-indian-instant-noodles-single",
@@ -80230,7 +80537,8 @@
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2065
+     "pop_rank": 2065,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indian-instant-noodles-2-pack",
@@ -80268,7 +80576,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1000,
-     "pop_rank": 2067
+     "pop_rank": 2067,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indian-instant-noodles-3-pack",
@@ -80306,7 +80615,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 933,
-     "pop_rank": 2068
+     "pop_rank": 2068,
+     "type": "noodle"
     },
     {
      "id": "asianmart-cambodian-fish-sauce-single",
@@ -80341,7 +80651,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2069
+     "pop_rank": 2069,
+     "type": "sauce"
     },
     {
      "id": "asianmart-cambodian-fish-sauce-2-pack",
@@ -80379,7 +80690,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2070
+     "pop_rank": 2070,
+     "type": "sauce"
     },
     {
      "id": "asianmart-prahok-fermented-fish-paste-single",
@@ -80414,7 +80726,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2072
+     "pop_rank": 2072,
+     "type": "sauce"
     },
     {
      "id": "asianmart-prahok-fermented-fish-paste-2-pack",
@@ -80452,7 +80765,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3600,
-     "pop_rank": 2074
+     "pop_rank": 2074,
+     "type": "sauce"
     },
     {
      "id": "asianmart-cambodian-rice-noodles-single",
@@ -80487,7 +80801,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2076
+     "pop_rank": 2076,
+     "type": "grain"
     },
     {
      "id": "asianmart-cambodian-rice-noodles-2-pack",
@@ -80525,7 +80840,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 2078
+     "pop_rank": 2078,
+     "type": "grain"
     },
     {
      "id": "asianmart-cambodian-rice-noodles-3-pack",
@@ -80563,7 +80879,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 2080
+     "pop_rank": 2080,
+     "type": "grain"
     },
     {
      "id": "asianmart-cambodian-instant-noodles-single",
@@ -80599,7 +80916,8 @@
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2082
+     "pop_rank": 2082,
+     "type": "noodle"
     },
     {
      "id": "asianmart-cambodian-instant-noodles-2-pack",
@@ -80637,7 +80955,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1000,
-     "pop_rank": 2083
+     "pop_rank": 2083,
+     "type": "noodle"
     },
     {
      "id": "asianmart-cambodian-instant-noodles-3-pack",
@@ -80675,7 +80994,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 933,
-     "pop_rank": 2085
+     "pop_rank": 2085,
+     "type": "noodle"
     },
     {
      "id": "asianmart-myanmar-fish-sauce-single",
@@ -80710,7 +81030,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2087
+     "pop_rank": 2087,
+     "type": "sauce"
     },
     {
      "id": "asianmart-myanmar-fish-sauce-2-pack",
@@ -80748,7 +81069,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2089
+     "pop_rank": 2089,
+     "type": "sauce"
     },
     {
      "id": "asianmart-balachaung-paste-single",
@@ -80783,7 +81105,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2091
+     "pop_rank": 2091,
+     "type": "sauce"
     },
     {
      "id": "asianmart-balachaung-paste-2-pack",
@@ -80821,7 +81144,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3350,
-     "pop_rank": 2093
+     "pop_rank": 2093,
+     "type": "sauce"
     },
     {
      "id": "asianmart-mohinga-rice-noodles-single",
@@ -80856,7 +81180,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2095
+     "pop_rank": 2095,
+     "type": "grain"
     },
     {
      "id": "asianmart-mohinga-rice-noodles-2-pack",
@@ -80894,7 +81219,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 2097
+     "pop_rank": 2097,
+     "type": "grain"
     },
     {
      "id": "asianmart-mohinga-rice-noodles-3-pack",
@@ -80932,7 +81258,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 2099
+     "pop_rank": 2099,
+     "type": "grain"
     },
     {
      "id": "asianmart-myanmar-milk-tea-stick-single",
@@ -80967,7 +81294,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2101
+     "pop_rank": 2101,
+     "type": "drink"
     },
     {
      "id": "asianmart-myanmar-milk-tea-stick-2-pack",
@@ -81005,7 +81333,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2103
+     "pop_rank": 2103,
+     "type": "drink"
     },
     {
      "id": "asianmart-lao-rice-noodles-single",
@@ -81040,7 +81369,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2105
+     "pop_rank": 2105,
+     "type": "grain"
     },
     {
      "id": "asianmart-lao-rice-noodles-2-pack",
@@ -81078,7 +81408,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 2107
+     "pop_rank": 2107,
+     "type": "grain"
     },
     {
      "id": "asianmart-lao-rice-noodles-3-pack",
@@ -81116,7 +81447,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 2109
+     "pop_rank": 2109,
+     "type": "grain"
     },
     {
      "id": "asianmart-lao-tam-mak-hoong-sauce-single",
@@ -81151,7 +81483,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2111
+     "pop_rank": 2111,
+     "type": "sauce"
     },
     {
      "id": "asianmart-lao-tam-mak-hoong-sauce-2-pack",
@@ -81189,7 +81522,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2600,
-     "pop_rank": 2113
+     "pop_rank": 2113,
+     "type": "sauce"
     },
     {
      "id": "asianmart-lao-tam-mak-hoong-sauce-3-pack",
@@ -81227,7 +81561,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2633,
-     "pop_rank": 2115
+     "pop_rank": 2115,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sri-lankan-curry-powder-single",
@@ -81262,7 +81597,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2117
+     "pop_rank": 2117,
+     "type": "spice"
     },
     {
      "id": "asianmart-sri-lankan-curry-powder-2-pack",
@@ -81300,7 +81636,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1950,
-     "pop_rank": 2119
+     "pop_rank": 2119,
+     "type": "spice"
     },
     {
      "id": "asianmart-sri-lankan-curry-powder-3-pack",
@@ -81338,7 +81675,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1967,
-     "pop_rank": 2121
+     "pop_rank": 2121,
+     "type": "spice"
     },
     {
      "id": "asianmart-ceylon-black-tea-single",
@@ -81373,7 +81711,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2123
+     "pop_rank": 2123,
+     "type": "drink"
     },
     {
      "id": "asianmart-ceylon-black-tea-2-pack",
@@ -81411,7 +81750,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2125
+     "pop_rank": 2125,
+     "type": "drink"
     },
     {
      "id": "asianmart-sri-lankan-rice-single",
@@ -81446,7 +81786,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2127
+     "pop_rank": 2127,
+     "type": "grain"
     },
     {
      "id": "asianmart-sri-lankan-rice-2-pack",
@@ -81484,7 +81825,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3600,
-     "pop_rank": 2129
+     "pop_rank": 2129,
+     "type": "grain"
     },
     {
      "id": "asianmart-russian-borscht-soup-base-single",
@@ -81519,7 +81861,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2131
+     "pop_rank": 2131,
+     "type": "sauce"
     },
     {
      "id": "asianmart-russian-borscht-soup-base-2-pack",
@@ -81557,7 +81900,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2133
+     "pop_rank": 2133,
+     "type": "sauce"
     },
     {
      "id": "asianmart-russian-buckwheat-single",
@@ -81592,7 +81936,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2135
+     "pop_rank": 2135,
+     "type": "grain"
     },
     {
      "id": "asianmart-russian-buckwheat-2-pack",
@@ -81630,7 +81975,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2137
+     "pop_rank": 2137,
+     "type": "grain"
     },
     {
      "id": "asianmart-russian-sunflower-oil-single",
@@ -81665,7 +82011,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2139
+     "pop_rank": 2139,
+     "type": "spice"
     },
     {
      "id": "asianmart-russian-sunflower-oil-2-pack",
@@ -81703,7 +82050,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 4000,
-     "pop_rank": 2141
+     "pop_rank": 2141,
+     "type": "spice"
     },
     {
      "id": "asianmart-russian-pickles-single",
@@ -81738,7 +82086,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2143
+     "pop_rank": 2143,
+     "type": "etc"
     },
     {
      "id": "asianmart-russian-pickles-2-pack",
@@ -81776,7 +82125,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 3050,
-     "pop_rank": 2145
+     "pop_rank": 2145,
+     "type": "etc"
     },
     {
      "id": "asianmart-russian-lagman-sauce-single",
@@ -81811,7 +82161,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2147
+     "pop_rank": 2147,
+     "type": "sauce"
     },
     {
      "id": "asianmart-russian-lagman-sauce-2-pack",
@@ -81849,7 +82200,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2600,
-     "pop_rank": 2149
+     "pop_rank": 2149,
+     "type": "sauce"
     },
     {
      "id": "asianmart-russian-lagman-sauce-3-pack",
@@ -81887,7 +82239,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2633,
-     "pop_rank": 2151
+     "pop_rank": 2151,
+     "type": "sauce"
     },
     {
      "id": "asianmart-filipino-banana-ketchup-single",
@@ -81922,7 +82275,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2153
+     "pop_rank": 2153,
+     "type": "sauce"
     },
     {
      "id": "asianmart-filipino-banana-ketchup-2-pack",
@@ -81960,7 +82314,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 2450,
-     "pop_rank": 2155
+     "pop_rank": 2155,
+     "type": "sauce"
     },
     {
      "id": "asianmart-filipino-banana-ketchup-3-pack",
@@ -81998,7 +82353,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 2433,
-     "pop_rank": 2157
+     "pop_rank": 2157,
+     "type": "sauce"
     },
     {
      "id": "asianmart-filipino-instant-noodles-single",
@@ -82034,7 +82390,8 @@
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
      "deal": true,
-     "pop_rank": 2159
+     "pop_rank": 2159,
+     "type": "noodle"
     },
     {
      "id": "asianmart-filipino-instant-noodles-2-pack",
@@ -82072,7 +82429,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1000,
-     "pop_rank": 2161
+     "pop_rank": 2161,
+     "type": "noodle"
     },
     {
      "id": "asianmart-filipino-instant-noodles-3-pack",
@@ -82110,7 +82468,8 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 933,
-     "pop_rank": 2163
+     "pop_rank": 2163,
+     "type": "noodle"
     },
     {
      "id": "asianmart-filipino-rice-single",
@@ -82145,7 +82504,8 @@
      "generated": "2026-12-21",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
      "bulk": false,
-     "pop_rank": 2165
+     "pop_rank": 2165,
+     "type": "grain"
     },
     {
      "id": "asianmart-filipino-rice-2-pack",
@@ -82183,7 +82543,8 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 4000,
-     "pop_rank": 2167
+     "pop_rank": 2167,
+     "type": "grain"
     },
     {
      "id": "asianmart-filipino-dried-mango-single",
@@ -82222,7 +82583,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "philippine-mango",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WA9970D",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-filipino-dried-mango-2-pack",
@@ -82264,7 +82626,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "philippine-mango",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WA9970D",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-bihun-rice-vermicelli-single",
@@ -82303,7 +82666,8 @@
      "real_photo_key": "real-rice-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vermicelli.jpg",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2289
+     "pop_rank": 2289,
+     "type": "grain"
     },
     {
      "id": "asianmart-bihun-rice-vermicelli-2-pack",
@@ -82345,7 +82709,8 @@
      "real_photo_key": "real-rice-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vermicelli.jpg",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2291
+     "pop_rank": 2291,
+     "type": "grain"
     },
     {
      "id": "asianmart-bihun-rice-vermicelli-3-pack",
@@ -82387,7 +82752,8 @@
      "real_photo_key": "real-rice-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vermicelli.jpg",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2293
+     "pop_rank": 2293,
+     "type": "grain"
     },
     {
      "id": "asianmart-kanom-jeen-noodle-set-single",
@@ -82426,7 +82792,8 @@
      "image_credit": "Wikimedia Commons — Mattes · Public domain · Khanom Chin - Thai rice noodles.JPG",
      "real_photo_key": "real-kanom-jeen",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Khanom_Chin_-_Thai_rice_noodles.JPG",
-     "real_license": "Public domain"
+     "real_license": "Public domain",
+     "type": "grain"
     },
     {
      "id": "asianmart-kanom-jeen-noodle-set-2-pack",
@@ -82468,7 +82835,8 @@
      "image_credit": "Wikimedia Commons — Mattes · Public domain · Khanom Chin - Thai rice noodles.JPG",
      "real_photo_key": "real-kanom-jeen",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Khanom_Chin_-_Thai_rice_noodles.JPG",
-     "real_license": "Public domain"
+     "real_license": "Public domain",
+     "type": "grain"
     },
     {
      "id": "asianmart-instant-pho-cup-single",
@@ -82508,7 +82876,8 @@
      "image_credit": "Wikimedia Commons — Anhbh · CC BY-SA 4.0 · Mì ly ăn liền.jpg",
      "real_photo_key": "real-pho-cup",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:M%C3%AC_ly_%C4%83n_li%E1%BB%81n.jpg",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "noodle"
     },
     {
      "id": "asianmart-instant-pho-cup-2-pack",
@@ -82550,7 +82919,8 @@
      "image_credit": "Wikimedia Commons — Anhbh · CC BY-SA 4.0 · Mì ly ăn liền.jpg",
      "real_photo_key": "real-pho-cup",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:M%C3%AC_ly_%C4%83n_li%E1%BB%81n.jpg",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "noodle"
     },
     {
      "id": "asianmart-instant-pho-cup-3-pack",
@@ -82592,7 +82962,8 @@
      "image_credit": "Wikimedia Commons — Anhbh · CC BY-SA 4.0 · Mì ly ăn liền.jpg",
      "real_photo_key": "real-pho-cup",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:M%C3%AC_ly_%C4%83n_li%E1%BB%81n.jpg",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "noodle"
     },
     {
      "id": "asianmart-vietnamese-phin-filter-single",
@@ -82631,7 +83002,8 @@
      "image_credit": "Wikimedia Commons — HungryHuy · CC BY 2.0 · Vietnamese coffee brewing with metal filter.jpg",
      "real_photo_key": "real-phin-filter",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnamese_coffee_brewing_with_metal_filter.jpg",
-     "real_license": "CC BY 2.0"
+     "real_license": "CC BY 2.0",
+     "type": "drink"
     },
     {
      "id": "asianmart-bean-thread-vermicelli-single",
@@ -82670,7 +83042,8 @@
      "image_credit": "Wikimedia Commons — CIAT · CC BY-SA 2.0 · Vietnam cassava cellophane noodles.jpg",
      "real_photo_key": "real-vn-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnam_cassava_cellophane_noodles.jpg",
-     "real_license": "CC BY-SA 2.0"
+     "real_license": "CC BY-SA 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-bean-thread-vermicelli-2-pack",
@@ -82712,7 +83085,8 @@
      "image_credit": "Wikimedia Commons — CIAT · CC BY-SA 2.0 · Vietnam cassava cellophane noodles.jpg",
      "real_photo_key": "real-vn-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnam_cassava_cellophane_noodles.jpg",
-     "real_license": "CC BY-SA 2.0"
+     "real_license": "CC BY-SA 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-bean-thread-vermicelli-3-pack",
@@ -82754,7 +83128,8 @@
      "image_credit": "Wikimedia Commons — CIAT · CC BY-SA 2.0 · Vietnam cassava cellophane noodles.jpg",
      "real_photo_key": "real-vn-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnam_cassava_cellophane_noodles.jpg",
-     "real_license": "CC BY-SA 2.0"
+     "real_license": "CC BY-SA 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-light-soy-sauce-single",
@@ -82793,7 +83168,8 @@
      "image_credit": "Wikimedia Commons — 국립국어원 · CC BY-SA 2.0 kr · Soy sauce 2.jpg",
      "real_photo_key": "real-soy-sauce-light",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg",
-     "real_license": "CC BY-SA 2.0 kr"
+     "real_license": "CC BY-SA 2.0 kr",
+     "type": "sauce"
     },
     {
      "id": "asianmart-chinese-light-soy-sauce-2-pack",
@@ -82835,7 +83211,8 @@
      "image_credit": "Wikimedia Commons — 국립국어원 · CC BY-SA 2.0 kr · Soy sauce 2.jpg",
      "real_photo_key": "real-soy-sauce-light",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg",
-     "real_license": "CC BY-SA 2.0 kr"
+     "real_license": "CC BY-SA 2.0 kr",
+     "type": "sauce"
     },
     {
      "id": "asianmart-dark-soy-sauce-single",
@@ -82874,7 +83251,8 @@
      "image_credit": "Wikimedia Commons — サフィル · CC BY-SA 4.0 · PourOnSoyFromCruet TeshioZaraAndSyouyuSashi.jpg",
      "real_photo_key": "real-soy-sauce-dark",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:PourOnSoyFromCruet_TeshioZaraAndSyouyuSashi.jpg",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "sauce"
     },
     {
      "id": "asianmart-dark-soy-sauce-2-pack",
@@ -82916,7 +83294,8 @@
      "image_credit": "Wikimedia Commons — サフィル · CC BY-SA 4.0 · PourOnSoyFromCruet TeshioZaraAndSyouyuSashi.jpg",
      "real_photo_key": "real-soy-sauce-dark",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:PourOnSoyFromCruet_TeshioZaraAndSyouyuSashi.jpg",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "sauce"
     },
     {
      "id": "asianmart-chinese-glass-noodles-single",
@@ -82955,7 +83334,8 @@
      "image_credit": "Wikimedia Commons — Miuki · CC BY-SA 3.0 · Dongfen.JPG",
      "real_photo_key": "real-glass-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dongfen.JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-glass-noodles-2-pack",
@@ -82997,7 +83377,8 @@
      "image_credit": "Wikimedia Commons — Miuki · CC BY-SA 3.0 · Dongfen.JPG",
      "real_photo_key": "real-glass-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dongfen.JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-glass-noodles-3-pack",
@@ -83039,7 +83420,8 @@
      "image_credit": "Wikimedia Commons — Miuki · CC BY-SA 3.0 · Dongfen.JPG",
      "real_photo_key": "real-glass-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dongfen.JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-rice-vermicelli-single",
@@ -83078,7 +83460,8 @@
      "image_credit": "Wikimedia Commons — Popo le Chien · CC BY-SA 3.0 · Rice vermicelli.jpg",
      "real_photo_key": "real-rice-vermicelli-dried",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Rice_vermicelli.jpg",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-rice-vermicelli-2-pack",
@@ -83120,7 +83503,8 @@
      "image_credit": "Wikimedia Commons — Popo le Chien · CC BY-SA 3.0 · Rice vermicelli.jpg",
      "real_photo_key": "real-rice-vermicelli-dried",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Rice_vermicelli.jpg",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-rice-vermicelli-3-pack",
@@ -83162,7 +83546,8 @@
      "image_credit": "Wikimedia Commons — Popo le Chien · CC BY-SA 3.0 · Rice vermicelli.jpg",
      "real_photo_key": "real-rice-vermicelli-dried",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Rice_vermicelli.jpg",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-chinkiang-black-vinegar-single",
@@ -83201,7 +83586,8 @@
      "image_credit": "Wikimedia Commons — Brücke-Osteuropa · CC0 · Chinese Vinegar.jpg",
      "real_photo_key": "real-black-vinegar",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Chinese_Vinegar.jpg",
-     "real_license": "CC0"
+     "real_license": "CC0",
+     "type": "sauce"
     },
     {
      "id": "asianmart-chinkiang-black-vinegar-2-pack",
@@ -83243,7 +83629,8 @@
      "image_credit": "Wikimedia Commons — Brücke-Osteuropa · CC0 · Chinese Vinegar.jpg",
      "real_photo_key": "real-black-vinegar",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Chinese_Vinegar.jpg",
-     "real_license": "CC0"
+     "real_license": "CC0",
+     "type": "sauce"
     },
     {
      "id": "asianmart-rice-sticks-single",
@@ -83282,7 +83669,8 @@
      "image_credit": "Wikimedia Commons — Horakvlado · CC BY-SA 4.0 · Vietnamské široké rýžové nudle bánh phở 01.JPG",
      "real_photo_key": "real-rice-sticks",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnamsk%C3%A9_%C5%A1irok%C3%A9_r%C3%BD%C5%BEov%C3%A9_nudle_b%C3%A1nh_ph%E1%BB%9F_01.JPG",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-rice-sticks-2-pack",
@@ -83324,7 +83712,8 @@
      "image_credit": "Wikimedia Commons — Horakvlado · CC BY-SA 4.0 · Vietnamské široké rýžové nudle bánh phở 01.JPG",
      "real_photo_key": "real-rice-sticks",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnamsk%C3%A9_%C5%A1irok%C3%A9_r%C3%BD%C5%BEov%C3%A9_nudle_b%C3%A1nh_ph%E1%BB%9F_01.JPG",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-rice-sticks-3-pack",
@@ -83366,7 +83755,8 @@
      "image_credit": "Wikimedia Commons — Horakvlado · CC BY-SA 4.0 · Vietnamské široké rýžové nudle bánh phở 01.JPG",
      "real_photo_key": "real-rice-sticks",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnamsk%C3%A9_%C5%A1irok%C3%A9_r%C3%BD%C5%BEov%C3%A9_nudle_b%C3%A1nh_ph%E1%BB%9F_01.JPG",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-lagman-noodles-single",
@@ -83406,7 +83796,8 @@
      "real_photo_key": "real-lagman",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Lagman_-_Tadschikische_K%C3%BCche.jpg",
      "real_license": "CC BY-SA 4.0",
-     "real_photo_note": "조리 예 사진"
+     "real_photo_note": "조리 예 사진",
+     "type": "grain"
     },
     {
      "id": "asianmart-lagman-noodles-2-pack",
@@ -83449,7 +83840,8 @@
      "real_photo_key": "real-lagman",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Lagman_-_Tadschikische_K%C3%BCche.jpg",
      "real_license": "CC BY-SA 4.0",
-     "real_photo_note": "조리 예 사진"
+     "real_photo_note": "조리 예 사진",
+     "type": "grain"
     },
     {
      "id": "asianmart-lagman-noodles-3-pack",
@@ -83492,7 +83884,8 @@
      "real_photo_key": "real-lagman",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Lagman_-_Tadschikische_K%C3%BCche.jpg",
      "real_license": "CC BY-SA 4.0",
-     "real_photo_note": "조리 예 사진"
+     "real_photo_note": "조리 예 사진",
+     "type": "grain"
     },
     {
      "id": "asianmart-uzbek-glass-noodles-single",
@@ -83531,7 +83924,8 @@
      "image_credit": "Wikimedia Commons — 국립국어원 · CC BY-SA 2.0 kr · Dangmyeon.jpg",
      "real_photo_key": "real-dangmyeon",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dangmyeon.jpg",
-     "real_license": "CC BY-SA 2.0 kr"
+     "real_license": "CC BY-SA 2.0 kr",
+     "type": "grain"
     },
     {
      "id": "asianmart-uzbek-glass-noodles-2-pack",
@@ -83573,7 +83967,8 @@
      "image_credit": "Wikimedia Commons — 국립국어원 · CC BY-SA 2.0 kr · Dangmyeon.jpg",
      "real_photo_key": "real-dangmyeon",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dangmyeon.jpg",
-     "real_license": "CC BY-SA 2.0 kr"
+     "real_license": "CC BY-SA 2.0 kr",
+     "type": "grain"
     },
     {
      "id": "asianmart-uzbek-glass-noodles-3-pack",
@@ -83615,7 +84010,8 @@
      "image_credit": "Wikimedia Commons — 국립국어원 · CC BY-SA 2.0 kr · Dangmyeon.jpg",
      "real_photo_key": "real-dangmyeon",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dangmyeon.jpg",
-     "real_license": "CC BY-SA 2.0 kr"
+     "real_license": "CC BY-SA 2.0 kr",
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-wheat-noodles-single",
@@ -83654,7 +84050,8 @@
      "image_credit": "Wikimedia Commons — HungryHuy · CC BY 2.0 · Wonton noodle nests.jpg",
      "real_photo_key": "real-wheat-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Wonton_noodle_nests.jpg",
-     "real_license": "CC BY 2.0"
+     "real_license": "CC BY 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-wheat-noodles-2-pack",
@@ -83696,7 +84093,8 @@
      "image_credit": "Wikimedia Commons — HungryHuy · CC BY 2.0 · Wonton noodle nests.jpg",
      "real_photo_key": "real-wheat-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Wonton_noodle_nests.jpg",
-     "real_license": "CC BY 2.0"
+     "real_license": "CC BY 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-wheat-noodles-3-pack",
@@ -83738,7 +84136,8 @@
      "image_credit": "Wikimedia Commons — HungryHuy · CC BY 2.0 · Wonton noodle nests.jpg",
      "real_photo_key": "real-wheat-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Wonton_noodle_nests.jpg",
-     "real_license": "CC BY 2.0"
+     "real_license": "CC BY 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-potato-starch-noodles-single",
@@ -83777,7 +84176,8 @@
      "image_credit": "Wikimedia Commons — Fumikas Sagisavas · CC0 · Sweet potato vermicelli (1).jpg",
      "real_photo_key": "real-potato-starch-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Sweet_potato_vermicelli_(1).jpg",
-     "real_license": "CC0"
+     "real_license": "CC0",
+     "type": "grain"
     },
     {
      "id": "asianmart-potato-starch-noodles-2-pack",
@@ -83819,7 +84219,8 @@
      "image_credit": "Wikimedia Commons — Fumikas Sagisavas · CC0 · Sweet potato vermicelli (1).jpg",
      "real_photo_key": "real-potato-starch-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Sweet_potato_vermicelli_(1).jpg",
-     "real_license": "CC0"
+     "real_license": "CC0",
+     "type": "grain"
     },
     {
      "id": "asianmart-potato-starch-noodles-3-pack",
@@ -83861,7 +84262,8 @@
      "image_credit": "Wikimedia Commons — Fumikas Sagisavas · CC0 · Sweet potato vermicelli (1).jpg",
      "real_photo_key": "real-potato-starch-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Sweet_potato_vermicelli_(1).jpg",
-     "real_license": "CC0"
+     "real_license": "CC0",
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-vermicelli-single",
@@ -83900,7 +84302,8 @@
      "image_credit": "Wikimedia Commons — Glane23 · CC BY-SA 3.0 · Fideo (coiled vermicelli).JPG",
      "real_photo_key": "real-indian-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Fideo_(coiled_vermicelli).JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-vermicelli-2-pack",
@@ -83942,7 +84345,8 @@
      "image_credit": "Wikimedia Commons — Glane23 · CC BY-SA 3.0 · Fideo (coiled vermicelli).JPG",
      "real_photo_key": "real-indian-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Fideo_(coiled_vermicelli).JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-vermicelli-3-pack",
@@ -83984,7 +84388,8 @@
      "image_credit": "Wikimedia Commons — Glane23 · CC BY-SA 3.0 · Fideo (coiled vermicelli).JPG",
      "real_photo_key": "real-indian-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Fideo_(coiled_vermicelli).JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "mart-g7",
@@ -84024,7 +84429,8 @@
      "real_photo_key": "real-g7",
      "real_source_url": "https://world.openfoodfacts.org/product/8935024140338",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2381
+     "pop_rank": 2381,
+     "type": "drink"
     },
     {
      "id": "mart-suada",
@@ -84076,7 +84482,8 @@
      "real_photo_key": "real-suada",
      "real_source_url": "https://world.openfoodfacts.org/product/0086382043125",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2382
+     "pop_rank": 2382,
+     "type": "drink"
     },
     {
      "id": "mart-mama30",
@@ -84118,7 +84525,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 2412
+     "pop_rank": 2412,
+     "type": "noodle"
     },
     {
      "id": "mart-glutinous5",
@@ -84155,7 +84563,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 2418
+     "pop_rank": 2418,
+     "type": "grain"
     },
     {
      "id": "asianmart-mama-instant-noodles-tom-yum-6-pack",
@@ -84202,7 +84611,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 2424
+     "pop_rank": 2424,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-chicken-6-pack",
@@ -84249,7 +84659,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 2425
+     "pop_rank": 2425,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-instant-noodles-pork-6-pack",
@@ -84296,7 +84707,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 2426
+     "pop_rank": 2426,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-tom-yum-6-pack",
@@ -84342,7 +84754,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 2427
+     "pop_rank": 2427,
+     "type": "noodle"
     },
     {
      "id": "asianmart-mama-cup-chicken-6-pack",
@@ -84388,7 +84801,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 2428
+     "pop_rank": 2428,
+     "type": "noodle"
     },
     {
      "id": "asianmart-nam-pla-fish-sauce-6-pack",
@@ -84433,7 +84847,8 @@
      "real_photo_key": "real-fishsauce",
      "real_source_url": "https://world.openfoodfacts.org/product/8850213102006",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2429
+     "pop_rank": 2429,
+     "type": "sauce"
     },
     {
      "id": "asianmart-tom-yum-paste-6-pack",
@@ -84478,7 +84893,8 @@
      "real_photo_key": "real-tomyam-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0016229906450",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2430
+     "pop_rank": 2430,
+     "type": "sauce"
     },
     {
      "id": "asianmart-pad-thai-sauce-6-pack",
@@ -84523,7 +84939,8 @@
      "real_photo_key": "real-padthai-sauce",
      "real_source_url": "https://world.openfoodfacts.org/product/0070650800213",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2431
+     "pop_rank": 2431,
+     "type": "sauce"
     },
     {
      "id": "asianmart-green-curry-paste-6-pack",
@@ -84568,7 +84985,8 @@
      "real_photo_key": "real-green-curry-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0044738102353",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2432
+     "pop_rank": 2432,
+     "type": "sauce"
     },
     {
      "id": "asianmart-thai-coconut-milk-6-pack",
@@ -84614,7 +85032,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 2433
+     "pop_rank": 2433,
+     "type": "drink"
     },
     {
      "id": "asianmart-coconut-cream-6-pack",
@@ -84660,7 +85079,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 2434
+     "pop_rank": 2434,
+     "type": "drink"
     },
     {
      "id": "asianmart-thai-glutinous-rice-6-pack",
@@ -84706,7 +85126,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 2435
+     "pop_rank": 2435,
+     "type": "grain"
     },
     {
      "id": "asianmart-thai-jasmine-rice-6-pack",
@@ -84751,7 +85172,8 @@
      "real_photo_key": "real-jasmine-rice",
      "real_source_url": "https://world.openfoodfacts.org/product/8853969006222",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2436
+     "pop_rank": 2436,
+     "type": "grain"
     },
     {
      "id": "asianmart-sweet-chili-sauce-6-pack",
@@ -84796,7 +85218,8 @@
      "real_photo_key": "real-sweet-chili",
      "real_source_url": "https://world.openfoodfacts.org/product/0711464506860",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2437
+     "pop_rank": 2437,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sriracha-chili-sauce-6-pack",
@@ -84841,7 +85264,8 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2438
+     "pop_rank": 2438,
+     "type": "sauce"
     },
     {
      "id": "asianmart-thai-tea-leaves-6-pack",
@@ -84886,7 +85310,8 @@
      "real_photo_key": "real-thai-tea",
      "real_source_url": "https://world.openfoodfacts.org/product/8850643033611",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2439
+     "pop_rank": 2439,
+     "type": "drink"
     },
     {
      "id": "asianmart-palm-sugar-6-pack",
@@ -84932,7 +85357,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273000767",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "인도네시아 팜슈가 등 공용",
-     "pop_rank": 2440
+     "pop_rank": 2440,
+     "type": "spice"
     },
     {
      "id": "asianmart-pho-bo-rice-noodles-6-pack",
@@ -84977,7 +85403,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2441
+     "pop_rank": 2441,
+     "type": "grain"
     },
     {
      "id": "asianmart-nuoc-mam-fish-sauce-6-pack",
@@ -85022,7 +85449,8 @@
      "real_photo_key": "real-nuocmam",
      "real_source_url": "https://world.openfoodfacts.org/product/9322335003527",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2442
+     "pop_rank": 2442,
+     "type": "sauce"
     },
     {
      "id": "asianmart-hoisin-sauce-6-pack",
@@ -85068,7 +85496,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/18206579",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "중국 호이신 소스 등 공용",
-     "pop_rank": 2443
+     "pop_rank": 2443,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sa-ri-racha-chili-sauce-6-pack",
@@ -85113,7 +85542,8 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2444
+     "pop_rank": 2444,
+     "type": "sauce"
     },
     {
      "id": "asianmart-rice-paper-6-pack",
@@ -85158,7 +85588,8 @@
      "real_photo_key": "real-ricepaper",
      "real_source_url": "https://world.openfoodfacts.org/product/0074410361372",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2445
+     "pop_rank": 2445,
+     "type": "grain"
     },
     {
      "id": "asianmart-ca-phe-sua-da-instant-coffee-stick-6-pack",
@@ -85203,7 +85634,8 @@
      "real_photo_key": "real-suada",
      "real_source_url": "https://world.openfoodfacts.org/product/0086382043125",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2446
+     "pop_rank": 2446,
+     "type": "drink"
     },
     {
      "id": "asianmart-vietnamese-condensed-milk-6-pack",
@@ -85248,7 +85680,8 @@
      "real_photo_key": "real-condensed-milk",
      "real_source_url": "https://world.openfoodfacts.org/product/8934673208369",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2447
+     "pop_rank": 2447,
+     "type": "drink"
     },
     {
      "id": "asianmart-coconut-water-6-pack",
@@ -85294,7 +85727,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 2448
+     "pop_rank": 2448,
+     "type": "drink"
     },
     {
      "id": "asianmart-vietnamese-glutinous-rice-6-pack",
@@ -85340,7 +85774,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 2449
+     "pop_rank": 2449,
+     "type": "grain"
     },
     {
      "id": "asianmart-dried-rice-noodles-6-pack",
@@ -85385,7 +85820,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2450
+     "pop_rank": 2450,
+     "type": "grain"
     },
     {
      "id": "asianmart-stir-fry-rice-noodles-6-pack",
@@ -85430,7 +85866,8 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2451
+     "pop_rank": 2451,
+     "type": "grain"
     },
     {
      "id": "asianmart-indomie-mi-goreng-6-pack",
@@ -85477,7 +85914,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 2452
+     "pop_rank": 2452,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-soto-6-pack",
@@ -85524,7 +85962,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 2453
+     "pop_rank": 2453,
+     "type": "noodle"
     },
     {
      "id": "asianmart-indomie-chicken-onion-6-pack",
@@ -85571,7 +86010,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 2454
+     "pop_rank": 2454,
+     "type": "noodle"
     },
     {
      "id": "asianmart-sambal-pedas-6-pack",
@@ -85617,7 +86057,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 2455
+     "pop_rank": 2455,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sambal-matah-6-pack",
@@ -85663,7 +86104,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 2456
+     "pop_rank": 2456,
+     "type": "sauce"
     },
     {
      "id": "asianmart-indonesian-palm-sugar-6-pack",
@@ -85709,7 +86151,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273000767",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "인도네시아 팜슈가 등 공용",
-     "pop_rank": 2457
+     "pop_rank": 2457,
+     "type": "spice"
     },
     {
      "id": "asianmart-oyster-sauce-6-pack",
@@ -85754,7 +86197,8 @@
      "real_photo_key": "real-oyster",
      "real_source_url": "https://world.openfoodfacts.org/product/0078895129960",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2458
+     "pop_rank": 2458,
+     "type": "sauce"
     },
     {
      "id": "asianmart-lao-sticky-rice-6-pack",
@@ -85800,7 +86244,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 2459
+     "pop_rank": 2459,
+     "type": "grain"
     },
     {
      "id": "asianmart-sri-lankan-coconut-milk-6-pack",
@@ -85846,7 +86291,8 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 2460
+     "pop_rank": 2460,
+     "type": "drink"
     },
     {
      "id": "asianmart-nam-prik-pao-chili-paste-6-pack",
@@ -85887,7 +86333,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3650,
-     "pop_rank": 2582
+     "pop_rank": 2582,
+     "type": "sauce"
     },
     {
      "id": "asianmart-red-curry-paste-6-pack",
@@ -85928,7 +86375,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2583
+     "pop_rank": 2583,
+     "type": "sauce"
     },
     {
      "id": "asianmart-yellow-curry-paste-6-pack",
@@ -85969,7 +86417,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2584
+     "pop_rank": 2584,
+     "type": "sauce"
     },
     {
      "id": "asianmart-laksa-paste-6-pack",
@@ -86010,7 +86459,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3550,
-     "pop_rank": 2585
+     "pop_rank": 2585,
+     "type": "sauce"
     },
     {
      "id": "asianmart-thai-milk-tea-stick-6-pack",
@@ -86051,7 +86501,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3917,
-     "pop_rank": 2586
+     "pop_rank": 2586,
+     "type": "drink"
     },
     {
      "id": "asianmart-thai-rice-noodle-cup-6-pack",
@@ -86092,7 +86543,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1267,
-     "pop_rank": 2587
+     "pop_rank": 2587,
+     "type": "noodle"
     },
     {
      "id": "asianmart-tamarind-paste-6-pack",
@@ -86133,7 +86585,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2588
+     "pop_rank": 2588,
+     "type": "sauce"
     },
     {
      "id": "asianmart-dried-mango-6-pack",
@@ -86178,7 +86631,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "dried-mango",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1F",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-banana-chips-6-pack",
@@ -86223,7 +86677,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "banana-chips",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=W46FE1C",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-thai-fish-cake-dipping-sauce-6-pack",
@@ -86264,7 +86719,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2467,
-     "pop_rank": 2591
+     "pop_rank": 2591,
+     "type": "sauce"
     },
     {
      "id": "asianmart-mi-goi-egg-noodles-6-pack",
@@ -86306,7 +86762,8 @@
      "unit_label": "입",
      "unit_price": 867,
      "deal": true,
-     "pop_rank": 2592
+     "pop_rank": 2592,
+     "type": "noodle"
     },
     {
      "id": "asianmart-bun-cha-dipping-sauce-6-pack",
@@ -86347,7 +86804,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2593
+     "pop_rank": 2593,
+     "type": "sauce"
     },
     {
      "id": "asianmart-dried-lemongrass-6-pack",
@@ -86388,7 +86846,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2594
+     "pop_rank": 2594,
+     "type": "spice"
     },
     {
      "id": "asianmart-kaffir-lime-leaves-6-pack",
@@ -86429,7 +86888,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2595
+     "pop_rank": 2595,
+     "type": "spice"
     },
     {
      "id": "asianmart-vietnamese-chili-sauce-6-pack",
@@ -86470,7 +86930,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2596
+     "pop_rank": 2596,
+     "type": "sauce"
     },
     {
      "id": "asianmart-vietnamese-drip-bag-coffee-6-pack",
@@ -86511,7 +86972,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 4550,
-     "pop_rank": 2597
+     "pop_rank": 2597,
+     "type": "drink"
     },
     {
      "id": "asianmart-vietnamese-rice-flour-6-pack",
@@ -86552,7 +87014,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2117,
-     "pop_rank": 2598
+     "pop_rank": 2598,
+     "type": "grain"
     },
     {
      "id": "asianmart-pho-bouillon-cube-6-pack",
@@ -86593,7 +87056,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2467,
-     "pop_rank": 2599
+     "pop_rank": 2599,
+     "type": "spice"
     },
     {
      "id": "asianmart-vietnamese-mung-beans-6-pack",
@@ -86634,7 +87098,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2600
+     "pop_rank": 2600,
+     "type": "grain"
     },
     {
      "id": "asianmart-kecap-manis-sweet-soy-sauce-6-pack",
@@ -86675,7 +87140,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2601
+     "pop_rank": 2601,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-soy-sauce-6-pack",
@@ -86716,7 +87182,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2602
+     "pop_rank": 2602,
+     "type": "sauce"
     },
     {
      "id": "asianmart-indonesian-coffee-stick-6-pack",
@@ -86757,7 +87224,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2603
+     "pop_rank": 2603,
+     "type": "drink"
     },
     {
      "id": "asianmart-teh-tarik-milk-tea-stick-6-pack",
@@ -86798,7 +87266,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2604
+     "pop_rank": 2604,
+     "type": "drink"
     },
     {
      "id": "asianmart-rendang-paste-6-pack",
@@ -86839,7 +87308,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3283,
-     "pop_rank": 2605
+     "pop_rank": 2605,
+     "type": "sauce"
     },
     {
      "id": "asianmart-satay-paste-6-pack",
@@ -86880,7 +87350,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3283,
-     "pop_rank": 2606
+     "pop_rank": 2606,
+     "type": "sauce"
     },
     {
      "id": "asianmart-nasi-goreng-paste-6-pack",
@@ -86921,7 +87392,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2607
+     "pop_rank": 2607,
+     "type": "sauce"
     },
     {
      "id": "asianmart-krupuk-crackers-6-pack",
@@ -86966,7 +87438,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "krupuk",
      "real_source_url": "https://world.openfoodfacts.org/product/4031446820453",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-indonesian-rice-6-pack",
@@ -87007,7 +87480,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 4183,
-     "pop_rank": 2609
+     "pop_rank": 2609,
+     "type": "grain"
     },
     {
      "id": "asianmart-instant-bubur-ayam-6-pack",
@@ -87048,7 +87522,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2610
+     "pop_rank": 2610,
+     "type": "instant"
     },
     {
      "id": "asianmart-basmati-rice-6-pack",
@@ -87089,7 +87564,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 4183,
-     "pop_rank": 2611
+     "pop_rank": 2611,
+     "type": "grain"
     },
     {
      "id": "asianmart-basmati-rice-2kg-6-pack",
@@ -87130,7 +87606,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 8150,
-     "pop_rank": 2612
+     "pop_rank": 2612,
+     "type": "grain"
     },
     {
      "id": "asianmart-atta-whole-wheat-flour-6-pack",
@@ -87171,7 +87648,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2613
+     "pop_rank": 2613,
+     "type": "grain"
     },
     {
      "id": "asianmart-red-lentil-dal-6-pack",
@@ -87212,7 +87690,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2614
+     "pop_rank": 2614,
+     "type": "grain"
     },
     {
      "id": "asianmart-chickpeas-6-pack",
@@ -87253,7 +87732,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2615
+     "pop_rank": 2615,
+     "type": "grain"
     },
     {
      "id": "asianmart-curry-masala-6-pack",
@@ -87294,7 +87774,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2616
+     "pop_rank": 2616,
+     "type": "spice"
     },
     {
      "id": "asianmart-biryani-masala-6-pack",
@@ -87335,7 +87816,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2617
+     "pop_rank": 2617,
+     "type": "spice"
     },
     {
      "id": "asianmart-cumin-powder-6-pack",
@@ -87376,7 +87858,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2618
+     "pop_rank": 2618,
+     "type": "spice"
     },
     {
      "id": "asianmart-turmeric-powder-6-pack",
@@ -87417,7 +87900,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2619
+     "pop_rank": 2619,
+     "type": "spice"
     },
     {
      "id": "asianmart-nepali-chili-powder-6-pack",
@@ -87458,7 +87942,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2620
+     "pop_rank": 2620,
+     "type": "spice"
     },
     {
      "id": "asianmart-chai-masala-6-pack",
@@ -87499,7 +87984,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2117,
-     "pop_rank": 2621
+     "pop_rank": 2621,
+     "type": "spice"
     },
     {
      "id": "asianmart-nepali-black-tea-6-pack",
@@ -87540,7 +88026,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2622
+     "pop_rank": 2622,
+     "type": "drink"
     },
     {
      "id": "asianmart-ghee-6-pack",
@@ -87581,7 +88068,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 8150,
-     "pop_rank": 2623
+     "pop_rank": 2623,
+     "type": "spice"
     },
     {
      "id": "asianmart-papad-crisp-6-pack",
@@ -87626,7 +88114,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-wai-wai-noodles-6-pack",
@@ -87668,7 +88157,8 @@
      "unit_label": "입",
      "unit_price": 867,
      "deal": true,
-     "pop_rank": 2625
+     "pop_rank": 2625,
+     "type": "noodle"
     },
     {
      "id": "asianmart-tandoori-masala-6-pack",
@@ -87709,7 +88199,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2626
+     "pop_rank": 2626,
+     "type": "spice"
     },
     {
      "id": "asianmart-gram-flour-besan-6-pack",
@@ -87750,7 +88241,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2627
+     "pop_rank": 2627,
+     "type": "grain"
     },
     {
      "id": "asianmart-doubanjiang-chili-bean-paste-6-pack",
@@ -87791,7 +88283,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2628
+     "pop_rank": 2628,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sweet-bean-sauce-6-pack",
@@ -87832,7 +88325,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2629
+     "pop_rank": 2629,
+     "type": "sauce"
     },
     {
      "id": "asianmart-chinese-chili-oil-6-pack",
@@ -87873,7 +88367,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2630
+     "pop_rank": 2630,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sichuan-peppercorn-6-pack",
@@ -87914,7 +88409,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2631
+     "pop_rank": 2631,
+     "type": "spice"
     },
     {
      "id": "asianmart-star-anise-6-pack",
@@ -87955,7 +88451,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2632
+     "pop_rank": 2632,
+     "type": "spice"
     },
     {
      "id": "asianmart-cassia-bark-6-pack",
@@ -87996,7 +88493,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2633
+     "pop_rank": 2633,
+     "type": "spice"
     },
     {
      "id": "asianmart-five-spice-powder-6-pack",
@@ -88037,7 +88535,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2634
+     "pop_rank": 2634,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-shiitake-6-pack",
@@ -88078,7 +88577,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2635
+     "pop_rank": 2635,
+     "type": "spice"
     },
     {
      "id": "asianmart-wood-ear-mushrooms-6-pack",
@@ -88119,7 +88619,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2636
+     "pop_rank": 2636,
+     "type": "spice"
     },
     {
      "id": "asianmart-wonton-wrappers-6-pack",
@@ -88160,7 +88661,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2637
+     "pop_rank": 2637,
+     "type": "grain"
     },
     {
      "id": "asianmart-spring-roll-wrappers-6-pack",
@@ -88201,7 +88703,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2638
+     "pop_rank": 2638,
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-rock-sugar-6-pack",
@@ -88242,7 +88745,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2117,
-     "pop_rank": 2639
+     "pop_rank": 2639,
+     "type": "spice"
     },
     {
      "id": "asianmart-corn-starch-6-pack",
@@ -88283,7 +88787,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2640
+     "pop_rank": 2640,
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-green-tea-6-pack",
@@ -88324,7 +88829,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3283,
-     "pop_rank": 2641
+     "pop_rank": 2641,
+     "type": "drink"
     },
     {
      "id": "asianmart-chinese-instant-noodle-cup-6-pack",
@@ -88365,7 +88871,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1183,
-     "pop_rank": 2642
+     "pop_rank": 2642,
+     "type": "noodle"
     },
     {
      "id": "asianmart-devzira-rice-6-pack",
@@ -88406,7 +88913,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 4183,
-     "pop_rank": 2643
+     "pop_rank": 2643,
+     "type": "grain"
     },
     {
      "id": "asianmart-buckwheat-groats-6-pack",
@@ -88447,7 +88955,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2644
+     "pop_rank": 2644,
+     "type": "grain"
     },
     {
      "id": "asianmart-sunflower-oil-6-pack",
@@ -88488,7 +88997,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3650,
-     "pop_rank": 2645
+     "pop_rank": 2645,
+     "type": "spice"
     },
     {
      "id": "asianmart-lagman-sauce-6-pack",
@@ -88529,7 +89039,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2646
+     "pop_rank": 2646,
+     "type": "sauce"
     },
     {
      "id": "asianmart-flour-for-plov-6-pack",
@@ -88570,7 +89081,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2117,
-     "pop_rank": 2647
+     "pop_rank": 2647,
+     "type": "grain"
     },
     {
      "id": "asianmart-pickled-cucumbers-6-pack",
@@ -88611,7 +89123,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2648
+     "pop_rank": 2648,
+     "type": "etc"
     },
     {
      "id": "asianmart-pickled-tomatoes-6-pack",
@@ -88652,7 +89165,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2649
+     "pop_rank": 2649,
+     "type": "etc"
     },
     {
      "id": "asianmart-lamb-stock-cube-6-pack",
@@ -88693,7 +89207,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2650
+     "pop_rank": 2650,
+     "type": "spice"
     },
     {
      "id": "asianmart-uzbek-curry-powder-6-pack",
@@ -88734,7 +89249,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2651
+     "pop_rank": 2651,
+     "type": "spice"
     },
     {
      "id": "asianmart-dried-apricots-6-pack",
@@ -88775,7 +89291,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2652
+     "pop_rank": 2652,
+     "type": "snack"
     },
     {
      "id": "asianmart-raisins-6-pack",
@@ -88816,7 +89333,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2653
+     "pop_rank": 2653,
+     "type": "snack"
     },
     {
      "id": "asianmart-uzbek-green-tea-6-pack",
@@ -88857,7 +89375,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2654
+     "pop_rank": 2654,
+     "type": "drink"
     },
     {
      "id": "asianmart-mongolian-flour-6-pack",
@@ -88898,7 +89417,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2117,
-     "pop_rank": 2655
+     "pop_rank": 2655,
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-milk-tea-powder-6-pack",
@@ -88939,7 +89459,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2656
+     "pop_rank": 2656,
+     "type": "drink"
     },
     {
      "id": "asianmart-mongolian-tea-leaves-6-pack",
@@ -88980,7 +89501,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2657
+     "pop_rank": 2657,
+     "type": "drink"
     },
     {
      "id": "asianmart-dried-bean-curd-6-pack",
@@ -89021,7 +89543,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2658
+     "pop_rank": 2658,
+     "type": "etc"
     },
     {
      "id": "asianmart-mutton-stock-cube-6-pack",
@@ -89062,7 +89585,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2659
+     "pop_rank": 2659,
+     "type": "spice"
     },
     {
      "id": "asianmart-mongolian-rice-6-pack",
@@ -89103,7 +89627,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3283,
-     "pop_rank": 2660
+     "pop_rank": 2660,
+     "type": "grain"
     },
     {
      "id": "asianmart-dried-mushrooms-6-pack",
@@ -89144,7 +89669,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2661
+     "pop_rank": 2661,
+     "type": "spice"
     },
     {
      "id": "asianmart-mongolian-style-beef-jerky-6-pack",
@@ -89185,7 +89711,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 5450,
-     "pop_rank": 2662
+     "pop_rank": 2662,
+     "type": "snack"
     },
     {
      "id": "asianmart-mongolian-milk-candy-6-pack",
@@ -89226,7 +89753,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2663
+     "pop_rank": 2663,
+     "type": "snack"
     },
     {
      "id": "asianmart-salted-butter-tea-powder-6-pack",
@@ -89267,7 +89795,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2664
+     "pop_rank": 2664,
+     "type": "drink"
     },
     {
      "id": "asianmart-indian-basmati-rice-6-pack",
@@ -89308,7 +89837,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 4183,
-     "pop_rank": 2665
+     "pop_rank": 2665,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-curry-powder-6-pack",
@@ -89349,7 +89879,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2666
+     "pop_rank": 2666,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-chai-masala-6-pack",
@@ -89390,7 +89921,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2117,
-     "pop_rank": 2667
+     "pop_rank": 2667,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-red-lentils-6-pack",
@@ -89431,7 +89963,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2668
+     "pop_rank": 2668,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-chickpeas-6-pack",
@@ -89472,7 +90005,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2669
+     "pop_rank": 2669,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-atta-6-pack",
@@ -89513,7 +90047,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2670
+     "pop_rank": 2670,
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-tandoori-masala-6-pack",
@@ -89554,7 +90089,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2671
+     "pop_rank": 2671,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-ghee-6-pack",
@@ -89595,7 +90131,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 8150,
-     "pop_rank": 2672
+     "pop_rank": 2672,
+     "type": "spice"
     },
     {
      "id": "asianmart-indian-black-tea-6-pack",
@@ -89636,7 +90173,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2673
+     "pop_rank": 2673,
+     "type": "drink"
     },
     {
      "id": "asianmart-indian-papad-6-pack",
@@ -89681,7 +90219,8 @@
      "image_source": "openfoodfacts",
      "real_photo_key": "papad",
      "real_source_url": "https://world.openfoodfacts.org/product/8906005502575",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "snack"
     },
     {
      "id": "asianmart-indian-instant-noodles-6-pack",
@@ -89723,7 +90262,8 @@
      "unit_label": "입",
      "unit_price": 867,
      "deal": true,
-     "pop_rank": 2675
+     "pop_rank": 2675,
+     "type": "noodle"
     },
     {
      "id": "asianmart-cambodian-fish-sauce-6-pack",
@@ -89764,7 +90304,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2676
+     "pop_rank": 2676,
+     "type": "sauce"
     },
     {
      "id": "asianmart-prahok-fermented-fish-paste-6-pack",
@@ -89805,7 +90346,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3283,
-     "pop_rank": 2677
+     "pop_rank": 2677,
+     "type": "sauce"
     },
     {
      "id": "asianmart-cambodian-rice-noodles-6-pack",
@@ -89846,7 +90388,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2678
+     "pop_rank": 2678,
+     "type": "grain"
     },
     {
      "id": "asianmart-cambodian-instant-noodles-6-pack",
@@ -89888,7 +90431,8 @@
      "unit_label": "입",
      "unit_price": 867,
      "deal": true,
-     "pop_rank": 2679
+     "pop_rank": 2679,
+     "type": "noodle"
     },
     {
      "id": "asianmart-myanmar-fish-sauce-6-pack",
@@ -89929,7 +90473,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2680
+     "pop_rank": 2680,
+     "type": "sauce"
     },
     {
      "id": "asianmart-balachaung-paste-6-pack",
@@ -89970,7 +90515,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3017,
-     "pop_rank": 2681
+     "pop_rank": 2681,
+     "type": "sauce"
     },
     {
      "id": "asianmart-mohinga-rice-noodles-6-pack",
@@ -90011,7 +90557,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2682
+     "pop_rank": 2682,
+     "type": "grain"
     },
     {
      "id": "asianmart-myanmar-milk-tea-stick-6-pack",
@@ -90052,7 +90599,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2683
+     "pop_rank": 2683,
+     "type": "drink"
     },
     {
      "id": "asianmart-lao-rice-noodles-6-pack",
@@ -90093,7 +90641,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2684
+     "pop_rank": 2684,
+     "type": "grain"
     },
     {
      "id": "asianmart-lao-tam-mak-hoong-sauce-6-pack",
@@ -90134,7 +90683,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2467,
-     "pop_rank": 2685
+     "pop_rank": 2685,
+     "type": "sauce"
     },
     {
      "id": "asianmart-sri-lankan-curry-powder-6-pack",
@@ -90175,7 +90725,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 1850,
-     "pop_rank": 2686
+     "pop_rank": 2686,
+     "type": "spice"
     },
     {
      "id": "asianmart-ceylon-black-tea-6-pack",
@@ -90216,7 +90767,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2687
+     "pop_rank": 2687,
+     "type": "drink"
     },
     {
      "id": "asianmart-sri-lankan-rice-6-pack",
@@ -90257,7 +90809,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3283,
-     "pop_rank": 2688
+     "pop_rank": 2688,
+     "type": "grain"
     },
     {
      "id": "asianmart-russian-borscht-soup-base-6-pack",
@@ -90298,7 +90851,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2689
+     "pop_rank": 2689,
+     "type": "sauce"
     },
     {
      "id": "asianmart-russian-buckwheat-6-pack",
@@ -90339,7 +90893,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2690
+     "pop_rank": 2690,
+     "type": "grain"
     },
     {
      "id": "asianmart-russian-sunflower-oil-6-pack",
@@ -90380,7 +90935,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3650,
-     "pop_rank": 2691
+     "pop_rank": 2691,
+     "type": "spice"
     },
     {
      "id": "asianmart-russian-pickles-6-pack",
@@ -90421,7 +90977,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2750,
-     "pop_rank": 2692
+     "pop_rank": 2692,
+     "type": "etc"
     },
     {
      "id": "asianmart-russian-lagman-sauce-6-pack",
@@ -90462,7 +91019,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2467,
-     "pop_rank": 2693
+     "pop_rank": 2693,
+     "type": "sauce"
     },
     {
      "id": "asianmart-filipino-banana-ketchup-6-pack",
@@ -90503,7 +91061,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 2300,
-     "pop_rank": 2694
+     "pop_rank": 2694,
+     "type": "sauce"
     },
     {
      "id": "asianmart-filipino-instant-noodles-6-pack",
@@ -90545,7 +91104,8 @@
      "unit_label": "입",
      "unit_price": 867,
      "deal": true,
-     "pop_rank": 2695
+     "pop_rank": 2695,
+     "type": "noodle"
     },
     {
      "id": "asianmart-filipino-rice-6-pack",
@@ -90586,7 +91146,8 @@
      "unit_count": 6,
      "unit_label": "입",
      "unit_price": 3650,
-     "pop_rank": 2696
+     "pop_rank": 2696,
+     "type": "grain"
     },
     {
      "id": "asianmart-filipino-dried-mango-6-pack",
@@ -90631,7 +91192,8 @@
      "image_source": "ownerclan",
      "real_photo_key": "philippine-mango",
      "real_source_url": "https://ownerclan.com/V2/product/view.php?selfcode=WA9970D",
-     "real_license": "오너클랜 판매회원 상품 이미지"
+     "real_license": "오너클랜 판매회원 상품 이미지",
+     "type": "snack"
     },
     {
      "id": "asianmart-bihun-rice-vermicelli-6-pack",
@@ -90676,7 +91238,8 @@
      "real_photo_key": "real-rice-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vermicelli.jpg",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 2698
+     "pop_rank": 2698,
+     "type": "grain"
     },
     {
      "id": "asianmart-kanom-jeen-noodle-set-6-pack",
@@ -90721,7 +91284,8 @@
      "image_credit": "Wikimedia Commons — Mattes · Public domain · Khanom Chin - Thai rice noodles.JPG",
      "real_photo_key": "real-kanom-jeen",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Khanom_Chin_-_Thai_rice_noodles.JPG",
-     "real_license": "Public domain"
+     "real_license": "Public domain",
+     "type": "grain"
     },
     {
      "id": "asianmart-instant-pho-cup-6-pack",
@@ -90766,7 +91330,8 @@
      "image_credit": "Wikimedia Commons — Anhbh · CC BY-SA 4.0 · Mì ly ăn liền.jpg",
      "real_photo_key": "real-pho-cup",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:M%C3%AC_ly_%C4%83n_li%E1%BB%81n.jpg",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "noodle"
     },
     {
      "id": "asianmart-vietnamese-phin-filter-6-pack",
@@ -90811,7 +91376,8 @@
      "image_credit": "Wikimedia Commons — HungryHuy · CC BY 2.0 · Vietnamese coffee brewing with metal filter.jpg",
      "real_photo_key": "real-phin-filter",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnamese_coffee_brewing_with_metal_filter.jpg",
-     "real_license": "CC BY 2.0"
+     "real_license": "CC BY 2.0",
+     "type": "drink"
     },
     {
      "id": "asianmart-bean-thread-vermicelli-6-pack",
@@ -90856,7 +91422,8 @@
      "image_credit": "Wikimedia Commons — CIAT · CC BY-SA 2.0 · Vietnam cassava cellophane noodles.jpg",
      "real_photo_key": "real-vn-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnam_cassava_cellophane_noodles.jpg",
-     "real_license": "CC BY-SA 2.0"
+     "real_license": "CC BY-SA 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-chinese-light-soy-sauce-6-pack",
@@ -90901,7 +91468,8 @@
      "image_credit": "Wikimedia Commons — 국립국어원 · CC BY-SA 2.0 kr · Soy sauce 2.jpg",
      "real_photo_key": "real-soy-sauce-light",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg",
-     "real_license": "CC BY-SA 2.0 kr"
+     "real_license": "CC BY-SA 2.0 kr",
+     "type": "sauce"
     },
     {
      "id": "asianmart-dark-soy-sauce-6-pack",
@@ -90946,7 +91514,8 @@
      "image_credit": "Wikimedia Commons — サフィル · CC BY-SA 4.0 · PourOnSoyFromCruet TeshioZaraAndSyouyuSashi.jpg",
      "real_photo_key": "real-soy-sauce-dark",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:PourOnSoyFromCruet_TeshioZaraAndSyouyuSashi.jpg",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "sauce"
     },
     {
      "id": "asianmart-chinese-glass-noodles-6-pack",
@@ -90991,7 +91560,8 @@
      "image_credit": "Wikimedia Commons — Miuki · CC BY-SA 3.0 · Dongfen.JPG",
      "real_photo_key": "real-glass-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dongfen.JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-rice-vermicelli-6-pack",
@@ -91036,7 +91606,8 @@
      "image_credit": "Wikimedia Commons — Popo le Chien · CC BY-SA 3.0 · Rice vermicelli.jpg",
      "real_photo_key": "real-rice-vermicelli-dried",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Rice_vermicelli.jpg",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-chinkiang-black-vinegar-6-pack",
@@ -91081,7 +91652,8 @@
      "image_credit": "Wikimedia Commons — Brücke-Osteuropa · CC0 · Chinese Vinegar.jpg",
      "real_photo_key": "real-black-vinegar",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Chinese_Vinegar.jpg",
-     "real_license": "CC0"
+     "real_license": "CC0",
+     "type": "sauce"
     },
     {
      "id": "asianmart-rice-sticks-6-pack",
@@ -91126,7 +91698,8 @@
      "image_credit": "Wikimedia Commons — Horakvlado · CC BY-SA 4.0 · Vietnamské široké rýžové nudle bánh phở 01.JPG",
      "real_photo_key": "real-rice-sticks",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Vietnamsk%C3%A9_%C5%A1irok%C3%A9_r%C3%BD%C5%BEov%C3%A9_nudle_b%C3%A1nh_ph%E1%BB%9F_01.JPG",
-     "real_license": "CC BY-SA 4.0"
+     "real_license": "CC BY-SA 4.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-lagman-noodles-6-pack",
@@ -91172,7 +91745,8 @@
      "real_photo_key": "real-lagman",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Lagman_-_Tadschikische_K%C3%BCche.jpg",
      "real_license": "CC BY-SA 4.0",
-     "real_photo_note": "조리 예 사진"
+     "real_photo_note": "조리 예 사진",
+     "type": "grain"
     },
     {
      "id": "asianmart-uzbek-glass-noodles-6-pack",
@@ -91217,7 +91791,8 @@
      "image_credit": "Wikimedia Commons — 국립국어원 · CC BY-SA 2.0 kr · Dangmyeon.jpg",
      "real_photo_key": "real-dangmyeon",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Dangmyeon.jpg",
-     "real_license": "CC BY-SA 2.0 kr"
+     "real_license": "CC BY-SA 2.0 kr",
+     "type": "grain"
     },
     {
      "id": "asianmart-mongolian-wheat-noodles-6-pack",
@@ -91262,7 +91837,8 @@
      "image_credit": "Wikimedia Commons — HungryHuy · CC BY 2.0 · Wonton noodle nests.jpg",
      "real_photo_key": "real-wheat-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Wonton_noodle_nests.jpg",
-     "real_license": "CC BY 2.0"
+     "real_license": "CC BY 2.0",
+     "type": "grain"
     },
     {
      "id": "asianmart-potato-starch-noodles-6-pack",
@@ -91307,7 +91883,8 @@
      "image_credit": "Wikimedia Commons — Fumikas Sagisavas · CC0 · Sweet potato vermicelli (1).jpg",
      "real_photo_key": "real-potato-starch-noodles",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Sweet_potato_vermicelli_(1).jpg",
-     "real_license": "CC0"
+     "real_license": "CC0",
+     "type": "grain"
     },
     {
      "id": "asianmart-indian-vermicelli-6-pack",
@@ -91352,11 +91929,62 @@
      "image_credit": "Wikimedia Commons — Glane23 · CC BY-SA 3.0 · Fideo (coiled vermicelli).JPG",
      "real_photo_key": "real-indian-vermicelli",
      "real_source_url": "https://commons.wikimedia.org/wiki/File:Fideo_(coiled_vermicelli).JPG",
-     "real_license": "CC BY-SA 3.0"
+     "real_license": "CC BY-SA 3.0",
+     "type": "grain"
     }
    ],
    "image_source": "Wikimedia Commons — Bangkok market P1130008.JPG (https://commons.wikimedia.org/wiki/File:Bangkok_market_P1130008.JPG)",
    "image_credit": "사진: deror_avi · CC BY-SA 3.0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Bangkok_market_P1130008.JPG",
+   "types": [
+    {
+     "id": "noodle",
+     "icon": "🍜",
+     "label": "라면·컵라면",
+     "label_en": "Instant noodles & cup noodles"
+    },
+    {
+     "id": "sauce",
+     "icon": "🥫",
+     "label": "소스·양념",
+     "label_en": "Sauces, pastes & condiments"
+    },
+    {
+     "id": "grain",
+     "icon": "🌾",
+     "label": "쌀·면·건식",
+     "label_en": "Rice, noodles, flour & dry goods"
+    },
+    {
+     "id": "spice",
+     "icon": "🧂",
+     "label": "향신료·조미료",
+     "label_en": "Spices, sugar, stock & oil"
+    },
+    {
+     "id": "drink",
+     "icon": "🥥",
+     "label": "코코넛·음료·커피차",
+     "label_en": "Coconut, drinks, coffee & tea"
+    },
+    {
+     "id": "snack",
+     "icon": "🍪",
+     "label": "과자·스낵",
+     "label_en": "Snacks & dried fruit"
+    },
+    {
+     "id": "instant",
+     "icon": "🍚",
+     "label": "즉석·레토르트",
+     "label_en": "Instant & ready meals"
+    },
+    {
+     "id": "etc",
+     "icon": "🧺",
+     "label": "기타",
+     "label_en": "Other (pickles, dried tofu)"
+    }
+   ],
    "subcorners": [
     {
      "id": "th",

@@ -154,6 +154,24 @@
 #market #kfood-corners button.on{background:var(--coral);border-color:var(--coral);color:#fff}
 #market #kfood-corners button .cnt{font-size:11px;font-weight:800;opacity:.6;margin-left:5px}
 #market #kfood-corners button.on .cnt{opacity:.85}
+/* ---- 2026-12-24: 아시아마트 · 할랄 푸드 탭 + 아시아마트 품목별 하위 탭 ---- */
+#mart-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+#mart-tabs[hidden],#mart-subtabs[hidden],#mart-note[hidden],.halal-legend[hidden]{display:none}
+#mart-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:10px 8px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:16.5px;font-weight:900;letter-spacing:-.03em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mart-tabs button .mt-ic{font-size:20px;line-height:1}
+#mart-tabs button .mt-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:2px 7px;border-radius:999px;background:var(--bg-soft);color:var(--muted);font-size:12px;font-weight:800;letter-spacing:0}
+#mart-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 18px -12px rgba(18,22,21,.55)}
+#mart-tabs button[aria-pressed="true"] .mt-cnt{background:var(--accent);color:var(--ink)}
+#mart-subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+#mart-subtabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:7px 4px;border-radius:14px;border:1.5px solid #FFD3BF;background:#FFF6F0;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mart-subtabs button .si{font-size:19px;line-height:1.15}
+#mart-subtabs button .sn{font-size:13.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em;text-align:center}
+#mart-subtabs button .sc{font-size:11.5px;font-weight:800;opacity:.6;line-height:1.2}
+#mart-subtabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#mart-subtabs button[aria-pressed="true"] .sc{opacity:.95;color:var(--accent)}
+#mart-tabs button .mt-ic,#mart-subtabs button .si{font-family:var(--sans),'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji'}
+#mart-note{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#E9F3E6;border:1px solid #C7DFC2;color:#2D5229;font-size:12.5px;font-weight:700;line-height:1.55}
+@media (max-width:420px){#mart-tabs button{font-size:15px;min-height:50px;padding:8px 6px}#mart-subtabs button{min-height:60px}#mart-subtabs button .sn{font-size:12.5px}}
 @media (max-width:900px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.themes{grid-template-columns:1fr}.cat-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
@@ -796,6 +814,13 @@ body.wpc-lock{overflow:hidden}
     </div>
     <p class="draft-chip">🏠 첫 살림 세트 8종 — 구성품 사진 격자(70컷) · 🎁 12개 언어 환영 선물 배너 · 생활용품 브랜드명 표기 · 2026-12-21 · 인기 베스트셀러 390종 실물 포장 실사 교체 · 📦 대용량·묶음 436종 한곳에 · 🔥 초특가 개당 가격 표시 · 참고가·검수 전 · 실제 가격·재고·배송비는 판매처 화면이 우선</p>
     <span class="market-grid-anchor" id="market-grid" aria-hidden="true"></span>
+    <!-- 2026-12-24: 아시아마트 · 할랄 푸드 상위 탭 + 아시아마트 품목별 하위 탭 (라벨은 store JS가 12개 언어로 채운다) -->
+    <div class="mart-tabs" id="mart-tabs" role="group" aria-label="아시아마트 · 할랄 푸드" hidden>
+      <button type="button" data-mart-tab="asianmart" aria-pressed="false"><span class="mt-ic" aria-hidden="true">🌏</span><span class="mt-nm">아시아마트</span><span class="mt-cnt" data-mt-cnt="asianmart">578</span></button>
+      <button type="button" data-mart-tab="halalfood" aria-pressed="false"><span class="mt-ic" aria-hidden="true">🕌</span><span class="mt-nm">할랄 푸드</span><span class="mt-cnt" data-mt-cnt="halalfood">185</span></button>
+    </div>
+    <div class="mart-subtabs" id="mart-subtabs" role="group" aria-label="아시아마트 품목별" hidden></div>
+    <p class="mart-note" id="mart-note" hidden></p>
     <div class="store-search" id="store-search-box" role="search">
       <span class="ss-ic" aria-hidden="true">🔎</span>
       <input type="search" id="store-search" class="ss-input" placeholder="상품 검색 — 예: 쌀국수, 마마, 코코넛밀크" aria-label="상품 검색" autocomplete="off" enterkeyhint="search">
@@ -1049,7 +1074,42 @@ body.wpc-lock{overflow:hidden}
     scent: '방향·탈취', men: '남성 스킨케어', women: '여성 화장품', fashion: '의류·작업복', stay: '여행·숙소' };
   var CAT_TITLE = {};
 
-  var state = { cat: 'all', theme: null, under10k: false, sort: 'popular', corner: null, dealsOnly: false, query: '', limit: 48 };
+  /* ---- 🛍️ 아시아마트 · 할랄 푸드 탭 (2026-12-24) ----
+     아시아마트 = categories[id=asianmart] 578종 (상품의 type 필드로 품목 하위 탭 분류)
+     할랄 푸드  = categories[id=halal] 중 halal === 'certified' (MUI·JAKIM 등 인증 라인 확인 품목)만 — 'check' 제외 */
+  var MART_TABS_EL = document.getElementById('mart-tabs');
+  var MART_SUBS_EL = document.getElementById('mart-subtabs');
+  var MART_NOTE_EL = document.getElementById('mart-note');
+  var martSubsBuilt = false;
+  var MART_COUNTS = { asianmart: 0, halalOk: 0, halalChk: 0 };
+  var MART_L10N = {
+    asianmart: { ko: '아시아마트', en: 'Asian Mart', th: 'เอเชียมาร์ท', vi: 'Siêu thị châu Á', id: 'Toko Asia', km: 'ផ្សារអាស៊ី', my: 'အာရှမားတ်', lo: 'ຕະຫຼາດອາຊີ', si: 'ආසියානු වෙළඳසැල', hi: 'एशियन मार्ट', uz: 'Osiyo marketi', ru: 'Азиатский маркет' },
+    halalfood: { ko: '할랄 푸드', en: 'Halal Food', th: 'อาหารฮาลาล', vi: 'Thực phẩm Halal', id: 'Makanan Halal', km: 'អាហារហាឡាល់', my: 'ဟာလာလ် အစားအစာ', lo: 'ອາຫານຮາລານ', si: 'හලාල් ආහාර', hi: 'हलाल फ़ूड', uz: 'Halol ovqatlar', ru: 'Халяльная еда' }
+  };
+  var MART_SUBS = [
+    { id: 'all',    icon: '✨', types: null,                        l: { ko: '전체', en: 'All', th: 'ทั้งหมด', vi: 'Tất cả', id: 'Semua', km: 'ទាំងអស់', my: 'အားလုံး', lo: 'ທັງໝົດ', si: 'සියල්ල', hi: 'सभी', uz: 'Barchasi', ru: 'Все' } },
+    { id: 'food',   icon: '🍚', types: ['grain', 'instant', 'etc'], l: { ko: '식품', en: 'Food', th: 'อาหาร', vi: 'Thực phẩm', id: 'Makanan', km: 'អាហារ', my: 'အစားအစာ', lo: 'ອາຫານ', si: 'ආහාර', hi: 'खाना', uz: 'Oziq-ovqat', ru: 'Продукты' } },
+    { id: 'drink',  icon: '🥤', types: ['drink'],                   l: { ko: '음료', en: 'Drinks', th: 'เครื่องดื่ม', vi: 'Đồ uống', id: 'Minuman', km: 'ភេសជ្ជៈ', my: 'အချိုရည်', lo: 'ເຄື່ອງດື່ມ', si: 'පානීය බීම', hi: 'पेय', uz: 'Ichimliklar', ru: 'Напитки' } },
+    { id: 'noodle', icon: '🍜', types: ['noodle'],                  l: { ko: '라면/면류', en: 'Noodles', th: 'บะหมี่ / ก๋วยเตี๋ยว', vi: 'Mì', id: 'Mi', km: 'មី', my: 'ခေါက်ဆွဲ', lo: 'ໝີ່', si: 'නූඩ්ල්ස්', hi: 'नूडल्स', uz: 'Makaron', ru: 'Лапша' } },
+    { id: 'sauce',  icon: '🥫', types: ['sauce', 'spice'],          l: { ko: '양념/소스', en: 'Sauces & Spices', th: 'ซอส / เครื่องปรุง', vi: 'Nước sốt & gia vị', id: 'Saus & Bumbu', km: 'ទឹកជ្រលក់ / គ្រឿងទេស', my: 'ငံပြာရည် / ဟင်းခတ်မှုန့်', lo: 'ນ້ຳຈິ້ມ / ເຄື່ອງປຸງ', si: 'සෝස් සහ කුළුබඩු', hi: 'सॉस और मसाले', uz: 'Sous va ziravorlar', ru: 'Соусы и специи' } },
+    { id: 'snack',  icon: '🍪', types: ['snack'],                   l: { ko: '과자/간식', en: 'Snacks', th: 'ขนม', vi: 'Bánh kẹo & đồ ăn vặt', id: 'Camilan', km: 'នំ / អាហារសម្រន់', my: 'မုန့် / အဆာပလာ', lo: 'ຂະໜົມ / ອາຫານຫວ່າງ', si: 'අතුරු කෑම', hi: 'स्नैक्स', uz: 'Gazaklar', ru: 'Снеки' } }
+  ];
+  var MART_NOTE_L10N = {
+    ko: '🕌 할랄 인증 확인 품목만 보여 드려요 — MUI·JAKIM 등 인증 라인으로 확인된 {ok}종만 표시합니다. 인증 확인이 필요한 {chk}종은 제외했습니다.',
+    en: '🕌 Only verified halal items — showing {ok} items confirmed by MUI·JAKIM etc. {chk} items awaiting halal verification are excluded.',
+    th: '🕌 แสดงเฉพาะสินค้าฮาลาลที่ตรวจสอบแล้ว {ok} รายการ (ยืนยันโดย MUI·JAKIM ฯลฯ) — ไม่รวม {chk} รายการที่ยังรอตรวจสอบ',
+    vi: '🕌 Chỉ hiển thị {ok} sản phẩm Halal đã xác nhận (MUI·JAKIM…) — {chk} sản phẩm chờ xác nhận được ẩn',
+    id: '🕌 Hanya menampilkan {ok} produk halal terverifikasi (MUI·JAKIM dll.) — {chk} produk menunggu verifikasi tidak ditampilkan',
+    km: '🕌 បង្ហាញតែផលិតផលហាឡាល់ដែលបានបញ្ជាក់ហើយ {ok} ប៉ុណ្ណោះ (MUI·JAKIM…) — មិនរាប់បញ្ចូល {chk} ដែលកំពុងរង់ចាំបញ្ជាក់',
+    my: '🕌 MUI·JAKIM စသည်ဖြင့် အတည်ပြုထားသော ဟာလာလ်အစားအစာ {ok} မျိုးသာ ပြသသည် — အတည်ပြုရန် လိုအပ်သော {chk} မျိုး မပါဝင်ပါ',
+    lo: '🕌 ສະແດງສະເພາະອາຫານຮາລານທີ່ຢືນຢັນແລ້ວ {ok} ລາຍການ (MUI·JAKIM…) — ບໍ່ລວມ {chk} ລາຍການທີ່ລໍຖ້າຢືນຢັນ',
+    si: '🕌 MUI·JAKIM ආදියෙන් තහවුරු කළ හලාල් ආහාර {ok}ක් පමණක් පෙන්වයි — තහවුරු කිරීම බලාපොරොත්තුවෙන් {chk}ක් ඉවත් කර ඇත',
+    hi: '🕌 केवल सत्यापित हलाल आइटम — MUI·JAKIM आदि से प्रमाणित {ok} आइटम दिखाए जा रहे हैं। सत्यापन बाकी {chk} आइटम शामिल नहीं हैं।',
+    uz: '🕌 Faqat tasdiqlangan halol mahsulotlar — MUI·JAKIM va boshqalar tomonidan tasdiqlangan {ok} ta. Tasdiq kutilayotgan {chk} ta chiqarib tashlandi.',
+    ru: '🕌 Показаны только подтверждённые халяльные товары — {ok} позиций (MUI·JAKIM и др.). {chk} позиций без подтверждения не включены.'
+  };
+
+  var state = { cat: 'all', theme: null, under10k: false, sort: 'popular', corner: null, type: null, halalCert: false, dealsOnly: false, query: '', limit: 48 };
   var PER_PAGE = 48;   /* 한 번에 DOM에 넣는 상품 카드 수 — [➕ 더 보기]를 누를 때마다 48개씩 추가 (2026-12-21) */
   var ALL = [];        /* store-products.json 경량 레코드 — 카드는 화면에 보일 때만 만든다 */
   /* 인기순: BEST/스테디셀러 배지 상품 → 대표 인기 생필품 → 나머지 기본 순서.
@@ -1209,6 +1269,95 @@ body.wpc-lock{overflow:hidden}
       var remain = Math.max(0, state.matched - (state.rendered || 0));
       MORE_BTN.textContent = moreLabel(remain);
     }
+    applyMartLabels();
+  }
+
+  /* ---- 2026-12-24: 아시아마트 · 할랄 푸드 탭 도우미 ---- */
+  function martLang() {
+    var l = '';
+    try { l = (document.body && document.body.getAttribute('data-store-lang')) || document.documentElement.lang || ''; } catch (e) {}
+    l = String(l || 'ko').toLowerCase().split('-')[0];
+    if (l === 'in') l = 'id';
+    return MART_L10N.asianmart[l] ? l : 'ko';
+  }
+  function martSubById(id) {
+    for (var i = 0; i < MART_SUBS.length; i++) if (MART_SUBS[i].id === id) return MART_SUBS[i];
+    return null;
+  }
+  function martActive() {
+    return state.cat === 'asianmart' || (state.cat === 'halal' && state.halalCert);
+  }
+  function martNoteText() {
+    var l = martLang();
+    var tpl = MART_NOTE_L10N[l] || MART_NOTE_L10N.ko;
+    return tpl.replace('{ok}', String(MART_COUNTS.halalOk)).replace('{chk}', String(MART_COUNTS.halalChk));
+  }
+  function applyMartLabels() {
+    var l = martLang();
+    if (MART_TABS_EL) {
+      Array.prototype.forEach.call(MART_TABS_EL.querySelectorAll('button[data-mart-tab]'), function (b) {
+        var t = b.getAttribute('data-mart-tab');
+        var row = MART_L10N[t]; if (!row) return;
+        var nm = b.querySelector('.mt-nm'); if (nm) nm.textContent = row[l] || row.ko;
+        var cnt = b.querySelector('.mt-cnt');
+        if (cnt) b.setAttribute('aria-label', (row[l] || row.ko) + ' ' + cnt.textContent);
+      });
+    }
+    if (MART_SUBS_EL) {
+      Array.prototype.forEach.call(MART_SUBS_EL.querySelectorAll('button[data-sub]'), function (b) {
+        var sb = martSubById(b.getAttribute('data-sub')); if (!sb) return;
+        var sn = b.querySelector('.sn'); if (sn) sn.textContent = sb.l[l] || sb.l.ko;
+        if (sb.count != null) b.setAttribute('aria-label', (sb.l[l] || sb.l.ko) + ' ' + sb.count);
+      });
+    }
+    if (MART_NOTE_EL && !MART_NOTE_EL.hidden) MART_NOTE_EL.textContent = martNoteText();
+  }
+  function buildMartSubs() {
+    var am = 0, ok = 0, chk = 0;
+    for (var i = 0; i < ALL.length; i++) {
+      var r = ALL[i];
+      if (r.catId === 'asianmart') am += 1;
+      if (r.catId === 'halal') { if (r.p && r.p.halal === 'certified') ok += 1; else if (r.p && r.p.halal === 'check') chk += 1; }
+    }
+    MART_COUNTS.asianmart = am; MART_COUNTS.halalOk = ok; MART_COUNTS.halalChk = chk;
+    if (MART_TABS_EL) {
+      var c1 = MART_TABS_EL.querySelector('[data-mt-cnt="asianmart"]'); if (c1) c1.textContent = String(am);
+      var c2 = MART_TABS_EL.querySelector('[data-mt-cnt="halalfood"]'); if (c2) c2.textContent = String(ok);
+    }
+    if (MART_SUBS_EL) {
+      var list = [];
+      for (var j = 0; j < ALL.length; j++) if (ALL[j].catId === 'asianmart') list.push(ALL[j]);
+      MART_SUBS_EL.textContent = '';
+      MART_SUBS.forEach(function (sb) {
+        var n = 0;
+        for (var k = 0; k < list.length; k++) if (!sb.types || sb.types.indexOf(list[k].type) !== -1) n += 1;
+        sb.count = n;
+        var b = el('button', '');
+        b.type = 'button'; b.setAttribute('data-sub', sb.id); b.setAttribute('aria-pressed', 'false');
+        var si = el('span', 'si', sb.icon); si.setAttribute('aria-hidden', 'true');
+        var sn = el('span', 'sn', sb.l.ko);
+        var sc = el('span', 'sc', String(n));
+        b.appendChild(si); b.appendChild(sn); b.appendChild(sc);
+        MART_SUBS_EL.appendChild(b);
+      });
+    }
+    martSubsBuilt = true;
+    applyMartLabels();
+  }
+  function syncMartURL() {
+    try {
+      if (!window.history || !history.replaceState || !window.URL) return;
+      var u = new URL(location.href);
+      if (state.cat === 'asianmart') {
+        u.searchParams.set('cat', 'asianmart');
+        if (state.type) u.searchParams.set('type', state.type); else u.searchParams.delete('type');
+      } else if (state.cat === 'halal' && state.halalCert) {
+        u.searchParams.set('cat', 'halal'); u.searchParams.delete('type');
+      } else {
+        u.searchParams.delete('cat'); u.searchParams.delete('type');
+      }
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
   }
 
   /* 현재 필터·검색·정렬을 적용한 상품 레코드 목록 */
@@ -1216,10 +1365,15 @@ body.wpc-lock{overflow:hidden}
     var themeSet = state.theme ? themeItems(state.theme) : null;
     var cInfo = (!state.theme && state.cat !== 'all' && CORNER_CATS[state.cat]) ? CORNER_CATS[state.cat] : null;
     var cornerSet = (cInfo && state.corner) ? state.corner : null;
+    var halalCert = (state.cat === 'halal' && state.halalCert && !state.theme);
+    var subDef = (!state.theme && state.cat === 'asianmart' && state.type) ? martSubById(state.type) : null;
+    var typeSet = subDef ? subDef.types : null;
     var q = String(state.query || '').trim().toLowerCase();
     var shown = ALL.filter(function (rec) {
       if (state.cat !== 'all' && rec.catId !== state.cat && !(state.cat === 'bulk' && rec.bulk)) return false;
       if (themeSet && themeSet.indexOf(rec.id) === -1) return false;
+      if (halalCert && (!rec.p || rec.p.halal !== 'certified')) return false;
+      if (typeSet && typeSet.indexOf(rec.type) === -1) return false;
       if (state.under10k && !(rec.price > 0 && rec.price <= 10000)) return false;
       if (cornerSet && rec.corner !== cornerSet) return false;
       if (state.dealsOnly && !rec.deal) return false;
@@ -1241,6 +1395,36 @@ body.wpc-lock{overflow:hidden}
     var f = currentFiltered();
     var shown = f.shown, cInfo = f.cInfo, cornerSet = f.cornerSet;
     var total = ALL.length;
+    var martOn = !state.theme && (state.cat === 'asianmart' || (state.cat === 'halal' && state.halalCert));
+    if (MART_TABS_EL) {
+      MART_TABS_EL.hidden = !martOn;
+      if (martOn) {
+        Array.prototype.forEach.call(MART_TABS_EL.querySelectorAll('button[data-mart-tab]'), function (b) {
+          var t = b.getAttribute('data-mart-tab');
+          var on = (t === 'asianmart') ? state.cat === 'asianmart' : (state.cat === 'halal' && state.halalCert);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+    }
+    if (MART_SUBS_EL) {
+      var subOn = martOn && state.cat === 'asianmart';
+      MART_SUBS_EL.hidden = !subOn;
+      if (subOn) {
+        if (!martSubsBuilt) buildMartSubs();
+        Array.prototype.forEach.call(MART_SUBS_EL.querySelectorAll('button[data-sub]'), function (b) {
+          var sid = b.getAttribute('data-sub');
+          var on = (sid === 'all') ? !state.type : (state.type === sid);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+    }
+    if (MART_NOTE_EL) {
+      var halalTabOn = martOn && state.cat === 'halal';
+      MART_NOTE_EL.hidden = !halalTabOn;
+      if (halalTabOn) MART_NOTE_EL.textContent = martNoteText();
+    }
+    var HL_EL = document.getElementById('halal-legend');
+    if (HL_EL) HL_EL.hidden = !!(martOn && state.cat === 'halal');
     if (KF_CORNERS_EL) {
       if (cInfo) {
         if (cornerBuiltFor !== state.cat) buildCornerBox(state.cat);
@@ -1294,13 +1478,22 @@ body.wpc-lock{overflow:hidden}
         for (var ti = 0; ti < THEMES.length; ti++) if (THEMES[ti].id === state.theme) tt = THEMES[ti].title;
       } else if (state.cat !== 'all') {
         tt = CAT_TITLE[state.cat] || state.cat;
+        if (martOn) {
+          var ml = martLang();
+          if (state.cat === 'asianmart') {
+            tt = MART_L10N.asianmart[ml] || MART_L10N.asianmart.ko;
+            if (state.type) { var tsb = martSubById(state.type); if (tsb) tt = tt + ' · ' + tsb.icon + ' ' + (tsb.l[ml] || tsb.l.ko); }
+          } else {
+            tt = MART_L10N.halalfood[ml] || MART_L10N.halalfood.ko;
+          }
+        }
         if (cInfo && cornerSet) {
           for (var ci = 0; ci < cInfo.subs.length; ci++) if (cInfo.subs[ci].id === cornerSet) tt = tt + ' · ' + cInfo.subs[ci].icon + ' ' + cInfo.subs[ci].label;
         }
       }
       RES_TITLE.textContent = tt;
     }
-    if (RESET) RESET.hidden = !(state.theme || state.cat !== 'all' || state.under10k || state.corner || state.dealsOnly || state.query);
+    if (RESET) RESET.hidden = !(state.theme || state.cat !== 'all' || state.under10k || state.corner || state.type || state.dealsOnly || state.query);
     var GIFT_BANNER = document.getElementById('gift-banner');
     if (GIFT_BANNER) GIFT_BANNER.hidden = !(state.cat === 'set' && !state.theme);
     var cnt = document.getElementById('grid-count');
@@ -1325,6 +1518,7 @@ body.wpc-lock{overflow:hidden}
     li.setAttribute('data-id', p.id);
     li.setAttribute('data-idx', String(rec.idx));
     if (p.corner) li.setAttribute('data-corner', p.corner);
+    if (p.type) li.setAttribute('data-type', p.type);
     if (p.bulk) li.setAttribute('data-bulk', '1');
     if (p.deal) li.setAttribute('data-deal', '1');
     li.setAttribute('data-pop', String(rec.pop));
@@ -1543,6 +1737,26 @@ body.wpc-lock{overflow:hidden}
         render();
       });
 
+      /* 2026-12-24: 아시아마트 · 할랄 푸드 상위 탭 / 아시아마트 품목별 하위 탭 */
+      if (MART_TABS_EL) MART_TABS_EL.addEventListener('click', function (ev) {
+        var mb = ev.target.closest('button[data-mart-tab]');
+        if (!mb) return;
+        var tab = mb.getAttribute('data-mart-tab');
+        state.theme = null; state.corner = null; state.type = null; state.dealsOnly = false;
+        if (tab === 'halalfood') { state.cat = 'halal'; state.halalCert = true; }
+        else { state.cat = 'asianmart'; state.halalCert = false; }
+        syncMartURL();
+        render();
+      });
+      if (MART_SUBS_EL) MART_SUBS_EL.addEventListener('click', function (ev) {
+        var sb = ev.target.closest('button[data-sub]');
+        if (!sb) return;
+        var sid = sb.getAttribute('data-sub');
+        state.type = (sid && sid !== 'all') ? sid : null;
+        syncMartURL();
+        render();
+      });
+
       /* theme cards (curated bundles) — click filters the grid */
       if (THEMES_EL) {
         THEMES_EL.textContent = '';
@@ -1611,7 +1825,7 @@ body.wpc-lock{overflow:hidden}
             p.description || '', (p.tags || []).join(' ')];
           ALL.push({
             p: p, cat: cat, slot: slot, id: p.id, catId: cat.id, idx: idx++,
-            corner: p.corner || '', bulk: !!p.bulk, deal: !!p.deal,
+            corner: p.corner || '', type: p.type || '', bulk: !!p.bulk, deal: !!p.deal,
             price: (slot.price != null ? Number(slot.price) : null),
             pop: _popRank,
             hay: hayParts.join(' ').toLowerCase()
@@ -1624,8 +1838,11 @@ body.wpc-lock{overflow:hidden}
         if (!btn) return; /* the 포토북·굿즈 link scrolls to #own by itself */
         state.theme = null;
         state.corner = null;
+        state.type = null;
+        state.halalCert = false;
         state.dealsOnly = false;
         state.cat = btn.getAttribute('data-quick-filter');
+        syncMartURL();
         render();
         goGrid();
       });
@@ -1633,10 +1850,13 @@ body.wpc-lock{overflow:hidden}
         state.cat = 'all';
         state.theme = null;
         state.corner = null;
+        state.type = null;
+        state.halalCert = false;
         state.under10k = false;
         state.dealsOnly = false;
         state.query = '';
         if (SEARCH_INPUT) SEARCH_INPUT.value = '';
+        syncMartURL();
         render();
         goGrid();
       });
@@ -1645,8 +1865,11 @@ body.wpc-lock{overflow:hidden}
         if (!btn) return;
         state.theme = null;
         state.corner = null;
+        state.type = null;
+        state.halalCert = false;
         state.dealsOnly = false;
         state.cat = btn.getAttribute('data-filter');
+        syncMartURL();
         render();
         goGrid();
       });
@@ -1655,7 +1878,10 @@ body.wpc-lock{overflow:hidden}
         if (!btn) return;
         state.theme = null;
         state.corner = null;
+        state.type = null;
+        state.halalCert = false;
         state.cat = btn.getAttribute('data-filter');
+        syncMartURL();
         render();
         goGrid();
       });
@@ -1666,7 +1892,10 @@ body.wpc-lock{overflow:hidden}
         state.theme = (state.theme === id) ? null : id;
         state.cat = 'all';
         state.corner = null;
+        state.type = null;
+        state.halalCert = false;
         state.dealsOnly = false;
+        syncMartURL();
         render();
         goGrid();
       });
@@ -1705,8 +1934,24 @@ body.wpc-lock{overflow:hidden}
             .observe(document.body, { attributes: true, attributeFilter: ['data-store-lang'] });
         }
       } catch (e) {}
+      /* 2026-12-24: URL 파라미터 ?cat=asianmart|halal · ?type=food|drink|noodle|sauce|snack */
+      buildMartSubs();
+      var initCat = '', initType = '';
+      try { var qps = new URLSearchParams(location.search); initCat = qps.get('cat') || ''; initType = qps.get('type') || ''; } catch (e) {}
+      if (initCat === 'asianmart') {
+        state.cat = 'asianmart'; state.halalCert = false;
+        if (initType && martSubById(initType)) state.type = initType;
+      } else if (initCat === 'halal' || initCat === 'halalfood') {
+        state.cat = 'halal'; state.halalCert = true;
+      }
       applyStoreLangLabels();
       render();
+      if (initCat === 'asianmart' || initCat === 'halal' || initCat === 'halalfood') {
+        setTimeout(function () {
+          try { if (MART_TABS_EL && !MART_TABS_EL.hidden) MART_TABS_EL.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+          catch (e) { try { if (MART_TABS_EL) MART_TABS_EL.scrollIntoView(); } catch (e2) {} }
+        }, 90);
+      }
     })
     .catch(function (err) {
       GRID.textContent = '';
