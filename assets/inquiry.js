@@ -17,6 +17,9 @@
      <a data-wpq-open data-wpq-type="photo">증명사진 상담</a>
      <button data-wpq-open data-wpq-type="parcel">택배 문의</button>
 
+   2026-12-24 — 접수 직후 대기 안내(12개 국어) + 공용 assets/wait-alert.js
+   (상단 답장 도착 배너 · 2음 차임 · 진동 · inquiry_list 18초 조회).
+
    Public API (used by the photo-id page form):
      WPInquiry.open({type:'photo'})
      WPInquiry.submit(fields) -> Promise<{ok, message}>
@@ -84,7 +87,9 @@
       myPhotos: '사진 {n}장',
       sentId: '문의번호',
       soon: '답장이 오면 여기에 바로 보여요.',
-      netFail: '전송 실패. 잠시 뒤 다시 시도해 주세요.'
+      netFail: '전송 실패. 잠시 뒤 다시 시도해 주세요.',
+      waitMain: '최저가·배송일을 직접 확인해 보통 5~15분 안에 답장드려요. 이 화면을 나가지 마시고 잠시만 기다려 주세요!',
+      waitSub: '화면을 닫으셔도 접수번호로 언제든 다시 확인하실 수 있어요.'
     },
     en: {
       fab: 'Quick inquiry', fabSub: '1 second', ctaPhoto: 'Quick inquiry · ask for a quote',
@@ -130,7 +135,9 @@
       myPhotos: '{n} photo(s)',
       sentId: 'Inquiry no.',
       soon: 'Your reply will show here.',
-      netFail: 'Sending failed. Please try again shortly.'
+      netFail: 'Sending failed. Please try again shortly.',
+      waitMain: 'We check the lowest price and delivery date for you and usually reply within 5–15 minutes. Please stay on this screen and wait a moment!',
+      waitSub: 'Even if you close this screen, you can check again anytime with your request number.'
     },
     th: {
       fab: 'สอบถาม 1 วินาที', fabSub: 'ถามเร็ว', ctaPhoto: 'สอบถาม 1 วินาที · ขอใบเสนอราคา',
@@ -176,7 +183,9 @@
       myPhotos: 'รูป {n} รูป',
       sentId: 'เลขที่คำถาม',
       soon: 'คำตอบจะแสดงที่นี่',
-      netFail: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'
+      netFail: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
+      waitMain: 'เราตรวจราคาที่ถูกที่สุดและวันจัดส่งให้เอง ปกติจะตอบกลับภายใน 5–15 นาที กรุณาอยู่ที่หน้านี้และรอสักครู่!',
+      waitSub: 'แม้ปิดหน้านี้ไปแล้ว ก็กลับมาเช็กได้ทุกเมื่อด้วยเลขที่ใบสมัคร'
     },
     vi: {
       fab: 'Hỏi trong 1 giây', fabSub: 'Hỏi nhanh', ctaPhoto: 'Hỏi trong 1 giây · nhận báo giá',
@@ -222,7 +231,9 @@
       myPhotos: '{n} ảnh',
       sentId: 'Mã câu hỏi',
       soon: 'Trả lời sẽ hiện ở đây.',
-      netFail: 'Gửi thất bại. Vui lòng thử lại sau.'
+      netFail: 'Gửi thất bại. Vui lòng thử lại sau.',
+      waitMain: 'Chúng tôi tự kiểm tra giá thấp nhất và ngày giao, thường trả lời trong 5–15 phút. Bạn hãy ở lại trang này và chờ một chút nhé!',
+      waitSub: 'Dù đóng trang này, bạn vẫn có thể xem lại bất cứ lúc nào bằng mã tiếp nhận.'
     },
     id: {
       fab: 'Tanya cepat 1 detik', fabSub: 'Balasan cepat', ctaPhoto: 'Tanya cepat 1 detik · minta penawaran',
@@ -268,7 +279,9 @@
       myPhotos: '{n} foto',
       sentId: 'No. pertanyaan',
       soon: 'Balasan akan muncul di sini.',
-      netFail: 'Gagal mengirim. Coba lagi sebentar lagi.'
+      netFail: 'Gagal mengirim. Coba lagi sebentar lagi.',
+      waitMain: 'Kami cek harga terendah dan tanggal kirim sendiri — biasanya balas dalam 5–15 menit. Tetap di halaman ini dan tunggu sebentar ya!',
+      waitSub: 'Kalau halaman ini ditutup, Anda tetap bisa cek lagi kapan saja dengan nomor permintaan.'
     },
     km: {
       fab: 'សួរត្រឹម 1 វិនាទី', fabSub: 'ឆ្លើយលឿន', ctaPhoto: 'សួរត្រឹម 1 វិនាទី · សុំតម្លៃ',
@@ -314,7 +327,9 @@
       myPhotos: 'រូបថត {n}',
       sentId: 'លេខសំណួរ',
       soon: 'ចម្លើយនឹងបង្ហាញនៅទីនេះ។',
-      netFail: 'ផ្ញើមិនបាន។ សូមព្យាយាមម្ដងទៀត។'
+      netFail: 'ផ្ញើមិនបាន។ សូមព្យាយាមម្ដងទៀត។',
+      waitMain: 'យើងពិនិត្យតម្លៃទាបបំផុត និងថ្ងៃដឹកជញ្ជូនដោយខ្លួនឯង ហើយជាធម្មតាឆ្លើយក្នុងរយៈពេល 5–15 នាទី។ សូមនៅលើទំព័រនេះ ហើយរង់ចាំបន្តិច!',
+      waitSub: 'បើបិទទំព័រនេះ អ្នកនៅតែអាចពិនិត្យឡើងវិញបានគ្រប់ពេល ដោយប្រើលេខទទួល។'
     },
     my: {
       fab: '၁ စက္ကန့် မေးခွန်း', fabSub: 'အမြန်ဖြေကြား', ctaPhoto: '၁ စက္ကန့် မေးခွန်း · စျေးနှုန်းမေးရန်',
@@ -360,7 +375,9 @@
       myPhotos: 'ဓာတ်ပုံ {n} ပုံ',
       sentId: 'မေးခွန်းနံပါတ်',
       soon: 'အဖြေရလာရင် ဒီမှာ ပေါ်ပါမည်။',
-      netFail: 'ပို့ရန် မအောင်မြင်ပါ။ ခဏနေရင် ပြန်စမ်းပါ။'
+      netFail: 'ပို့ရန် မအောင်မြင်ပါ။ ခဏနေရင် ပြန်စမ်းပါ။',
+      waitMain: 'ကျွန်ုပ်တို့သည် အနိမ့်ဆုံးဈေးနှင့် ပို့ဆောင်မည့်ရက်ကို ကိုယ်တိုင်စစ်ဆေးပြီး များသောအားဖြင့် 5–15 မိနစ်အတွင်း ပြန်ဖြေပါသည်။ ဤစာမျက်နှာတွင် ဆက်ရှိပြီး ခဏစောင့်ပေးပါ!',
+      waitSub: 'စာမျက်နှာကို ပိတ်သွားလည်း လက်ခံနံပါတ်ဖြင့် အချိန်မရွေး ပြန်ကြည့်နိုင်ပါသည်။'
     },
     lo: {
       fab: 'ຖາມ 1 ວິນາທີ', fabSub: 'ຕອບໄວ', ctaPhoto: 'ຖາມ 1 ວິນາທີ · ຂໍລາຄາ',
@@ -406,7 +423,9 @@
       myPhotos: 'ຮູບ {n} ຮູບ',
       sentId: 'ເລກທີຄຳຖາມ',
       soon: 'ຄຳຕອບຈະສະແດງຢູ່ນີ້.',
-      netFail: 'ສົ່ງບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.'
+      netFail: 'ສົ່ງບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.',
+      waitMain: 'ພວກເຮົາກວດລາຄາທີ່ຖືກທີ່ສຸດ ແລະ ວັນສົ່ງເອງ ໂດຍປົກກະຕິຈະຕອບພາຍໃນ 5–15 ນາທີ. ກະລຸນາຢູ່ໜ້ານີ້ ແລະ ລໍຖ້າດ່ຽວນີ້!',
+      waitSub: 'ເຖິງປິດໜ້ານີ້ ກໍກັບມາເບິ່ງໄດ້ທຸກເວລາດ້ວຍເລກທີຮັບ.'
     },
     si: {
       fab: 'තත්පර 1ක විමසීම', fabSub: 'ඉක්මන් පිළිතුර', ctaPhoto: 'තත්පර 1ක විමසීම · මිල ඉල්ලන්න',
@@ -452,7 +471,9 @@
       myPhotos: 'ඡායාරූප {n}',
       sentId: 'විමසීම් අංකය',
       soon: 'පිළිතුර මෙහි පෙන්වයි.',
-      netFail: 'යැවීම අසාර්ථකයි. ටික වේලාවකින් නැවත උත්සාහ කරන්න.'
+      netFail: 'යැවීම අසාර්ථකයි. ටික වේලාවකින් නැවත උත්සාහ කරන්න.',
+      waitMain: 'අපි අඩුම මිල සහ බෙදාහැරීමේ දිනය අපිම පරීක්ෂා කර සාමාන්‍යයෙන් මිනිත්තු 5–15කින් පිළිතුරු දෙමු. කරුණාකර මෙම තිරයේම රැඳී මොහොතක් රැඳී සිටින්න!',
+      waitSub: 'මෙම තිරය වසා දැමුවත් ඉල්ලුම් අංකයෙන් ඕනෑම වේලාවක නැවත බැලිය හැක.'
     },
     hi: {
       fab: '1 सेकंड पूछताछ', fabSub: 'झटपट जवाब', ctaPhoto: '1 सेकंड पूछताछ · रेट पूछें',
@@ -498,7 +519,9 @@
       myPhotos: '{n} फ़ोटो',
       sentId: 'पूछताछ नं.',
       soon: 'जवाब यहाँ दिखेगा।',
-      netFail: 'भेजना नहीं हुआ। कृपया थोड़ी देर बाद फिर कोशिश करें।'
+      netFail: 'भेजना नहीं हुआ। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+      waitMain: 'हम खुद सबसे कम कीमत और डिलीवरी की तारीख देखकर आमतौर पर 5–15 मिनट में जवाब देते हैं। कृपया इसी स्क्रीन पर रहें और थोड़ा इंतज़ार करें!',
+      waitSub: 'स्क्रीन बंद कर दें तो भी अनुरोध संख्या से आप कभी भी दोबारा देख सकते हैं।'
     },
     uz: {
       fab: '1 soniyalik savol', fabSub: 'Tez javob', ctaPhoto: '1 soniyalik savol · narx so\'rash',
@@ -544,7 +567,9 @@
       myPhotos: '{n} rasm',
       sentId: 'Savol raqami',
       soon: 'Javob shu yerda ko\'rinadi.',
-      netFail: 'Yuborilmadi. Birozdan so\'ng qayta urinib ko\'ring.'
+      netFail: 'Yuborilmadi. Birozdan so\'ng qayta urinib ko\'ring.',
+      waitMain: 'Eng past narx va yetkazib berish kunini o\'zimiz tekshiramiz — odatda 5–15 daqiqada javob beramiz. Iltimos, shu sahifada qolib, biroz kuting!',
+      waitSub: 'Sahifani yopib yuborsangiz ham, so\'rov raqami bilan istalgan vaqtda qayta ko\'rishingiz mumkin.'
     },
     ru: {
       fab: 'Вопрос за 1 секунду', fabSub: 'Быстрый ответ', ctaPhoto: 'Вопрос за 1 секунду · запросить цену',
@@ -590,7 +615,9 @@
       myPhotos: '{n} фото',
       sentId: 'Номер вопроса',
       soon: 'Ответ появится здесь.',
-      netFail: 'Отправка не удалась. Попробуйте чуть позже.'
+      netFail: 'Отправка не удалась. Попробуйте чуть позже.',
+      waitMain: 'Мы сами проверяем самую низкую цену и дату доставки и обычно отвечаем через 5–15 минут. Пожалуйста, оставайтесь на этом экране и подождите немного!',
+      waitSub: 'Даже если закроете экран, вы сможете проверить снова в любое время по номеру заявки.'
     }
   };
 
@@ -751,6 +778,11 @@
     + '.wpq-mine{padding:2px 0 0}'
     + '.wpq-mymsg{margin:8px 0 0;font-size:13px;color:var(--wpq-muted)}'
     + '@media (max-width:600px){.wpq-tabs{padding:12px 18px 0}.wpq-tab{min-height:46px;font-size:14.5px}.wpq-photo-add{font-size:16px;min-height:52px}.wpq-photo-hint{font-size:13px}.wpq-thumb{width:84px;height:84px}.wpq-thumb button{width:30px;height:30px;font-size:15px}.wpq-thread .wpq-qtext,.wpq-reply .wpq-rtext{font-size:15px}}'
+    + '.wpq-wait{margin:12px 0 0;padding:13px 14px;border-radius:14px;background:#F7FCE8;border:2px solid #C9F24D;display:none}'
+    + '.wpq-wait[data-on="1"]{display:block}'
+    + '.wpq-wait-main{margin:0;font-size:16px;line-height:1.6;font-weight:800;color:var(--wpq-ink);word-break:keep-all}'
+    + '.wpq-wait-sub{margin:8px 0 0;font-size:13px;line-height:1.55;font-weight:600;color:#4B5551}'
+    + '@media (max-width:600px){.wpq-wait-main{font-size:17px}.wpq-wait-sub{font-size:14px}}'
     + 'body.wpq-lock{overflow:hidden}'
     + '@media (prefers-reduced-motion:reduce){.wpq-veil,.wpq-card,.wpq-fab{transition:none!important}}';
 
@@ -763,7 +795,7 @@
   }
 
   /* ---------- DOM ---------- */
-  var built = false, fab, veil, card, form, msgBox, sendBtn, typeSel, photoBox, lastFocus;
+  var built = false, fab, veil, card, form, msgBox, sendBtn, typeSel, photoBox, waitBox, lastFocus;
   var photoInput = null, photoAddBtn = null, myMsgBox = null;
   var photos = [];            /* 답장 Q&A 모달의 사진 dataURL (최대 3장) */
   var currentTab = 'new';
@@ -865,6 +897,10 @@
       + '        <a class="wpq-alt" data-wpq-mailto href="#" data-wpq-t="mailto"></a>'
       + '      </div>'
       + '      <div class="wpq-msg" role="status" aria-live="polite"></div>'
+      + '      <div class="wpq-wait" data-wpq-wait role="status" aria-live="polite">'
+      + '        <p class="wpq-wait-main" data-wpq-t="waitMain"></p>'
+      + '        <p class="wpq-wait-sub" data-wpq-t="waitSub"></p>'
+      + '      </div>'
       + '    </form>'
       + '    <div class="wpq-mine" data-wpq-pane="my" hidden>'
       + '      <div class="wpq-threads" data-wpq-threads></div>'
@@ -886,6 +922,7 @@
     photoInput = veil.querySelector('#wpq-photo-input');
     photoAddBtn = veil.querySelector('[data-wpq-photo-add]');
     myMsgBox = veil.querySelector('.wpq-mymsg');
+    waitBox = veil.querySelector('[data-wpq-wait]');
 
     photoAddBtn.addEventListener('click', function () { if (photoInput) photoInput.click(); });
     photoInput.addEventListener('change', onPhotoPick);
@@ -959,6 +996,7 @@
   function clearMsg() {
     msgBox.removeAttribute('data-kind');
     msgBox.textContent = '';
+    if (waitBox) waitBox.removeAttribute('data-on');
   }
 
   /* ---------- open / close ---------- */
@@ -1452,6 +1490,7 @@
     if (pn) pn.hidden = name !== 'new';
     if (pm) pm.hidden = name !== 'my';
     if (name === 'my') {
+      try { if (window.WPWaitAlert && window.WPWaitAlert.markInquirySeen) window.WPWaitAlert.markInquirySeen(); } catch (e) {}
       renderMy();
       var list = loadThreads();
       var ch = false;
@@ -1473,6 +1512,7 @@
   }
 
   function doSubmit() {
+    try { if (window.WPWaitAlert && window.WPWaitAlert.unlock) window.WPWaitAlert.unlock(); } catch (e) {}
     var f = readForm();
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (f.email && !emailRe.test(f.email)) { form.querySelector('#wpq-email').focus(); setMsg('err', t().emailBad); return; }
@@ -1493,6 +1533,12 @@
       if (res && res.ok) {
         addThread(res.id, res.key);
         setMsg('ok', t().success.replace('{id}', res.id));
+        /* 2026-12-24: 접수 직후 대기 안내 — 보통 5~15분 안에 답장 */
+        if (waitBox) {
+          waitBox.setAttribute('data-on', '1');
+          try { waitBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        }
+        try { if (window.WPWaitAlert && window.WPWaitAlert.kick) window.WPWaitAlert.kick(); } catch (e) {}
         try { form.reset(); } catch (e) {}
         typeSel.value = 'other';
         photos = [];
@@ -1510,6 +1556,20 @@
 
   function boot() {
     build();
+    /* 2026-12-24: 대기 안내 · 답장 도착 알림 공용 위젯 (assets/wait-alert.js) */
+    try {
+      if (!window.WPWaitAlert && !document.getElementById('wpa-js')) {
+        var sc = document.currentScript || null;
+        if (!sc) {
+          var ss = document.getElementsByTagName('script');
+          for (var si = ss.length - 1; si >= 0; si--) { if (/inquiry\.js(\?|$)/.test(ss[si].src || '')) { sc = ss[si]; break; } }
+        }
+        var base = (sc && sc.src) ? sc.src.replace(/[?#].*$/, '').replace(/[^/]*$/, '') : '/assets/';
+        var ws = document.createElement('script');
+        ws.id = 'wpa-js'; ws.src = base + 'wait-alert.js'; ws.defer = true;
+        document.head.appendChild(ws);
+      }
+    } catch (e) {}
     document.addEventListener('click', function (e) {
       var el = e.target.closest && e.target.closest('[data-wpq-open]');
       if (!el) return;

@@ -822,6 +822,9 @@ main.os-main{padding:26px 0 40px}
     }
     var qs = new URLSearchParams(location.search);
     var qid = String(qs.get('id') || qs.get('no') || '').trim();
+    /* 2026-12-24: 링크에 &phone=뒤4자리가 붙어 오면 전화번호 칸을 채워 자동 조회 (없으면 종전처럼 직접 입력) */
+    var qph = digits(qs.get('phone') || '').slice(-4);
+    if(qph.length === 4 && !String(iPhone.value || '').trim()) iPhone.value = qph;
     if(qid){ iCode.value = qid; load(false); return; }
     try { var last = localStorage.getItem('wp_st_last_code') || ''; if(last) iCode.value = last; } catch(e){}
     if(document.getElementById('stDemoBtn') && DEMO){ /* 샘플 버튼만 보여 주고 자동 조회는 하지 않는다 */ }
