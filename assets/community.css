@@ -193,7 +193,10 @@ html[lang="th"] .catpick button,html[lang="vi"] .catpick button{font-size:10.5px
 .flagpick button{appearance:none;width:46px;height:48px;border-radius:13px;border:1.5px solid var(--line);background:#fff;font-size:21px;line-height:1;cursor:pointer}
 .flagpick button[aria-pressed="true"]{border-color:#1C2321;background:var(--lime-tint);box-shadow:inset 0 0 0 1.5px #1C2321}
 .photopick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.photo-btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:13px;border:1.5px dashed #A9B3AE;background:#fff;font-size:13.5px;font-weight:800;cursor:pointer}
+.photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.photo-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:6px 8px;border-radius:13px;border:2px solid var(--ink);background:#fff;font-size:13.5px;font-weight:800;line-height:1.25;cursor:pointer;text-align:center;word-break:keep-all}
+.photo-btn-cam{background:var(--ink);color:var(--lime)}
+.photo-btn-gal{background:var(--soft);color:var(--ink)}
 .photo-prev{display:flex;align-items:center;gap:8px}
 .photo-prev img{width:76px;height:58px;object-fit:cover;border-radius:11px;border:1px solid var(--line);background:var(--soft)}
 .photo-del{appearance:none;min-height:38px;padding:0 11px;border-radius:11px;border:1.5px solid #CBD4D0;background:#fff;font-size:12.5px;font-weight:800;cursor:pointer}

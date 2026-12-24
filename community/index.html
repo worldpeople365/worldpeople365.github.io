@@ -118,8 +118,12 @@
 
       <p class="fld-lbl" data-i18n="lblPhoto">사진 1장 (선택)</p>
       <div class="photopick">
+        <div class="photo-btns">
+          <label for="wPhotoCam" class="photo-btn photo-btn-cam" id="wPhotoCamBtn"><span aria-hidden="true">📷</span><span data-i18n="btnPhotoCam">사진 찍기</span></label>
+          <label for="wPhoto" class="photo-btn photo-btn-gal" id="wPhotoBtn"><span aria-hidden="true">🖼️</span><span data-i18n="btnPhotoGal">앨범에서 고르기</span></label>
+        </div>
+        <input type="file" id="wPhotoCam" accept="image/*" capture="environment" hidden>
         <input type="file" id="wPhoto" accept="image/*" hidden>
-        <label for="wPhoto" class="photo-btn" id="wPhotoBtn"><span aria-hidden="true">📷</span><span data-i18n="btnPhoto">사진 고르기</span></label>
         <div class="photo-prev" id="wPhotoPrev" hidden>
           <img id="wPhotoImg" alt="">
           <button type="button" class="photo-del" id="wPhotoDel" data-i18n="btnPhotoRemove">빼기</button>

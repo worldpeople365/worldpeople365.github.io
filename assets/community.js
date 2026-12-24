@@ -135,7 +135,7 @@
       writeFab: '글쓰기', sheetWriteTitle: '✏️ 글쓰기', detailTitle: '글 보기',
       lblCategory: '게시판', lblNick: '닉네임', phNick: '예: 민트, Minh, พลอย', lblCountry: '국가',
       lblTitle: '제목', phTitle: '한 줄 제목', lblBody: '내용', phBody: '궁금한 것, 꿀팁, 맛집, 나눔… 자유롭게 적어 주세요',
-      lblPhoto: '사진 1장 (선택)', btnPhoto: '사진 고르기', btnPhotoRemove: '빼기',
+      lblPhoto: '사진 1장 (선택)', btnPhotoCam: '사진 찍기', btnPhotoGal: '앨범에서 고르기', btnPhotoRemove: '빼기',
       photoHint: '사진은 자동으로 줄여서 올라가요 (최대 1280px)', btnSubmit: '올리기', btnSubmitting: '올리는 중…', btnSend: '보내기',
       rewardHint: '🎁 로그인/전화번호 연결 시 글 1개 +50P 적립!', lblPointPhone: '회원 전화번호 (선택)', phPointPhone: '010-1234-5678',
       rewardSub: '회원이면 본문 20자 이상 글 1개에 +50P · 하루 5개까지', postedReward: '✅ 올렸어요! +50P 적립 🎁', postedDailyCap: '✅ 올렸어요! 오늘 +P 적립(5개)은 마쳤어요',
@@ -164,7 +164,7 @@
       writeFab: 'Write', sheetWriteTitle: '✏️ Write a post', detailTitle: 'Post',
       lblCategory: 'Board', lblNick: 'Nickname', phNick: 'e.g. Mint, Minh, พลอย', lblCountry: 'Country',
       lblTitle: 'Title', phTitle: 'One-line title', lblBody: 'Body', phBody: 'Questions, tips, food, giveaways… write freely',
-      lblPhoto: '1 photo (optional)', btnPhoto: 'Choose photo', btnPhotoRemove: 'Remove',
+      lblPhoto: '1 photo (optional)', btnPhotoCam: 'Take a photo', btnPhotoGal: 'Choose from gallery', btnPhotoRemove: 'Remove',
       photoHint: 'Photos are resized automatically (max 1280px)', btnSubmit: 'Post', btnSubmitting: 'Posting…', btnSend: 'Send',
       rewardHint: '🎁 Link your member phone and get +50P per post!', lblPointPhone: 'Member phone (optional)', phPointPhone: '010-1234-5678',
       rewardSub: 'Members get +50P per post (20+ chars, max 5 a day)', postedReward: '✅ Posted! +50P added 🎁', postedDailyCap: '✅ Posted! Daily reward limit (5) reached',
@@ -193,7 +193,7 @@
       writeFab: 'เขียน', sheetWriteTitle: '✏️ เขียนโพสต์', detailTitle: 'ดูโพสต์',
       lblCategory: 'กระดาน', lblNick: 'ชื่อเล่น', phNick: 'เช่น มินต์, Minh, พลอย', lblCountry: 'ประเทศ',
       lblTitle: 'หัวข้อ', phTitle: 'หัวข้อสั้น ๆ', lblBody: 'เนื้อหา', phBody: 'คำถาม เคล็ดลับ ร้านอร่อย แบ่งปัน… เขียนได้เลย',
-      lblPhoto: 'รูป 1 รูป (ไม่บังคับ)', btnPhoto: 'เลือกรูป', btnPhotoRemove: 'เอา',
+      lblPhoto: 'รูป 1 รูป (ไม่บังคับ)', btnPhotoCam: 'ถ่ายรูป', btnPhotoGal: 'เลือกรูปจากอัลบั้ม', btnPhotoRemove: 'เอา',
       photoHint: 'รูปจะถูกย่อขนาดอัตโนมัติ (สูงสุด 1280px)', btnSubmit: 'โพสต์', btnSubmitting: 'กำลังโพสต์…', btnSend: 'ส่ง',
       rewardHint: '🎁 เชื่อมต่อเบอร์สมาชิก รับ +50P ต่อ 1 โพสต์!', lblPointPhone: 'เบอร์โทรสมาชิก (ไม่บังคับ)', phPointPhone: '010-1234-5678',
       rewardSub: 'สมาชิกได้ +50P ต่อโพสต์ (เนื้อหา 20 ตัวอักษรขึ้นไป · วันละ 5 โพสต์)', postedReward: '✅ โพสต์แล้ว! รับ +50P 🎁', postedDailyCap: '✅ โพสต์แล้ว! วันนี้ครบ 5 โพสต์ที่ได้คะแนนแล้ว',
@@ -222,7 +222,7 @@
       writeFab: 'Viết bài', sheetWriteTitle: '✏️ Viết bài', detailTitle: 'Xem bài',
       lblCategory: 'Chuyên mục', lblNick: 'Biệt danh', phNick: 'VD: Mint, Minh, พลอย', lblCountry: 'Quốc gia',
       lblTitle: 'Tiêu đề', phTitle: 'Tiêu đề ngắn gọn', lblBody: 'Nội dung', phBody: 'Câu hỏi, mẹo hay, quán ngon, cho tặng… viết thoải mái nhé',
-      lblPhoto: '1 ảnh (không bắt buộc)', btnPhoto: 'Chọn ảnh', btnPhotoRemove: 'Bỏ',
+      lblPhoto: '1 ảnh (không bắt buộc)', btnPhotoCam: 'Chụp ảnh', btnPhotoGal: 'Chọn từ thư viện', btnPhotoRemove: 'Bỏ',
       photoHint: 'Ảnh sẽ được tự động thu nhỏ (tối đa 1280px)', btnSubmit: 'Đăng', btnSubmitting: 'Đang đăng…', btnSend: 'Gửi',
       rewardHint: '🎁 Liên kết SĐT thành viên nhận +50P cho mỗi bài!', lblPointPhone: 'SĐT thành viên (không bắt buộc)', phPointPhone: '010-1234-5678',
       rewardSub: 'Thành viên nhận +50P mỗi bài (nội dung từ 20 ký tự · tối đa 5 bài/ngày)', postedReward: '✅ Đã đăng! Đã cộng +50P 🎁', postedDailyCap: '✅ Đã đăng! Hôm nay đã đủ 5 bài nhận thưởng',
@@ -328,7 +328,7 @@
       writeWrap = $('#writeWrap'), writeForm = $('#writeForm'),
       wHoney = $('#wHoney'), wCatPick = $('#wCatPick'), wFlagPick = $('#wFlagPick'),
       wNick = $('#wNick'), wTitle = $('#wTitle'), wBody = $('#wBody'), wCount = $('#wCount'), wPhone = $('#wPhone'),
-      wPhoto = $('#wPhoto'), wPhotoBtn = $('#wPhotoBtn'), wPhotoPrev = $('#wPhotoPrev'), wPhotoImg = $('#wPhotoImg'), wPhotoDel = $('#wPhotoDel'),
+      wPhoto = $('#wPhoto'), wPhotoCam = $('#wPhotoCam'), wPhotoBtn = $('#wPhotoBtn'), wPhotoPrev = $('#wPhotoPrev'), wPhotoImg = $('#wPhotoImg'), wPhotoDel = $('#wPhotoDel'),
       wErr = $('#wErr'), wCool = $('#wCool'), wSubmit = $('#wSubmit'), wSubmitTxt = $('#wSubmitTxt'),
       reportWrap = $('#reportWrap'), reportForm = $('#reportForm'), reportReasons = $('#reportReasons'), rDetail = $('#rDetail'), rErr = $('#rErr'), rSubmit = $('#rSubmit');
   if (!elTabs || !elFeed) return;
@@ -758,7 +758,7 @@
   function resetWrite() {
     state.wCat = '';
     state.wPhoto = '';
-    wTitle.value = ''; wBody.value = ''; wPhoto.value = '';
+    wTitle.value = ''; wBody.value = ''; wPhoto.value = ''; wPhotoCam.value = '';
     if (wPhone) wPhone.value = '';
     wPhotoPrev.hidden = true; wPhotoImg.removeAttribute('src');
     wHoney.value = '';
@@ -926,24 +926,27 @@
   });
   wBody.addEventListener('input', updateCount);
 
-  wPhoto.addEventListener('change', function () {
-    var f = wPhoto.files && wPhoto.files[0];
+  function onWPhotoChange() {
+    var inp = this;
+    var f = inp.files && inp.files[0];
     if (!f) return;
-    if (!/^image\//.test(f.type || '')) { showWErr(t('errPhoto')); wPhoto.value = ''; return; }
+    if (!/^image\//.test(f.type || '')) { showWErr(t('errPhoto')); inp.value = ''; return; }
     state.photoBusy = true;
     showWErr('');
     compressPhoto(f).then(function (out) {
       state.photoBusy = false;
       state.wPhoto = out.dataUrl;
       showPhotoPreview();
-      wPhoto.setAttribute('data-w', out.w); wPhoto.setAttribute('data-h', out.h);
+      inp.setAttribute('data-w', out.w); inp.setAttribute('data-h', out.h);
     }, function () {
-      state.photoBusy = false; state.wPhoto = ''; showPhotoPreview(); wPhoto.value = '';
+      state.photoBusy = false; state.wPhoto = ''; showPhotoPreview(); inp.value = '';
       showWErr(t('errPhoto'));
     });
-  });
+  }
+  wPhoto.addEventListener('change', onWPhotoChange);
+  wPhotoCam.addEventListener('change', onWPhotoChange);
   wPhotoDel.addEventListener('click', function () {
-    state.wPhoto = ''; wPhoto.value = ''; showPhotoPreview(); showWErr('');
+    state.wPhoto = ''; wPhoto.value = ''; wPhotoCam.value = ''; showPhotoPreview(); showWErr('');
   });
   writeForm.addEventListener('submit', submitPost);
 
