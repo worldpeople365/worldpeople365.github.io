@@ -137,6 +137,8 @@
       lblTitle: '제목', phTitle: '한 줄 제목', lblBody: '내용', phBody: '궁금한 것, 꿀팁, 맛집, 나눔… 자유롭게 적어 주세요',
       lblPhoto: '사진 1장 (선택)', btnPhoto: '사진 고르기', btnPhotoRemove: '빼기',
       photoHint: '사진은 자동으로 줄여서 올라가요 (최대 1280px)', btnSubmit: '올리기', btnSubmitting: '올리는 중…', btnSend: '보내기',
+      rewardHint: '🎁 로그인/전화번호 연결 시 글 1개 +50P 적립!', lblPointPhone: '회원 전화번호 (선택)', phPointPhone: '010-1234-5678',
+      rewardSub: '회원이면 본문 20자 이상 글 1개에 +50P · 하루 5개까지', postedReward: '✅ 올렸어요! +50P 적립 🎁', postedDailyCap: '✅ 올렸어요! 오늘 +P 적립(5개)은 마쳤어요',
       errCat: '게시판을 골라 주세요', errNick: '닉네임을 2~20자로 적어 주세요', errTitle: '제목을 2~60자로 적어 주세요',
       errBody: '내용을 5~1000자로 적어 주세요', errPhoto: '사진이 너무 크거나 읽을 수 없어요. 다른 사진으로 골라 주세요',
       errRate: '방금 올리셨어요. 잠시 후 다시 올릴 수 있어요', errBlocked: '전화번호·계좌번호·링크는 개인정보 보호를 위해 올릴 수 없어요',
@@ -164,6 +166,8 @@
       lblTitle: 'Title', phTitle: 'One-line title', lblBody: 'Body', phBody: 'Questions, tips, food, giveaways… write freely',
       lblPhoto: '1 photo (optional)', btnPhoto: 'Choose photo', btnPhotoRemove: 'Remove',
       photoHint: 'Photos are resized automatically (max 1280px)', btnSubmit: 'Post', btnSubmitting: 'Posting…', btnSend: 'Send',
+      rewardHint: '🎁 Link your member phone and get +50P per post!', lblPointPhone: 'Member phone (optional)', phPointPhone: '010-1234-5678',
+      rewardSub: 'Members get +50P per post (20+ chars, max 5 a day)', postedReward: '✅ Posted! +50P added 🎁', postedDailyCap: '✅ Posted! Daily reward limit (5) reached',
       errCat: 'Choose a board', errNick: 'Nickname must be 2–20 characters', errTitle: 'Title must be 2–60 characters',
       errBody: 'Body must be 5–1000 characters', errPhoto: "This photo is too large or unreadable. Try another one",
       errRate: 'You just posted. Please try again shortly', errBlocked: 'Phone numbers, bank accounts and links cannot be posted',
@@ -191,6 +195,8 @@
       lblTitle: 'หัวข้อ', phTitle: 'หัวข้อสั้น ๆ', lblBody: 'เนื้อหา', phBody: 'คำถาม เคล็ดลับ ร้านอร่อย แบ่งปัน… เขียนได้เลย',
       lblPhoto: 'รูป 1 รูป (ไม่บังคับ)', btnPhoto: 'เลือกรูป', btnPhotoRemove: 'เอา',
       photoHint: 'รูปจะถูกย่อขนาดอัตโนมัติ (สูงสุด 1280px)', btnSubmit: 'โพสต์', btnSubmitting: 'กำลังโพสต์…', btnSend: 'ส่ง',
+      rewardHint: '🎁 เชื่อมต่อเบอร์สมาชิก รับ +50P ต่อ 1 โพสต์!', lblPointPhone: 'เบอร์โทรสมาชิก (ไม่บังคับ)', phPointPhone: '010-1234-5678',
+      rewardSub: 'สมาชิกได้ +50P ต่อโพสต์ (เนื้อหา 20 ตัวอักษรขึ้นไป · วันละ 5 โพสต์)', postedReward: '✅ โพสต์แล้ว! รับ +50P 🎁', postedDailyCap: '✅ โพสต์แล้ว! วันนี้ครบ 5 โพสต์ที่ได้คะแนนแล้ว',
       errCat: 'เลือกกระดานก่อนนะคะ', errNick: 'ชื่อเล่น 2–20 ตัวอักษร', errTitle: 'หัวข้อ 2–60 ตัวอักษร',
       errBody: 'เนื้อหา 5–1000 ตัวอักษร', errPhoto: 'รูปใหญ่เกินไปหรืออ่านไม่ได้ ลองเลือกรูปอื่นนะคะ',
       errRate: 'เพิ่งโพสต์ไป รอสักครู่แล้วลองใหม่นะคะ', errBlocked: 'ไม่สามารถลงเบอร์โทร เลขบัญชี หรือลิงก์ได้',
@@ -218,6 +224,8 @@
       lblTitle: 'Tiêu đề', phTitle: 'Tiêu đề ngắn gọn', lblBody: 'Nội dung', phBody: 'Câu hỏi, mẹo hay, quán ngon, cho tặng… viết thoải mái nhé',
       lblPhoto: '1 ảnh (không bắt buộc)', btnPhoto: 'Chọn ảnh', btnPhotoRemove: 'Bỏ',
       photoHint: 'Ảnh sẽ được tự động thu nhỏ (tối đa 1280px)', btnSubmit: 'Đăng', btnSubmitting: 'Đang đăng…', btnSend: 'Gửi',
+      rewardHint: '🎁 Liên kết SĐT thành viên nhận +50P cho mỗi bài!', lblPointPhone: 'SĐT thành viên (không bắt buộc)', phPointPhone: '010-1234-5678',
+      rewardSub: 'Thành viên nhận +50P mỗi bài (nội dung từ 20 ký tự · tối đa 5 bài/ngày)', postedReward: '✅ Đã đăng! Đã cộng +50P 🎁', postedDailyCap: '✅ Đã đăng! Hôm nay đã đủ 5 bài nhận thưởng',
       errCat: 'Chọn chuyên mục nhé', errNick: 'Biệt danh 2–20 ký tự', errTitle: 'Tiêu đề 2–60 ký tự',
       errBody: 'Nội dung 5–1000 ký tự', errPhoto: 'Ảnh quá lớn hoặc không đọc được. Thử ảnh khác nhé',
       errRate: 'Bạn vừa đăng. Vui lòng thử lại sau ít phút', errBlocked: 'Không được đăng số điện thoại, số tài khoản hoặc đường link',
@@ -319,7 +327,7 @@
       cNick = $('#cNick'), cText = $('#cText'), cSend = $('#cSend'), cErr = $('#cErr'), cHoney = $('#cHoney'),
       writeWrap = $('#writeWrap'), writeForm = $('#writeForm'),
       wHoney = $('#wHoney'), wCatPick = $('#wCatPick'), wFlagPick = $('#wFlagPick'),
-      wNick = $('#wNick'), wTitle = $('#wTitle'), wBody = $('#wBody'), wCount = $('#wCount'),
+      wNick = $('#wNick'), wTitle = $('#wTitle'), wBody = $('#wBody'), wCount = $('#wCount'), wPhone = $('#wPhone'),
       wPhoto = $('#wPhoto'), wPhotoBtn = $('#wPhotoBtn'), wPhotoPrev = $('#wPhotoPrev'), wPhotoImg = $('#wPhotoImg'), wPhotoDel = $('#wPhotoDel'),
       wErr = $('#wErr'), wCool = $('#wCool'), wSubmit = $('#wSubmit'), wSubmitTxt = $('#wSubmitTxt'),
       reportWrap = $('#reportWrap'), reportForm = $('#reportForm'), reportReasons = $('#reportReasons'), rDetail = $('#rDetail'), rErr = $('#rErr'), rSubmit = $('#rSubmit');
@@ -751,6 +759,7 @@
     state.wCat = '';
     state.wPhoto = '';
     wTitle.value = ''; wBody.value = ''; wPhoto.value = '';
+    if (wPhone) wPhone.value = '';
     wPhotoPrev.hidden = true; wPhotoImg.removeAttribute('src');
     wHoney.value = '';
     showWErr(''); updateCount(); syncCatPick();
@@ -810,13 +819,15 @@
     showWErr('');
     setLS(LS.nick, nick); setLS(LS.country, state.wCountry);
 
+    var pointPhone = wPhone ? wPhone.value.trim() : '';
     var payload = {
       token: GAS_TOKEN, action: 'community_post', cat: cat, nick: nick, country: state.wCountry,
       title: title, body: body, photo: state.wPhoto || '', lang: state.lang, cid: getCid(), _honey: ''
     };
+    if (pointPhone) payload.wallet_point_phone = pointPhone;   /* 🎁 회원 전화번호(선택) — 서버가 「회원」 시트와 대조해 +50P */
     var photo = state.wPhoto || '';
 
-    function finish(post) {
+    function finish(post, reward) {
       state.submitting = false; setSubmitBusy(false);
       state.posts.unshift(post);
       if (!state.commentsByPost[post.id]) state.commentsByPost[post.id] = [];
@@ -825,7 +836,10 @@
       renderTabs(); renderFeed();
       closeSheet('write');
       resetWrite();
-      toast(state.demo ? t('postedLocal') : t('posted'));
+      var msg = state.demo ? t('postedLocal') : t('posted');
+      if (reward && reward.credited) msg = t('postedReward');
+      else if (reward && reward.reason === 'daily_cap') msg = t('postedDailyCap');
+      toast(msg);
     }
 
     if (state.demo) {
@@ -843,7 +857,7 @@
         if (!res.post) {
           p = { id: 'p-' + Date.now(), cat: cat, country: state.wCountry, nick: nick, title: title, body: body, photo: photo, ts: Date.now(), likes: 0, liked: false, commentCount: 0 };
         }
-        finish(p);
+        finish(p, res.reward || null);
       } else {
         state.submitting = false; setSubmitBusy(false);
         var er = res && res.error;

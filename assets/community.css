@@ -173,9 +173,15 @@ html[lang="vi"] .tab{font-size:12.5px;letter-spacing:-.01em}
 .fld{display:block;margin:10px 0 0}
 .fld>span,.fld .fld-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:5px}
 .fld i{font-style:normal;font-weight:700;color:var(--muted);font-size:12px}
-.fld input[type=text],.fld textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:13px;border:1.5px solid #CBD4D0;background:#fff;font-size:15.5px;line-height:1.4;outline:none}
+.fld input[type=text],.fld input[type=tel],.fld textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:13px;border:1.5px solid #CBD4D0;background:#fff;font-size:15.5px;line-height:1.4;outline:none}
 .fld textarea{min-height:112px;resize:vertical}
-.fld input[type=text]:focus,.fld textarea:focus{border-color:#9BC22B;outline:2px solid #D6EC9A;outline-offset:1px}
+.fld input[type=text]:focus,.fld input[type=tel]:focus,.fld textarea:focus{border-color:#9BC22B;outline:2px solid #D6EC9A;outline-offset:1px}
+/* 2026-12-24b: 글 작성 보상 (+50P) 안내 · 회원 전화번호 */
+.reward{margin-top:12px;padding:10px 12px 4px;border-radius:14px;background:var(--lime-tint);border:1.5px solid var(--lime-line)}
+.reward-hint{margin:0;font-size:13px;font-weight:900;color:#253500;line-height:1.4;letter-spacing:-.01em}
+.reward .fld{margin-top:8px}
+.reward .fld>span{color:#253500}
+.reward .hint{margin:4px 0 8px;color:#4A5A1E}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .catpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .catpick button{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 2px;

@@ -11,7 +11,7 @@
 <meta property="og:description" content="한국 생활, 같이 물어보고 나눠요 — 자유 · 꿀팁 · 맛집 · 중고/나눔 · 모임/풋살">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<link rel="stylesheet" href="/assets/community.css?v=20261224a">
+<link rel="stylesheet" href="/assets/community.css?v=20261224b">
 </head>
 <body class="lang-ko">
 <a class="skip" href="#feed">본문으로 건너뛰기</a>
@@ -127,6 +127,15 @@
       </div>
       <p class="hint" data-i18n="photoHint">사진은 자동으로 줄여서 올라가요 (최대 1280px)</p>
 
+      <!-- 🎁 글 작성 보상 (+50P) — 회원 휴대폰(010)을 넣은 회원만 · GAS v29 가 회원 시트와 대조 -->
+      <div class="reward" id="wReward">
+        <p class="reward-hint" data-i18n="rewardHint">🎁 로그인/전화번호 연결 시 글 1개 +50P 적립!</p>
+        <label class="fld"><span data-i18n="lblPointPhone">회원 전화번호 (선택)</span>
+          <input type="tel" id="wPhone" inputmode="numeric" maxlength="13" data-ph="phPointPhone" placeholder="010-1234-5678" autocomplete="off">
+        </label>
+        <p class="hint" data-i18n="rewardSub">회원이면 본문 20자 이상 글 1개에 +50P · 하루 5개까지</p>
+      </div>
+
       <p class="err" id="wErr" role="alert" hidden></p>
       <p class="hint cool" id="wCool" hidden></p>
       <button type="submit" class="btn-lime" id="wSubmit"><span id="wSubmitTxt" data-i18n="btnSubmit">올리기</span></button>
@@ -162,6 +171,6 @@
 </div>
 
 <noscript><p style="padding:16px;text-align:center">JavaScript 가 필요합니다.</p></noscript>
-<script src="/assets/community.js?v=20261224a" defer></script>
+<script src="/assets/community.js?v=20261224b" defer></script>
 </body>
 </html>
