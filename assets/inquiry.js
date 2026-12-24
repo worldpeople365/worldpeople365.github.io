@@ -20,6 +20,9 @@
    2026-12-24 — 접수 직후 대기 안내(12개 국어) + 공용 assets/wait-alert.js
    (상단 답장 도착 배너 · 2음 차임 · 진동 · inquiry_list 18초 조회).
 
+   2026-12-24 v28 초안(로컬): 답장 아래 1탭 「N원 충전하면 자동 주문」→ life/wallet.html?need=N&inq=ID&auto_order=1,
+   잔액 충분 시 「이 금액으로 바로 주문」→ POST action:'inquiry_customer_reply' { id, key, kind:'order_confirm'|'note', text }.
+
    Public API (used by the photo-id page form):
      WPInquiry.open({type:'photo'})
      WPInquiry.submit(fields) -> Promise<{ok, message}>
@@ -89,7 +92,22 @@
       soon: '답장이 오면 여기에 바로 보여요.',
       netFail: '전송 실패. 잠시 뒤 다시 시도해 주세요.',
       waitMain: '최저가·배송일을 직접 확인해 보통 5~15분 안에 답장드려요. 이 화면을 나가지 마시고 잠시만 기다려 주세요!',
-      waitSub: '화면을 닫으셔도 접수번호로 언제든 다시 확인하실 수 있어요.'
+      waitSub: '화면을 닫으셔도 접수번호로 언제든 다시 확인하실 수 있어요.',
+      aoTopup: '{amt}원 충전하면 자동 주문',
+      aoNote: '충전만 확인되면 따로 다시 누르지 않아도 자동으로 주문·배송돼요!',
+      orderNow: '이 금액으로 바로 주문',
+      orderNowNote: '한 번 누르면 주문이 바로 진행돼요!',
+      orderSending: '주문 넣는 중…',
+      orderSent: '주문 요청을 보냈어요! 바로 주문할게요.',
+      replyPh: '질문이나 바꿀 내용만 짧게 적어 주세요',
+      replySend: '보내기',
+      replySending: '보내는 중…',
+      replySent: '보냈어요! 확인하고 답장드릴게요.',
+      replyFail: '전송에 실패했어요. 잠시 뒤 다시 눌러 주세요.',
+      chipOk: '이대로 주문해 주세요',
+      chipQty: '수량 변경할게요',
+      chipOther: '다른 상품 찾아 주세요',
+      chipCancel: '취소할게요',
     },
     en: {
       fab: 'Quick inquiry', fabSub: '1 second', ctaPhoto: 'Quick inquiry · ask for a quote',
@@ -137,7 +155,22 @@
       soon: 'Your reply will show here.',
       netFail: 'Sending failed. Please try again shortly.',
       waitMain: 'We check the lowest price and delivery date for you and usually reply within 5–15 minutes. Please stay on this screen and wait a moment!',
-      waitSub: 'Even if you close this screen, you can check again anytime with your request number.'
+      waitSub: 'Even if you close this screen, you can check again anytime with your request number.',
+      aoTopup: 'Top up {amt} KRW → Auto-Order',
+      aoNote: 'Once your top-up is confirmed, we order and ship automatically — no need to tap again!',
+      orderNow: 'Order now at this price',
+      orderNowNote: 'One tap places the order right away!',
+      orderSending: 'Placing order…',
+      orderSent: 'Order request sent! We will order right away.',
+      replyPh: 'Only short questions or changes, please',
+      replySend: 'Send',
+      replySending: 'Sending…',
+      replySent: 'Sent! We will check and reply.',
+      replyFail: 'Could not send. Please try again in a moment.',
+      chipOk: 'Please order as it is',
+      chipQty: 'I want to change the quantity',
+      chipOther: 'Please find another item',
+      chipCancel: 'I want to cancel',
     },
     th: {
       fab: 'สอบถาม 1 วินาที', fabSub: 'ถามเร็ว', ctaPhoto: 'สอบถาม 1 วินาที · ขอใบเสนอราคา',
@@ -185,7 +218,22 @@
       soon: 'คำตอบจะแสดงที่นี่',
       netFail: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
       waitMain: 'เราตรวจราคาที่ถูกที่สุดและวันจัดส่งให้เอง ปกติจะตอบกลับภายใน 5–15 นาที กรุณาอยู่ที่หน้านี้และรอสักครู่!',
-      waitSub: 'แม้ปิดหน้านี้ไปแล้ว ก็กลับมาเช็กได้ทุกเมื่อด้วยเลขที่ใบสมัคร'
+      waitSub: 'แม้ปิดหน้านี้ไปแล้ว ก็กลับมาเช็กได้ทุกเมื่อด้วยเลขที่ใบสมัคร',
+      aoTopup: 'เติม {amt} วอน → สั่งซื้ออัตโนมัติ',
+      aoNote: 'พอตรวจสอบการเติมเงินแล้ว ระบบจะสั่งซื้อและจัดส่งให้อัตโนมัติ ไม่ต้องกดซ้ำ!',
+      orderNow: 'สั่งซื้อในราคานี้เลย',
+      orderNowNote: 'กดครั้งเดียวก็สั่งซื้อทันที!',
+      orderSending: 'กำลังสั่งซื้อ…',
+      orderSent: 'ส่งคำสั่งซื้อแล้ว! เราจะสั่งให้ทันที',
+      replyPh: 'พิมพ์แค่คำถามหรือส่วนที่อยากเปลี่ยนสั้น ๆ',
+      replySend: 'ส่ง',
+      replySending: 'กำลังส่ง…',
+      replySent: 'ส่งแล้ว! เราจะตรวจสอบและตอบกลับ',
+      replyFail: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
+      chipOk: 'สั่งซื้อตามนี้ได้เลย',
+      chipQty: 'ขอเปลี่ยนจำนวน',
+      chipOther: 'ช่วยหาสินค้าอื่นให้หน่อย',
+      chipCancel: 'ขอยกเลิก',
     },
     vi: {
       fab: 'Hỏi trong 1 giây', fabSub: 'Hỏi nhanh', ctaPhoto: 'Hỏi trong 1 giây · nhận báo giá',
@@ -233,7 +281,22 @@
       soon: 'Trả lời sẽ hiện ở đây.',
       netFail: 'Gửi thất bại. Vui lòng thử lại sau.',
       waitMain: 'Chúng tôi tự kiểm tra giá thấp nhất và ngày giao, thường trả lời trong 5–15 phút. Bạn hãy ở lại trang này và chờ một chút nhé!',
-      waitSub: 'Dù đóng trang này, bạn vẫn có thể xem lại bất cứ lúc nào bằng mã tiếp nhận.'
+      waitSub: 'Dù đóng trang này, bạn vẫn có thể xem lại bất cứ lúc nào bằng mã tiếp nhận.',
+      aoTopup: 'Nạp {amt} KRW → Tự động đặt hàng',
+      aoNote: 'Khi xác nhận nạp tiền, chúng tôi tự động đặt hàng và giao — bạn không cần bấm lại!',
+      orderNow: 'Đặt hàng ngay với giá này',
+      orderNowNote: 'Chỉ một chạm là đặt hàng ngay!',
+      orderSending: 'Đang đặt hàng…',
+      orderSent: 'Đã gửi yêu cầu đặt hàng! Chúng tôi sẽ đặt ngay.',
+      replyPh: 'Chỉ cần ghi ngắn câu hỏi hoặc nội dung muốn đổi',
+      replySend: 'Gửi',
+      replySending: 'Đang gửi…',
+      replySent: 'Đã gửi! Chúng tôi sẽ kiểm tra và trả lời.',
+      replyFail: 'Gửi không thành công. Vui lòng thử lại sau.',
+      chipOk: 'Hãy đặt hàng như vậy',
+      chipQty: 'Tôi muốn đổi số lượng',
+      chipOther: 'Tìm giúp món khác',
+      chipCancel: 'Tôi muốn hủy',
     },
     id: {
       fab: 'Tanya cepat 1 detik', fabSub: 'Balasan cepat', ctaPhoto: 'Tanya cepat 1 detik · minta penawaran',
@@ -281,7 +344,22 @@
       soon: 'Balasan akan muncul di sini.',
       netFail: 'Gagal mengirim. Coba lagi sebentar lagi.',
       waitMain: 'Kami cek harga terendah dan tanggal kirim sendiri — biasanya balas dalam 5–15 menit. Tetap di halaman ini dan tunggu sebentar ya!',
-      waitSub: 'Kalau halaman ini ditutup, Anda tetap bisa cek lagi kapan saja dengan nomor permintaan.'
+      waitSub: 'Kalau halaman ini ditutup, Anda tetap bisa cek lagi kapan saja dengan nomor permintaan.',
+      aoTopup: 'Isi ulang {amt} KRW → Pesan otomatis',
+      aoNote: 'Setelah isi ulang terkonfirmasi, kami pesan & kirim otomatis — tanpa perlu tekan lagi!',
+      orderNow: 'Pesan sekarang dengan harga ini',
+      orderNowNote: 'Sekali tekan langsung dipesankan!',
+      orderSending: 'Memesan…',
+      orderSent: 'Permintaan pesanan terkirim! Kami segera pesan.',
+      replyPh: 'Cukup tulis singkat pertanyaan atau perubahan',
+      replySend: 'Kirim',
+      replySending: 'Mengirim…',
+      replySent: 'Terkirim! Kami periksa dan balas.',
+      replyFail: 'Gagal mengirim. Coba lagi sebentar.',
+      chipOk: 'Tolong pesan seperti ini',
+      chipQty: 'Saya mau ubah jumlah',
+      chipOther: 'Tolong carikan barang lain',
+      chipCancel: 'Saya mau batalkan',
     },
     km: {
       fab: 'សួរត្រឹម 1 វិនាទី', fabSub: 'ឆ្លើយលឿន', ctaPhoto: 'សួរត្រឹម 1 វិនាទី · សុំតម្លៃ',
@@ -329,7 +407,22 @@
       soon: 'ចម្លើយនឹងបង្ហាញនៅទីនេះ។',
       netFail: 'ផ្ញើមិនបាន។ សូមព្យាយាមម្ដងទៀត។',
       waitMain: 'យើងពិនិត្យតម្លៃទាបបំផុត និងថ្ងៃដឹកជញ្ជូនដោយខ្លួនឯង ហើយជាធម្មតាឆ្លើយក្នុងរយៈពេល 5–15 នាទី។ សូមនៅលើទំព័រនេះ ហើយរង់ចាំបន្តិច!',
-      waitSub: 'បើបិទទំព័រនេះ អ្នកនៅតែអាចពិនិត្យឡើងវិញបានគ្រប់ពេល ដោយប្រើលេខទទួល។'
+      waitSub: 'បើបិទទំព័រនេះ អ្នកនៅតែអាចពិនិត្យឡើងវិញបានគ្រប់ពេល ដោយប្រើលេខទទួល។',
+      aoTopup: 'បញ្ចូល {amt} វ៉ុន → កម្មង់ស្វ័យប្រវត្តិ',
+      aoNote: 'ពេលបញ្ជាក់ការបញ្ចូលប្រាក់ យើងកម្មង់ និងដឹកជញ្ជូនជូនដោយស្វ័យប្រវត្តិ — មិនចាំបាច់ចុចម្ដងទៀតទេ!',
+      orderNow: 'កម្មង់ឥឡូវក្នុងតម្លៃនេះ',
+      orderNowNote: 'ចុចម្ដងគត់ កម្មង់ភ្លាម!',
+      orderSending: 'កំពុងកម្មង់…',
+      orderSent: 'បានផ្ញើសំណើកម្មង់! យើងនឹងកម្មង់ឱ្យភ្លាម។',
+      replyPh: 'សរសេរខ្លីៗ តែសំណួរ ឬអ្វីដែលចង់ប្ដូរ',
+      replySend: 'ផ្ញើ',
+      replySending: 'កំពុងផ្ញើ…',
+      replySent: 'បានផ្ញើហើយ! យើងនឹងពិនិត្យ ហើយឆ្លើយតប។',
+      replyFail: 'ផ្ញើមិនបាន។ សូមព្យាយាមម្ដងទៀត។',
+      chipOk: 'កម្មង់តាមនេះបាន',
+      chipQty: 'ខ្ញុំចង់ប្ដូរចំនួន',
+      chipOther: 'រកទំនិញផ្សេងឱ្យផង',
+      chipCancel: 'ខ្ញុំចង់បោះបង់',
     },
     my: {
       fab: '၁ စက္ကန့် မေးခွန်း', fabSub: 'အမြန်ဖြေကြား', ctaPhoto: '၁ စက္ကန့် မေးခွန်း · စျေးနှုန်းမေးရန်',
@@ -377,7 +470,22 @@
       soon: 'အဖြေရလာရင် ဒီမှာ ပေါ်ပါမည်။',
       netFail: 'ပို့ရန် မအောင်မြင်ပါ။ ခဏနေရင် ပြန်စမ်းပါ။',
       waitMain: 'ကျွန်ုပ်တို့သည် အနိမ့်ဆုံးဈေးနှင့် ပို့ဆောင်မည့်ရက်ကို ကိုယ်တိုင်စစ်ဆေးပြီး များသောအားဖြင့် 5–15 မိနစ်အတွင်း ပြန်ဖြေပါသည်။ ဤစာမျက်နှာတွင် ဆက်ရှိပြီး ခဏစောင့်ပေးပါ!',
-      waitSub: 'စာမျက်နှာကို ပိတ်သွားလည်း လက်ခံနံပါတ်ဖြင့် အချိန်မရွေး ပြန်ကြည့်နိုင်ပါသည်။'
+      waitSub: 'စာမျက်နှာကို ပိတ်သွားလည်း လက်ခံနံပါတ်ဖြင့် အချိန်မရွေး ပြန်ကြည့်နိုင်ပါသည်။',
+      aoTopup: '{amt} ဝမ် ဖြည့်လိုက်ရင် အလိုအလျောက် မှာယူ',
+      aoNote: 'ငွေဖြည့်မှု အတည်ပြုပြီးရင် ထပ်နှိပ်စရာမလိုဘဲ အလိုအလျောက် မှာယူပြီး ပို့ပေးမည်!',
+      orderNow: 'ဒီဈေးနှုန်းနဲ့ ချက်ချင်းမှာယူ',
+      orderNowNote: 'တစ်ချက်နှိပ်ရုံနဲ့ ချက်ချင်း မှာယူပြီး!',
+      orderSending: 'မှာယူနေသည်…',
+      orderSent: 'မှာယူမှု တောင်းဆိုချက် ပို့ပြီး! ချက်ချင်း မှာယူပေးမည်။',
+      replyPh: 'မေးချင်တာ သို့မဟုတ် ပြောင်းချင်တာကို အတိုချုပ် ရေးပါ',
+      replySend: 'ပို့',
+      replySending: 'ပို့နေသည်…',
+      replySent: 'ပို့ပြီး! စစ်ဆေးပြီး ပြန်ဖြေပါမည်။',
+      replyFail: 'ပို့၍မရပါ။ ခဏနေပြီး ထပ်ကြိုးစားပါ။',
+      chipOk: 'ဒီအတိုင်း မှာပေးပါ',
+      chipQty: 'အရေအတွက် ပြောင်းချင်သည်',
+      chipOther: 'တခြားပစ္စည်း ရှာပေးပါ',
+      chipCancel: 'ပယ်ဖျက်ချင်သည်',
     },
     lo: {
       fab: 'ຖາມ 1 ວິນາທີ', fabSub: 'ຕອບໄວ', ctaPhoto: 'ຖາມ 1 ວິນາທີ · ຂໍລາຄາ',
@@ -425,7 +533,22 @@
       soon: 'ຄຳຕອບຈະສະແດງຢູ່ນີ້.',
       netFail: 'ສົ່ງບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.',
       waitMain: 'ພວກເຮົາກວດລາຄາທີ່ຖືກທີ່ສຸດ ແລະ ວັນສົ່ງເອງ ໂດຍປົກກະຕິຈະຕອບພາຍໃນ 5–15 ນາທີ. ກະລຸນາຢູ່ໜ້ານີ້ ແລະ ລໍຖ້າດ່ຽວນີ້!',
-      waitSub: 'ເຖິງປິດໜ້ານີ້ ກໍກັບມາເບິ່ງໄດ້ທຸກເວລາດ້ວຍເລກທີຮັບ.'
+      waitSub: 'ເຖິງປິດໜ້ານີ້ ກໍກັບມາເບິ່ງໄດ້ທຸກເວລາດ້ວຍເລກທີຮັບ.',
+      aoTopup: 'ເຕີມ {amt} ວອນ → ສັ່ງຊື້ອັດຕະໂນມັດ',
+      aoNote: 'ພໍກວດການເຕີມເງິນແລ້ວ ພວກເຮົາຈະສັ່ງຊື້ ແລະ ສົ່ງໃຫ້ອັດຕະໂນມັດ — ບໍ່ຕ້ອງກົດອີກ!',
+      orderNow: 'ສັ່ງຊື້ລາຄານີ້ທັນທີ',
+      orderNowNote: 'ກົດຄັ້ງດຽວ ກໍສັ່ງຊື້ທັນທີ!',
+      orderSending: 'ກຳລັງສັ່ງຊື້…',
+      orderSent: 'ສົ່ງຄຳຂໍສັ່ງຊື້ແລ້ວ! ພວກເຮົາຈະສັ່ງໃຫ້ທັນທີ.',
+      replyPh: 'ຂຽນສັ້ນໆ ແຕ່ຄຳຖາມ ຫຼື ສິ່ງທີ່ຢາກປ່ຽນ',
+      replySend: 'ສົ່ງ',
+      replySending: 'ກຳລັງສົ່ງ…',
+      replySent: 'ສົ່ງແລ້ວ! ພວກເຮົາຈະກວດ ແລະ ຕອບກັບ.',
+      replyFail: 'ສົ່ງບໍ່ໄດ້. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.',
+      chipOk: 'ສັ່ງຕາມນີ້ໄດ້ເລີຍ',
+      chipQty: 'ຂ້ອຍຢາກປ່ຽນຈຳນວນ',
+      chipOther: 'ຊອກສິນຄ້າອື່ນໃຫ້ແດ່',
+      chipCancel: 'ຂ້ອຍຢາກຍົກເລີກ',
     },
     si: {
       fab: 'තත්පර 1ක විමසීම', fabSub: 'ඉක්මන් පිළිතුර', ctaPhoto: 'තත්පර 1ක විමසීම · මිල ඉල්ලන්න',
@@ -473,7 +596,22 @@
       soon: 'පිළිතුර මෙහි පෙන්වයි.',
       netFail: 'යැවීම අසාර්ථකයි. ටික වේලාවකින් නැවත උත්සාහ කරන්න.',
       waitMain: 'අපි අඩුම මිල සහ බෙදාහැරීමේ දිනය අපිම පරීක්ෂා කර සාමාන්‍යයෙන් මිනිත්තු 5–15කින් පිළිතුරු දෙමු. කරුණාකර මෙම තිරයේම රැඳී මොහොතක් රැඳී සිටින්න!',
-      waitSub: 'මෙම තිරය වසා දැමුවත් ඉල්ලුම් අංකයෙන් ඕනෑම වේලාවක නැවත බැලිය හැක.'
+      waitSub: 'මෙම තිරය වසා දැමුවත් ඉල්ලුම් අංකයෙන් ඕනෑම වේලාවක නැවත බැලිය හැක.',
+      aoTopup: '{amt} වොන් ටොප් අප් කරන්න → ස්වයංක්‍රීයව ඇණවුම්',
+      aoNote: 'ටොප් අප් එක තහවුරු වූ පසු අපි ස්වයංක්‍රීයව ඇණවුම් කර යවමු — නැවත ඔබන්න අවශ්‍ය නැත!',
+      orderNow: 'මෙම මිලටම ඇණවුම් කරන්න',
+      orderNowNote: 'එක් තට්ටුවක් — වහාම ඇණවුම් වේ!',
+      orderSending: 'ඇණවුම් කරමින්…',
+      orderSent: 'ඇණවුම් ඉල්ලීම යැවිණි! අපි වහාම ඇණවුම් කරමු.',
+      replyPh: 'ප්‍රශ්නයක් හෝ වෙනස් කළ යුතු දේ කෙටියෙන් ලියන්න',
+      replySend: 'යවන්න',
+      replySending: 'යවමින්…',
+      replySent: 'යැවුණි! අපි පරීක්ෂා කර පිළිතුරු දෙමු.',
+      replyFail: 'යැවීම අසාර්ථකයි. මොහොතකින් නැවත උත්සාහ කරන්න.',
+      chipOk: 'මෙසේම ඇණවුම් කරන්න',
+      chipQty: 'ප්‍රමාණය වෙනස් කරන්න ඕනේ',
+      chipOther: 'වෙනත් භාණ්ඩයක් සොයන්න',
+      chipCancel: 'අවලංගු කරන්න ඕනේ',
     },
     hi: {
       fab: '1 सेकंड पूछताछ', fabSub: 'झटपट जवाब', ctaPhoto: '1 सेकंड पूछताछ · रेट पूछें',
@@ -521,7 +659,22 @@
       soon: 'जवाब यहाँ दिखेगा।',
       netFail: 'भेजना नहीं हुआ। कृपया थोड़ी देर बाद फिर कोशिश करें।',
       waitMain: 'हम खुद सबसे कम कीमत और डिलीवरी की तारीख देखकर आमतौर पर 5–15 मिनट में जवाब देते हैं। कृपया इसी स्क्रीन पर रहें और थोड़ा इंतज़ार करें!',
-      waitSub: 'स्क्रीन बंद कर दें तो भी अनुरोध संख्या से आप कभी भी दोबारा देख सकते हैं।'
+      waitSub: 'स्क्रीन बंद कर दें तो भी अनुरोध संख्या से आप कभी भी दोबारा देख सकते हैं।',
+      aoTopup: '{amt} KRW टॉप अप करें → ऑटो-ऑर्डर',
+      aoNote: 'टॉप अप की पुष्टि होते ही हम अपने आप ऑर्डर और डिलीवरी कर देते हैं — दोबारा दबाने की ज़रूरत नहीं!',
+      orderNow: 'इसी कीमत पर अभी ऑर्डर करें',
+      orderNowNote: 'एक टैप में ऑर्डर शुरू!',
+      orderSending: 'ऑर्डर किया जा रहा है…',
+      orderSent: 'ऑर्डर अनुरोध भेजा गया! हम तुरंत ऑर्डर करेंगे।',
+      replyPh: 'सिर्फ़ छोटा सवाल या बदलाव लिखें',
+      replySend: 'भेजें',
+      replySending: 'भेजा जा रहा है…',
+      replySent: 'भेज दिया! हम जाँचकर जवाब देंगे।',
+      replyFail: 'भेजा नहीं गया। थोड़ी देर बाद फिर कोशिश करें।',
+      chipOk: 'इसी तरह ऑर्डर कर दें',
+      chipQty: 'मात्रा बदलनी है',
+      chipOther: 'दूसरा सामान ढूँढ दें',
+      chipCancel: 'रद्द करना है',
     },
     uz: {
       fab: '1 soniyalik savol', fabSub: 'Tez javob', ctaPhoto: '1 soniyalik savol · narx so\'rash',
@@ -569,7 +722,22 @@
       soon: 'Javob shu yerda ko\'rinadi.',
       netFail: 'Yuborilmadi. Birozdan so\'ng qayta urinib ko\'ring.',
       waitMain: 'Eng past narx va yetkazib berish kunini o\'zimiz tekshiramiz — odatda 5–15 daqiqada javob beramiz. Iltimos, shu sahifada qolib, biroz kuting!',
-      waitSub: 'Sahifani yopib yuborsangiz ham, so\'rov raqami bilan istalgan vaqtda qayta ko\'rishingiz mumkin.'
+      waitSub: 'Sahifani yopib yuborsangiz ham, so\'rov raqami bilan istalgan vaqtda qayta ko\'rishingiz mumkin.',
+      aoTopup: '{amt} KRW to\'ldirsangiz → avtomatik buyurtma',
+      aoNote: 'To\'ldirish tasdiqlanishi bilan buyurtma va yetkazib berish avtomatik amalga oshadi — qayta bosish shart emas!',
+      orderNow: 'Shu narxda hoziroq buyurtma',
+      orderNowNote: 'Bir marta bossangiz, buyurtma darhol!',
+      orderSending: 'Buyurtma qilinmoqda…',
+      orderSent: 'Buyurtma so\'rovi yuborildi! Darhol buyurtma qilamiz.',
+      replyPh: 'Savol yoki o\'zgartirishni qisqa yozing',
+      replySend: 'Yuborish',
+      replySending: 'Yuborilmoqda…',
+      replySent: 'Yuborildi! Tekshirib javob beramiz.',
+      replyFail: 'Yuborilmadi. Birozdan so\'ng qayta urinib ko\'ring.',
+      chipOk: 'Shunday buyurtma qilib bering',
+      chipQty: 'Miqdorni o\'zgartirmoqchiman',
+      chipOther: 'Boshqa mahsulot topib bering',
+      chipCancel: 'Bekor qilmoqchiman',
     },
     ru: {
       fab: 'Вопрос за 1 секунду', fabSub: 'Быстрый ответ', ctaPhoto: 'Вопрос за 1 секунду · запросить цену',
@@ -617,7 +785,22 @@
       soon: 'Ответ появится здесь.',
       netFail: 'Отправка не удалась. Попробуйте чуть позже.',
       waitMain: 'Мы сами проверяем самую низкую цену и дату доставки и обычно отвечаем через 5–15 минут. Пожалуйста, оставайтесь на этом экране и подождите немного!',
-      waitSub: 'Даже если закроете экран, вы сможете проверить снова в любое время по номеру заявки.'
+      waitSub: 'Даже если закроете экран, вы сможете проверить снова в любое время по номеру заявки.',
+      aoTopup: 'Пополнить {amt} вон → авто-заказ',
+      aoNote: 'После подтверждения пополнения заказ и доставка оформятся автоматически — нажимать ещё раз не нужно!',
+      orderNow: 'Заказать по этой цене',
+      orderNowNote: 'Одно нажатие — заказ сразу!',
+      orderSending: 'Оформляем заказ…',
+      orderSent: 'Запрос на заказ отправлен! Мы сразу оформим заказ.',
+      replyPh: 'Коротко: вопрос или что изменить',
+      replySend: 'Отправить',
+      replySending: 'Отправка…',
+      replySent: 'Отправлено! Мы проверим и ответим.',
+      replyFail: 'Не удалось отправить. Попробуйте ещё раз.',
+      chipOk: 'Закажите так, как есть',
+      chipQty: 'Хочу изменить количество',
+      chipOther: 'Найдите другой товар',
+      chipCancel: 'Хочу отменить',
     }
   };
 
@@ -783,6 +966,29 @@
     + '.wpq-wait-main{margin:0;font-size:16px;line-height:1.6;font-weight:800;color:var(--wpq-ink);word-break:keep-all}'
     + '.wpq-wait-sub{margin:8px 0 0;font-size:13px;line-height:1.55;font-weight:600;color:#4B5551}'
     + '@media (max-width:600px){.wpq-wait-main{font-size:17px}.wpq-wait-sub{font-size:14px}}'
+    + '.wpq-order{margin-top:10px;background:#fff;border:2px solid #C9F24D;border-radius:16px;padding:12px 12px 10px;box-shadow:0 12px 26px -20px rgba(18,22,21,.5)}'
+    + '.wpq-obtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:14px 16px;border:0;border-radius:14px;background:#C9F24D;color:#121615;font:900 17px/1.3 inherit;font-family:inherit;text-decoration:none;cursor:pointer;text-align:center;box-sizing:border-box;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 20px -12px rgba(120,160,0,.6)}'
+    + '.wpq-obtn:hover{background:#BCE83C}'
+    + '.wpq-obtn:active{transform:scale(.99)}'
+    + '.wpq-obtn[disabled]{opacity:.72;cursor:default}'
+    + '.wpq-obtn .wpq-oico{font-size:19px;line-height:1;flex:none}'
+    + '.wpq-onote{margin:8px 2px 0;font-size:13px;line-height:1.5;font-weight:700;color:#3F5600;text-align:center;word-break:keep-all}'
+    + '.wpq-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}'
+    + '.wpq-chip{font:700 13px/1.25 inherit;font-family:inherit;padding:9px 12px;border-radius:999px;border:1.5px solid #CBD4D0;background:#F7F9F6;color:#121615;cursor:pointer;min-height:40px}'
+    + '.wpq-chip:hover{background:#F1F6EA;border-color:#9BC22B}'
+    + '.wpq-chip[disabled]{opacity:.55;cursor:progress}'
+    + '.wpq-line{display:flex;gap:6px;margin-top:8px}'
+    + '.wpq-line-in{flex:1;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid #CBD4D0;border-radius:12px;font:inherit;font-size:15px;color:#121615;background:#fff;box-sizing:border-box}'
+    + '.wpq-line-in::placeholder{color:#7A8480}'
+    + '.wpq-line-in:focus{outline:2px solid #9BC22B;outline-offset:1px;border-color:#9BC22B}'
+    + '.wpq-line-send{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#1C2321;color:#fff;font:800 15px/1 inherit;font-family:inherit;cursor:pointer}'
+    + '.wpq-line-send:hover{background:#0E1211}'
+    + '.wpq-line-send[disabled]{opacity:.6;cursor:progress}'
+    + '.wpq-lmsg{margin:8px 2px 0;font-size:13px;line-height:1.5;font-weight:700;display:none;word-break:keep-all}'
+    + '.wpq-lmsg[data-kind="ok"]{display:block;color:#3F5600}'
+    + '.wpq-lmsg[data-kind="err"]{display:block;color:#9A3427}'
+    + '.wpq-lmsg[data-kind="sending"]{display:block;color:#57605D}'
+    + '@media (max-width:600px){.wpq-obtn{min-height:60px;font-size:18px}.wpq-onote{font-size:14px}.wpq-chip{min-height:44px;font-size:14px;padding:10px 13px}.wpq-line-in{font-size:16px}.wpq-line-send{min-height:50px;font-size:16px;padding:0 18px}.wpq-lmsg{font-size:14px}}'
     + 'body.wpq-lock{overflow:hidden}'
     + '@media (prefers-reduced-motion:reduce){.wpq-veil,.wpq-card,.wpq-fab{transition:none!important}}';
 
@@ -800,6 +1006,9 @@
   var photos = [];            /* 답장 Q&A 모달의 사진 dataURL (최대 3장) */
   var currentTab = 'new';
   var refreshBusy = false;
+  /* 2026-12-24 초안: 문의별 한 줄 답장 입력 중인 글(재렌더에도 유지) · 1탭 주문 상태 */
+  var replyDrafts = {};
+  var orderUi = {};
 
   function build() {
     if (built) return;
@@ -1367,7 +1576,9 @@
       refreshBusy = false;
       if (currentTab === 'my') { for (var i = 0; i < list.length; i++) list[i].unseen = false; }
       saveThreads(list);
-      renderMy();
+      var typing = false;
+      try { var aeT = document.activeElement; typing = !!(aeT && aeT.closest && aeT.closest('.wpq-line')); } catch (eT) {}
+      if (!typing) renderMy();
       updateDot();
     }, function () { refreshBusy = false; });
   }
@@ -1401,6 +1612,221 @@
       last = m.index + m[1].length;
     }
     if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  /* ---------- 2026-12-24 v28 초안: 1탭 「충전하면 자동 주문」 패널 + 한 줄 답장 ----------
+     답장(replied) 아래에 — ?need=N 이 있으면 [N원 충전하면 자동 주문] 1개 버튼(누르면 life/wallet.html?need=N&inq=ID&auto_order=1),
+     없으면 [이 금액으로 바로 주문] 1개 버튼 → POST action:'inquiry_customer_reply' { id, key, kind:'order_confirm', text }.
+     아래에 한 줄 답장 칸 + 빠른 칩 → 같은 action 에 kind:'note'. */
+  function fmtWon(n) {
+    return String(Math.max(0, Math.round(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  /* 답장 글(또는 v28 구조화 info.quote {need,total})에서 ?need= 금액과 최종 총액을 읽는다. */
+  function parseReplyQuote(info) {
+    var out = { need: 0, total: 0 };
+    var text = String((info && info.reply) || '');
+    var q = (info && info.quote) || null;
+    if (q && typeof q === 'object') {
+      var qn = (q.need_krw != null) ? q.need_krw : q.need;
+      var qt = (q.total_krw != null) ? q.total_krw : q.total;
+      var n1 = parseInt(String(qn == null ? '' : qn).replace(/[^0-9]/g, ''), 10) || 0;
+      var t1 = parseInt(String(qt == null ? '' : qt).replace(/[^0-9]/g, ''), 10) || 0;
+      if (n1 > 0) out.need = n1;
+      if (t1 > 0) out.total = t1;
+    }
+    if (!out.need) {
+      var mw = text.match(/wallet\.html\?([^\s"'<>]*)/i);
+      if (mw) {
+        var mn = mw[1].match(/(?:^|&(?:amp;)?)need=([0-9][0-9,]*)/i);
+        if (mn) { var n2 = parseInt(mn[1].replace(/,/g, ''), 10) || 0; if (n2 > 0) out.need = n2; }
+      }
+    }
+    if (!out.need) {
+      var m2 = text.match(/[?&](?:amp;)?need=([0-9][0-9,]*)/i);
+      if (m2) { var n3 = parseInt(m2[1].replace(/,/g, ''), 10) || 0; if (n3 > 0) out.need = n3; }
+    }
+    if (!out.total) {
+      var mt = text.match(/(?:최종\s*총액|총액|합계\s*금액|total)\s*[:：]?\s*([0-9][0-9,]*)\s*(?:원|KRW|won)/i);
+      if (mt) { var t2 = parseInt(mt[1].replace(/,/g, ''), 10) || 0; if (t2 > 0) out.total = t2; }
+    }
+    return out;
+  }
+  /* 충전 → 자동 주문 링크 (inq·auto_order=1 을 그대로 넘긴다) */
+  function walletAutoOrderUrl(id, need) {
+    return 'https://worldpeople365.com/life/wallet.html?need=' + encodeURIComponent(String(need)) +
+      '&inq=' + encodeURIComponent(String(id)) + '&auto_order=1';
+  }
+  /* POST action:'inquiry_customer_reply' — GAS v28 계약: { token, action, id, key, kind, text, language } */
+  function sendCustomerReply(th, kind, text) {
+    var payload = {
+      token: GAS_TOKEN,
+      action: 'inquiry_customer_reply',
+      id: String(th.id || ''),
+      key: String(th.key || ''),
+      kind: kind,
+      text: String(text || ''),
+      language: lang
+    };
+    return postGAS(payload).then(function (out) {
+      var j = out.raw || {};
+      var ok = out.status >= 200 && out.status < 300 && j.ok === true && j.success !== false;
+      return { ok: !!ok, raw: j, error: String(j.error || '') };
+    });
+  }
+  function setLmsg(wrap, kind, text) {
+    var el = wrap.querySelector('.wpq-lmsg');
+    if (!el) return;
+    if (!kind) { el.removeAttribute('data-kind'); el.textContent = ''; return; }
+    el.setAttribute('data-kind', kind);
+    el.textContent = text || '';
+  }
+
+  function buildOrderPanel(th) {
+    var info = th.info || {};
+    var qt = parseReplyQuote(info);
+    var state = orderUi[th.id] || {};
+    var wrap = document.createElement('div');
+    wrap.className = 'wpq-order';
+    wrap.setAttribute('data-wpq-order', '');
+    if (qt.need > 0) wrap.setAttribute('data-need', String(qt.need));
+    if (qt.total > 0) wrap.setAttribute('data-total', String(qt.total));
+    wrap.setAttribute('data-mode', qt.need > 0 ? 'topup' : 'direct');
+
+    var btn, lbl;
+    if (qt.need > 0) {
+      /* 잔액 부족: 「N원 충전하면 자동 주문」 1개 버튼만 (다시 누르는 확인 버튼 없음) */
+      btn = document.createElement('a');
+      btn.className = 'wpq-obtn';
+      btn.setAttribute('data-wpq-auto-order', '');
+      btn.href = walletAutoOrderUrl(th.id, qt.need);
+      btn.innerHTML = '<span class="wpq-oico" aria-hidden="true">⚡</span><span class="wpq-otxt"></span>';
+      lbl = btn.querySelector('.wpq-otxt');
+      lbl.textContent = t().aoTopup.replace('{amt}', fmtWon(qt.need));
+      wrap.appendChild(btn);
+      var note = document.createElement('p');
+      note.className = 'wpq-onote';
+      note.textContent = t().aoNote;
+      wrap.appendChild(note);
+    } else {
+      /* 잔액 충분: 「이 금액으로 바로 주문」 1개 버튼 → kind:'order_confirm' 1탭 전송 */
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wpq-obtn';
+      btn.setAttribute('data-wpq-order-now', '');
+      btn.innerHTML = '<span class="wpq-oico" aria-hidden="true">⚡</span><span class="wpq-otxt"></span>';
+      lbl = btn.querySelector('.wpq-otxt');
+      lbl.textContent = state.ordered ? t().orderSent : t().orderNow;
+      if (state.ordered) btn.disabled = true;
+      wrap.appendChild(btn);
+      var note2 = document.createElement('p');
+      note2.className = 'wpq-onote';
+      note2.textContent = state.ordered ? t().orderSent : t().orderNowNote;
+      wrap.appendChild(note2);
+      btn.addEventListener('click', function () {
+        if (btn.disabled || wrap.getAttribute('data-busy') === '1') return;
+        wrap.setAttribute('data-busy', '1');
+        btn.disabled = true;
+        lbl.textContent = t().orderSending;
+        sendCustomerReply(th, 'order_confirm', t().orderNow).then(function (res) {
+          wrap.removeAttribute('data-busy');
+          if (res.ok) {
+            orderUi[th.id] = { ordered: true };
+            lbl.textContent = t().orderSent;
+            note2.textContent = t().orderSent;
+            setLmsg(wrap, 'ok', '✅ ' + t().orderSent);
+          } else {
+            btn.disabled = false;
+            lbl.textContent = t().orderNow;
+            setLmsg(wrap, 'err', t().replyFail);
+          }
+        });
+      });
+    }
+
+    /* 빠른 칩 — 잔액 부족이면 '이대로 주문해 주세요' 없이 3개(수량 변경·다른 상품·취소) */
+    var chips = document.createElement('div');
+    chips.className = 'wpq-chips';
+    var cm = qt.need > 0
+      ? [t().chipQty, t().chipOther, t().chipCancel]
+      : [t().chipOk, t().chipQty, t().chipOther];
+    cm.forEach(function (label) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'wpq-chip';
+      c.setAttribute('data-wpq-chip', '');
+      c.textContent = label;
+      c.addEventListener('click', function () {
+        if (wrap.getAttribute('data-busy') === '1') return;
+        wrap.setAttribute('data-busy', '1');
+        c.disabled = true;
+        setLmsg(wrap, 'sending', t().replySending);
+        sendCustomerReply(th, 'note', label).then(function (res) {
+          wrap.removeAttribute('data-busy');
+          c.disabled = false;
+          if (res.ok) {
+            orderUi[th.id] = { noteSent: true };
+            setLmsg(wrap, 'ok', '✅ ' + t().replySent);
+          } else {
+            setLmsg(wrap, 'err', t().replyFail);
+          }
+        });
+      });
+      chips.appendChild(c);
+    });
+    wrap.appendChild(chips);
+
+    /* 한 줄 답장 칸 */
+    var line = document.createElement('form');
+    line.className = 'wpq-line';
+    line.setAttribute('data-wpq-line', '');
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'wpq-line-in';
+    inp.maxLength = 200;
+    inp.autocomplete = 'off';
+    inp.placeholder = t().replyPh;
+    inp.setAttribute('aria-label', t().replyPh);
+    inp.value = replyDrafts[th.id] || '';
+    inp.addEventListener('input', function () { replyDrafts[th.id] = inp.value; });
+    var send = document.createElement('button');
+    send.type = 'submit';
+    send.className = 'wpq-line-send';
+    send.textContent = t().replySend;
+    line.appendChild(inp);
+    line.appendChild(send);
+    line.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var txt = String(inp.value || '').trim();
+      if (!txt) { try { inp.focus(); } catch (e0) {} return; }
+      if (wrap.getAttribute('data-busy') === '1') return;
+      wrap.setAttribute('data-busy', '1');
+      send.disabled = true;
+      send.textContent = t().replySending;
+      setLmsg(wrap, 'sending', '');
+      sendCustomerReply(th, 'note', txt).then(function (res) {
+        wrap.removeAttribute('data-busy');
+        send.disabled = false;
+        send.textContent = t().replySend;
+        if (res.ok) {
+          replyDrafts[th.id] = '';
+          inp.value = '';
+          orderUi[th.id] = { noteSent: true };
+          setLmsg(wrap, 'ok', '✅ ' + t().replySent);
+        } else {
+          setLmsg(wrap, 'err', t().replyFail);
+        }
+      });
+    });
+    wrap.appendChild(line);
+
+    var lm = document.createElement('div');
+    lm.className = 'wpq-lmsg';
+    lm.setAttribute('role', 'status');
+    lm.setAttribute('aria-live', 'polite');
+    wrap.appendChild(lm);
+    if (state.ordered) setLmsg(wrap, 'ok', '✅ ' + t().orderSent);
+    else if (state.noteSent) setLmsg(wrap, 'ok', '✅ ' + t().replySent);
+    return wrap;
   }
 
   function buildThreadCard(th) {
@@ -1448,6 +1874,7 @@
       appendLinkified(rt, String(info.reply));
       r.appendChild(rt);
       card.appendChild(r);
+      card.appendChild(buildOrderPanel(th));
     }
     return card;
   }

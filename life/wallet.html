@@ -1915,6 +1915,10 @@ body.lang-th .wl-step,body.lang-km .wl-step,body.lang-my .wl-step,body.lang-lo .
   });
   document.getElementById('wlClear').addEventListener('click', function(){ setAmount(0); AMT.focus(); });
   // ?need=24500 / ?amount= / ?amt= 로 넘어오면 그 금액을 초기값으로 채운다 (그 위에 + 버튼으로 더하기)
+  // 2026-12-24 v28 초안: 1초 문의 「충전하면 자동 주문」 링크(?need=N&inq=INQ-...&auto_order=1)로 들어오면
+  //   충전 신청(wallet_charge)에 inq·auto_order 를 함께 보내 입금 확인 즉시 자동 주문으로 이어 준다.
+  var INQ_CTX = '';
+  var AUTO_ORDER = false;
   try {
     var qs = new URLSearchParams(location.search);
     var pre = digits(qs.get('need') || qs.get('amount') || qs.get('amt') || '');
@@ -1922,7 +1926,38 @@ body.lang-th .wl-step,body.lang-km .wl-step,body.lang-my .wl-step,body.lang-lo .
       var preN = Math.min(MAX_AMOUNT, parseInt(pre, 10) || 0);
       if(preN > 0) AMT.value = String(preN);
     }
+    var iq = String(qs.get('inq') || '').trim().toUpperCase();
+    if(/^INQ-[0-9]{8}-[0-9]{6}-[A-Z0-9]{4}$/.test(iq)) INQ_CTX = iq;
+    AUTO_ORDER = (String(qs.get('auto_order') || '') === '1' && !!INQ_CTX);
   } catch(e) {}
+  if(AUTO_ORDER){
+    (function(){
+      try{
+        var AO = {
+          ko:'⚡ 충전이 확인되면 문의 ' + INQ_CTX + ' 이(가) 자동으로 주문·배송돼요! 따로 다시 누르지 않아도 돼요.',
+          en:'⚡ Once your top-up is confirmed, inquiry ' + INQ_CTX + ' is ordered and shipped automatically — nothing else to tap!',
+          th:'⚡ พอตรวจสอบการเติมเงินแล้ว คำถาม ' + INQ_CTX + ' จะถูกสั่งซื้อและจัดส่งอัตโนมัติ ไม่ต้องกดซ้ำ!',
+          vi:'⚡ Khi xác nhận nạp tiền, yêu cầu ' + INQ_CTX + ' sẽ được đặt hàng và giao tự động — không cần bấm lại!',
+          id:'⚡ Setelah isi ulang terkonfirmasi, pertanyaan ' + INQ_CTX + ' otomatis dipesan & dikirim — tanpa tekan lagi!',
+          km:'⚡ ពេលបញ្ជាក់ការបញ្ចូលប្រាក់ សំណួរ ' + INQ_CTX + ' នឹងកម្មង់ និងដឹកជញ្ជូនដោយស្វ័យប្រវត្តិ — មិនចាំបាច់ចុចម្ដងទៀតទេ!',
+          my:'⚡ ငွေဖြည့်မှု အတည်ပြုပြီးရင် မေးခွန်း ' + INQ_CTX + ' ကို အလိုအလျောက် မှာယူပြီး ပို့ပေးမည် — ထပ်နှိပ်စရာမလို!',
+          lo:'⚡ ພໍກວດການເຕີມເງິນແລ້ວ ຄຳຖາມ ' + INQ_CTX + ' ຈະຖືກສັ່ງຊື້ ແລະ ສົ່ງໃຫ້ອັດຕະໂນມັດ — ບໍ່ຕ້ອງກົດອີກ!',
+          si:'⚡ ටොප් අප් එක තහවුරු වූ පසු විමසීම ' + INQ_CTX + ' ස්වයංක්‍රීයව ඇණවුම් වී යැවේ — නැවත ඔබන්න අවශ්‍ය නැත!',
+          hi:'⚡ टॉप अप की पुष्टि होते ही पूछताछ ' + INQ_CTX + ' अपने आप ऑर्डर और डिलीवर हो जाएगी — दोबारा दबाने की ज़रूरत नहीं!',
+          uz:'⚡ To\'ldirish tasdiqlanishi bilan so\'rov ' + INQ_CTX + ' avtomatik buyurtma va yetkazma — qayta bosish shart emas!',
+          ru:'⚡ После подтверждения пополнения заявка ' + INQ_CTX + ' автоматически заказывается и доставляется — нажимать ещё раз не нужно!'
+        };
+        var txt = AO[lang] || AO.en;
+        var d = document.createElement('div');
+        d.id = 'wlAutoOrder';
+        d.setAttribute('role','status');
+        d.style.cssText = 'margin:12px 0 0;padding:12px 14px;border-radius:14px;border:2px solid #C9F24D;background:#F7FCE8;color:#121615;font-weight:800;font-size:15px;line-height:1.55;word-break:keep-all';
+        d.textContent = txt;
+        var formEl = document.getElementById('wlForm');
+        if(formEl && formEl.parentNode) formEl.parentNode.insertBefore(d, formEl);
+      }catch(e){}
+    })();
+  }
   syncAmtView();
 
   function renderPinMode(){
@@ -2017,7 +2052,9 @@ body.lang-th .wl-step,body.lang-km .wl-step,body.lang-my .wl-step,body.lang-lo .
     if(errs.length){ showErr(errs); return; }
 
     setBusy(true);
-    post({ action: 'wallet_charge', name: name, phone: hasPhone ? ph : '', email: em, amount: amt, pin: pin, pin2: isNew ? pin2 : '' })
+    var wpayload = { action: 'wallet_charge', name: name, phone: hasPhone ? ph : '', email: em, amount: amt, pin: pin, pin2: isNew ? pin2 : '' };
+    if(INQ_CTX){ wpayload.inq = INQ_CTX; if(AUTO_ORDER) wpayload.auto_order = 1; }
+    post(wpayload)
       .then(function(j){
         setBusy(false);
         if(j && j.ok){
