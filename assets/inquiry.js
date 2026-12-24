@@ -68,7 +68,7 @@
       bgWhite: '흰색', bgBlue: '연파랑', bgGray: '연회색',
       rcDigital: '디지털 JPG만 (이메일)', rcPrint: '실물 인화 + 집으로 배송',
       byEmail: '이메일', byPhone: '전화·메신저',
-      photoAdd: '📷 사진 추가 (최대 3장)',
+      photoCam: '📷 사진 찍기', photoGal: '🖼️ 앨범에서 고르기',
       photoHint: '사진을 찍거나 골라서 올려 주세요. \"이거 얼마야?\" 할 때 좋아요.',
       photoCount: '사진 {n}/3',
       photoMax: '사진은 최대 3장까지예요.',
@@ -131,7 +131,7 @@
       bgWhite: 'White', bgBlue: 'Light blue', bgGray: 'Light gray',
       rcDigital: 'Digital JPG only (email)', rcPrint: 'Prints + home delivery',
       byEmail: 'Email', byPhone: 'Phone / messenger',
-      photoAdd: '📷 Add photos (up to 3)',
+      photoCam: '📷 Take a photo', photoGal: '🖼️ Choose from gallery',
       photoHint: 'Take or pick a photo. Great for \"How much is this?\"',
       photoCount: 'Photos {n}/3',
       photoMax: 'Up to 3 photos.',
@@ -194,7 +194,7 @@
       bgWhite: 'ขาว', bgBlue: 'ฟ้าอ่อน', bgGray: 'เทาอ่อน',
       rcDigital: 'ไฟล์ JPG ทางอีเมล', rcPrint: 'พิมพ์ 8 รูป + ส่งถึงบ้าน',
       byEmail: 'อีเมล', byPhone: 'โทรศัพท์ / เมสเซนเจอร์',
-      photoAdd: '📷 เพิ่มรูป (สูงสุด 3 รูป)',
+      photoCam: '📷 ถ่ายรูป', photoGal: '🖼️ เลือกจากอัลบั้ม',
       photoHint: 'ถ่ายหรือเลือกรูปได้เลย เหมาะกับ \"อันนี้เท่าไหร่?\"',
       photoCount: 'รูป {n}/3',
       photoMax: 'เพิ่มรูปได้สูงสุด 3 รูป',
@@ -257,7 +257,7 @@
       bgWhite: 'Trắng', bgBlue: 'Xanh nhạt', bgGray: 'Xám nhạt',
       rcDigital: 'Chỉ file JPG (email)', rcPrint: 'In 8 ảnh + giao tận nhà',
       byEmail: 'Email', byPhone: 'Điện thoại / messenger',
-      photoAdd: '📷 Thêm ảnh (tối đa 3 ảnh)',
+      photoCam: '📷 Chụp ảnh', photoGal: '🖼️ Chọn từ thư viện',
       photoHint: 'Chụp hoặc chọn ảnh. Dùng khi hỏi \"Cái này bao nhiêu?\"',
       photoCount: 'Ảnh {n}/3',
       photoMax: 'Tối đa 3 ảnh.',
@@ -320,7 +320,7 @@
       bgWhite: 'Putih', bgBlue: 'Biru muda', bgGray: 'Abu-abu muda',
       rcDigital: 'Hanya file JPG (email)', rcPrint: 'Cetak + kirim ke rumah',
       byEmail: 'Email', byPhone: 'Telepon / pesan',
-      photoAdd: '📷 Tambah foto (maks. 3)',
+      photoCam: '📷 Ambil foto', photoGal: '🖼️ Pilih dari galeri',
       photoHint: 'Ambil atau pilih foto. Cocok untuk \"Ini berapa harganya?\"',
       photoCount: 'Foto {n}/3',
       photoMax: 'Maksimal 3 foto.',
@@ -383,7 +383,7 @@
       bgWhite: 'ស', bgBlue: 'ខៀវស្រាល', bgGray: 'ប្រផេះស្រាល',
       rcDigital: 'តែឯកសារ JPG (អ៊ីមែល)', rcPrint: 'បោះពុម្ព + ដឹកជញ្ជូនដល់ផ្ទះ',
       byEmail: 'អ៊ីមែល', byPhone: 'ទូរស័ព្ទ / អ្នកនាំសារ',
-      photoAdd: '📷 បន្ថែមរូបថត (យ៉ាងច្រើន 3)',
+      photoCam: '📷 ថតរូប', photoGal: '🖼️ ជ្រើសពីអាល់ប៊ុម',
       photoHint: 'ថត ឬជ្រើសរើសរូបថត។ ល្អសម្រាប់សួរ \"នេះតម្លៃប៉ុន្មាន?\"',
       photoCount: 'រូបថត {n}/3',
       photoMax: 'រូបថតយ៉ាងច្រើន 3។',
@@ -446,7 +446,7 @@
       bgWhite: 'အဖြူ', bgBlue: 'အပြာနု', bgGray: 'မီးခိုးနု',
       rcDigital: 'JPG ဖိုင်သာ (အီးမေးလ်)', rcPrint: 'ပရင့်ထုတ် + အိမ်အထိပို့',
       byEmail: 'အီးမေးလ်', byPhone: 'ဖုန်း / မက်ဆင်ဂျာ',
-      photoAdd: '📷 ဓာတ်ပုံထည့်ရန် (အများဆုံး ၃ ပုံ)',
+      photoCam: '📷 ဓာတ်ပုံရိုက်', photoGal: '🖼️ အယ်လ်ဘမ်မှ ရွေး',
       photoHint: 'ဓာတ်ပုံ ရိုက်ပါ သို့မဟုတ် ရွေးပါ။ \"ဒါ ဘယ်လောက်လဲ?\" မေးရာမှာ ကောင်းပါတယ်။',
       photoCount: 'ဓာတ်ပုံ {n}/3',
       photoMax: 'ဓာတ်ပုံ အများဆုံး ၃ ပုံ။',
@@ -509,7 +509,7 @@
       bgWhite: 'ຂາວ', bgBlue: 'ຟ້າອ່ອນ', bgGray: 'ເທົາອ່ອນ',
       rcDigital: 'ໄຟລ໌ JPG ທາງອີເມວ', rcPrint: 'ພິມ + ສົ່ງເຖິງບ້ານ',
       byEmail: 'ອີເມວ', byPhone: 'ໂທລະສັບ / ເມັສເຊັນເຈີ',
-      photoAdd: '📷 ເພີ່ມຮູບ (ສູງສຸດ 3 ຮູບ)',
+      photoCam: '📷 ຖ່າຍຮູບ', photoGal: '🖼️ ເລືອກຈາກອາລະບ້ຳ',
       photoHint: 'ຖ່າຍ ຫຼື ເລືອກຮູບ. ເໝາະກັບຄຳຖາມ \"ອັນນີ້ລາຄາເທົ່າໃດ?\"',
       photoCount: 'ຮູບ {n}/3',
       photoMax: 'ເພີ່ມໄດ້ສູງສຸດ 3 ຮູບ.',
@@ -572,7 +572,7 @@
       bgWhite: 'සුදු', bgBlue: 'ලා නිල්', bgGray: 'ලා අළු',
       rcDigital: 'JPG ගොනුව පමණක් (ඊමේල්)', rcPrint: 'මුද්‍රණය + නිවසට බෙදාහැරීම',
       byEmail: 'ඊමේල්', byPhone: 'දුරකථන / පණිවිඩ',
-      photoAdd: '📷 ඡායාරූප එකතු කරන්න (උපරිම 3)',
+      photoCam: '📷 ඡායාරූපයක් ගන්න', photoGal: '🖼️ ඇල්බමයෙන් තෝරන්න',
       photoHint: 'ඡායාරූපයක් ගන්න හෝ තෝරන්න. \"මේක කීයද?\" අසන විට හොඳයි.',
       photoCount: 'ඡායාරූප {n}/3',
       photoMax: 'උපරිම ඡායාරූප 3ක්.',
@@ -635,7 +635,7 @@
       bgWhite: 'सफ़ेद', bgBlue: 'हल्का नीला', bgGray: 'हल्का स्लेटी',
       rcDigital: 'सिर्फ़ JPG (ईमेल)', rcPrint: 'प्रिंट + घर डिलीवरी',
       byEmail: 'ईमेल', byPhone: 'फ़ोन / मैसेंजर',
-      photoAdd: '📷 फ़ोटो जोड़ें (अधिकतम 3)',
+      photoCam: '📷 फ़ोटो लें', photoGal: '🖼️ गैलरी से चुनें',
       photoHint: 'फ़ोटो खींचें या चुनें। \"यह कितने का है?\" पूछने के लिए बढ़िया।',
       photoCount: 'फ़ोटो {n}/3',
       photoMax: 'अधिकतम 3 फ़ोटो।',
@@ -698,7 +698,7 @@
       bgWhite: 'Oq', bgBlue: 'Och ko\'k', bgGray: 'Och kulrang',
       rcDigital: 'Faqat JPG (email)', rcPrint: 'Chop etish + uyga yetkazish',
       byEmail: 'Email', byPhone: 'Telefon / messenjer',
-      photoAdd: '📷 Rasm qo\'shish (ko\'pi bilan 3 ta)',
+      photoCam: '📷 Rasmga olish', photoGal: '🖼️ Galereyadan tanlash',
       photoHint: 'Rasmga oling yoki tanlang. \"Bu qancha turadi?\" deb so\'rash uchun qulay.',
       photoCount: 'Rasm {n}/3',
       photoMax: 'Ko\'pi bilan 3 ta rasm.',
@@ -761,7 +761,7 @@
       bgWhite: 'Белый', bgBlue: 'Светло-синий', bgGray: 'Светло-серый',
       rcDigital: 'Только JPG (email)', rcPrint: 'Печать + доставка домой',
       byEmail: 'Email', byPhone: 'Телефон / мессенджер',
-      photoAdd: '📷 Добавить фото (до 3)',
+      photoCam: '📷 Сделать фото', photoGal: '🖼️ Выбрать из галереи',
       photoHint: 'Сфотографируйте или выберите фото. Удобно для «Сколько это стоит?»',
       photoCount: 'Фото {n}/3',
       photoMax: 'Максимум 3 фото.',
@@ -937,8 +937,11 @@
     + '.wpq-tabdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5484D;margin-left:6px;vertical-align:middle}'
     + '.wpq-tabdot[hidden]{display:none}'
     + '.wpq-photos{border:1.5px dashed #CBD4D0;border-radius:14px;padding:12px;margin:0 0 12px;background:var(--wpq-cream2)}'
-    + '.wpq-photo-add{font:800 14px/1.25 inherit;font-family:inherit;width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--wpq-coral);background:#fff;color:var(--wpq-ink);cursor:pointer;min-height:48px}'
+    + '.wpq-photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
+    + '.wpq-photo-add{font:800 14px/1.25 inherit;font-family:inherit;width:100%;padding:11px 8px;border-radius:12px;border:2px solid var(--wpq-coral);background:#fff;color:var(--wpq-ink);cursor:pointer;min-height:48px;word-break:keep-all}'
     + '.wpq-photo-add:hover{background:#F1F6EA}'
+    + '.wpq-photo-cam{background:var(--wpq-coral);color:#C9F24D}'
+    + '.wpq-photo-cam:hover{background:var(--wpq-coral-d)}'
     + '.wpq-photo-hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--wpq-muted)}'
     + '.wpq-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}'
     + '.wpq-thumb{position:relative;width:78px;height:78px;border-radius:12px;overflow:hidden;border:1px solid var(--wpq-line);background:#fff;flex:none}'
@@ -960,7 +963,7 @@
     + '.wpq-empty{font-size:13.5px;color:var(--wpq-muted);margin:6px 2px 10px}'
     + '.wpq-mine{padding:2px 0 0}'
     + '.wpq-mymsg{margin:8px 0 0;font-size:13px;color:var(--wpq-muted)}'
-    + '@media (max-width:600px){.wpq-tabs{padding:12px 18px 0}.wpq-tab{min-height:46px;font-size:14.5px}.wpq-photo-add{font-size:16px;min-height:52px}.wpq-photo-hint{font-size:13px}.wpq-thumb{width:84px;height:84px}.wpq-thumb button{width:30px;height:30px;font-size:15px}.wpq-thread .wpq-qtext,.wpq-reply .wpq-rtext{font-size:15px}}'
+    + '@media (max-width:600px){.wpq-tabs{padding:12px 18px 0}.wpq-tab{min-height:46px;font-size:14.5px}.wpq-photo-add{font-size:15px;min-height:52px;padding:10px 6px}.wpq-photo-hint{font-size:13px}.wpq-thumb{width:84px;height:84px}.wpq-thumb button{width:30px;height:30px;font-size:15px}.wpq-thread .wpq-qtext,.wpq-reply .wpq-rtext{font-size:15px}}'
     + '.wpq-wait{margin:12px 0 0;padding:13px 14px;border-radius:14px;background:#F7FCE8;border:2px solid #C9F24D;display:none}'
     + '.wpq-wait[data-on="1"]{display:block}'
     + '.wpq-wait-main{margin:0;font-size:16px;line-height:1.6;font-weight:800;color:var(--wpq-ink);word-break:keep-all}'
@@ -1002,7 +1005,7 @@
 
   /* ---------- DOM ---------- */
   var built = false, fab, veil, card, form, msgBox, sendBtn, typeSel, photoBox, waitBox, lastFocus;
-  var photoInput = null, photoAddBtn = null, myMsgBox = null;
+  var photoInput = null, photoCamInput = null, photoAddBtn = null, photoCamBtn = null, myMsgBox = null;
   var photos = [];            /* 답장 Q&A 모달의 사진 dataURL (최대 3장) */
   var currentTab = 'new';
   var refreshBusy = false;
@@ -1049,8 +1052,12 @@
       + '  <div class="wpq-body">'
       + '    <form novalidate data-wpq-pane="new">'
       + '      <div class="wpq-photos" data-wpq-photos>'
-      + '        <button type="button" class="wpq-photo-add" data-wpq-photo-add><span data-wpq-t="photoAdd"></span></button>'
+      + '        <div class="wpq-photo-btns">'
+      + '          <button type="button" class="wpq-photo-add wpq-photo-cam" data-wpq-photo-add="cam"><span data-wpq-t="photoCam"></span></button>'
+      + '          <button type="button" class="wpq-photo-add wpq-photo-gal" data-wpq-photo-add="gal"><span data-wpq-t="photoGal"></span></button>'
+      + '        </div>'
       + '        <input class="wpq-photo-input" id="wpq-photo-input" type="file" accept="image/*" multiple hidden>'
+      + '        <input class="wpq-photo-input" id="wpq-photo-cam-input" type="file" accept="image/*" capture="environment" hidden>'
       + '        <p class="wpq-photo-hint" data-wpq-t="photoHint"></p>'
       + '        <div class="wpq-thumbs" data-wpq-thumbs></div>'
       + '        <div class="wpq-photo-count" data-wpq-photo-count></div>'
@@ -1129,12 +1136,16 @@
     typeSel = veil.querySelector('#wpq-type');
     photoBox = veil.querySelector('[data-wpq-photo]');
     photoInput = veil.querySelector('#wpq-photo-input');
-    photoAddBtn = veil.querySelector('[data-wpq-photo-add]');
+    photoCamInput = veil.querySelector('#wpq-photo-cam-input');
+    photoAddBtn = veil.querySelector('[data-wpq-photo-add="gal"]');
+    photoCamBtn = veil.querySelector('[data-wpq-photo-add="cam"]');
     myMsgBox = veil.querySelector('.wpq-mymsg');
     waitBox = veil.querySelector('[data-wpq-wait]');
 
     photoAddBtn.addEventListener('click', function () { if (photoInput) photoInput.click(); });
+    photoCamBtn.addEventListener('click', function () { if (photoCamInput) photoCamInput.click(); });
     photoInput.addEventListener('change', onPhotoPick);
+    photoCamInput.addEventListener('change', onPhotoPick);
     veil.querySelector('[data-wpq-refresh]').addEventListener('click', function () {
       if (myMsgBox) myMsgBox.textContent = '';
       refreshThreads();
@@ -1499,10 +1510,11 @@
     if (cnt) cnt.textContent = photos.length ? t().photoCount.replace('{n}', String(photos.length)) : '';
   }
 
-  function onPhotoPick() {
-    if (!photoInput) return;
-    var files = Array.prototype.slice.call(photoInput.files || []);
-    try { photoInput.value = ''; } catch (e0) {}
+  function onPhotoPick(e) {
+    var src = (e && e.target) || photoInput;
+    if (!src) return;
+    var files = Array.prototype.slice.call(src.files || []);
+    try { src.value = ''; } catch (e0) {}
     if (!files.length) return;
     if (photos.length >= MAX_PHOTOS) { setMsg('err', t().photoMax); return; }
     var room = MAX_PHOTOS - photos.length;
