@@ -22,6 +22,8 @@
 
    2026-12-24 v28 초안(로컬): 답장 아래 1탭 「N원 충전하면 자동 주문」→ life/wallet.html?need=N&inq=ID&auto_order=1,
    잔액 충분 시 「이 금액으로 바로 주문」→ POST action:'inquiry_customer_reply' { id, key, kind:'order_confirm'|'note', text }.
+   * 2026-12-24 v30 초안(로컬): 🎤 말로 보내기(음성 녹음 · MediaRecorder · 최대 60초 · 32kbps)
+     → 미리 듣기(<audio controls>)·다시 녹음·삭제, inquiry_send payload 에 voice:{name,mimeType,dataBase64,durationSec}.
 
    Public API (used by the photo-id page form):
      WPInquiry.open({type:'photo'})
@@ -41,6 +43,8 @@
   var MAX_PHOTOS = 3;
   var MAX_PHOTO_BYTES = 2 * 1024 * 1024;
   var MAX_TOTAL_BYTES = 5 * 1024 * 1024;
+  var MAX_VOICE_SEC = 60;                     /* 🎤 말로 보내기 — 최대 60초 자동 멈춤 */
+  var MAX_VOICE_BYTES = 2 * 1024 * 1024;      /* 음성 1개 2MB (60초 · 32kbps ≈ 240KB) */
   var POLL_MS = 28000;
   var REQ_TIMEOUT_MS = 30000;
 
@@ -49,7 +53,7 @@
     ko: {
       fab: '1초 문의', fabSub: '빠른 상담', ctaPhoto: '1초 문의 · 상담 신청',
       title: '1초 간편 문의',
-      subtitle: '사진을 찍어 올리고 한마디만 적으면 됩니다. 팝업의 [내 문의 · 답장]에서 답장을 바로 확인하세요.',
+      subtitle: '사진·글·음성(말로) 편하게 보내 주세요. 팝업의 [내 문의 · 답장]에서 답장을 바로 확인하세요.',
       name: '이름', namePh: '예: Somchai / 김민수',
       email: '이메일', emailPh: '답장 받으실 이메일',
       phone: '전화 · LINE · Zalo ID (선택)', phonePh: '예: 010-1234-5678 / line: somchai',
@@ -59,6 +63,11 @@
       spec: '사진 규격', backdrop: '배경색', receipt: '수령 방식',
       submit: '문의 보내기', sending: '보내는 중…',
       success: '문의가 접수되었습니다!\n문의번호: {id}\n답장은 [내 문의 · 답장]에서 보실 수 있어요.',
+      doneTitle: '✅ 접수 완료됐습니다!',
+      doneNo: '접수번호',
+      doneOnce: '한 번만 접수하시면 됩니다! 다시 보내지 않으셔도 돼요.',
+      doneNotify: '답장이 오면 문자·알림으로 바로 알려 드릴게요!',
+      doneBtn: '✅ 접수 완료',
       fail: '자동 전송이 되지 않았습니다. 아래 버튼으로 이메일 앱에서 보내 주세요.',
       mailto: '이메일 앱으로 보내기', copy: '내용 복사', copied: '복사되었습니다',
       close: '닫기', required: '필수',
@@ -74,6 +83,14 @@
       photoMax: '사진은 최대 3장까지예요.',
       photoBig: '사진이 너무 커요. 다시 찍어 주세요.',
       photoRemove: '사진 빼기',
+      voiceBtn: '🎤 말로 보내기', voiceStop: '⏹ 멈추기', voiceAgain: '🔄 다시 녹음', voiceDelete: '🗑️ 삭제',
+      voiceMax: '최대 60초', voiceSec: '{s}초', voiceReady: '🎤 녹음 완료',
+      voiceDenied: '마이크 권한이 필요해요. 주소창의 🔒 → 마이크를 허용해 주세요.',
+      voiceNoMic: '마이크를 찾을 수 없어요. 기기를 확인해 주세요.',
+      voiceUnsupported: '이 브라우저에서는 바로 녹음이 안 돼요. 아래에서 녹음 파일을 골라 주세요.',
+      voicePick: '📁 녹음 파일 고르기',
+      voiceBig: '음성이 너무 커요(최대 2MB). 다시 녹음해 주세요.',
+      voiceFail: '녹음에 실패했어요. 다시 시도해 주세요.',
       emailOpt: '이메일 (선택)',
       contactOpt: '전화 · LINE · Zalo (선택)',
       contactReq: '이메일 또는 전화·LINE·Zalo 중 하나는 꼭 적어 주세요.',
@@ -112,7 +129,7 @@
     en: {
       fab: 'Quick inquiry', fabSub: '1 second', ctaPhoto: 'Quick inquiry · ask for a quote',
       title: 'Quick inquiry',
-      subtitle: 'Add a photo and a line — that is all. Check the reply right here in [My inquiries · replies].',
+      subtitle: 'Send a photo, a line, or your voice — whatever is easiest. Check the reply right here in [My inquiries · replies].',
       name: 'Your name', namePh: 'e.g. Somchai / Min-su',
       email: 'Email', emailPh: 'Where we send the answer',
       phone: 'Phone · LINE · Zalo ID (optional)', phonePh: 'e.g. +84 90 123 4567 / line: somchai',
@@ -122,6 +139,11 @@
       spec: 'Photo size', backdrop: 'Backdrop', receipt: 'Delivery',
       submit: 'Send inquiry', sending: 'Sending…',
       success: 'Your inquiry has been received!\nInquiry no.: {id}\nSee the reply in [My inquiries · replies].',
+      doneTitle: '✅ Received!',
+      doneNo: 'Inquiry no.',
+      doneOnce: 'One submission is enough — no need to send again!',
+      doneNotify: 'We\'ll notify you by text or notification as soon as a reply arrives!',
+      doneBtn: '✅ Submitted',
       fail: 'The automatic send did not go through. Please use the button below to send it from your email app.',
       mailto: 'Send from my email app', copy: 'Copy message', copied: 'Copied',
       close: 'Close', required: 'required',
@@ -137,6 +159,14 @@
       photoMax: 'Up to 3 photos.',
       photoBig: 'The photo is too large. Please take another one.',
       photoRemove: 'Remove photo',
+      voiceBtn: '🎤 Speak instead', voiceStop: '⏹ Stop', voiceAgain: '🔄 Record again', voiceDelete: '🗑️ Delete',
+      voiceMax: 'Up to 60 sec', voiceSec: '{s} sec', voiceReady: '🎤 Recording ready',
+      voiceDenied: 'Microphone permission is needed. Tap 🔒 in the address bar → allow Microphone.',
+      voiceNoMic: 'No microphone found. Please check your device.',
+      voiceUnsupported: 'This browser cannot record directly. Pick a voice file below instead.',
+      voicePick: '📁 Choose a voice file',
+      voiceBig: 'The recording is too large (max 2 MB). Please record again.',
+      voiceFail: 'Recording failed. Please try again.',
       emailOpt: 'Email (optional)',
       contactOpt: 'Phone · LINE · Zalo (optional)',
       contactReq: 'Please enter an email or a phone / LINE / Zalo ID.',
@@ -175,7 +205,7 @@
     th: {
       fab: 'สอบถาม 1 วินาที', fabSub: 'ถามเร็ว', ctaPhoto: 'สอบถาม 1 วินาที · ขอใบเสนอราคา',
       title: 'สอบถามด่วน',
-      subtitle: 'แนบรูปแล้วพิมพ์สักประโยคก็พอ ดูคำตอบได้ที่นี่ใน [คำถามของฉัน · คำตอบ]',
+      subtitle: 'ส่งรูป ข้อความ หรือเสียงพูดก็ได้ตามสะดวก ดูคำตอบได้ที่นี่ใน [คำถามของฉัน · คำตอบ]',
       name: 'ชื่อ', namePh: 'เช่น สมชาย',
       email: 'อีเมล', emailPh: 'อีเมลสำหรับรับคำตอบ',
       phone: 'โทรศัพท์ · LINE · Zalo (ไม่บังคับ)', phonePh: 'เช่น +66 81 234 5678 / line: somchai',
@@ -185,6 +215,11 @@
       spec: 'ขนาดรูป', backdrop: 'สีพื้นหลัง', receipt: 'การรับสินค้า',
       submit: 'ส่งคำถาม', sending: 'กำลังส่ง…',
       success: 'ได้รับคำถามแล้ว!\nเลขที่คำถาม: {id}\nดูคำตอบได้ที่ [คำถามของฉัน · คำตอบ]',
+      doneTitle: '✅ รับเรื่องเรียบร้อยแล้ว!',
+      doneNo: 'เลขที่คำถาม',
+      doneOnce: 'ส่งแค่ครั้งเดียวพอ ไม่ต้องส่งซ้ำนะครับ!',
+      doneNotify: 'เมื่อมีคำตอบ เราจะแจ้งให้ทราบทันทีทาง SMS หรือการแจ้งเตือน!',
+      doneBtn: '✅ รับเรื่องแล้ว',
       fail: 'ส่งอัตโนมัติไม่สำเร็จ กรุณากดปุ่มด้านล่างเพื่อส่งจากแอปอีเมลของคุณ',
       mailto: 'เปิดแอปอีเมล', copy: 'คัดลอกข้อความ', copied: 'คัดลอกแล้ว',
       close: 'ปิด', required: 'จำเป็น',
@@ -200,6 +235,14 @@
       photoMax: 'เพิ่มรูปได้สูงสุด 3 รูป',
       photoBig: 'รูปใหญ่เกินไป กรุณาถ่ายใหม่อีกครั้ง',
       photoRemove: 'ลบรูป',
+      voiceBtn: '🎤 พูดส่งเสียง', voiceStop: '⏹ หยุด', voiceAgain: '🔄 อัดใหม่', voiceDelete: '🗑️ ลบ',
+      voiceMax: 'สูงสุด 60 วินาที', voiceSec: '{s} วินาที', voiceReady: '🎤 อัดเสียงแล้ว',
+      voiceDenied: 'ต้องอนุญาตไมโครโฟน — แตะ 🔒 ในแถบที่อยู่ → อนุญาตไมโครโฟน',
+      voiceNoMic: 'ไม่พบไมโครโฟน กรุณาตรวจสอบอุปกรณ์',
+      voiceUnsupported: 'เบราว์เซอร์นี้อัดเสียงตรงไม่ได้ เลือกไฟล์เสียงด้านล่างแทน',
+      voicePick: '📁 เลือกไฟล์เสียง',
+      voiceBig: 'ไฟล์เสียงใหญ่เกินไป (สูงสุด 2MB) กรุณาอัดใหม่',
+      voiceFail: 'อัดเสียงไม่สำเร็จ กรุณาลองใหม่',
       emailOpt: 'อีเมล (ไม่บังคับ)',
       contactOpt: 'โทรศัพท์ · LINE · Zalo (ไม่บังคับ)',
       contactReq: 'กรุณากรอกอีเมล หรือโทรศัพท์ / LINE / Zalo อย่างใดอย่างหนึ่ง',
@@ -238,7 +281,7 @@
     vi: {
       fab: 'Hỏi trong 1 giây', fabSub: 'Hỏi nhanh', ctaPhoto: 'Hỏi trong 1 giây · nhận báo giá',
       title: 'Hỏi nhanh',
-      subtitle: 'Thêm ảnh và một dòng là đủ. Xem trả lời ngay tại [Câu hỏi · Trả lời của tôi].',
+      subtitle: 'Gửi ảnh, vài dòng, hoặc nói bằng giọng — cách nào cũng dễ. Xem trả lời ngay tại [Câu hỏi · Trả lời của tôi].',
       name: 'Họ tên', namePh: 'Ví dụ: Somchai / Minh',
       email: 'Email', emailPh: 'Email nhận câu trả lời',
       phone: 'Điện thoại · LINE · Zalo (không bắt buộc)', phonePh: 'Ví dụ: +84 90 123 4567 / line: somchai',
@@ -248,6 +291,11 @@
       spec: 'Kích thước ảnh', backdrop: 'Màu nền', receipt: 'Cách nhận',
       submit: 'Gửi câu hỏi', sending: 'Đang gửi…',
       success: 'Đã nhận câu hỏi!\nMã câu hỏi: {id}\nXem trả lời tại [Câu hỏi · Trả lời của tôi].',
+      doneTitle: '✅ Đã tiếp nhận!',
+      doneNo: 'Mã tiếp nhận',
+      doneOnce: 'Chỉ cần gửi 1 lần là đủ, không cần gửi lại nhé!',
+      doneNotify: 'Khi có trả lời, chúng tôi sẽ báo ngay qua tin nhắn hoặc thông báo!',
+      doneBtn: '✅ Đã gửi',
       fail: 'Gửi tự động chưa thành công. Vui lòng dùng nút bên dưới để gửi từ ứng dụng email.',
       mailto: 'Mở ứng dụng email', copy: 'Sao chép nội dung', copied: 'Đã sao chép',
       close: 'Đóng', required: 'bắt buộc',
@@ -263,6 +311,14 @@
       photoMax: 'Tối đa 3 ảnh.',
       photoBig: 'Ảnh quá lớn. Vui lòng chụp lại.',
       photoRemove: 'Xóa ảnh',
+      voiceBtn: '🎤 Nói thay vì gõ', voiceStop: '⏹ Dừng', voiceAgain: '🔄 Ghi lại', voiceDelete: '🗑️ Xóa',
+      voiceMax: 'Tối đa 60 giây', voiceSec: '{s} giây', voiceReady: '🎤 Đã ghi âm xong',
+      voiceDenied: 'Cần quyền micrô. Nhấn 🔒 trên thanh địa chỉ → cho phép Micrô.',
+      voiceNoMic: 'Không tìm thấy micrô. Vui lòng kiểm tra thiết bị.',
+      voiceUnsupported: 'Trình duyệt này không ghi âm trực tiếp được. Hãy chọn tệp âm thanh bên dưới.',
+      voicePick: '📁 Chọn tệp âm thanh',
+      voiceBig: 'Bản ghi quá lớn (tối đa 2MB). Vui lòng ghi lại.',
+      voiceFail: 'Ghi âm thất bại. Vui lòng thử lại.',
       emailOpt: 'Email (không bắt buộc)',
       contactOpt: 'Điện thoại · LINE · Zalo (không bắt buộc)',
       contactReq: 'Vui lòng nhập email hoặc điện thoại / LINE / Zalo.',
@@ -301,7 +357,7 @@
     id: {
       fab: 'Tanya cepat 1 detik', fabSub: 'Balasan cepat', ctaPhoto: 'Tanya cepat 1 detik · minta penawaran',
       title: 'Tanya cepat',
-      subtitle: 'Tambah foto dan satu baris saja. Lihat balasan di sini, di [Tanya · Jawaban saya].',
+      subtitle: 'Kirim foto, tulisan, atau suara — mana yang mudah. Lihat balasan di sini, di [Tanya · Jawaban saya].',
       name: 'Nama', namePh: 'mis. Somchai / Min-su',
       email: 'Email', emailPh: 'Email untuk menerima balasan',
       phone: 'Telepon · LINE · Zalo (opsional)', phonePh: 'mis. +62 812 3456 7890 / line: somchai',
@@ -311,6 +367,11 @@
       spec: 'Ukuran foto', backdrop: 'Latar', receipt: 'Pengiriman',
       submit: 'Kirim pertanyaan', sending: 'Mengirim…',
       success: 'Pertanyaan diterima!\nNo. pertanyaan: {id}\nLihat balasan di [Tanya · Jawaban saya].',
+      doneTitle: '✅ Diterima!',
+      doneNo: 'No. permintaan',
+      doneOnce: 'Cukup kirim sekali saja — tidak perlu kirim ulang!',
+      doneNotify: 'Begitu ada balasan, kami kabari lewat SMS atau notifikasi!',
+      doneBtn: '✅ Terkirim',
       fail: 'Pengiriman otomatis gagal. Silakan gunakan tombol di bawah untuk mengirim dari aplikasi email Anda.',
       mailto: 'Kirim dari aplikasi email', copy: 'Salin pesan', copied: 'Disalin',
       close: 'Tutup', required: 'wajib',
@@ -326,6 +387,14 @@
       photoMax: 'Maksimal 3 foto.',
       photoBig: 'Foto terlalu besar. Silakan ambil ulang.',
       photoRemove: 'Hapus foto',
+      voiceBtn: '🎤 Bicara saja', voiceStop: '⏹ Berhenti', voiceAgain: '🔄 Rekam ulang', voiceDelete: '🗑️ Hapus',
+      voiceMax: 'Maks. 60 detik', voiceSec: '{s} detik', voiceReady: '🎤 Rekaman siap',
+      voiceDenied: 'Izin mikrofon diperlukan. Ketuk 🔒 di bilah alamat → izinkan Mikrofon.',
+      voiceNoMic: 'Mikrofon tidak ditemukan. Periksa perangkat Anda.',
+      voiceUnsupported: 'Browser ini tidak bisa merekam langsung. Pilih file suara di bawah.',
+      voicePick: '📁 Pilih file suara',
+      voiceBig: 'Rekaman terlalu besar (maks. 2MB). Silakan rekam ulang.',
+      voiceFail: 'Gagal merekam. Silakan coba lagi.',
       emailOpt: 'Email (opsional)',
       contactOpt: 'Telepon · LINE · Zalo (opsional)',
       contactReq: 'Isi email atau telepon / LINE / Zalo.',
@@ -364,7 +433,7 @@
     km: {
       fab: 'សួរត្រឹម 1 វិនាទី', fabSub: 'ឆ្លើយលឿន', ctaPhoto: 'សួរត្រឹម 1 វិនាទី · សុំតម្លៃ',
       title: 'សួររហ័ស',
-      subtitle: 'បន្ថែមរូបថត និងសរសេរបន្ទាត់មួយគឺគ្រប់គ្រាន់។ មើលចម្លើយនៅទីនេះក្នុង [សំណួរ · ចម្លើយរបស់ខ្ញុំ]។',
+      subtitle: 'ផ្ញើរូបថត អក្សរ ឬសំឡេង(និយាយ) តាមផ្លូវណាក៏បាន។ មើលចម្លើយនៅទីនេះក្នុង [សំណួរ · ចម្លើយរបស់ខ្ញុំ]។',
       name: 'ឈ្មោះ', namePh: 'ឧ. Somchai / Min-su',
       email: 'អ៊ីមែល', emailPh: 'អ៊ីមែលសម្រាប់ទទួលចម្លើយ',
       phone: 'ទូរស័ព្ទ · LINE · Zalo (ស្រេចចិត្ត)', phonePh: 'ឧ. +855 12 345 678 / line: somchai',
@@ -374,6 +443,11 @@
       spec: 'ទំហំរូបថត', backdrop: 'ផ្ទៃខាងក្រោយ', receipt: 'ការទទួល',
       submit: 'ផ្ញើសំណួរ', sending: 'កំពុងផ្ញើ…',
       success: 'បានទទួលសំណួរហើយ!\nលេខសំណួរ: {id}\nមើលចម្លើយនៅ [សំណួរ · ចម្លើយរបស់ខ្ញុំ]។',
+      doneTitle: '✅ បានទទួលរួចរាល់!',
+      doneNo: 'លេខទទួល',
+      doneOnce: 'ផ្ញើតែម្តងគឺគ្រប់គ្រាន់ហើយ — មិនចាំបាច់ផ្ញើម្តងទៀតទេ!',
+      doneNotify: 'ពេលមានចម្លើយ យើងនឹងជូនដំណឹងភ្លាមតាម SMS ឬការជូនដំណឹង!',
+      doneBtn: '✅ បានផ្ញើរួច',
       fail: 'ការផ្ញើស្វ័យប្រវត្តិមិនបានសម្រេច។ សូមប្រើប៊ូតុងខាងក្រោមដើម្បីផ្ញើពីកម្មវិធីអ៊ីមែលរបស់អ្នក។',
       mailto: 'បើកកម្មវិធីអ៊ីមែល', copy: 'ចម្លងសារ', copied: 'បានចម្លង',
       close: 'បិទ', required: 'ចាំបាច់',
@@ -389,6 +463,14 @@
       photoMax: 'រូបថតយ៉ាងច្រើន 3។',
       photoBig: 'រូបថតធំពេក។ សូមថតម្ដងទៀត។',
       photoRemove: 'លុបរូបថត',
+      voiceBtn: '🎤 និយាយផ្ញើសំឡេង', voiceStop: '⏹ ឈប់', voiceAgain: '🔄 ថតម្ដងទៀត', voiceDelete: '🗑️ លុប',
+      voiceMax: 'យ៉ាងច្រើន 60 វិនាទី', voiceSec: '{s} វិនាទី', voiceReady: '🎤 ថតសំឡេងរួចរាល់',
+      voiceDenied: 'ត្រូវការការអនុញ្ញាតមីក្រូហ្វូន — ចុច 🔒 ក្នុងរបារអាសយដ្ឋាន → អនុញ្ញាតមីក្រូហ្វូន។',
+      voiceNoMic: 'រកមិនឃើញមីក្រូហ្វូន។ សូមពិនិត្យឧបករណ៍។',
+      voiceUnsupported: 'កម្មវិធីរុករកនេះថតដោយផ្ទាល់មិនបានទេ។ សូមជ្រើសឯកសារសំឡេងខាងក្រោម។',
+      voicePick: '📁 ជ្រើសឯកសារសំឡេង',
+      voiceBig: 'សំឡេងធំពេក (យ៉ាងច្រើន 2MB)។ សូមថតម្ដងទៀត។',
+      voiceFail: 'ថតសំឡេងមិនបានឡើយ។ សូមព្យាយាមម្ដងទៀត។',
       emailOpt: 'អ៊ីមែល (ស្រេចចិត្ត)',
       contactOpt: 'ទូរស័ព្ទ · LINE · Zalo (ស្រេចចិត្ត)',
       contactReq: 'សូមបញ្ចូលអ៊ីមែល ឬទូរស័ព្ទ / LINE / Zalo។',
@@ -427,7 +509,7 @@
     my: {
       fab: '၁ စက္ကန့် မေးခွန်း', fabSub: 'အမြန်ဖြေကြား', ctaPhoto: '၁ စက္ကန့် မေးခွန်း · စျေးနှုန်းမေးရန်',
       title: 'အမြန်မေးခွန်း',
-      subtitle: 'ဓာတ်ပုံတစ်ပုံနဲ့ စာတစ်ကြောင်း ရေးရုံပါပဲ။ အဖြေကို ဒီမှာ [ကျွန်ုပ်၏မေးခွန်း · အဖြေ] မှာ ကြည့်ပါ။',
+      subtitle: 'ဓာတ်ပုံ၊ စာတို့ သို့မဟုတ် အသံ(ပြောခြင်း) ဖြင့် လွယ်လွယ် ပို့ပါ။ အဖြေကို ဒီမှာ [ကျွန်ုပ်၏မေးခွန်း · အဖြေ] မှာ ကြည့်ပါ။',
       name: 'နာမည်', namePh: 'ဥပမာ Somchai / Min-su',
       email: 'အီးမေးလ်', emailPh: 'အဖြေလက်ခံမည့် အီးမေးလ်',
       phone: 'ဖုန်း · LINE · Zalo (မဖြည့်လည်းရ)', phonePh: 'ဥပမာ +95 9 123 456 789 / line: somchai',
@@ -437,6 +519,11 @@
       spec: 'ဓာတ်ပုံအရွယ်အစား', backdrop: 'နောက်ခံအရောင်', receipt: 'လက်ခံပုံ',
       submit: 'မေးခွန်းပို့ရန်', sending: 'ပို့နေသည်…',
       success: 'မေးခွန်း လက်ခံရရှိပါပြီ!\nမေးခွန်းနံပါတ်: {id}\nအဖြေကို [ကျွန်ုပ်၏မေးခွန်း · အဖြေ] တွင် ကြည့်ပါ။',
+      doneTitle: '✅ လက်ခံရရှိပါပြီ!',
+      doneNo: 'လက်ခံနံပါတ်',
+      doneOnce: 'တစ်ကြိမ်တည်း ပို့ရုံပါပဲ — ထပ်မပို့ပါနဲ့!',
+      doneNotify: 'အဖြေရောက်လာရင် SMS သို့မဟုတ် အသိပေးချက်ဖြင့် ချက်ချင်း အသိပေးပါမယ်!',
+      doneBtn: '✅ ပို့ပြီးပါပြီ',
       fail: 'အလိုအလျောက်ပို့ရန် မအောင်မြင်ပါ။ အောက်ပါခလုတ်ဖြင့် သင့်အီးမေးလ်အက်ပ်မှ ပို့ပေးပါ။',
       mailto: 'အီးမေးလ်အက်ပ်ဖွင့်ရန်', copy: 'စာကို ကူးယူရန်', copied: 'ကူးယူပြီး',
       close: 'ပိတ်ရန်', required: 'လိုအပ်သည်',
@@ -452,6 +539,14 @@
       photoMax: 'ဓာတ်ပုံ အများဆုံး ၃ ပုံ။',
       photoBig: 'ဓာတ်ပုံ ကြီးလွန်းပါတယ်။ ပြန်ရိုက်ပေးပါ။',
       photoRemove: 'ဓာတ်ပုံ ဖယ်ရန်',
+      voiceBtn: '🎤 အသံဖြင့် ပို့ရန်', voiceStop: '⏹ ရပ်ရန်', voiceAgain: '🔄 ပြန်အသံသွင်းရန်', voiceDelete: '🗑️ ဖျက်ရန်',
+      voiceMax: 'အများဆုံး ၆၀ စက္ကန့်', voiceSec: '{s} စက္ကန့်', voiceReady: '🎤 အသံသွင်းပြီးပါပြီ',
+      voiceDenied: 'မိုက်ခရိုဖုန် ခွင့်ပြုချက် လိုအပ်ပါသည် — လိပ်စာဘားရှိ 🔒 ကိုနှိပ်၍ မိုက်ခရိုဖုန်ကို ခွင့်ပြုပါ။',
+      voiceNoMic: 'မိုက်ခရိုဖုန် မတွေ့ပါ။ စက်ပစ္စည်းကို စစ်ဆေးပါ။',
+      voiceUnsupported: 'ဤဘရောက်ဇာတွင် တိုက်ရိုက်အသံသွင်း၍ မရပါ။ အောက်မှ အသံဖိုင်ကို ရွေးပါ။',
+      voicePick: '📁 အသံဖိုင် ရွေးရန်',
+      voiceBig: 'အသံဖိုင် ကြီးလွန်းပါသည် (အများဆုံး 2MB)။ ပြန်အသံသွင်းပါ။',
+      voiceFail: 'အသံသွင်း၍ မရပါ။ ထပ်ကြိုးစားပါ။',
       emailOpt: 'အီးမေးလ် (မဖြည့်လည်းရ)',
       contactOpt: 'ဖုန်း · LINE · Zalo (မဖြည့်လည်းရ)',
       contactReq: 'အီးမေးလ် သို့မဟုတ် ဖုန်း / LINE / Zalo ထဲက တစ်ခု ထည့်ပေးပါ။',
@@ -490,7 +585,7 @@
     lo: {
       fab: 'ຖາມ 1 ວິນາທີ', fabSub: 'ຕອບໄວ', ctaPhoto: 'ຖາມ 1 ວິນາທີ · ຂໍລາຄາ',
       title: 'ຖາມດ່ວນ',
-      subtitle: 'ເພີ່ມຮູບ ແລະ ຂຽນສັ້ນໆ ພໍເທົ່າໃດ. ເບິ່ງຄຳຕອບໄດ້ນີ້ໃນ [ຄຳຖາມ · ຄຳຕອບຂອງຂ້ອຍ].',
+      subtitle: 'ສົ່ງຮູບ · ຂໍ້ຄວາມ · ຫຼື ສຽງເວົ້າ ຕາມສະດວກ. ເບິ່ງຄຳຕອບໄດ້ນີ້ໃນ [ຄຳຖາມ · ຄຳຕອບຂອງຂ້ອຍ].',
       name: 'ຊື່', namePh: 'ເຊັ່ນ: Somchai / Min-su',
       email: 'ອີເມວ', emailPh: 'ອີເມວສຳລັບຮັບຄຳຕອບ',
       phone: 'ໂທລະສັບ · LINE · Zalo (ບໍ່ບັງຄັບ)', phonePh: 'ເຊັ່ນ: +856 20 1234 5678 / line: somchai',
@@ -500,6 +595,11 @@
       spec: 'ຂະໜາດຮູບ', backdrop: 'ສີພື້ນຫຼັງ', receipt: 'ການຮັບສິນຄ້າ',
       submit: 'ສົ່ງຄຳຖາມ', sending: 'ກຳລັງສົ່ງ…',
       success: 'ໄດ້ຮັບຄຳຖາມແລ້ວ!\nເລກທີຄຳຖາມ: {id}\nເບິ່ງຄຳຕອບທີ່ [ຄຳຖາມ · ຄຳຕອບຂອງຂ້ອຍ].',
+      doneTitle: '✅ ຮັບເລື່ອງແລ້ວ!',
+      doneNo: 'ເລກທີຮັບ',
+      doneOnce: 'ສົ່ງພຽງເທື່ອດຽວກໍພໍ — ບໍ່ຕ້ອງສົ່ງຊ້ຳ!',
+      doneNotify: 'ເມື່ອມີຄຳຕອບ ພວກເຮົາຈະແຈ້ງໃຫ້ທັນທີທາງ SMS ຫຼື ການແຈ້ງເຕືອນ!',
+      doneBtn: '✅ ສົ່ງແລ້ວ',
       fail: 'ສົ່ງອັດຕະໂນມັດບໍ່ສຳເລັດ. ກະລຸນາກົດປຸ່ມຂ້າງລຸ່ມເພື່ອສົ່ງຈາກແອັບອີເມວຂອງທ່ານ.',
       mailto: 'ເປີດແອັບອີເມວ', copy: 'ຄັດລອກຂໍ້ຄວາມ', copied: 'ຄັດລອກແລ້ວ',
       close: 'ປິດ', required: 'ຈຳເປັນ',
@@ -515,6 +615,14 @@
       photoMax: 'ເພີ່ມໄດ້ສູງສຸດ 3 ຮູບ.',
       photoBig: 'ຮູບໃຫຍ່ເກີນໄປ. ກະລຸນາຖ່າຍໃໝ່.',
       photoRemove: 'ເອົາຮູບອອກ',
+      voiceBtn: '🎤 ເວົ້າສົ່ງສຽງ', voiceStop: '⏹ ຢຸດ', voiceAgain: '🔄 ອັດໃໝ່', voiceDelete: '🗑️ ລຶບ',
+      voiceMax: 'ສູງສຸດ 60 ວິນາທີ', voiceSec: '{s} ວິນາທີ', voiceReady: '🎤 ອັດສຽງແລ້ວ',
+      voiceDenied: 'ຕ້ອງອະນຸຍາດໄມໂຄຣໂຟນ — ແຕະ 🔒 ໃນແຖບທີ່ຢູ່ → ອະນຸຍາດໄມໂຄຣໂຟນ.',
+      voiceNoMic: 'ບໍ່ພົບໄມໂຄຣໂຟນ. ກະລຸນາກວດສອບອຸປະກອນ.',
+      voiceUnsupported: 'ບຣາວເຊີນີ້ອັດສຽງໂດຍກົງບໍ່ໄດ້. ກະລຸນາເລືອກໄຟລ໌ສຽງທາງລຸ່ມ.',
+      voicePick: '📁 ເລືອກໄຟລ໌ສຽງ',
+      voiceBig: 'ໄຟລ໌ສຽງໃຫຍ່ເກີນໄປ (ສູງສຸດ 2MB). ກະລຸນາອັດໃໝ່.',
+      voiceFail: 'ອັດສຽງບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.',
       emailOpt: 'ອີເມວ (ບໍ່ບັງຄັບ)',
       contactOpt: 'ໂທລະສັບ · LINE · Zalo (ບໍ່ບັງຄັບ)',
       contactReq: 'ກະລຸນາໃສ່ອີເມວ ຫຼື ໂທລະສັບ / LINE / Zalo ຢ່າງໜຶ່ງ.',
@@ -553,7 +661,7 @@
     si: {
       fab: 'තත්පර 1ක විමසීම', fabSub: 'ඉක්මන් පිළිතුර', ctaPhoto: 'තත්පර 1ක විමසීම · මිල ඉල්ලන්න',
       title: 'ඉක්මන් විමසීම',
-      subtitle: 'ඡායාරූපයක් එකතු කර වාක්‍යයක් ලියන්න. පිළිතුර මෙහි [මගේ විමසීම් · පිළිතුරු] තුළ බලන්න.',
+      subtitle: 'ඡායාරූපයක් · වාක්‍යයක් · හෝ හඬින් (කතා කර) එවන්න. පිළිතුර මෙහි [මගේ විමසීම් · පිළිතුරු] තුළ බලන්න.',
       name: 'නම', namePh: 'උදා: Somchai / Min-su',
       email: 'ඊමේල්', emailPh: 'පිළිතුර ලැබෙන ඊමේල් ලිපිනය',
       phone: 'දුරකථන · LINE · Zalo (අත්‍යවශ්‍ය නැත)', phonePh: 'උදා: +94 71 234 5678 / line: somchai',
@@ -563,6 +671,11 @@
       spec: 'ඡායාරූප ප්‍රමාණය', backdrop: 'පසුබිම් වර්ණය', receipt: 'ලබාගැනීමේ ක්‍රමය',
       submit: 'විමසීම යවන්න', sending: 'යවමින්…',
       success: 'ඔබේ විමසීම ලැබුණි!\nවිමසීම් අංකය: {id}\nපිළිතුර [මගේ විමසීම් · පිළිතුරු] තුළ බලන්න.',
+      doneTitle: '✅ ලැබුණි!',
+      doneNo: 'විමසීම් අංකය',
+      doneOnce: 'එක වරක් එවීම ප්‍රමාණවත් — නැවත එවීමට අවශ්‍ය නැත!',
+      doneNotify: 'පිළිතුරක් ලැබුණු වහාම SMS හෝ දැනුම්දීමකින් අපි ඔබට දන්වන්නෙමු!',
+      doneBtn: '✅ යවා ඇත',
       fail: 'ස්වයංක්‍රීයව යැවීම සාර්ථක නොවීය. කරුණාකර පහත බොත්තමෙන් ඔබේ ඊමේල් යෙදුමෙන් යවන්න.',
       mailto: 'ඊමේල් යෙදුමෙන් යවන්න', copy: 'පණිවිඩය පිටපත් කරන්න', copied: 'පිටපත් විය',
       close: 'වසන්න', required: 'අවශ්‍යයි',
@@ -578,6 +691,14 @@
       photoMax: 'උපරිම ඡායාරූප 3ක්.',
       photoBig: 'ඡායාරූපය විශාල වැඩියි. නැවත ගන්න.',
       photoRemove: 'ඡායාරූපය ඉවත් කරන්න',
+      voiceBtn: '🎤 හඬින් යවන්න', voiceStop: '⏹ නවත්වන්න', voiceAgain: '🔄 නැවත පටිගත කරන්න', voiceDelete: '🗑️ මකන්න',
+      voiceMax: 'උපරිම තත්පර 60', voiceSec: 'තත්පර {s}', voiceReady: '🎤 පටිගත කිරීම සූදානම්',
+      voiceDenied: 'මයික්‍රෆෝන අවසරය අවශ්‍යයි — ලිපින තීරුවේ 🔒 ඔබා මයික්‍රෆෝනයට ඉඩ දෙන්න.',
+      voiceNoMic: 'මයික්‍රෆෝනයක් හමු නොවීය. උපාංගය පරීක්ෂා කරන්න.',
+      voiceUnsupported: 'මෙම බ්‍රවුසරයෙන් සෘජුව පටිගත කළ නොහැක. පහතින් හඬ ගොනුවක් තෝරන්න.',
+      voicePick: '📁 හඬ ගොනුව තෝරන්න',
+      voiceBig: 'ගොනුව විශාල වැඩියි (උපරිම 2MB). නැවත පටිගත කරන්න.',
+      voiceFail: 'පටිගත කිරීම අසාර්ථකයි. නැවත උත්සාහ කරන්න.',
       emailOpt: 'ඊමේල් (අත්‍යවශ්‍ය නැත)',
       contactOpt: 'දුරකථන · LINE · Zalo (අත්‍යවශ්‍ය නැත)',
       contactReq: 'කරුණාකර ඊමේල් හෝ දුරකථන / LINE / Zalo එකක් ලියන්න.',
@@ -616,7 +737,7 @@
     hi: {
       fab: '1 सेकंड पूछताछ', fabSub: 'झटपट जवाब', ctaPhoto: '1 सेकंड पूछताछ · रेट पूछें',
       title: 'झटपट पूछताछ',
-      subtitle: 'फ़ोटो जोड़िए और एक पंक्ति लिखिए — बस इतना ही। जवाब यहीं [मेरी पूछताछ · जवाब] में देखें।',
+      subtitle: 'फ़ोटो, लाइन, या आवाज़ (बोलकर) — जो आसान हो उससे भेजें। जवाब यहीं [मेरी पूछताछ · जवाब] में देखें।',
       name: 'नाम', namePh: 'जैसे Somchai / Min-su',
       email: 'ईमेल', emailPh: 'जवाब पाने का ईमेल',
       phone: 'फ़ोन · LINE · Zalo ID (वैकल्पिक)', phonePh: 'जैसे +91 98765 43210 / line: somchai',
@@ -626,6 +747,11 @@
       spec: 'फ़ोटो का साइज़', backdrop: 'बैकग्राउंड', receipt: 'प्राप्ति का तरीका',
       submit: 'पूछताछ भेजें', sending: 'भेजा जा रहा है…',
       success: 'आपकी पूछताछ मिल गई!\nपूछताछ नं.: {id}\nजवाब [मेरी पूछताछ · जवाब] में देखें।',
+      doneTitle: '✅ प्राप्त हो गया!',
+      doneNo: 'पूछताछ नं.',
+      doneOnce: 'एक बार भेजना ही काफ़ी है — दोबारा भेजने की ज़रूरत नहीं!',
+      doneNotify: 'जवाब आते ही हम SMS या सूचना से तुरंत बता देंगे!',
+      doneBtn: '✅ भेजा गया',
       fail: 'स्वतः भेजना नहीं हुआ। कृपया नीचे दिए बटन से अपने ईमेल ऐप से भेजें।',
       mailto: 'ईमेल ऐप से भेजें', copy: 'संदेश कॉपी करें', copied: 'कॉपी हो गया',
       close: 'बंद करें', required: 'ज़रूरी',
@@ -641,6 +767,14 @@
       photoMax: 'अधिकतम 3 फ़ोटो।',
       photoBig: 'फ़ोटो बहुत बड़ी है। कृपया दोबारा खींचें।',
       photoRemove: 'फ़ोटो हटाएँ',
+      voiceBtn: '🎤 बोलकर भेजें', voiceStop: '⏹ रोकें', voiceAgain: '🔄 फिर से रिकॉर्ड करें', voiceDelete: '🗑️ हटाएँ',
+      voiceMax: 'अधिकतम 60 सेकंड', voiceSec: '{s} सेकंड', voiceReady: '🎤 रिकॉर्डिंग तैयार',
+      voiceDenied: 'माइक्रोफ़ोन की अनुमति चाहिए — ऐड्रेस बार में 🔒 दबाएँ → माइक्रोफ़ोन की अनुमति दें।',
+      voiceNoMic: 'माइक्रोफ़ोन नहीं मिला। कृपया डिवाइस जाँचें।',
+      voiceUnsupported: 'यह ब्राउज़र सीधे रिकॉर्ड नहीं कर सकता। नीचे से ऑडियो फ़ाइल चुनें।',
+      voicePick: '📁 ऑडियो फ़ाइल चुनें',
+      voiceBig: 'रिकॉर्डिंग बहुत बड़ी है (अधिकतम 2MB)। फिर से रिकॉर्ड करें।',
+      voiceFail: 'रिकॉर्डिंग विफल रही। कृपया फिर कोशिश करें।',
       emailOpt: 'ईमेल (वैकल्पिक)',
       contactOpt: 'फ़ोन · LINE · Zalo (वैकल्पिक)',
       contactReq: 'कृपया ईमेल या फ़ोन / LINE / Zalo में से एक लिखें।',
@@ -679,7 +813,7 @@
     uz: {
       fab: '1 soniyalik savol', fabSub: 'Tez javob', ctaPhoto: '1 soniyalik savol · narx so\'rash',
       title: 'Tez savol',
-      subtitle: 'Rasm qo\'shing va bir qator yozing — tamom. Javobni shu yerda [Savollarim · javoblar] da ko\'ring.',
+      subtitle: 'Rasm, matn yoki ovoz (gapirib) — o\'zingizga qulayini yuboring. Javobni shu yerda [Savollarim · javoblar] da ko\'ring.',
       name: 'Ism', namePh: 'masalan: Somchai / Min-su',
       email: 'Email', emailPh: 'Javob yuboriladigan email',
       phone: 'Telefon · LINE · Zalo (ixtiyoriy)', phonePh: 'masalan: +998 90 123 45 67 / line: somchai',
@@ -689,6 +823,11 @@
       spec: 'Rasm o\'lchami', backdrop: 'Fon', receipt: 'Yetkazib berish',
       submit: 'Savol yuborish', sending: 'Yuborilmoqda…',
       success: 'Savolingiz qabul qilindi!\nSavol raqami: {id}\nJavobni [Savollarim · javoblar] da ko\'ring.',
+      doneTitle: '✅ Qabul qilindi!',
+      doneNo: 'So\'rov raqami',
+      doneOnce: 'Bir marta yuborish kifoya — qayta yuborish shart emas!',
+      doneNotify: 'Javob kelishi bilan SMS yoki bildirishnoma orqali darhol xabar beramiz!',
+      doneBtn: '✅ Yuborildi',
       fail: 'Avtomatik yuborish amalga oshmadi. Iltimos, quyidagi tugma orqali email ilovangizdan yuboring.',
       mailto: 'Email ilovasidan yuborish', copy: 'Matnni nusxalash', copied: 'Nusxalandi',
       close: 'Yopish', required: 'majburiy',
@@ -704,6 +843,14 @@
       photoMax: 'Ko\'pi bilan 3 ta rasm.',
       photoBig: 'Rasm juda katta. Qaytadan oling.',
       photoRemove: 'Rasmni olib tashlash',
+      voiceBtn: '🎤 Ovoz bilan yuborish', voiceStop: '⏹ To\'xtatish', voiceAgain: '🔄 Qayta yozish', voiceDelete: '🗑️ O\'chirish',
+      voiceMax: 'Ko\'pi bilan 60 soniya', voiceSec: '{s} soniya', voiceReady: '🎤 Ovoz yozildi',
+      voiceDenied: 'Mikrofon ruxsati kerak — manzil satridagi 🔒 ni bosing → Mikrofonga ruxsat bering.',
+      voiceNoMic: 'Mikrofon topilmadi. Qurilmani tekshiring.',
+      voiceUnsupported: 'Bu brauzer to\'g\'ridan-to\'g\'ri yozolmaydi. Quyidan audio fayl tanlang.',
+      voicePick: '📁 Audio fayl tanlash',
+      voiceBig: 'Yozuv juda katta (ko\'pi bilan 2MB). Qayta yozing.',
+      voiceFail: 'Yozib bo\'lmadi. Qayta urinib ko\'ring.',
       emailOpt: 'Email (ixtiyoriy)',
       contactOpt: 'Telefon · LINE · Zalo (ixtiyoriy)',
       contactReq: 'Email yoki telefon / LINE / Zalo dan birini yozing.',
@@ -742,7 +889,7 @@
     ru: {
       fab: 'Вопрос за 1 секунду', fabSub: 'Быстрый ответ', ctaPhoto: 'Вопрос за 1 секунду · запросить цену',
       title: 'Быстрый вопрос',
-      subtitle: 'Добавьте фото и пару слов — этого достаточно. Ответ смотрите здесь в [Мои вопросы · ответы].',
+      subtitle: 'Фото, строка или голос (наговорите) — как удобнее. Ответ смотрите здесь в [Мои вопросы · ответы].',
       name: 'Имя', namePh: 'напр. Сомчай / Минсу',
       email: 'Эл. почта', emailPh: 'Куда отправить ответ',
       phone: 'Телефон · LINE · Zalo (необязательно)', phonePh: 'напр. +7 900 123 45 67 / line: somchai',
@@ -752,6 +899,11 @@
       spec: 'Размер фото', backdrop: 'Фон', receipt: 'Получение',
       submit: 'Отправить вопрос', sending: 'Отправка…',
       success: 'Ваш вопрос получен!\nНомер вопроса: {id}\nОтвет смотрите в [Мои вопросы · ответы].',
+      doneTitle: '✅ Принято!',
+      doneNo: 'Номер заявки',
+      doneOnce: 'Достаточно отправить один раз — повторно отправлять не нужно!',
+      doneNotify: 'Как только придёт ответ, мы сразу сообщим вам по SMS или уведомлением!',
+      doneBtn: '✅ Отправлено',
       fail: 'Автоотправка не удалась. Пожалуйста, отправьте через кнопку ниже из вашего почтового приложения.',
       mailto: 'Отправить из почтового приложения', copy: 'Копировать текст', copied: 'Скопировано',
       close: 'Закрыть', required: 'обязательно',
@@ -767,6 +919,14 @@
       photoMax: 'Максимум 3 фото.',
       photoBig: 'Фото слишком большое. Сделайте новое.',
       photoRemove: 'Убрать фото',
+      voiceBtn: '🎤 Отправить голосом', voiceStop: '⏹ Стоп', voiceAgain: '🔄 Записать заново', voiceDelete: '🗑️ Удалить',
+      voiceMax: 'До 60 сек.', voiceSec: '{s} сек.', voiceReady: '🎤 Запись готова',
+      voiceDenied: 'Нужно разрешение на микрофон — нажмите 🔒 в адресной строке → разрешите Микрофон.',
+      voiceNoMic: 'Микрофон не найден. Проверьте устройство.',
+      voiceUnsupported: 'Этот браузер не может записывать напрямую. Выберите аудиофайл ниже.',
+      voicePick: '📁 Выбрать аудиофайл',
+      voiceBig: 'Запись слишком большая (до 2 МБ). Запишите заново.',
+      voiceFail: 'Не удалось записать. Попробуйте ещё раз.',
       emailOpt: 'Эл. почта (необязательно)',
       contactOpt: 'Телефон · LINE · Zalo (необязательно)',
       contactReq: 'Укажите эл. почту или телефон / LINE / Zalo.',
@@ -930,6 +1090,17 @@
     + '.wpq-msg[data-kind="ok"]{display:block;background:#F1F6EA;border:1px solid #D5E1C6;color:#3F5600}'
     + '.wpq-msg[data-kind="err"]{display:block;background:#FCEDEA;border:1px solid #F0D0CA;color:#9A3427}'
     + '.wpq-msg[data-kind="info"]{display:block;background:#F6F8F4;border:1px solid #DDE2E0;color:#4B5551}'
+    + '.wpq-msg[data-done="1"]{padding:0;background:none;border:0;white-space:normal}'
+    + '.wpq-done{background:#F1F9E3;border:2.5px solid #22A03C;border-radius:18px;padding:18px 14px 15px;text-align:center;color:#123300}'
+    + '.wpq-done-check{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:#22A03C;color:#fff;font-size:40px;line-height:64px;font-weight:900;box-shadow:0 10px 20px -10px rgba(34,160,60,.7)}'
+    + '.wpq-done-title{margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.25;color:#145A1F;word-break:keep-all}'
+    + '.wpq-done-id{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;padding:8px 14px;border-radius:14px;background:#fff;border:1.5px solid #B9DE9E;font-size:14px;font-weight:800;color:#123300;max-width:100%;box-sizing:border-box}'
+    + '.wpq-done-idlbl{font-size:12px;font-weight:700;color:#4B6B3F;white-space:nowrap}'
+    + '.wpq-done-id b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;letter-spacing:.01em;word-break:break-all}'
+    + '.wpq-done-once{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#C9F24D;color:#121615;font-size:15.5px;line-height:1.45;font-weight:900;word-break:keep-all}'
+    + '.wpq-done-notify{margin:9px 0 0;font-size:13.5px;line-height:1.5;font-weight:700;color:#2E4A22;word-break:keep-all}'
+    + '.wpq-send[data-locked="1"]{background:#22A03C;opacity:1;cursor:default;box-shadow:none}'
+    + '@media (max-width:600px){.wpq-done-title{font-size:23px}.wpq-done-once{font-size:16px}.wpq-done-id b{font-size:15px}}'
     + '@media (max-width:600px){.wpq-card{border-radius:22px 22px 0 0}.wpq-head{padding:18px 18px 0 20px}.wpq-head h2{font-size:22px}.wpq-langs{padding:12px 18px 0}.wpq-langs button{font-size:13.5px;padding:8px 13px}.wpq-body{padding:14px 18px calc(20px + env(safe-area-inset-bottom))}.wpq-f label{font-size:14.5px}.wpq-f input,.wpq-f select,.wpq-f textarea{font-size:17px;min-height:48px}.wpq-consent{font-size:14px}.wpq-send{min-height:52px;font-size:17px}.wpq-alt{min-height:48px;font-size:15px}.wpq-msg{font-size:15px}.wpq-head .wpq-x{width:44px;height:44px}.wpq-langs button{min-height:40px}}'
     + '.wpq-tabs{display:flex;gap:8px;padding:12px 22px 0}'
     + '.wpq-tab{font:800 13px/1.2 inherit;font-family:inherit;flex:1;padding:10px 10px;border-radius:999px;border:1.5px solid var(--wpq-line);background:#fff;color:var(--wpq-muted);cursor:pointer;min-height:42px}'
@@ -942,6 +1113,35 @@
     + '.wpq-photo-add:hover{background:#F1F6EA}'
     + '.wpq-photo-cam{background:var(--wpq-coral);color:#C9F24D}'
     + '.wpq-photo-cam:hover{background:var(--wpq-coral-d)}'
+    + '.wpq-voice{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}'
+    + '.wpq-voice-go{display:block;background:#C9F24D;color:#121615;border-color:var(--wpq-coral)}'
+    + '.wpq-voice-go:hover{background:#BCE83C}'
+    + '.wpq-rec,.wpq-vplay,.wpq-vmsg,.wpq-voice-pick{display:none}'
+    + '.wpq-voice[data-v="starting"] .wpq-rec{display:flex;opacity:.78}'
+    + '.wpq-voice[data-v="recording"] .wpq-rec{display:flex}'
+    + '.wpq-voice[data-v="starting"] .wpq-voice-go,.wpq-voice[data-v="recording"] .wpq-voice-go,.wpq-voice[data-v="preview"] .wpq-voice-go{display:none}'
+    + '.wpq-voice[data-v="preview"] .wpq-vplay{display:block}'
+    + '.wpq-voice[data-v="error"] .wpq-vmsg{display:block}'
+    + '.wpq-voice[data-v="preview"] .wpq-vmsg:not(:empty){display:block;margin-top:6px}'
+    + '.wpq-voice[data-v="error"] .wpq-voice-pick{display:inline-flex}'
+    + '.wpq-rec{align-items:center;gap:8px;flex-wrap:wrap;background:#FFF4F3;border:2px solid #E5484D;border-radius:12px;padding:10px 12px}'
+    + '.wpq-rec-dot{width:14px;height:14px;border-radius:50%;background:#E5484D;flex:none;animation:wpq-rec-pulse 1.1s ease-out infinite}'
+    + '@keyframes wpq-rec-pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 10px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}'
+    + '.wpq-rec-time{font:800 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;color:#B3261E;font-variant-numeric:tabular-nums}'
+    + '.wpq-rec-note{flex:1 1 auto;font-size:12.5px;font-weight:700;color:#7A2E27;text-align:right}'
+    + '.wpq-rec-stop{flex:1 1 100%;min-height:50px;padding:12px 16px;border:0;border-radius:12px;background:var(--wpq-coral);color:#fff;font:800 16px/1.2 inherit;font-family:inherit;cursor:pointer}'
+    + '.wpq-rec-stop:hover{background:var(--wpq-coral-d)}'
+    + '.wpq-vplay{background:#F7FCE8;border:2px solid #C9F24D;border-radius:12px;padding:10px 12px}'
+    + '.wpq-vmeta{font-size:13px;font-weight:800;color:var(--wpq-ink);margin:0 0 6px}'
+    + '.wpq-vaudio{display:block;width:100%;height:44px;margin:0 0 8px}'
+    + '.wpq-vacts{display:flex;gap:8px;flex-wrap:wrap}'
+    + '.wpq-vact{flex:1 1 120px;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--wpq-coral);background:#fff;color:var(--wpq-ink);font:800 14px/1.25 inherit;font-family:inherit;cursor:pointer;word-break:keep-all}'
+    + '.wpq-vact:hover{background:#F1F6EA}'
+    + '.wpq-vdel{border-color:#E5B4AE;color:#9A3427}'
+    + '.wpq-vmsg{margin:0;font-size:13px;line-height:1.55;font-weight:700;color:#9A3427;word-break:keep-all}'
+    + '.wpq-voice-pick{align-items:center;min-height:44px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--wpq-line);background:#fff;color:var(--wpq-ink);font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer}'
+    + '.wpq-voice-pick:hover{background:var(--wpq-cream2)}'
+    + '@media (prefers-reduced-motion:reduce){.wpq-rec-dot{animation:none}}'
     + '.wpq-photo-hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--wpq-muted)}'
     + '.wpq-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}'
     + '.wpq-thumb{position:relative;width:78px;height:78px;border-radius:12px;overflow:hidden;border:1px solid var(--wpq-line);background:#fff;flex:none}'
@@ -964,6 +1164,7 @@
     + '.wpq-mine{padding:2px 0 0}'
     + '.wpq-mymsg{margin:8px 0 0;font-size:13px;color:var(--wpq-muted)}'
     + '@media (max-width:600px){.wpq-tabs{padding:12px 18px 0}.wpq-tab{min-height:46px;font-size:14.5px}.wpq-photo-add{font-size:15px;min-height:52px;padding:10px 6px}.wpq-photo-hint{font-size:13px}.wpq-thumb{width:84px;height:84px}.wpq-thumb button{width:30px;height:30px;font-size:15px}.wpq-thread .wpq-qtext,.wpq-reply .wpq-rtext{font-size:15px}}'
+    + '@media (max-width:600px){.wpq-rec-time{font-size:22px}.wpq-rec-stop{min-height:54px;font-size:17px}.wpq-vact{font-size:15px;min-height:50px}.wpq-voice-pick{min-height:48px;font-size:15px}}'
     + '.wpq-wait{margin:12px 0 0;padding:13px 14px;border-radius:14px;background:#F7FCE8;border:2px solid #C9F24D;display:none}'
     + '.wpq-wait[data-on="1"]{display:block}'
     + '.wpq-wait-main{margin:0;font-size:16px;line-height:1.6;font-weight:800;color:var(--wpq-ink);word-break:keep-all}'
@@ -1005,8 +1206,14 @@
 
   /* ---------- DOM ---------- */
   var built = false, fab, veil, card, form, msgBox, sendBtn, typeSel, photoBox, waitBox, lastFocus;
+  var submitLocked = false, lastDoneId = '';
   var photoInput = null, photoCamInput = null, photoAddBtn = null, photoCamBtn = null, myMsgBox = null;
   var photos = [];            /* 답장 Q&A 모달의 사진 dataURL (최대 3장) */
+  var voice = null;           /* 🎤 말로 보내기 — 녹음 1개 { name, mimeType, dataBase64, dataUrl, durationSec, bytes } */
+  var rec = null;             /* 녹음 중 상태 { live, cancelled, stream, mr, chunks, mime, t0, tick, durSec, done } */
+  var voiceErrKey = '';       /* 오류 안내 키(언어 바꾸면 그 언어로 다시 표시) */
+  var voiceBox = null, voiceGoBtn = null, voiceStopBtn = null, voiceAgainBtn = null, voiceDelBtn = null;
+  var voicePickBtn = null, voiceFileInput = null, voiceAudio = null, voiceMetaEl = null, voiceMsgEl = null, voiceTimeEl = null;
   var currentTab = 'new';
   var refreshBusy = false;
   /* 2026-12-24 초안: 문의별 한 줄 답장 입력 중인 글(재렌더에도 유지) · 1탭 주문 상태 */
@@ -1055,6 +1262,26 @@
       + '        <div class="wpq-photo-btns">'
       + '          <button type="button" class="wpq-photo-add wpq-photo-cam" data-wpq-photo-add="cam"><span data-wpq-t="photoCam"></span></button>'
       + '          <button type="button" class="wpq-photo-add wpq-photo-gal" data-wpq-photo-add="gal"><span data-wpq-t="photoGal"></span></button>'
+      + '          <div class="wpq-voice" data-wpq-voice data-v="idle">'
+      + '            <button type="button" class="wpq-photo-add wpq-voice-go" data-wpq-voice-go><span data-wpq-t="voiceBtn"></span></button>'
+      + '            <div class="wpq-rec" role="status" aria-live="polite">'
+      + '              <span class="wpq-rec-dot" aria-hidden="true"></span>'
+      + '              <span class="wpq-rec-time" data-wpq-voice-time>00:00</span>'
+      + '              <span class="wpq-rec-note" data-wpq-t="voiceMax"></span>'
+      + '              <button type="button" class="wpq-rec-stop" data-wpq-voice-stop><span data-wpq-t="voiceStop"></span></button>'
+      + '            </div>'
+      + '            <div class="wpq-vplay">'
+      + '              <div class="wpq-vmeta" data-wpq-voice-meta></div>'
+      + '              <audio class="wpq-vaudio" data-wpq-voice-audio controls preload="metadata"></audio>'
+      + '              <div class="wpq-vacts">'
+      + '                <button type="button" class="wpq-vact" data-wpq-voice-again><span data-wpq-t="voiceAgain"></span></button>'
+      + '                <button type="button" class="wpq-vact wpq-vdel" data-wpq-voice-del><span data-wpq-t="voiceDelete"></span></button>'
+      + '              </div>'
+      + '            </div>'
+      + '            <p class="wpq-vmsg" data-wpq-voice-msg role="status" aria-live="polite"></p>'
+      + '            <button type="button" class="wpq-voice-pick" data-wpq-voice-pick><span data-wpq-t="voicePick"></span></button>'
+      + '            <input class="wpq-voice-input" id="wpq-voice-input" type="file" accept="audio/*" hidden>'
+      + '          </div>'
       + '        </div>'
       + '        <input class="wpq-photo-input" id="wpq-photo-input" type="file" accept="image/*" multiple hidden>'
       + '        <input class="wpq-photo-input" id="wpq-photo-cam-input" type="file" accept="image/*" capture="environment" hidden>'
@@ -1139,6 +1366,17 @@
     photoCamInput = veil.querySelector('#wpq-photo-cam-input');
     photoAddBtn = veil.querySelector('[data-wpq-photo-add="gal"]');
     photoCamBtn = veil.querySelector('[data-wpq-photo-add="cam"]');
+    voiceBox = veil.querySelector('[data-wpq-voice]');
+    voiceGoBtn = veil.querySelector('[data-wpq-voice-go]');
+    voiceStopBtn = veil.querySelector('[data-wpq-voice-stop]');
+    voiceAgainBtn = veil.querySelector('[data-wpq-voice-again]');
+    voiceDelBtn = veil.querySelector('[data-wpq-voice-del]');
+    voicePickBtn = veil.querySelector('[data-wpq-voice-pick]');
+    voiceFileInput = veil.querySelector('#wpq-voice-input');
+    voiceAudio = veil.querySelector('[data-wpq-voice-audio]');
+    voiceMetaEl = veil.querySelector('[data-wpq-voice-meta]');
+    voiceMsgEl = veil.querySelector('[data-wpq-voice-msg]');
+    voiceTimeEl = veil.querySelector('[data-wpq-voice-time]');
     myMsgBox = veil.querySelector('.wpq-mymsg');
     waitBox = veil.querySelector('[data-wpq-wait]');
 
@@ -1146,6 +1384,12 @@
     photoCamBtn.addEventListener('click', function () { if (photoCamInput) photoCamInput.click(); });
     photoInput.addEventListener('change', onPhotoPick);
     photoCamInput.addEventListener('change', onPhotoPick);
+    voiceGoBtn.addEventListener('click', function () { startRec(); });
+    voiceStopBtn.addEventListener('click', function () { stopRec(false); });
+    voiceAgainBtn.addEventListener('click', function () { voice = null; renderVoice(); clearVoiceMsg(); startRec(); });
+    voiceDelBtn.addEventListener('click', function () { deleteVoice(); });
+    voicePickBtn.addEventListener('click', function () { if (voiceFileInput) voiceFileInput.click(); });
+    voiceFileInput.addEventListener('change', onVoiceFilePick);
     veil.querySelector('[data-wpq-refresh]').addEventListener('click', function () {
       if (myMsgBox) myMsgBox.textContent = '';
       refreshThreads();
@@ -1190,8 +1434,11 @@
     document.documentElement.setAttribute('data-wpq-lang', lang);
     if (userPicked) { try { localStorage.setItem('wpq-lang', lang); } catch (e) {} }
     renderThumbs();
+    renderVoice();
     if (currentTab === 'my') renderMy();
     updateMailto();
+    if (msgBox && msgBox.getAttribute('data-done') === '1' && lastDoneId) showDone(lastDoneId);
+    if (submitLocked && sendBtn) sendBtn.textContent = t().doneBtn;
   }
 
   function setLang(l, opts) {
@@ -1209,13 +1456,47 @@
   }
 
   function setMsg(kind, text) {
+    msgBox.removeAttribute('data-done');
     msgBox.setAttribute('data-kind', kind);
     msgBox.textContent = text;
   }
 
+  /* 2026-12-24: ✅ 접수 완료 확인 박스 — 큰 초록 체크 · 접수번호 · 한 번만 접수 안내 · 답장 알림 안내 */
+  function showDone(id) {
+    lastDoneId = String(id || '');
+    var x = t();
+    msgBox.setAttribute('data-kind', 'ok');
+    msgBox.setAttribute('data-done', '1');
+    msgBox.innerHTML = '<div class="wpq-done">'
+      + '<div class="wpq-done-check" aria-hidden="true">✓</div>'
+      + '<div class="wpq-done-title">' + esc(x.doneTitle) + '</div>'
+      + '<div class="wpq-done-id"><span class="wpq-done-idlbl">' + esc(x.doneNo) + '</span><b data-wpq-done-id>' + esc(lastDoneId) + '</b></div>'
+      + '<div class="wpq-done-once">' + esc(x.doneOnce) + '</div>'
+      + '<div class="wpq-done-notify">' + esc(x.doneNotify) + '</div>'
+      + '</div>';
+  }
+
+  /* 접수 성공 뒤 문의 보내기 버튼 잠금 — 실수로 두 번 접수되지 않게 */
+  function lockSubmit() {
+    submitLocked = true;
+    if (!sendBtn) return;
+    sendBtn.disabled = true;
+    sendBtn.setAttribute('data-locked', '1');
+    sendBtn.textContent = t().doneBtn;
+  }
+  function unlockSubmit() {
+    submitLocked = false;
+    if (!sendBtn) return;
+    sendBtn.disabled = false;
+    sendBtn.removeAttribute('data-locked');
+    sendBtn.textContent = t().submit;
+  }
+
   function clearMsg() {
     msgBox.removeAttribute('data-kind');
+    msgBox.removeAttribute('data-done');
     msgBox.textContent = '';
+    lastDoneId = '';
     if (waitBox) waitBox.removeAttribute('data-on');
   }
 
@@ -1229,10 +1510,13 @@
     }
     opts = opts || {};
     clearMsg();
+    unlockSubmit();
     lastFocus = document.activeElement;
     if (opts.type) typeSel.value = opts.type;
     syncPhotoBox();
-    setTab(opts.tab === 'my' ? 'my' : 'new');
+    /* 2026-12-24: 저장된 문의가 있으면 열자마자 [내 문의 · 답장] 탭 — [새 문의]는 위 탭 1번으로 */
+    var wantTab = opts.tab === 'my' ? 'my' : (opts.tab === 'new' ? 'new' : ((!opts.type && loadThreads().length) ? 'my' : 'new'));
+    setTab(wantTab);
     veil.setAttribute('data-open', '1');
     document.body.classList.add('wpq-lock');
     if (loadThreads().length) { updateDot(); refreshThreads(); }
@@ -1244,6 +1528,8 @@
 
   function close() {
     if (!built) return;
+    abortRec();
+    try { if (voiceAudio && !voiceAudio.paused) voiceAudio.pause(); } catch (eA) {}
     veil.setAttribute('data-open', '0');
     document.body.classList.remove('wpq-lock');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1278,6 +1564,7 @@
     if (f.photo_spec) lines.push('Photo size: ' + f.photo_spec);
     if (f.backdrop) lines.push('Backdrop: ' + f.backdrop);
     if (f.delivery) lines.push('Delivery: ' + f.delivery);
+    if (voice) lines.push('Voice message: recorded ' + (voice.durationSec || 0) + 's — please listen in the email attachment.');
     lines.push('');
     lines.push(f.message || '');
     lines.push('');
@@ -1295,7 +1582,7 @@
     if (!built) return;
     var a = veil.querySelector('[data-wpq-mailto]');
     var f = readForm();
-    a.setAttribute('href', (f.name || f.message || photos.length) ? mailtoHref(f) : '#');
+    a.setAttribute('href', (f.name || f.message || photos.length || voice) ? mailtoHref(f) : '#');
   }
 
   /* ---------- sending ---------- */
@@ -1398,6 +1685,9 @@
       _honey: honeyValue()
     };
     for (var i = 0; i < photos.length && i < MAX_PHOTOS; i++) payload['photo' + (i + 1)] = photos[i];
+    if (voice && voice.dataBase64) {
+      payload.voice = { name: voice.name, mimeType: voice.mimeType, dataBase64: voice.dataBase64, durationSec: voice.durationSec };
+    }
     var ref = refCode();
     if (ref) payload.referral_code = ref;
     return postGAS(payload).then(function (out) {
@@ -1414,6 +1704,7 @@
     if (code === 'contact_required') return t().contactReq;
     if (code === 'message_required') return t().needOne;
     if (code === 'photo_too_large') return t().photoBig;
+    if (code === 'voice_too_large') return t().voiceBig;
     if (code === 'email_invalid') return t().emailBad;
     return t().netFail;
   }
@@ -1532,6 +1823,293 @@
       });
     }
     next();
+  }
+
+
+  /* ---------- voice (🎤 말로 보내기 · 최대 60초 · MediaRecorder) ---------- */
+  function fmtRecTime(sec) {
+    sec = Math.max(0, Math.min(MAX_VOICE_SEC, Math.floor(sec || 0)));
+    var m = Math.floor(sec / 60), q = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (q < 10 ? '0' : '') + q;
+  }
+
+  function voiceView(v) {
+    if (!built || !voiceBox) return;
+    voiceBox.setAttribute('data-v', v);
+  }
+
+  function clearVoiceMsg() {
+    voiceErrKey = '';
+    if (voiceMsgEl) voiceMsgEl.textContent = '';
+  }
+
+  function voiceError(key) {
+    if (!built) return;
+    voiceErrKey = String(key || '');
+    if (voiceMsgEl) voiceMsgEl.textContent = t()[voiceErrKey] || '';
+    voiceView(voice ? 'preview' : 'error');
+  }
+
+  function setRecTimer(sec) {
+    if (voiceTimeEl) voiceTimeEl.textContent = fmtRecTime(sec);
+  }
+
+  function recMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
+    for (var i = 0; i < list.length; i++) {
+      try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+    }
+    return '';
+  }
+
+  function shortMime(mt) {
+    var m = String(mt || 'audio/webm').split(';')[0].toLowerCase() || 'audio/webm';
+    if (m.indexOf('video/') === 0) m = 'audio/' + m.slice(6);   /* .webm·.mp4 는 파일 고르기에서 video/* 로 올 수 있다 */
+    return m;
+  }
+
+  function voiceExt(mt) {
+    var m = shortMime(mt);
+    if (m.indexOf('webm') >= 0) return 'webm';
+    if (m.indexOf('mp4') >= 0 || m.indexOf('m4a') >= 0 || m.indexOf('aac') >= 0) return 'm4a';
+    if (m.indexOf('ogg') >= 0 || m.indexOf('opus') >= 0) return 'ogg';
+    if (m.indexOf('mpeg') >= 0 || m.indexOf('mp3') >= 0) return 'mp3';
+    if (m.indexOf('wav') >= 0) return 'wav';
+    if (m.indexOf('amr') >= 0) return 'amr';
+    return 'webm';
+  }
+
+  function voiceStampName(mt) {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return 'voice_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '.' + voiceExt(mt);
+  }
+
+  function stopTracks(stream) {
+    try {
+      if (stream && stream.getTracks) stream.getTracks().forEach(function (tk) { try { tk.stop(); } catch (e) {} });
+    } catch (e0) {}
+  }
+
+  function startRec() {
+    if (rec && rec.live) return;
+    if (!built) return;
+    clearVoiceMsg();
+    var md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') {
+      voiceError('voiceUnsupported');
+      return;
+    }
+    var st = { live: true, cancelled: false, stream: null, mr: null, chunks: [], mime: '', t0: 0, tick: 0, durSec: 0, done: false };
+    rec = st;
+    setRecTimer(0);
+    voiceView('starting');
+
+    function failed(err) {
+      if (!st.live && st.cancelled) return;
+      st.live = false;
+      st.done = true;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      stopTracks(st.stream);
+      if (rec === st) rec = null;
+      var nm = (err && err.name) || '';
+      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError' || nm === 'SecurityError') voiceError('voiceDenied');
+      else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError' || nm === 'OverconstrainedError') voiceError('voiceNoMic');
+      else voiceError('voiceUnsupported');
+    }
+
+    function got(stream) {
+      st.stream = stream;
+      if (!st.live || st.cancelled) { stopTracks(stream); return; }
+      var mt = recMime();
+      var mr;
+      try {
+        var opts = {};
+        if (mt) {
+          opts.mimeType = mt;
+          try { opts.audioBitsPerSecond = 32000; } catch (e1) {}   /* 32kbps — 60초 ≈ 240KB */
+        }
+        mr = new MediaRecorder(stream, opts);
+      } catch (e2) {
+        try { mr = new MediaRecorder(stream); } catch (e3) { failed(e3); return; }
+      }
+      st.mr = mr;
+      st.mime = mt || (mr.mimeType || '');
+      mr.ondataavailable = function (ev) { if (ev && ev.data && ev.data.size) st.chunks.push(ev.data); };
+      mr.onerror = function () { if (st.live) finishRec(st); };
+      mr.onstop = function () { finishRec(st); };
+      try { mr.start(250); } catch (e4) { failed(e4); return; }
+      st.t0 = Date.now();
+      voiceView('recording');
+      setRecTimer(0);
+      st.tick = setInterval(function () {
+        if (!st.live) return;
+        var s = Math.floor((Date.now() - st.t0) / 1000);
+        if (s >= MAX_VOICE_SEC) { st.durSec = MAX_VOICE_SEC; setRecTimer(MAX_VOICE_SEC); stopRec(true); return; }
+        setRecTimer(s);
+      }, 200);
+    }
+
+    var constraints = { audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } };
+    try {
+      var pr = md.getUserMedia(constraints);
+      if (pr && pr.then) pr.then(got, failed); else failed(new Error('no getUserMedia promise'));
+    } catch (e0) { failed(e0); }
+  }
+
+  function stopRec(auto) {
+    var st = rec;
+    if (!st || !st.live) return;
+    if (!st.mr || st.mr.state === 'inactive') {
+      /* 마이크 여는 중(권한 창 대기) — 취소 */
+      st.cancelled = true;
+      st.live = false;
+      st.done = true;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      stopTracks(st.stream);
+      if (rec === st) rec = null;
+      setRecTimer(0);
+      voiceView(voice ? 'preview' : 'idle');
+      return;
+    }
+    if (!st.durSec) st.durSec = Math.max(1, Math.min(MAX_VOICE_SEC, Math.round((Date.now() - st.t0) / 1000)));
+    if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+    st.live = false;   /* 두 번 눌러도 1회만 */
+    try { st.mr.stop(); } catch (e) { finishRec(st); }
+  }
+
+  function finishRec(st) {
+    if (!st || st.done) return;
+    st.done = true;
+    if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+    stopTracks(st.stream);
+    if (rec === st) rec = null;
+    if (st.cancelled) { setRecTimer(0); voiceView(voice ? 'preview' : 'idle'); return; }
+    var mt = shortMime(st.mime || (st.mr && st.mr.mimeType) || 'audio/webm');
+    var blob = null;
+    try { blob = new Blob(st.chunks, { type: mt }); } catch (e) {}
+    if (!blob || !blob.size) { voiceError('voiceFail'); return; }
+    if (blob.size > MAX_VOICE_BYTES) { voiceError('voiceBig'); return; }
+    var dur = st.durSec || Math.max(1, Math.min(MAX_VOICE_SEC, Math.round((Date.now() - (st.t0 || Date.now())) / 1000)));
+    if (dur > MAX_VOICE_SEC) dur = MAX_VOICE_SEC;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var du = String(fr.result || '');
+      var i = du.indexOf(',');
+      if (i < 0) { voiceError('voiceFail'); return; }
+      setVoice({ name: voiceStampName(mt), mimeType: mt, dataBase64: du.slice(i + 1), dataUrl: du, durationSec: dur, bytes: blob.size });
+    };
+    fr.onerror = function () { voiceError('voiceFail'); };
+    try { fr.readAsDataURL(blob); } catch (e2) { voiceError('voiceFail'); }
+  }
+
+  function setVoice(v) {
+    voice = v;
+    clearVoiceMsg();
+    renderVoice();
+    voiceView('preview');
+  }
+
+  function renderVoice() {
+    if (!built) return;
+    if (voiceErrKey && voiceMsgEl) voiceMsgEl.textContent = t()[voiceErrKey] || '';
+    if (voiceMetaEl) {
+      if (voice) {
+        var bits = [t().voiceReady];
+        if (voice.durationSec > 0) bits.push(t().voiceSec.replace('{s}', String(voice.durationSec)));
+        bits.push(Math.max(1, Math.round(voice.bytes / 1024)) + 'KB');
+        voiceMetaEl.textContent = bits.join(' · ');
+      } else {
+        voiceMetaEl.textContent = '';
+      }
+    }
+    if (voiceAudio) {
+      if (voice && voice.dataUrl) {
+        if (voiceAudio.getAttribute('src') !== voice.dataUrl) voiceAudio.src = voice.dataUrl;
+      } else if (voiceAudio.hasAttribute('src')) {
+        try { voiceAudio.pause(); } catch (e) {}
+        voiceAudio.removeAttribute('src');
+        try { voiceAudio.load(); } catch (e2) {}
+      }
+    }
+  }
+
+  function deleteVoice() {
+    voice = null;
+    renderVoice();
+    clearVoiceMsg();
+    if (!rec || !rec.live) voiceView('idle');
+  }
+
+  function resetVoiceAfterSend() {
+    abortRec();
+    voice = null;
+    renderVoice();
+    clearVoiceMsg();
+    setRecTimer(0);
+    voiceView('idle');
+  }
+
+  function abortRec() {
+    var st = rec;
+    if (!st) return;
+    st.cancelled = true;
+    if (st.mr && st.mr.state !== 'inactive') {
+      st.live = false;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      try { st.mr.stop(); } catch (e) {}
+    } else {
+      st.live = false;
+      st.done = true;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      stopTracks(st.stream);
+      if (rec === st) rec = null;
+      setRecTimer(0);
+      voiceView(voice ? 'preview' : 'idle');
+    }
+  }
+
+  /* 브라우저가 녹음을 못 하거나 권한이 없을 때 — 녹음 파일 고르기(<input type=file accept=audio/*>) */
+  function onVoiceFilePick(e) {
+    var src = (e && e.target) || voiceFileInput;
+    if (!src) return;
+    var files = Array.prototype.slice.call(src.files || []);
+    try { src.value = ''; } catch (e0) {}
+    if (!files.length) return;
+    var file = files[0];
+    if (file.size > MAX_VOICE_BYTES) { voiceError('voiceBig'); return; }
+    var mt = shortMime(file.type || 'audio/webm');
+    var fr = new FileReader();
+    fr.onload = function () {
+      var du = String(fr.result || '');
+      var i = du.indexOf(',');
+      if (i < 0) { voiceError('voiceFail'); return; }
+      var name = String(file.name || '').replace(/[\\/:*?"<>|\r\n\t]+/g, '_').slice(-80);
+      if (!name) name = voiceStampName(mt);
+      if (name.indexOf('.') < 0) name += '.' + voiceExt(mt);
+      var b64 = du.slice(i + 1);
+      var du2 = 'data:' + mt + ';base64,' + b64;   /* .webm/.mp4 는 video/* 로 올 수 있어 audio/* 로 맞춘다 */
+      var vv = { name: name, mimeType: mt, dataBase64: b64, dataUrl: du2, durationSec: 0, bytes: file.size };
+      try {
+        var probe = new Audio();
+        var done = false;
+        var fin = function (d) {
+          if (done) return;
+          done = true;
+          vv.durationSec = Math.max(0, Math.min(600, Math.round(d || 0)));
+          if (voice === vv) renderVoice();
+        };
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = function () { fin(isFinite(probe.duration) ? probe.duration : 0); };
+        probe.onerror = function () { fin(0); };
+        probe.src = du2;
+        setTimeout(function () { fin(0); }, 1500);
+      } catch (e1) {}
+      setVoice(vv);
+    };
+    fr.onerror = function () { voiceError('voiceFail'); };
+    fr.readAsDataURL(file);
   }
 
   /* ---------- my inquiries · replies (localStorage + GET inquiry_list) ---------- */
@@ -1928,6 +2506,7 @@
     var pn = veil.querySelector('[data-wpq-pane="new"]'), pm = veil.querySelector('[data-wpq-pane="my"]');
     if (pn) pn.hidden = name !== 'new';
     if (pm) pm.hidden = name !== 'my';
+    if (name !== 'new') abortRec();
     if (name === 'my') {
       try { if (window.WPWaitAlert && window.WPWaitAlert.markInquirySeen) window.WPWaitAlert.markInquirySeen(); } catch (e) {}
       renderMy();
@@ -1939,6 +2518,7 @@
       refreshThreads();
     } else {
       clearMsg();
+      unlockSubmit();
     }
   }
 
@@ -1951,12 +2531,13 @@
   }
 
   function doSubmit() {
+    if (submitLocked) return;
     try { if (window.WPWaitAlert && window.WPWaitAlert.unlock) window.WPWaitAlert.unlock(); } catch (e) {}
     var f = readForm();
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (f.email && !emailRe.test(f.email)) { form.querySelector('#wpq-email').focus(); setMsg('err', t().emailBad); return; }
     if (!f.email && !f.phone) { form.querySelector('#wpq-phone').focus(); setMsg('err', t().contactReq); return; }
-    if (!photos.length) {
+    if (!photos.length && !voice) {
       if (!f.name) { form.querySelector('#wpq-name').focus(); setMsg('err', t().nameReq); return; }
       if (!f.message) { form.querySelector('#wpq-message').focus(); setMsg('err', t().needOne); return; }
     }
@@ -1971,7 +2552,8 @@
       sendBtn.textContent = label;
       if (res && res.ok) {
         addThread(res.id, res.key);
-        setMsg('ok', t().success.replace('{id}', res.id));
+        showDone(res.id);
+        lockSubmit();
         /* 2026-12-24: 접수 직후 대기 안내 — 보통 5~15분 안에 답장 */
         if (waitBox) {
           waitBox.setAttribute('data-on', '1');
@@ -1981,6 +2563,7 @@
         try { form.reset(); } catch (e) {}
         typeSel.value = 'other';
         photos = [];
+        resetVoiceAfterSend();
         renderThumbs();
         syncPhotoBox();
         updateMailto();
