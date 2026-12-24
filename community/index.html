@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>월드피플 커뮤니티 | WorldPeople</title>
+<meta name="description" content="한국 생활, 같이 물어보고 나눠요 — 자유 · 꿀팁 · 맛집 · 중고/나눔 · 모임/풋살. 태국·베트남·한국 친구들이 모이는 월드피플 커뮤니티.">
+<meta property="og:site_name" content="WorldPeople">
+<meta property="og:title" content="💬 월드피플 커뮤니티">
+<meta property="og:description" content="한국 생활, 같이 물어보고 나눠요 — 자유 · 꿀팁 · 맛집 · 중고/나눔 · 모임/풋살">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/community.css?v=20261224a">
+</head>
+<body class="lang-ko">
+<a class="skip" href="#feed">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="/" id="backLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg><span data-i18n="back">홈</span></a>
+    <a class="logo" href="/" aria-label="WorldPeople 홈">WORLD<span>PEOPLE</span></a>
+    <button class="lang-pill" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.7 3.7 5.7 3.7 9s-1.3 6.3-3.7 9c-2.4-2.7-3.7-5.7-3.7-9S9.6 5.7 12 3Z"/></svg><span id="langLabel">한국어</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden>
+      <button type="button" role="option" data-lang="ko">한국어</button>
+      <button type="button" role="option" data-lang="en">English</button>
+      <button type="button" role="option" data-lang="th">ไทย</button>
+      <button type="button" role="option" data-lang="vi">Tiếng Việt</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="heroTitle">💬 월드피플 커뮤니티</h1>
+    <p class="hero-sub" data-i18n="heroSub">한국 생활, 같이 물어보고 나눠요</p>
+  </section>
+
+  <p class="safety" id="safety"><span class="safety-ic" aria-hidden="true">🤝</span><span data-i18n="safety">서로 존중해 주세요 · 전화번호/계좌/불법 광고는 삭제됩니다</span></p>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="게시판">
+    <!-- JS 가 6개 탭(전체 + 5개 게시판)을 그린다 -->
+  </nav>
+
+  <section class="feed" id="feed" aria-live="polite"></section>
+  <p class="feed-msg" id="feedMsg" hidden></p>
+  <p class="demo-note" id="demoNote" hidden data-i18n="demoNote">미리보기용 샘플 글 · GAS v29 연결 후에는 실제 글만 보여요</p>
+</main>
+
+<button class="fab" id="writeFab" type="button"><span aria-hidden="true">✏️</span><span data-i18n="writeFab">글쓰기</span></button>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ── 글 상세 + 댓글 ── -->
+<div class="sheet-wrap" id="detailWrap" hidden>
+  <div class="backdrop" data-close="detail"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="dHead" class="sr-only" data-i18n="detailTitle">글 보기</h2>
+      <button class="sheet-x" type="button" data-close="detail" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body" id="detailBody"></div>
+    <p class="err bar-err" id="cErr" role="alert" hidden></p>
+    <form class="comment-bar" id="commentForm" novalidate autocomplete="off">
+      <input type="text" id="cHoney" name="_honey" class="hp-in" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" id="cNick" maxlength="20" data-ph="phCommentNick" placeholder="닉네임" aria-label="닉네임">
+      <input type="text" id="cText" maxlength="200" data-ph="phComment" placeholder="한 줄 댓글" aria-label="댓글">
+      <button type="submit" class="c-send" id="cSend" data-i18n="btnSend">보내기</button>
+    </form>
+  </section>
+</div>
+
+<!-- ── 글쓰기 ── -->
+<div class="sheet-wrap" id="writeWrap" hidden>
+  <div class="backdrop" data-close="write"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="writeTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="writeTitle" data-i18n="sheetWriteTitle">✏️ 글쓰기</h2>
+      <button class="sheet-x" type="button" data-close="write" aria-label="닫기">×</button>
+    </div>
+    <form class="sheet-body" id="writeForm" novalidate autocomplete="off">
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" id="wHoney" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+      <p class="fld-lbl" data-i18n="lblCategory">게시판</p>
+      <div class="catpick" id="wCatPick" role="group" aria-label="게시판">
+        <button type="button" data-cat="free" aria-pressed="false"><span class="ce" aria-hidden="true">💬</span><span data-i18n="cat_free">자유</span></button>
+        <button type="button" data-cat="tips" aria-pressed="false"><span class="ce" aria-hidden="true">💡</span><span data-i18n="cat_tips">꿀팁</span></button>
+        <button type="button" data-cat="food" aria-pressed="false"><span class="ce" aria-hidden="true">🍜</span><span data-i18n="cat_food">맛집</span></button>
+        <button type="button" data-cat="market" aria-pressed="false"><span class="ce" aria-hidden="true">🛍️</span><span data-i18n="cat_market">중고/나눔</span></button>
+        <button type="button" data-cat="meetup" aria-pressed="false"><span class="ce" aria-hidden="true">⚽</span><span data-i18n="cat_meetup">모임/풋살</span></button>
+      </div>
+
+      <div class="row2">
+        <label class="fld"><span data-i18n="lblNick">닉네임</span>
+          <input type="text" id="wNick" maxlength="20" data-ph="phNick" placeholder="예: 민트, Minh, พลอย" autocomplete="off">
+        </label>
+        <div class="fld"><span data-i18n="lblCountry">국가</span>
+          <div class="flagpick" id="wFlagPick" role="group" aria-label="국가">
+            <button type="button" data-country="th" aria-label="태국" aria-pressed="false">🇹🇭</button>
+            <button type="button" data-country="vn" aria-label="베트남" aria-pressed="false">🇻🇳</button>
+            <button type="button" data-country="kr" aria-label="한국" aria-pressed="false">🇰🇷</button>
+            <button type="button" data-country="other" aria-label="기타" aria-pressed="false">🌏</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="fld"><span data-i18n="lblTitle">제목</span>
+        <input type="text" id="wTitle" maxlength="60" data-ph="phTitle" placeholder="한 줄 제목" autocomplete="off">
+      </label>
+
+      <label class="fld"><span class="fld-row"><span data-i18n="lblBody">내용</span><i id="wCount">0 / 1000</i></span>
+        <textarea id="wBody" maxlength="1000" rows="5" data-ph="phBody" placeholder="궁금한 것, 꿀팁, 맛집, 나눔… 자유롭게 적어 주세요"></textarea>
+      </label>
+
+      <p class="fld-lbl" data-i18n="lblPhoto">사진 1장 (선택)</p>
+      <div class="photopick">
+        <input type="file" id="wPhoto" accept="image/*" hidden>
+        <label for="wPhoto" class="photo-btn" id="wPhotoBtn"><span aria-hidden="true">📷</span><span data-i18n="btnPhoto">사진 고르기</span></label>
+        <div class="photo-prev" id="wPhotoPrev" hidden>
+          <img id="wPhotoImg" alt="">
+          <button type="button" class="photo-del" id="wPhotoDel" data-i18n="btnPhotoRemove">빼기</button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="photoHint">사진은 자동으로 줄여서 올라가요 (최대 1280px)</p>
+
+      <p class="err" id="wErr" role="alert" hidden></p>
+      <p class="hint cool" id="wCool" hidden></p>
+      <button type="submit" class="btn-lime" id="wSubmit"><span id="wSubmitTxt" data-i18n="btnSubmit">올리기</span></button>
+    </form>
+  </section>
+</div>
+
+<!-- ── 신고 ── -->
+<div class="sheet-wrap center" id="reportWrap" hidden>
+  <div class="backdrop" data-close="report"></div>
+  <section class="sheet modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="sheet-head">
+      <h2 id="reportTitle" data-i18n="reportTitle">🚩 신고하기</h2>
+      <button class="sheet-x" type="button" data-close="report" aria-label="닫기">×</button>
+    </div>
+    <form class="sheet-body" id="reportForm" novalidate autocomplete="off">
+      <p class="hint" data-i18n="reportSub">신고하면 운영자가 바로 확인해요</p>
+      <div class="reasons" id="reportReasons" role="radiogroup" aria-label="신고 이유">
+        <label><input type="radio" name="rReason" value="spam"><span data-i18n="reasonSpam">스팸·광고</span></label>
+        <label><input type="radio" name="rReason" value="abuse"><span data-i18n="reasonAbuse">욕설·비방</span></label>
+        <label><input type="radio" name="rReason" value="personal"><span data-i18n="reasonPersonal">전화번호·계좌 등 개인정보</span></label>
+        <label><input type="radio" name="rReason" value="fraud"><span data-i18n="reasonFraud">사기·허위 정보</span></label>
+        <label><input type="radio" name="rReason" value="other"><span data-i18n="reasonOther">기타</span></label>
+      </div>
+      <label class="fld"><input type="text" id="rDetail" maxlength="200" data-ph="reportDetailPh" placeholder="자세한 내용 (선택)"></label>
+      <p class="err" id="rErr" role="alert" hidden></p>
+      <div class="row-btns">
+        <button type="button" class="btn-gray" data-close="report" data-i18n="btnCancel">취소</button>
+        <button type="submit" class="btn-lime" id="rSubmit" data-i18n="btnReport">신고 보내기</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<noscript><p style="padding:16px;text-align:center">JavaScript 가 필요합니다.</p></noscript>
+<script src="/assets/community.js?v=20261224a" defer></script>
+</body>
+</html>
