@@ -202,6 +202,17 @@
    "products": 578,
    "delta_krw": 300,
    "note": "아시아마트(asianmart) 전 상품 참고가를 300원 인상. base_price(시중 참고가)는 유지, price_note의 마진·합계와 unit_price(개당 가격)를 새 가격 기준으로 다시 계산했습니다."
+  },
+  "gmarket_audit_update_2026_12_24": {
+   "date": "2026-12-24",
+   "categories": [
+    "asianmart",
+    "halal"
+   ],
+   "repriced_count": 14,
+   "reordered_count": 50,
+   "rule": "역마진 14종 = G마켓 국내배송 총액 × 1.10 → 100원 올림. pop_rank = 추천순위(정상·저마진 → 미검색 → 가격 인상 14종).",
+   "report": "work/asianmart-gmarket-audit-2026-12-24/SUMMARY.md · PRICE_RANK_UPDATE_LOG.md"
   }
  },
  "slots": [
@@ -271,8 +282,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 7200,
-   "price_checked": "2026-12-20",
+   "price": 10500,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -311,8 +322,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 2500,
-   "price_checked": "2026-12-20",
+   "price": 6900,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -391,8 +402,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 7500,
-   "price_checked": "2026-12-20",
+   "price": 18600,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -451,8 +462,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 4200,
-   "price_checked": "2026-12-20",
+   "price": 5300,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -1521,8 +1532,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 14400,
-   "price_checked": "2026-12-20",
+   "price": 21300,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -1541,8 +1552,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 4800,
-   "price_checked": "2026-12-20",
+   "price": 6000,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -1561,8 +1572,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 4800,
-   "price_checked": "2026-12-20",
+   "price": 7000,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -4331,8 +4342,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 6500,
-   "price_checked": "2026-12-20",
+   "price": 8500,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -4341,8 +4352,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 6500,
-   "price_checked": "2026-12-20",
+   "price": 11900,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -5151,8 +5162,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 6100,
-   "price_checked": "2026-12-20",
+   "price": 16500,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -10461,8 +10472,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 2000,
-   "price_checked": "2026-12-21",
+   "price": 2600,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -10471,8 +10482,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 2800,
-   "price_checked": "2026-12-21",
+   "price": 3900,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -10571,8 +10582,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 1500,
-   "price_checked": "2026-12-21",
+   "price": 2800,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -17591,8 +17602,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 4300,
-   "price_checked": "2026-12-21",
+   "price": 10500,
+   "price_checked": "2026-12-24",
    "image": null
   },
   {
@@ -59940,7 +59951,7 @@
       "label": "쿠팡 파트너스"
      },
      "spicy": "medium",
-     "price_note": "2026-12-20 시중 참고가 6,900원 + 마진 300원 = 7,200원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 9,470원 × 1.10 = 10,417원 → 100원 올림 10,500원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Indomie mi goreng (8888000009696) · CC BY-SA 3.0",
@@ -59949,13 +59960,13 @@
      "bulk": false,
      "unit_count": 5,
      "unit_label": "입",
-     "unit_price": 1440,
+     "unit_price": 2100,
      "photo_status": "real_open_license",
      "real_photo_key": "real-indomie",
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 46
+     "pop_rank": 44
     },
     {
      "id": "halal-coconut-milk",
@@ -59979,14 +59990,14 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-20 시중 참고가 2,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 6,200원 × 1.10 = 6,820원 → 100원 올림 6,900원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Pexels — https://www.pexels.com/photo/4294735/",
      "image_credit": "사진: Pexels #4294735 (작가 미표기) · Pexels License (상업 이용 가능·출처 표기 불필요) · https://www.pexels.com/photo/4294735/",
      "base_price": 2500,
      "corner": "sauce",
      "bulk": false,
-     "pop_rank": 47
+     "pop_rank": 45
     },
     {
      "id": "halal-chicken-stock",
@@ -60017,7 +60028,7 @@
      "base_price": 3900,
      "corner": "sauce",
      "bulk": false,
-     "pop_rank": 65
+     "pop_rank": 13
     },
     {
      "id": "halal-beef-stock",
@@ -60048,7 +60059,7 @@
      "base_price": 3900,
      "corner": "sauce",
      "bulk": false,
-     "pop_rank": 66
+     "pop_rank": 14
     },
     {
      "id": "halal-curry-sauce",
@@ -60079,7 +60090,7 @@
      "base_price": 3500,
      "corner": "sauce",
      "bulk": false,
-     "pop_rank": 67
+     "pop_rank": 3
     },
     {
      "id": "halal-rendang",
@@ -60111,7 +60122,7 @@
      "base_price": 4500,
      "corner": "sauce",
      "bulk": false,
-     "pop_rank": 68
+     "pop_rank": 21
     },
     {
      "id": "halal-snack",
@@ -60562,7 +60573,7 @@
      "base_price": 7900,
      "corner": "snack",
      "bulk": false,
-     "pop_rank": 260
+     "pop_rank": 15
     },
     {
      "id": "halal-tahini",
@@ -60852,7 +60863,7 @@
       "차"
      ],
      "description": "그대로 떠 먹거나 차·요구르트에 타는 천연 벌꿀입니다. 라마단·겨울철 건강 관리에 자주 찾습니다.",
-     "price_note": "2026-12-20 시중 참고가 13,900원 + 마진 500원 = 14,400원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 19,350원 × 1.10 = 21,285원 → 100원 올림 21,300원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Wikimedia Commons — Antique Glass Honey Jar With Rusted Metal Cap (31009798197).jpg (https://commons.wikimedia.org/wiki/File:Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_(31009798197).jpg)",
      "image_credit": "사진: Cindy Shebley · CC BY 2.0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_(31009798197).jpg",
@@ -60864,7 +60875,7 @@
      "base_price": 13900,
      "corner": "drink",
      "bulk": false,
-     "pop_rank": 320
+     "pop_rank": 48
     },
     {
      "id": "halal-sardines",
@@ -61362,7 +61373,7 @@
      },
      "tags": [],
      "description": "할랄 인증 라인으로 확인한 할랄 미고렝입니다. 85 g × 5입 구성 그대로 주문해 드려요.",
-     "price_note": "2026-12-21 시중 참고가 4,300원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 9,470원 × 1.10 = 10,417원 → 100원 올림 10,500원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 4300,
      "corner": "noodle",
@@ -61372,14 +61383,14 @@
      "bulk": false,
      "unit_count": 5,
      "unit_label": "입",
-     "unit_price": 860,
+     "unit_price": 2100,
      "deal": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-indomie",
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "할랄 미고렝 등에 같은 대표 이미지",
-     "pop_rank": 481
+     "pop_rank": 49
     },
     {
      "id": "halal-halal-chicken-instant-noodles-single",
@@ -61415,7 +61426,7 @@
      "image_credit": "WorldPeople 기존 스튜디오 컷 재사용",
      "bulk": false,
      "deal": true,
-     "pop_rank": 654
+     "pop_rank": 26
     },
     {
      "id": "halal-halal-chicken-instant-noodles-2-pack",
@@ -61453,7 +61464,7 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 850,
-     "pop_rank": 663
+     "pop_rank": 27
     },
     {
      "id": "halal-halal-chicken-instant-noodles-3-pack",
@@ -61491,7 +61502,7 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 833,
-     "pop_rank": 673
+     "pop_rank": 28
     },
     {
      "id": "halal-halal-chicken-instant-noodles-5-pack",
@@ -61530,7 +61541,7 @@
      "unit_label": "입",
      "unit_price": 800,
      "deal": true,
-     "pop_rank": 684
+     "pop_rank": 29
     },
     {
      "id": "halal-halal-beef-instant-noodles-single",
@@ -61566,7 +61577,7 @@
      "image_credit": "WorldPeople 기존 스튜디오 컷 재사용",
      "bulk": false,
      "deal": true,
-     "pop_rank": 695
+     "pop_rank": 30
     },
     {
      "id": "halal-halal-beef-instant-noodles-2-pack",
@@ -61604,7 +61615,7 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 850,
-     "pop_rank": 706
+     "pop_rank": 31
     },
     {
      "id": "halal-halal-beef-instant-noodles-3-pack",
@@ -61642,7 +61653,7 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 833,
-     "pop_rank": 717
+     "pop_rank": 32
     },
     {
      "id": "halal-halal-beef-instant-noodles-5-pack",
@@ -61681,7 +61692,7 @@
      "unit_label": "입",
      "unit_price": 800,
      "deal": true,
-     "pop_rank": 728
+     "pop_rank": 33
     },
     {
      "id": "halal-halal-cup-noodles-chicken-single",
@@ -61717,7 +61728,7 @@
      "image_credit": "WorldPeople 기존 스튜디오 컷 재사용",
      "bulk": false,
      "deal": true,
-     "pop_rank": 739
+     "pop_rank": 34
     },
     {
      "id": "halal-halal-cup-noodles-chicken-2-pack",
@@ -61755,7 +61766,7 @@
      "unit_count": 2,
      "unit_label": "입",
      "unit_price": 1250,
-     "pop_rank": 749
+     "pop_rank": 35
     },
     {
      "id": "halal-halal-cup-noodles-chicken-3-pack",
@@ -61793,7 +61804,7 @@
      "unit_count": 3,
      "unit_label": "입",
      "unit_price": 1200,
-     "pop_rank": 759
+     "pop_rank": 36
     },
     {
      "id": "halal-halal-cup-noodles-beef-single",
@@ -68387,7 +68398,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 1,
+     "pop_rank": 9,
      "type": "noodle"
     },
     {
@@ -68424,7 +68435,7 @@
      "real_photo_key": "real-fishsauce",
      "real_source_url": "https://world.openfoodfacts.org/product/8850213102006",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 8,
+     "pop_rank": 18,
      "type": "sauce"
     },
     {
@@ -68450,7 +68461,7 @@
       "label": "쿠팡 파트너스"
      },
      "spicy": "hot",
-     "price_note": "2026-12-20 시중 참고가 6,900원 + 마진 600원 = 7,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 16,860원 × 1.10 = 18,546원 → 100원 올림 18,600원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Sriracha (0011210698055) · CC BY-SA 3.0",
@@ -68462,7 +68473,7 @@
      "real_photo_key": "real-sriracha",
      "real_source_url": "https://world.openfoodfacts.org/product/0011210698055",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 12,
+     "pop_rank": 37,
      "type": "sauce"
     },
     {
@@ -68498,7 +68509,7 @@
       "생선"
      ],
      "base_price": 5900,
-     "price_note": "2026-12-20 시중 참고가 5,900원 + 마진 600원 = 6,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 10,760원 × 1.10 = 11,836원 → 100원 올림 11,900원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — A Taste of Thai Pad Thai Sauce (0070650800213) · CC BY-SA 3.0",
@@ -68509,7 +68520,7 @@
      "real_photo_key": "real-padthai-sauce",
      "real_source_url": "https://world.openfoodfacts.org/product/0070650800213",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 15,
+     "pop_rank": 38,
      "type": "sauce"
     },
     {
@@ -68560,7 +68571,7 @@
      "real_photo_key": "real-tomyam-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0016229906450",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 18,
+     "pop_rank": 1,
      "type": "sauce"
     },
     {
@@ -68597,7 +68608,7 @@
      "real_photo_key": "real-pho",
      "real_source_url": "https://world.openfoodfacts.org/product/0070492031196",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 22,
+     "pop_rank": 17,
      "type": "grain"
     },
     {
@@ -68622,7 +68633,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-20 시중 참고가 3,900원 + 마진 300원 = 4,200원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 4,800원 × 1.10 = 5,280원 → 100원 올림 5,300원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Shirakiku Rice Paper (0074410361372) · CC BY-SA 3.0",
@@ -68634,7 +68645,7 @@
      "real_photo_key": "real-ricepaper",
      "real_source_url": "https://world.openfoodfacts.org/product/0074410361372",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 25,
+     "pop_rank": 39,
      "type": "grain"
     },
     {
@@ -68671,7 +68682,7 @@
      "real_photo_key": "real-nuocmam",
      "real_source_url": "https://world.openfoodfacts.org/product/9322335003527",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 29,
+     "pop_rank": 2,
      "type": "sauce"
     },
     {
@@ -68710,7 +68721,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/0024463061248",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "삼발 페달·마타 공용 대표 이미지",
-     "pop_rank": 125,
+     "pop_rank": 10,
      "type": "sauce"
     },
     {
@@ -68742,7 +68753,7 @@
       "베트남"
      ],
      "description": "베트남 커피(카페 스어 다)에 넣는 달콤한 연유입니다. 커피·빵·과일에 두루 쓰고, 캔이라 보관이 쉽습니다.",
-     "price_note": "2026-12-20 시중 참고가 4,500원 + 마진 300원 = 4,800원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 5,450원 × 1.10 = 5,995원 → 100원 올림 6,000원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Vinamilk Ông Thọ Cao Cấp Sweetened Condensed Milk (8934673208369) · CC BY-SA 3.0",
@@ -68759,7 +68770,7 @@
      "real_photo_key": "real-condensed-milk",
      "real_source_url": "https://world.openfoodfacts.org/product/8934673208369",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 127,
+     "pop_rank": 40,
      "type": "drink"
     },
     {
@@ -68808,7 +68819,7 @@
      "real_photo_key": "real-thai-tea",
      "real_source_url": "https://world.openfoodfacts.org/product/8850643033611",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 130,
+     "pop_rank": 19,
      "type": "drink"
     },
     {
@@ -68857,7 +68868,7 @@
      "real_photo_key": "real-sweet-chili",
      "real_source_url": "https://world.openfoodfacts.org/product/0711464506860",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 133,
+     "pop_rank": 20,
      "type": "sauce"
     },
     {
@@ -68892,7 +68903,7 @@
       "새우"
      ],
      "base_price": 5900,
-     "price_note": "2026-12-20 시중 참고가 5,900원 + 마진 600원 = 6,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 7,640원 × 1.10 = 8,404원 → 100원 올림 8,500원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Mae Ploy Green Curry Paste (0044738102353) · CC BY-SA 3.0",
@@ -68903,7 +68914,7 @@
      "real_photo_key": "real-green-curry-paste",
      "real_source_url": "https://world.openfoodfacts.org/product/0044738102353",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 135,
+     "pop_rank": 41,
      "type": "sauce"
     },
     {
@@ -68940,7 +68951,7 @@
      "real_photo_key": "real-jasmine-rice",
      "real_source_url": "https://world.openfoodfacts.org/product/8853969006222",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 136,
+     "pop_rank": 11,
      "type": "grain"
     },
     {
@@ -68985,7 +68996,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8888000011422",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "코코넛 밀크·크림 공용 대표 이미지",
-     "pop_rank": 138,
+     "pop_rank": 4,
      "type": "drink"
     },
     {
@@ -69035,7 +69046,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/18206579",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "중국 호이신 소스 등 공용",
-     "pop_rank": 261,
+     "pop_rank": 8,
      "type": "sauce"
     },
     {
@@ -69067,7 +69078,7 @@
       "볶음"
      ],
      "description": "중국·태국·베트남 볶음 요리의 기본 소스입니다. 채소볶음에 한 숟가락이면 감칠맛이 나고, 한국 음식에도 잘 어울립니다.",
-     "price_note": "2026-12-20 시중 참고가 4,500원 + 마진 300원 = 4,800원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 6,343원 × 1.10 = 6,977원 → 100원 올림 7,000원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Lee Kum Kee Oyster Sauce (0078895129960) · CC BY-SA 3.0",
@@ -69084,7 +69095,7 @@
      "real_photo_key": "real-oyster",
      "real_source_url": "https://world.openfoodfacts.org/product/0078895129960",
      "real_license": "CC BY-SA 3.0",
-     "pop_rank": 270,
+     "pop_rank": 46,
      "type": "sauce"
     },
     {
@@ -69121,7 +69132,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8855273008824",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "태국·베트남·라오스 찹쌀 공용 대표 이미지",
-     "pop_rank": 279,
+     "pop_rank": 22,
      "type": "grain"
     },
     {
@@ -69165,19 +69176,19 @@
      "spec_basis": "시판 판매 단위(브랜드·판매처에 따라 용량이 다를 수 있음)",
      "base_price": 5500,
      "spicy": "medium",
-     "price_note": "2026-12-20 시중 참고가 5,500원 + 마진 600원 = 6,100원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 15,000원 × 1.10 = 16,500원. 실제 판매처 화면 가격이 우선합니다.",
      "corner": "th",
      "photo_status": "real_open_license",
      "bulk": false,
      "unit_count": 6,
      "unit_label": "개",
-     "unit_price": 1017,
+     "unit_price": 2750,
      "deal": true,
      "real_photo_key": "real-mama-cup",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 288,
+     "pop_rank": 47,
      "type": "noodle"
     },
     {
@@ -69222,7 +69233,7 @@
      "corner": "th",
      "photo_status": "studio",
      "bulk": false,
-     "pop_rank": 466,
+     "pop_rank": 16,
      "type": "sauce"
     },
     {
@@ -69264,7 +69275,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 533,
+     "pop_rank": 12,
      "type": "noodle"
     },
     {
@@ -69292,7 +69303,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 똠얌꿍맛입니다. 55 g × 2입 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-21 시중 참고가 1,700원 + 마진 300원 = 2,000원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 2,320원 × 1.10 = 2,552원 → 100원 올림 2,600원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 1700,
      "corner": "th",
@@ -69302,13 +69313,13 @@
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
-     "unit_price": 1000,
+     "unit_price": 1300,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-mama-bag",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 538,
+     "pop_rank": 42,
      "type": "noodle"
     },
     {
@@ -69336,7 +69347,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 똠얌꿍맛입니다. 55 g × 3입 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-21 시중 참고가 2,500원 + 마진 300원 = 2,800원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 3,480원 × 1.10 = 3,828원 → 100원 올림 3,900원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 2500,
      "corner": "th",
@@ -69346,13 +69357,13 @@
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
-     "unit_price": 933,
+     "unit_price": 1300,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-mama-bag",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 543,
+     "pop_rank": 43,
      "type": "noodle"
     },
     {
@@ -69394,7 +69405,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 549,
+     "pop_rank": 23,
      "type": "noodle"
     },
     {
@@ -69438,7 +69449,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 555,
+     "pop_rank": 24,
      "type": "noodle"
     },
     {
@@ -69482,7 +69493,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 561,
+     "pop_rank": 25,
      "type": "noodle"
     },
     {
@@ -69524,7 +69535,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 567,
+     "pop_rank": 5,
      "type": "noodle"
     },
     {
@@ -69568,7 +69579,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 573,
+     "pop_rank": 6,
      "type": "noodle"
     },
     {
@@ -69612,7 +69623,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨·돼지고기맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 582,
+     "pop_rank": 7,
      "type": "noodle"
     },
     {
@@ -69640,7 +69651,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 컵라면 똠얌꿍입니다. 55 g (1개) 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-21 시중 참고가 1,200원 + 마진 300원 = 1,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-24 G마켓 국내배송 총액 2,500원 × 1.10 = 2,750원 → 100원 올림 2,800원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 1200,
      "corner": "th",
@@ -69654,7 +69665,7 @@
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
      "real_license": "CC BY-SA 3.0",
      "real_photo_note": "치킨맛 등에는 똠얌 대표 이미지",
-     "pop_rank": 591,
+     "pop_rank": 50,
      "type": "noodle"
     },
     {
