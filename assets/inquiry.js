@@ -24,6 +24,8 @@
    잔액 충분 시 「이 금액으로 바로 주문」→ POST action:'inquiry_customer_reply' { id, key, kind:'order_confirm'|'note', text }.
    * 2026-12-24 v30 초안(로컬): 🎤 말로 보내기(음성 녹음 · MediaRecorder · 최대 60초 · 32kbps)
      → 미리 듣기(<audio controls>)·다시 녹음·삭제, inquiry_send payload 에 voice:{name,mimeType,dataBase64,durationSec}.
+   * 2026-12-25 v31(로컬): 접수 확인 문자(ack_sms) 완료 화면 · 10분 중복 접수 먼저 묻기/duplicate 응답 ·
+     [내 문의 · 답장] 아래 「🔎 접수번호로 내 문의 확인」(GET inquiry_check · 접수번호 + 휴대폰 뒤 4자리).
 
    Public API (used by the photo-id page form):
      WPInquiry.open({type:'photo'})
@@ -964,6 +966,323 @@
     }
   };
 
+  /* 🆕 v31 (2026-12-25): 접수 확인 문자 · 중복 접수 · 접수번호 확인 문구 — 12개 언어(기존 T 위에 덮어쓴다) */
+  var T31 = {
+    ko: {
+      doneSms: "📩 접수 확인 문자를 방금 보내 드렸어요!",
+      doneNotify: "답장은 보통 5~15분 안에 문자·알림으로 드려요.",
+      doneWhere: "「{tab}」 탭에서도 볼 수 있어요.",
+      doneCheck: "다른 기기에서는 접수번호 + 휴대폰 뒤 4자리로 확인할 수 있어요.",
+      dupAskTitle: "이미 접수된 문의가 있어요 ({id})",
+      dupAskBody: "같은 건이라면 다시 보내지 않으셔도 돼요. 추가로 보낼 내용이면 기존 문의에 함께 전달할게요.",
+      dupAskYes: "➕ 추가 내용으로 보내기",
+      dupAskNo: "그만두기",
+      dupDoneTitle: "이미 접수된 문의예요!",
+      dupDoneBody: "방금 보내신 내용은 기존 문의에 함께 전달했어요. 새 문의는 만들지 않았어요.",
+      dupDoneRecent: "방금 접수된 문의와 같은 번호예요. 새 문의는 만들지 않았어요.",
+      dupViewMy: "내 문의 · 답장 보기",
+      chkTitle: "🔎 접수번호로 내 문의 확인",
+      chkHelp: "접수번호와 접수할 때 적은 휴대폰 뒤 4자리를 입력해 주세요.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "휴대폰 뒤 4자리",
+      chkBtn: "확인",
+      chkBusy: "확인 중…",
+      chkBad4: "휴대폰 뒤 4자리를 적어 주세요.",
+      chkNotFound: "접수번호를 찾지 못했어요. 다시 확인해 주세요.",
+      chkMismatch: "휴대폰 뒤 4자리가 맞지 않아요.",
+      chkNoPhone: "휴대폰 번호로 접수한 문의만 접수번호로 확인할 수 있어요.",
+      chkRate: "시도가 너무 많아요. 잠시 뒤 다시 시도해 주세요.",
+      chkFound: "✅ 접수된 문의예요! 아래에 표시했어요.",
+    },
+    en: {
+      doneSms: "📩 We just sent you a confirmation text!",
+      doneNotify: "We usually reply by text or notification within 5–15 minutes.",
+      doneWhere: "You can also see it in the \"{tab}\" tab.",
+      doneCheck: "On another device, check with your inquiry no. + last 4 digits of your phone.",
+      dupAskTitle: "You already have a submitted inquiry ({id})",
+      dupAskBody: "If it's the same thing, no need to send it again. If you have something to add, we'll pass it to the existing inquiry.",
+      dupAskYes: "➕ Send as an addition",
+      dupAskNo: "Cancel",
+      dupDoneTitle: "This inquiry is already in!",
+      dupDoneBody: "What you just sent was added to your existing inquiry. No new inquiry was created.",
+      dupDoneRecent: "Same phone as the inquiry just received. No new inquiry was created.",
+      dupViewMy: "View my inquiry · reply",
+      chkTitle: "🔎 Check my inquiry by number",
+      chkHelp: "Enter your inquiry no. and the last 4 digits of the phone you used.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "Last 4 digits of phone",
+      chkBtn: "Check",
+      chkBusy: "Checking…",
+      chkBad4: "Enter the last 4 digits of your phone.",
+      chkNotFound: "Inquiry no. not found. Please check again.",
+      chkMismatch: "The last 4 digits don't match.",
+      chkNoPhone: "Only inquiries submitted with a phone number can be checked by inquiry no.",
+      chkRate: "Too many attempts. Please try again in a moment.",
+      chkFound: "✅ Found it! Shown below.",
+    },
+    th: {
+      doneSms: "📩 เราเพิ่งส่ง SMS ยืนยันการรับเรื่องให้คุณแล้ว!",
+      doneNotify: "ปกติเราจะตอบกลับทาง SMS หรือการแจ้งเตือนภายใน 5–15 นาที",
+      doneWhere: "ดูได้ในแท็บ «{tab}» ด้วย",
+      doneCheck: "ถ้าอยู่อีกอุปกรณ์ ตรวจสอบด้วยเลขที่คำถาม + 4 ตัวท้ายเบอร์โทรได้",
+      dupAskTitle: "มีคำถามที่ส่งไปแล้ว ({id})",
+      dupAskBody: "ถ้าเป็นเรื่องเดียวกัน ไม่ต้องส่งซ้ำก็ได้ ถ้ามีข้อมูลเพิ่ม เราจะส่งต่อให้คำถามเดิม",
+      dupAskYes: "➕ ส่งเป็นข้อมูลเพิ่ม",
+      dupAskNo: "ยกเลิก",
+      dupDoneTitle: "คำถามนี้ส่งไปแล้วนะ!",
+      dupDoneBody: "สิ่งที่คุณเพิ่งส่ง ถูกเพิ่มไปในคำถามเดิมแล้ว ไม่ได้สร้างคำถามใหม่",
+      dupDoneRecent: "เบอร์เดียวกับคำถามที่เพิ่งส่ง ไม่ได้สร้างคำถามใหม่",
+      dupViewMy: "ดูคำถาม · คำตอบของฉัน",
+      chkTitle: "🔎 ตรวจสอบคำถามด้วยเลขที่",
+      chkHelp: "กรอกเลขที่คำถาม และ 4 ตัวท้ายของเบอร์โทรที่ใช้ตอนส่ง",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "4 ตัวท้ายเบอร์โทร",
+      chkBtn: "ตรวจสอบ",
+      chkBusy: "กำลังตรวจสอบ…",
+      chkBad4: "กรุณากรอก 4 ตัวท้ายเบอร์โทร",
+      chkNotFound: "ไม่พบเลขที่คำถามนี้ กรุณาตรวจสอบอีกครั้ง",
+      chkMismatch: "4 ตัวท้ายเบอร์โทรไม่ตรงกัน",
+      chkNoPhone: "ตรวจสอบด้วยเลขที่ได้เฉพาะคำถามที่ส่งพร้อมเบอร์โทร",
+      chkRate: "ลองหลายครั้งเกินไป กรุณาลองใหม่ภายหลัง",
+      chkFound: "✅ พบคำถามแล้ว! แสดงด้านล่าง",
+    },
+    vi: {
+      doneSms: "📩 Chúng tôi vừa gửi SMS xác nhận đã nhận cho bạn!",
+      doneNotify: "Thường trong 5–15 phút chúng tôi sẽ trả lời qua SMS hoặc thông báo.",
+      doneWhere: "Bạn cũng xem được ở tab «{tab}».",
+      doneCheck: "Ở thiết bị khác, hãy kiểm tra bằng mã tiếp nhận + 4 số cuối điện thoại.",
+      dupAskTitle: "Bạn đã có câu hỏi đã gửi ({id})",
+      dupAskBody: "Nếu cùng nội dung thì không cần gửi lại. Nếu có thêm nội dung, chúng tôi sẽ gửi kèm vào câu hỏi cũ.",
+      dupAskYes: "➕ Gửi bổ sung",
+      dupAskNo: "Thôi",
+      dupDoneTitle: "Câu hỏi này đã được tiếp nhận rồi!",
+      dupDoneBody: "Nội dung bạn vừa gửi đã được thêm vào câu hỏi cũ. Không tạo câu hỏi mới.",
+      dupDoneRecent: "Cùng số điện thoại với câu hỏi vừa tiếp nhận. Không tạo câu hỏi mới.",
+      dupViewMy: "Xem câu hỏi · trả lời của tôi",
+      chkTitle: "🔎 Kiểm tra câu hỏi bằng mã tiếp nhận",
+      chkHelp: "Nhập mã tiếp nhận và 4 số cuối số điện thoại bạn đã dùng.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "4 số cuối điện thoại",
+      chkBtn: "Kiểm tra",
+      chkBusy: "Đang kiểm tra…",
+      chkBad4: "Vui lòng nhập 4 số cuối điện thoại.",
+      chkNotFound: "Không tìm thấy mã tiếp nhận. Vui lòng kiểm tra lại.",
+      chkMismatch: "4 số cuối điện thoại không đúng.",
+      chkNoPhone: "Chỉ câu hỏi gửi kèm số điện thoại mới kiểm tra được bằng mã tiếp nhận.",
+      chkRate: "Thử quá nhiều lần. Vui lòng thử lại sau.",
+      chkFound: "✅ Đã tìm thấy! Hiển thị bên dưới.",
+    },
+    id: {
+      doneSms: "📩 Kami baru saja mengirim SMS konfirmasi ke Anda!",
+      doneNotify: "Biasanya kami balas lewat SMS atau notifikasi dalam 5–15 menit.",
+      doneWhere: "Bisa juga dilihat di tab «{tab}».",
+      doneCheck: "Di perangkat lain, cek dengan no. permintaan + 4 digit terakhir nomor HP.",
+      dupAskTitle: "Anda sudah punya permintaan terkirim ({id})",
+      dupAskBody: "Kalau sama, tidak perlu kirim lagi. Kalau ada tambahan, akan kami kirimkan ke permintaan yang sudah ada.",
+      dupAskYes: "➕ Kirim sebagai tambahan",
+      dupAskNo: "Batal",
+      dupDoneTitle: "Permintaan ini sudah masuk!",
+      dupDoneBody: "Yang baru Anda kirim sudah ditambahkan ke permintaan lama. Tidak ada permintaan baru.",
+      dupDoneRecent: "Nomor yang sama dengan permintaan yang baru masuk. Tidak ada permintaan baru.",
+      dupViewMy: "Lihat permintaan · balasan saya",
+      chkTitle: "🔎 Cek permintaan dengan no. permintaan",
+      chkHelp: "Masukkan no. permintaan dan 4 digit terakhir nomor HP yang Anda pakai.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "4 digit terakhir HP",
+      chkBtn: "Cek",
+      chkBusy: "Memeriksa…",
+      chkBad4: "Masukkan 4 digit terakhir nomor HP.",
+      chkNotFound: "No. permintaan tidak ditemukan. Coba periksa lagi.",
+      chkMismatch: "4 digit terakhir nomor HP tidak cocok.",
+      chkNoPhone: "Hanya permintaan dengan nomor HP yang bisa dicek dengan no. permintaan.",
+      chkRate: "Terlalu banyak percobaan. Coba lagi sebentar.",
+      chkFound: "✅ Ditemukan! Ditampilkan di bawah.",
+    },
+    km: {
+      doneSms: "📩 យើងបានផ្ញើ SMS បញ្ជាក់ការទទួលជូនអ្នកហើយ!",
+      doneNotify: "ជាធម្មតាយើងឆ្លើយតបតាម SMS ឬការជូនដំណឹងក្នុងរយៈពេល 5–15 នាទី។",
+      doneWhere: "អាចមើលក្នុងផ្ទាំង «{tab}» ផងដែរ។",
+      doneCheck: "នៅឧបករណ៍ផ្សេង សូមពិនិត្យដោយលេខទទួល + ៤ តួចុងក្រោយនៃលេខទូរស័ព្ទ។",
+      dupAskTitle: "អ្នកមានសំណួរដែលបានផ្ញើរួច ({id})",
+      dupAskBody: "បើជារឿងដូចគ្នា មិនចាំបាច់ផ្ញើម្តងទៀតទេ។ បើមានបន្ថែម យើងនឹងបញ្ជូនបន្ថែមទៅសំណួរចាស់។",
+      dupAskYes: "➕ ផ្ញើជាព័ត៌មានបន្ថែម",
+      dupAskNo: "បោះបង់",
+      dupDoneTitle: "សំណួរនេះបានទទួលរួចហើយ!",
+      dupDoneBody: "អ្វីដែលអ្នកទើបផ្ញើ ត្រូវបានបញ្ចូលទៅសំណួរចាស់។ មិនបានបង្កើតសំណួរថ្មីទេ។",
+      dupDoneRecent: "លេខដូចសំណួរដែលទើបទទួល។ មិនបានបង្កើតសំណួរថ្មីទេ។",
+      dupViewMy: "មើលសំណួរ · ចម្លើយរបស់ខ្ញុំ",
+      chkTitle: "🔎 ពិនិត្យសំណួរដោយលេខទទួល",
+      chkHelp: "បញ្ចូលលេខទទួល និង ៤ តួចុងក្រោយនៃលេខទូរស័ព្ទដែលបានប្រើ។",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "៤ តួចុងក្រោយនៃលេខទូរស័ព្ទ",
+      chkBtn: "ពិនិត្យ",
+      chkBusy: "កំពុងពិនិត្យ…",
+      chkBad4: "សូមបញ្ចូល ៤ តួចុងក្រោយនៃលេខទូរស័ព្ទ។",
+      chkNotFound: "រកមិនឃើញលេខទទួល។ សូមពិនិត្យម្តងទៀត។",
+      chkMismatch: "៤ តួចុងក្រោយនៃលេខទូរស័ព្ទមិនត្រូវគ្នា។",
+      chkNoPhone: "មានតែសំណួរដែលផ្ញើដោយលេខទូរស័ព្ទទេ ដែលអាចពិនិត្យដោយលេខទទួល។",
+      chkRate: "សាកច្រើនពេក។ សូមសាកម្តងទៀតបន្តិច។",
+      chkFound: "✅ រកឃើញហើយ! បង្ហាញខាងក្រោម។",
+    },
+    my: {
+      doneSms: "📩 သင့်ထံ SMS အတည်ပြုချက် ပို့ပေးလိုက်ပါပြီ!",
+      doneNotify: "များသောအားဖြင့် ၅–၁၅ မိနစ်အတွင်း SMS သို့မဟုတ် အသိပေးချက်ဖြင့် ပြန်ဖြေပါမည်။",
+      doneWhere: "«{tab}» တဘ်တွင်လည်း ကြည့်နိုင်ပါသည်။",
+      doneCheck: "အခြားစက်မှ လက်ခံနံပါတ် + ဖုန်းနံပါတ် နောက်ဆုံး ၄ လုံးဖြင့် စစ်နိုင်ပါသည်။",
+      dupAskTitle: "ပို့ပြီးသား မေးခွန်း ရှိသည် ({id})",
+      dupAskBody: "တူညီသောကိစ္စဖြစ်လျှင် ထပ်ပို့ရန် မလိုပါ။ ထပ်တိုးစရာရှိလျှင် ရှိပြီးသားမေးခွန်းထံ ပေါင်းထည့်ပေးပါမည်။",
+      dupAskYes: "➕ ထပ်တိုးအဖြစ် ပို့မည်",
+      dupAskNo: "ရပ်မည်",
+      dupDoneTitle: "ဒီမေးခွန်း လက်ခံရရှိပြီးသား ဖြစ်သည်!",
+      dupDoneBody: "ခုနက ပို့လိုက်သည်များကို ရှိပြီးသားမေးခွန်းထံ ပေါင်းထည့်ပြီးပါပြီ။ မေးခွန်းအသစ် မဖန်တီးပါ။",
+      dupDoneRecent: "ခုနက လက်ခံရရှိသည့် မေးခွန်းနှင့် ဖုန်းနံပါတ်တူသည်။ မေးခွန်းအသစ် မဖန်တီးပါ။",
+      dupViewMy: "ကျွန်ုပ်၏မေးခွန်း · အဖြေ ကြည့်ရန်",
+      chkTitle: "🔎 လက်ခံနံပါတ်ဖြင့် မေးခွန်းစစ်ရန်",
+      chkHelp: "လက်ခံနံပါတ်နှင့် ပို့စဉ်သုံးခဲ့သော ဖုန်းနံပါတ် နောက်ဆုံး ၄ လုံးကို ထည့်ပါ။",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "ဖုန်းနောက်ဆုံး ၄ လုံး",
+      chkBtn: "စစ်မည်",
+      chkBusy: "စစ်ဆေးနေသည်…",
+      chkBad4: "ဖုန်းနံပါတ် နောက်ဆုံး ၄ လုံးကို ထည့်ပါ။",
+      chkNotFound: "လက်ခံနံပါတ် မတွေ့ပါ။ ပြန်စစ်ကြည့်ပါ။",
+      chkMismatch: "ဖုန်းနောက်ဆုံး ၄ လုံး မကိုက်ညီပါ။",
+      chkNoPhone: "ဖုန်းနံပါတ်ဖြင့် ပို့ထားသော မေးခွန်းများသာ လက်ခံနံပါတ်ဖြင့် စစ်နိုင်သည်။",
+      chkRate: "ကြိုးစားမှု များလွန်းသည်။ ခဏအကြာ ပြန်စမ်းပါ။",
+      chkFound: "✅ တွေ့ပါပြီ! အောက်တွင် ပြထားသည်။",
+    },
+    lo: {
+      doneSms: "📩 ພວກເຮົາໄດ້ສົ່ງ SMS ຢືນຢັນການຮັບເລື່ອງໃຫ້ທ່ານແລ້ວ!",
+      doneNotify: "ປົກກະຕິພວກເຮົາຈະຕອບກັບທາງ SMS ຫຼື ການແຈ້ງເຕືອນພາຍໃນ 5–15 ນາທີ.",
+      doneWhere: "ເບິ່ງໄດ້ໃນແທັບ «{tab}» ນຳອີກ.",
+      doneCheck: "ໃນອຸປະກອນອື່ນ ກວດໄດ້ດ້ວຍເລກທີຮັບ + 4 ໂຕທ້າຍເບີໂທ.",
+      dupAskTitle: "ມີຄຳຖາມທີ່ສົ່ງໄປແລ້ວ ({id})",
+      dupAskBody: "ຖ້າເປັນເລື່ອງດຽວກັນ ບໍ່ຕ້ອງສົ່ງຊ້ຳ. ຖ້າມີຂໍ້ມູນເພີ່ມ ພວກເຮົາຈະສົ່ງໄປຕໍ່ໃສ່ຄຳຖາມເດີມ.",
+      dupAskYes: "➕ ສົ່ງເປັນຂໍ້ມູນເພີ່ມ",
+      dupAskNo: "ຍົກເລີກ",
+      dupDoneTitle: "ຄຳຖາມນີ້ຮັບເລື່ອງແລ້ວ!",
+      dupDoneBody: "ສິ່ງທີ່ທ່ານຫາກໍ່ສົ່ງ ຖືກເພີ່ມໃສ່ຄຳຖາມເດີມແລ້ວ. ບໍ່ໄດ້ສ້າງຄຳຖາມໃໝ່.",
+      dupDoneRecent: "ເບີດຽວກັບຄຳຖາມທີ່ຫາກໍ່ຮັບ. ບໍ່ໄດ້ສ້າງຄຳຖາມໃໝ່.",
+      dupViewMy: "ເບິ່ງຄຳຖາມ · ຄຳຕອບຂອງຂ້ອຍ",
+      chkTitle: "🔎 ກວດຄຳຖາມດ້ວຍເລກທີຮັບ",
+      chkHelp: "ໃສ່ເລກທີຮັບ ແລະ 4 ໂຕທ້າຍເບີໂທທີ່ໃຊ້ຕອນສົ່ງ.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "4 ໂຕທ້າຍເບີໂທ",
+      chkBtn: "ກວດ",
+      chkBusy: "ກຳລັງກວດ…",
+      chkBad4: "ກະລຸນາໃສ່ 4 ໂຕທ້າຍເບີໂທ.",
+      chkNotFound: "ບໍ່ພົບເລກທີຮັບ. ກະລຸນາກວດຄືນ.",
+      chkMismatch: "4 ໂຕທ້າຍເບີໂທບໍ່ກົງກັນ.",
+      chkNoPhone: "ກວດດ້ວຍເລກທີຮັບໄດ້ສະເພາະຄຳຖາມທີ່ສົ່ງພ້ອມເບີໂທ.",
+      chkRate: "ລອງຫຼາຍເທື່ອເກີນໄປ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.",
+      chkFound: "✅ ພົບແລ້ວ! ສະແດງຢູ່ລຸ່ມນີ້.",
+    },
+    si: {
+      doneSms: "📩 ඔබට SMS තහවුරු කිරීමක් යවා ඇත!",
+      doneNotify: "සාමාන්‍යයෙන් මිනිත්තු 5–15කින් SMS හෝ දැනුම්දීමකින් අපි පිළිතුරු දෙමු.",
+      doneWhere: "«{tab}» පටිත්තෙන්ද බැලිය හැක.",
+      doneCheck: "වෙනත් උපාංගයකින් විමසීම් අංකය + දුරකථන අවසන් අංක 4 මගින් පරීක්ෂා කරන්න.",
+      dupAskTitle: "දැනටමත් යවා ඇති විමසීමක් ඇත ({id})",
+      dupAskBody: "එකම දෙය නම් යළි යැවීම අවශ්‍ය නැත. එකතු කිරීමක් නම් පැරණි විමසීමට එකතු කරමු.",
+      dupAskYes: "➕ අතිරේකයක් ලෙස යවන්න",
+      dupAskNo: "අවලංගු",
+      dupDoneTitle: "මෙම විමසීම දැනටමත් ලැබී ඇත!",
+      dupDoneBody: "ඔබ දැන් යැවූ දේ පැරණි විමසීමට එකතු කර ඇත. නව විමසීමක් සාදා නැත.",
+      dupDoneRecent: "දැන් ලැබුණු විමසීමේ අංකයම. නව විමසීමක් සාදා නැත.",
+      dupViewMy: "මගේ විමසීම · පිළිතුර බලන්න",
+      chkTitle: "🔎 විමසීම් අංකයෙන් මගේ විමසීම පරීක්ෂා කරන්න",
+      chkHelp: "විමසීම් අංකය සහ ඔබ භාවිත කළ දුරකථනයේ අවසන් අංක 4 ඇතුළත් කරන්න.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "දුරකථන අවසන් අංක 4",
+      chkBtn: "පරීක්ෂා කරන්න",
+      chkBusy: "පරීක්ෂා කරමින්…",
+      chkBad4: "දුරකථන අවසන් අංක 4 ඇතුළත් කරන්න.",
+      chkNotFound: "විමසීම් අංකය හමු නොවීය. නැවත පරීක්ෂා කරන්න.",
+      chkMismatch: "දුරකථන අවසන් අංක 4 නොගැලපේ.",
+      chkNoPhone: "දුරකථන අංකය සමඟ යැවූ විමසීම් පමණක් විමසීම් අංකයෙන් පරීක්ෂා කළ හැක.",
+      chkRate: "උත්සාහ ඉතා වැඩිය. ටිකකින් නැවත උත්සාහ කරන්න.",
+      chkFound: "✅ හමු විය! පහත පෙන්වා ඇත.",
+    },
+    hi: {
+      doneSms: "📩 हमने आपको confirmation SMS भेज दिया है!",
+      doneNotify: "हम आमतौर पर 5–15 मिनट में SMS या सूचना से जवाब देते हैं।",
+      doneWhere: "आप «{tab}» टैब में भी देख सकते हैं।",
+      doneCheck: "दूसरे डिवाइस पर पूछताछ नं. + फ़ोन के आख़िरी 4 अंक से जाँचें।",
+      dupAskTitle: "आपकी एक पूछताछ पहले ही भेजी जा चुकी है ({id})",
+      dupAskBody: "अगर वही बात है तो दोबारा भेजने की ज़रूरत नहीं। कुछ जोड़ना हो तो हम पुरानी पूछताछ में जोड़ देंगे।",
+      dupAskYes: "➕ अतिरिक्त जानकारी भेजें",
+      dupAskNo: "रहने दें",
+      dupDoneTitle: "यह पूछताछ पहले ही मिल चुकी है!",
+      dupDoneBody: "आपने जो अभी भेजा, वह पुरानी पूछताछ में जोड़ दिया गया है। नई पूछताछ नहीं बनी।",
+      dupDoneRecent: "अभी मिली पूछताछ वही नंबर है। नई पूछताछ नहीं बनी।",
+      dupViewMy: "मेरी पूछताछ · जवाब देखें",
+      chkTitle: "🔎 पूछताछ नं. से मेरी पूछताछ जाँचें",
+      chkHelp: "पूछताछ नं. और भेजते समय इस्तेमाल किए फ़ोन के आख़िरी 4 अंक डालें।",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "फ़ोन के आख़िरी 4 अंक",
+      chkBtn: "जाँचें",
+      chkBusy: "जाँच हो रही है…",
+      chkBad4: "फ़ोन के आख़िरी 4 अंक डालें।",
+      chkNotFound: "पूछताछ नं. नहीं मिला। कृपया दोबारा जाँचें।",
+      chkMismatch: "फ़ोन के आख़िरी 4 अंक मेल नहीं खा रहे।",
+      chkNoPhone: "सिर्फ़ फ़ोन नंबर के साथ भेजी पूछताछ ही पूछताछ नं. से जाँची जा सकती है।",
+      chkRate: "बहुत ज़्यादा कोशिशें। थोड़ी देर बाद फिर जाँचें।",
+      chkFound: "✅ मिल गया! नीचे दिखाया है।",
+    },
+    uz: {
+      doneSms: "📩 Sizga tasdiqlovchi SMS yubordik!",
+      doneNotify: "Odatda 5–15 daqiqa ichida SMS yoki bildirishnoma orqali javob beramiz.",
+      doneWhere: "«{tab}» bo‘limida ham ko‘rishingiz mumkin.",
+      doneCheck: "Boshqa qurilmada so‘rov raqami + telefonning oxirgi 4 raqami bilan tekshiring.",
+      dupAskTitle: "Sizda allaqachon yuborilgan so‘rov bor ({id})",
+      dupAskBody: "Xuddi shu narsa bo‘lsa, qayta yuborish shart emas. Qo‘shimcha bo‘lsa, eski so‘rovga birga yuboramiz.",
+      dupAskYes: "➕ Qo‘shimcha sifatida yuborish",
+      dupAskNo: "Bekor qilish",
+      dupDoneTitle: "Bu so‘rov allaqachon qabul qilingan!",
+      dupDoneBody: "Hozir yuborganingiz eski so‘rovga qo‘shildi. Yangi so‘rov yaratilmadi.",
+      dupDoneRecent: "Hozir qabul qilingan so‘rov bilan bir xil raqam. Yangi so‘rov yaratilmadi.",
+      dupViewMy: "So‘rovim · javobni ko‘rish",
+      chkTitle: "🔎 So‘rov raqami bilan so‘rovimni tekshirish",
+      chkHelp: "So‘rov raqami va yuborganda ishlatgan telefonning oxirgi 4 raqamini kiriting.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "Telefonning oxirgi 4 raqami",
+      chkBtn: "Tekshirish",
+      chkBusy: "Tekshirilmoqda…",
+      chkBad4: "Telefonning oxirgi 4 raqamini kiriting.",
+      chkNotFound: "So‘rov raqami topilmadi. Qayta tekshiring.",
+      chkMismatch: "Telefonning oxirgi 4 raqami mos emas.",
+      chkNoPhone: "Telefon raqami bilan yuborilgan so‘rovlarnigina so‘rov raqami bilan tekshirish mumkin.",
+      chkRate: "Urinishlar juda ko‘p. Birozdan so‘ng qayta urinib ko‘ring.",
+      chkFound: "✅ Topildi! Pastda ko‘rsatildi.",
+    },
+    ru: {
+      doneSms: "📩 Мы отправили вам SMS с подтверждением!",
+      doneNotify: "Обычно мы отвечаем по SMS или уведомлением в течение 5–15 минут.",
+      doneWhere: "Также можно посмотреть во вкладке «{tab}».",
+      doneCheck: "На другом устройстве проверьте по номеру заявки + 4 последним цифрам телефона.",
+      dupAskTitle: "У вас уже есть отправленный вопрос ({id})",
+      dupAskBody: "Если это то же самое — заново отправлять не нужно. Если нужно добавить — прикрепим к существующему вопросу.",
+      dupAskYes: "➕ Отправить как дополнение",
+      dupAskNo: "Отменить",
+      dupDoneTitle: "Этот вопрос уже принят!",
+      dupDoneBody: "То, что вы только что отправили, добавлено к существующему вопросу. Новый вопрос не создан.",
+      dupDoneRecent: "Тот же номер, что у только что полученного вопроса. Новый вопрос не создан.",
+      dupViewMy: "Мои вопросы · ответы",
+      chkTitle: "🔎 Проверить вопрос по номеру заявки",
+      chkHelp: "Введите номер заявки и 4 последние цифры телефона, который вы указали.",
+      chkIdPh: "INQ-20261225-091234-ABCD",
+      chkLast4: "4 последние цифры телефона",
+      chkBtn: "Проверить",
+      chkBusy: "Проверяем…",
+      chkBad4: "Введите 4 последние цифры телефона.",
+      chkNotFound: "Номер заявки не найден. Проверьте ещё раз.",
+      chkMismatch: "4 последние цифры телефона не совпадают.",
+      chkNoPhone: "По номеру заявки можно проверить только вопросы, отправленные с номером телефона.",
+      chkRate: "Слишком много попыток. Попробуйте чуть позже.",
+      chkFound: "✅ Найдено! Показано ниже.",
+    }
+  };
+  for (var lk31 in T31) { if (T[lk31]) { for (var tk31 in T31[lk31]) T[lk31][tk31] = T31[lk31][tk31]; } }
+
   var TYPE_LABEL = {
     ko: { photo: 'AI 정장 증명사진', parcel: '택배 · 짐 보내기', proxy: '구매대행', visa: '출입국 · 비자', other: '홈페이지 · 기타' },
     en: { photo: 'AI suit ID photo', parcel: 'Parcel / shipping', proxy: 'Buying service', visa: 'Immigration / visa', other: 'Website / other' },
@@ -1193,6 +1512,33 @@
     + '.wpq-lmsg[data-kind="err"]{display:block;color:#9A3427}'
     + '.wpq-lmsg[data-kind="sending"]{display:block;color:#57605D}'
     + '@media (max-width:600px){.wpq-obtn{min-height:60px;font-size:18px}.wpq-onote{font-size:14px}.wpq-chip{min-height:44px;font-size:14px;padding:10px 13px}.wpq-line-in{font-size:16px}.wpq-line-send{min-height:50px;font-size:16px;padding:0 18px}.wpq-lmsg{font-size:14px}}'
+    /* 🆕 v31: 접수 완료 확인(문자 발송 줄·안내) · 중복 접수 · 접수번호 확인 카드 */
+    + '.wpq-done-sms{margin:10px 0 0;padding:8px 10px;border-radius:12px;background:#fff;border:1.5px solid #B9DE9E;color:#145A1F;font-size:14.5px;font-weight:800;line-height:1.45;word-break:keep-all}'
+    + '.wpq-done-where{margin:8px 0 0;font-size:13px;line-height:1.5;font-weight:700;color:#2E4A22;word-break:keep-all}'
+    + '.wpq-done-checkhint{margin:6px 0 0;font-size:12px;line-height:1.5;font-weight:600;color:#57605D;word-break:keep-all}'
+    + '.wpq-done-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:12px 0 0;padding:10px 18px;border:0;border-radius:999px;background:#1C2321;color:#fff;font:800 14.5px/1.2 inherit;font-family:inherit;cursor:pointer}'
+    + '.wpq-already{background:#FFF7E0;border-color:#E5A100;color:#3D2A00}'
+    + '.wpq-already .wpq-done-title{color:#7A4E00}'
+    + '.wpq-already .wpq-done-check{background:#E5A100;box-shadow:0 10px 20px -10px rgba(229,161,0,.7)}'
+    + '.wpq-already .wpq-done-notify{color:#5B4300}'
+    + '.wpq-dupask{background:#FFF7E0;border:2px solid #E5A100;border-radius:14px;padding:12px 13px;text-align:left;color:#3D2A00;white-space:normal;word-break:keep-all}'
+    + '.wpq-dupask-title{margin:0;font-size:15.5px;font-weight:900;line-height:1.4}'
+    + '.wpq-dupask-body{margin:6px 0 0;font-size:13.5px;line-height:1.55;font-weight:700;color:#5B4300}'
+    + '.wpq-dupask-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}'
+    + '.wpq-dupbtn{flex:1 1 auto;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:#E5A100;color:#231600;font:900 14.5px/1.25 inherit;font-family:inherit;cursor:pointer}'
+    + '.wpq-dupbtn.alt{background:#fff;border:1.5px solid #C9B98A;color:#3D2A00}'
+    + '.wpq-chk{margin:14px 0 0;padding:12px 13px;border:1.5px dashed #C3CEC9;border-radius:14px;background:#FAFBF9}'
+    + '.wpq-chk-focus{margin:0 0 12px;border:2px solid #22A03C;background:#F7FCE8}'
+    + '.wpq-chk-ttl{font-size:14.5px;font-weight:900;color:#121615;line-height:1.4;word-break:keep-all}'
+    + '.wpq-chk-help{margin:4px 0 8px;font-size:12.5px;line-height:1.5;color:#57605D;font-weight:600;word-break:keep-all}'
+    + '.wpq-chk-in{display:block;width:100%;min-height:46px;margin:0 0 7px;padding:10px 12px;border:1.5px solid #CBD4D0;border-radius:12px;font:700 15px/1.2 inherit;font-family:inherit;color:#121615;background:#fff;box-sizing:border-box}'
+    + '.wpq-chk-in::placeholder{color:#7A8480;font-weight:600}'
+    + '.wpq-chk-l4{letter-spacing:.18em}'
+    + '.wpq-chk-btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:#1C2321;color:#fff;font:800 15px/1 inherit;font-family:inherit;cursor:pointer}'
+    + '.wpq-chk-btn[disabled]{opacity:.6;cursor:progress}'
+    + '.wpq-chk-msg{margin:8px 2px 0;font-size:13px;line-height:1.5;font-weight:700;font-family:inherit}'
+    + '.wpq-chk-msg[data-kind="err"]{color:#9A3427}'
+    + '.wpq-chk-msg[data-kind="ok"]{color:#145A1F}'
     + 'body.wpq-lock{overflow:hidden}'
     + '@media (prefers-reduced-motion:reduce){.wpq-veil,.wpq-card,.wpq-fab{transition:none!important}}';
 
@@ -1219,6 +1565,8 @@
   /* 2026-12-24 초안: 문의별 한 줄 답장 입력 중인 글(재렌더에도 유지) · 1탭 주문 상태 */
   var replyDrafts = {};
   var orderUi = {};
+  /* 🆕 v31 (2026-12-25): 접수 확인 문자(ack_sms)·중복 접수 확인·접수번호 확인 상태 */
+  var lastDoneSms = 0, lastDoneAdded = false, dupAck = false, focusInq = '';
 
   function build() {
     if (built) return;
@@ -1437,7 +1785,8 @@
     renderVoice();
     if (currentTab === 'my') renderMy();
     updateMailto();
-    if (msgBox && msgBox.getAttribute('data-done') === '1' && lastDoneId) showDone(lastDoneId);
+    if (msgBox && msgBox.getAttribute('data-done') === '1' && lastDoneId) showDone(lastDoneId, lastDoneSms);
+    if (msgBox && msgBox.getAttribute('data-done') === '2' && lastDoneId) showAlready(lastDoneId, lastDoneAdded);
     if (submitLocked && sendBtn) sendBtn.textContent = t().doneBtn;
   }
 
@@ -1461,9 +1810,12 @@
     msgBox.textContent = text;
   }
 
-  /* 2026-12-24: ✅ 접수 완료 확인 박스 — 큰 초록 체크 · 접수번호 · 한 번만 접수 안내 · 답장 알림 안내 */
-  function showDone(id) {
+  /* 2026-12-24: ✅ 접수 완료 확인 박스 — 큰 초록 체크 · 접수번호 · 한 번만 접수 안내 · 답장 알림 안내
+     🆕 v31 (2026-12-25): ackSms=1 이면 「📩 접수 확인 문자를 방금 보내 드렸어요!」 줄 · 답장은 5~15분 안에 문자·알림 ·
+     {tab} 탭에서도 · 다른 기기에서는 접수번호+뒤 4자리 */
+  function showDone(id, ackSms) {
     lastDoneId = String(id || '');
+    lastDoneSms = ackSms ? 1 : 0;
     var x = t();
     msgBox.setAttribute('data-kind', 'ok');
     msgBox.setAttribute('data-done', '1');
@@ -1472,8 +1824,59 @@
       + '<div class="wpq-done-title">' + esc(x.doneTitle) + '</div>'
       + '<div class="wpq-done-id"><span class="wpq-done-idlbl">' + esc(x.doneNo) + '</span><b data-wpq-done-id>' + esc(lastDoneId) + '</b></div>'
       + '<div class="wpq-done-once">' + esc(x.doneOnce) + '</div>'
+      + (lastDoneSms ? '<div class="wpq-done-sms" data-wpq-done-sms>' + esc(x.doneSms) + '</div>' : '')
       + '<div class="wpq-done-notify">' + esc(x.doneNotify) + '</div>'
+      + '<div class="wpq-done-where">' + esc(String(x.doneWhere).replace('{tab}', x.tabMy)) + '</div>'
+      + '<div class="wpq-done-checkhint">' + esc(x.doneCheck) + '</div>'
       + '</div>';
+  }
+
+  /* 🆕 v31: 같은 번호로 다시 접수 → GAS 가 duplicate:true 로 답하면 「이미 접수된 문의예요!」 박스 */
+  function showAlready(id, added) {
+    lastDoneId = String(id || '');
+    lastDoneAdded = !!added;
+    var x = t();
+    msgBox.setAttribute('data-kind', 'ok');
+    msgBox.setAttribute('data-done', '2');
+    var hasThread = false;
+    var list = loadThreads();
+    for (var i = 0; i < list.length; i++) if (String(list[i].id) === lastDoneId) { hasThread = true; break; }
+    msgBox.innerHTML = '<div class="wpq-done wpq-already">'
+      + '<div class="wpq-done-check" aria-hidden="true">✓</div>'
+      + '<div class="wpq-done-title">' + esc(x.dupDoneTitle) + '</div>'
+      + '<div class="wpq-done-id"><span class="wpq-done-idlbl">' + esc(x.doneNo) + '</span><b data-wpq-done-id>' + esc(lastDoneId) + '</b></div>'
+      + '<div class="wpq-done-notify">' + esc(lastDoneAdded ? x.dupDoneBody : x.dupDoneRecent) + '</div>'
+      + (hasThread ? '<button type="button" class="wpq-done-btn" data-wpq-view-my>' + esc(x.dupViewMy) + '</button>' : '')
+      + '<div class="wpq-done-checkhint">' + esc(x.doneCheck) + '</div>'
+      + '</div>';
+    var vb = msgBox.querySelector('[data-wpq-view-my]');
+    if (vb) vb.addEventListener('click', function () { setTab('my'); });
+  }
+
+  /* 🆕 v31: 10분 안에 이미 접수한 문의가 있으면 — 보내기 전에 같은 건인지 먼저 묻는다 */
+  function showDupAsk(id) {
+    var x = t();
+    msgBox.setAttribute('data-kind', 'info');
+    msgBox.removeAttribute('data-done');
+    msgBox.innerHTML = '<div class="wpq-dupask" data-wpq-dupask>'
+      + '<p class="wpq-dupask-title">' + esc(String(x.dupAskTitle).replace('{id}', id)) + '</p>'
+      + '<p class="wpq-dupask-body">' + esc(x.dupAskBody) + '</p>'
+      + '<div class="wpq-dupask-btns">'
+      + '<button type="button" class="wpq-dupbtn" data-wpq-dup-yes>' + esc(x.dupAskYes) + '</button>'
+      + '<button type="button" class="wpq-dupbtn alt" data-wpq-dup-no>' + esc(x.dupAskNo) + '</button>'
+      + '</div></div>';
+    msgBox.querySelector('[data-wpq-dup-yes]').addEventListener('click', function () { dupAck = true; doSubmit(); });
+    msgBox.querySelector('[data-wpq-dup-no]').addEventListener('click', function () { clearMsg(); });
+  }
+
+  /* 🆕 v31: 이 브라우저에서 10분 안에 접수한 문의가 있는지 */
+  function recentThread(ms) {
+    var list = loadThreads();
+    var now = Date.now();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].at && (now - Number(list[i].at)) <= ms && (now - Number(list[i].at)) >= 0) return list[i];
+    }
+    return null;
   }
 
   /* 접수 성공 뒤 문의 보내기 버튼 잠금 — 실수로 두 번 접수되지 않게 */
@@ -1497,6 +1900,9 @@
     msgBox.removeAttribute('data-done');
     msgBox.textContent = '';
     lastDoneId = '';
+    lastDoneSms = 0;
+    lastDoneAdded = false;
+    dupAck = false;
     if (waitBox) waitBox.removeAttribute('data-on');
   }
 
@@ -1514,6 +1920,8 @@
     lastFocus = document.activeElement;
     if (opts.type) typeSel.value = opts.type;
     syncPhotoBox();
+    /* 🆕 v31: ?inq=INQ-… 로 열었을 때 — 이 브라우저에 없으면 접수번호 확인 카드를 먼저 보여 준다 */
+    focusInq = (opts.tab === 'new') ? '' : String(opts.inq || '').trim().toUpperCase();
     /* 2026-12-24: 저장된 문의가 있으면 열자마자 [내 문의 · 답장] 탭 — [새 문의]는 위 탭 1번으로 */
     var wantTab = opts.tab === 'my' ? 'my' : (opts.tab === 'new' ? 'new' : ((!opts.type && loadThreads().length) ? 'my' : 'new'));
     setTab(wantTab);
@@ -1692,8 +2100,15 @@
     if (ref) payload.referral_code = ref;
     return postGAS(payload).then(function (out) {
       var j = out.raw || {};
-      if (out.status >= 200 && out.status < 300 && j.ok === true && j.id && j.key) {
-        return { ok: true, id: j.id, key: j.key, at: j.at || '', photos: j.photos || 0, raw: j };
+      if (out.status >= 200 && out.status < 300 && j.ok === true) {
+        /* 🆕 v31: 같은 번호로 10분 안에 다시 접수 → 새 문의 대신 기존 문의 번호(duplicate) — key 는 오지 않는다 */
+        if (j.duplicate === true && j.id) {
+          return { ok: true, duplicate: true, added: j.added === true, id: String(j.id), at: j.at || '', raw: j };
+        }
+        if (j.id && j.key) {
+          return { ok: true, id: j.id, key: j.key, at: j.at || '', photos: j.photos || 0,
+            ack_sms: (j.ack_sms === 1 || j.ack_sms === true) ? 1 : 0, raw: j };
+        }
       }
       return { ok: false, error: (j && j.error) || 'net', message: (j && j.message) || '', raw: j || {} };
     });
@@ -2167,7 +2582,7 @@
       if (currentTab === 'my') { for (var i = 0; i < list.length; i++) list[i].unseen = false; }
       saveThreads(list);
       var typing = false;
-      try { var aeT = document.activeElement; typing = !!(aeT && aeT.closest && aeT.closest('.wpq-line')); } catch (eT) {}
+      try { var aeT = document.activeElement; typing = !!(aeT && aeT.closest && (aeT.closest('.wpq-line') || aeT.closest('.wpq-chk'))); } catch (eT) {}
       if (!typing) renderMy();
       updateDot();
     }, function () { refreshBusy = false; });
@@ -2469,20 +2884,138 @@
     return card;
   }
 
+  /* 🆕 v31: 접수 확인 — GET ?action=inquiry_check&id=INQ-…&last4=1234 */
+  function checkInquiry(id, last4) {
+    var url = GAS_URL + '?action=inquiry_check&id=' + encodeURIComponent(id) + '&last4=' + encodeURIComponent(last4) + '&_=' + Date.now();
+    return gasFetch(url, { method: 'GET', redirect: 'follow', credentials: 'omit', cache: 'no-store' }).then(function (out) {
+      var j = null;
+      try { j = JSON.parse(out.text); } catch (e1) { j = null; }
+      if (!j) return { ok: false, error: 'net' };
+      if (j.ok !== true) return { ok: false, error: String(j.error || 'net') };
+      if (j.found !== true || !j.inquiry) return { ok: false, error: 'not_found' };
+      return { ok: true, inquiry: j.inquiry, key: String(j.inquiry.key || j.key || '') };
+    }).catch(function () { return { ok: false, error: 'net' }; });
+  }
+
+  /* 🆕 v31: 「🔎 접수번호로 내 문의 확인」 카드 — 접수번호 + 휴대폰 뒤 4자리
+     focused=true 이면 ?inq= 로 들어왔는데 이 브라우저에 그 문의가 없을 때 맨 위에 뜨는 카드 */
+  function buildCheckCard(prefillId, focused) {
+    var x = t();
+    var wrap = document.createElement('div');
+    wrap.className = 'wpq-chk' + (focused ? ' wpq-chk-focus' : '');
+    wrap.setAttribute('data-wpq-checkcard', focused ? 'focus' : 'lookup');
+    var ttl = document.createElement('div');
+    ttl.className = 'wpq-chk-ttl';
+    ttl.textContent = x.chkTitle;
+    wrap.appendChild(ttl);
+    var help = document.createElement('p');
+    help.className = 'wpq-chk-help';
+    help.textContent = x.chkHelp;
+    wrap.appendChild(help);
+    var idIn = document.createElement('input');
+    idIn.type = 'text';
+    idIn.className = 'wpq-chk-in';
+    idIn.placeholder = x.chkIdPh;
+    idIn.setAttribute('aria-label', x.sentId);
+    idIn.setAttribute('autocomplete', 'off');
+    idIn.setAttribute('autocapitalize', 'characters');
+    idIn.value = prefillId || '';
+    wrap.appendChild(idIn);
+    var l4 = document.createElement('input');
+    l4.type = 'text';
+    l4.inputMode = 'numeric';
+    l4.maxLength = 4;
+    l4.className = 'wpq-chk-in wpq-chk-l4';
+    l4.placeholder = x.chkLast4;
+    l4.setAttribute('aria-label', x.chkLast4);
+    l4.setAttribute('autocomplete', 'off');
+    wrap.appendChild(l4);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wpq-chk-btn';
+    btn.textContent = x.chkBtn;
+    wrap.appendChild(btn);
+    var msg = document.createElement('p');
+    msg.className = 'wpq-chk-msg';
+    msg.setAttribute('role', 'status');
+    msg.setAttribute('aria-live', 'polite');
+    wrap.appendChild(msg);
+    var busy = false;
+    btn.addEventListener('click', function () {
+      if (busy) return;
+      var id = String(idIn.value || '').trim().toUpperCase();
+      var last4 = String(l4.value || '').replace(/[^0-9]/g, '');
+      if (!/^INQ-[0-9]{8}-[0-9]{6}-[A-Z0-9]{4}$/.test(id)) {
+        msg.setAttribute('data-kind', 'err');
+        msg.textContent = x.chkNotFound;
+        try { idIn.focus(); } catch (e0) {}
+        return;
+      }
+      if (!/^[0-9]{4}$/.test(last4)) {
+        msg.setAttribute('data-kind', 'err');
+        msg.textContent = x.chkBad4;
+        try { l4.focus(); } catch (e1) {}
+        return;
+      }
+      busy = true;
+      btn.disabled = true;
+      btn.textContent = x.chkBusy;
+      msg.removeAttribute('data-kind');
+      msg.textContent = '';
+      checkInquiry(id, last4).then(function (res) {
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = x.chkBtn;
+        if (res && res.ok && res.inquiry) {
+          var info = res.inquiry;
+          var key = String(res.key || '');
+          try { delete info.key; } catch (eD) {}
+          addThread(id, key);
+          var list = loadThreads();
+          for (var i = 0; i < list.length; i++) if (String(list[i].id) === id) { list[i].info = info; list[i].unseen = false; break; }
+          saveThreads(list);
+          focusInq = '';
+          msg.setAttribute('data-kind', 'ok');
+          renderMy();
+          try {
+            var first = veil.querySelector('[data-wpq-threads] .wpq-thread');
+            if (first && first.scrollIntoView) first.scrollIntoView({ block: 'nearest' });
+          } catch (eS) {}
+          return;
+        }
+        var code = (res && res.error) || '';
+        msg.setAttribute('data-kind', 'err');
+        msg.textContent = code === 'last4_mismatch' ? x.chkMismatch
+          : (code === 'no_phone_on_inquiry' ? x.chkNoPhone
+          : (code === 'rate_limited' ? x.chkRate : x.chkNotFound));
+      });
+    });
+    return wrap;
+  }
+
   function renderMy() {
     if (!built) return;
     var box = veil.querySelector('[data-wpq-threads]');
     if (!box) return;
     while (box.firstChild) box.removeChild(box.firstChild);
     var list = loadThreads();
-    if (!list.length) {
+    /* 🆕 v31: ?inq= 로 들어왔는데 이 브라우저에 없으면 확인 카드를 먼저 */
+    var focusMissing = false;
+    if (focusInq) {
+      var hasFocus = false;
+      for (var fi = 0; fi < list.length; fi++) if (String(list[fi].id) === focusInq) { hasFocus = true; break; }
+      focusMissing = !hasFocus;
+      if (focusMissing) box.appendChild(buildCheckCard(focusInq, true));
+    }
+    if (!list.length && !focusMissing) {
       var em = document.createElement('p');
       em.className = 'wpq-empty';
       em.textContent = t().myEmpty;
       box.appendChild(em);
-      return;
     }
     for (var i = 0; i < list.length; i++) box.appendChild(buildThreadCard(list[i]));
+    /* 다른 기기에서 온 고객용 — 접수번호로 확인 (맨 위 확인 카드를 띄울 때는 겹치므로 생략) */
+    if (!focusMissing) box.appendChild(buildCheckCard('', false));
   }
 
   function updateDot() {
@@ -2507,6 +3040,7 @@
     if (pn) pn.hidden = name !== 'new';
     if (pm) pm.hidden = name !== 'my';
     if (name !== 'new') abortRec();
+    if (name === 'new') focusInq = '';
     if (name === 'my') {
       try { if (window.WPWaitAlert && window.WPWaitAlert.markInquirySeen) window.WPWaitAlert.markInquirySeen(); } catch (e) {}
       renderMy();
@@ -2543,6 +3077,12 @@
     }
     if (!form.querySelector('#wpq-consent').checked) { setMsg('err', t().consent); return; }
 
+    /* 🆕 v31: 10분 안에 이미 접수한 문의가 있으면 — 같은 건인지 먼저 물어본다(추가 내용으로 보내기 / 그만두기) */
+    if (!dupAck) {
+      var recentTh = recentThread(10 * 60 * 1000);
+      if (recentTh) { showDupAsk(recentTh.id); return; }
+    }
+
     sendBtn.disabled = true;
     var label = sendBtn.textContent;
     sendBtn.textContent = t().sending;
@@ -2550,9 +3090,23 @@
     submitQA(f).then(function (res) {
       sendBtn.disabled = false;
       sendBtn.textContent = label;
-      if (res && res.ok) {
+      dupAck = false;
+      if (res && res.ok && res.duplicate) {
+        /* 🆕 v31: 이미 접수된 문의 — 새 문의를 만들지 않았고, 내용은 기존 문의에 붙었다(added) */
+        showAlready(res.id, res.added);
+        lockSubmit();
+        if (waitBox) waitBox.removeAttribute('data-on');
+        try { form.reset(); } catch (eR1) {}
+        typeSel.value = 'other';
+        photos = [];
+        resetVoiceAfterSend();
+        renderThumbs();
+        syncPhotoBox();
+        updateMailto();
+        updateDot();
+      } else if (res && res.ok) {
         addThread(res.id, res.key);
-        showDone(res.id);
+        showDone(res.id, res.ack_sms);
         lockSubmit();
         /* 2026-12-24: 접수 직후 대기 안내 — 보통 5~15분 안에 답장 */
         if (waitBox) {
@@ -2620,7 +3174,7 @@
     try {
       var qsInq = new URLSearchParams(location.search);
       var qInq = String(qsInq.get('inq') || '').trim().toUpperCase();
-      if (/^INQ-[0-9]{8}-[0-9]{6}-[A-Z0-9]{4}$/.test(qInq)) open({ tab: 'my' });
+      if (/^INQ-[0-9]{8}-[0-9]{6}-[A-Z0-9]{4}$/.test(qInq)) open({ tab: 'my', inq: qInq });
     } catch (eInq) {}
   }
 
