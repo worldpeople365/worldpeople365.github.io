@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 출입국 방문예약·체류연장·자격변경 — HiKorea 예약, 등록증, 60,000원, 15일, 1345">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3532"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4F8EC"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="724" cy="72" r="116" fill="#C9F24D" opacity="0.36"/>
+  <circle cx="76" cy="448" r="94" fill="#C9F24D" opacity="0.26"/>
+  <path d="M0 396 C 150 356, 260 438, 410 402 C 550 368, 668 420, 800 382 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- HiKorea booking window -->
+  <g filter="url(#soft)">
+    <rect x="62" y="58" width="452" height="304" rx="22" fill="url(#card)" stroke="#DCE5D2" stroke-width="2"/>
+    <path d="M62 80 a22 22 0 0 1 22 -22 h408 a22 22 0 0 1 22 22 v40 h-452 z" fill="url(#dark)"/>
+    <circle cx="90" cy="78" r="5" fill="#C9F24D"/>
+    <circle cx="108" cy="78" r="5" fill="#5B6A66"/>
+    <circle cx="126" cy="78" r="5" fill="#5B6A66"/>
+    <text x="150" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="17" letter-spacing="0.6" fill="#FFFFFF">HiKorea</text>
+    <text x="246" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#C9F24D">VISIT BOOKING</text>
+
+    <!-- left column: menu rows -->
+    <rect x="84" y="138" width="128" height="24" rx="8" fill="url(#lime)"/>
+    <text x="96" y="155" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615">방문예약</text>
+    <rect x="84" y="170" width="128" height="20" rx="7" fill="#EDF1EA"/>
+    <rect x="84" y="196" width="128" height="20" rx="7" fill="#EDF1EA"/>
+    <rect x="84" y="222" width="128" height="20" rx="7" fill="#EDF1EA"/>
+    <rect x="84" y="248" width="128" height="20" rx="7" fill="#EDF1EA"/>
+    <rect x="84" y="274" width="128" height="20" rx="7" fill="#EDF1EA"/>
+
+    <!-- calendar grid -->
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#7B8783" text-anchor="middle">
+      <text x="263" y="134">M</text><text x="307" y="134">T</text><text x="351" y="134">W</text>
+      <text x="395" y="134">T</text><text x="439" y="134">F</text><text x="470" y="134">S</text>
+    </g>
+    <g>
+      <rect x="242" y="142" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="286" y="142" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="330" y="142" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="374" y="142" width="38" height="30" rx="8" fill="url(#lime)"/>
+      <rect x="418" y="142" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="242" y="178" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="286" y="178" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="330" y="178" width="38" height="30" rx="8" fill="url(#lime)"/>
+      <rect x="374" y="178" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="418" y="178" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="242" y="214" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="286" y="214" width="38" height="30" rx="8" fill="url(#lime)"/>
+      <rect x="330" y="214" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="374" y="214" width="38" height="30" rx="8" fill="#EDF1EA"/>
+      <rect x="418" y="214" width="38" height="30" rx="8" fill="#EDF1EA"/>
+    </g>
+    <text x="442" y="162" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="10" fill="#121615" text-anchor="middle">✓</text>
+    <text x="354" y="198" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="10" fill="#121615" text-anchor="middle">✓</text>
+    <text x="310" y="234" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="10" fill="#121615" text-anchor="middle">✓</text>
+
+    <!-- time slots -->
+    <rect x="242" y="258" width="86" height="26" rx="9" fill="url(#dark)"/>
+    <text x="285" y="275" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11" fill="#C9F24D" text-anchor="middle">10:00</text>
+    <rect x="336" y="258" width="86" height="26" rx="9" fill="#EDF1EA"/>
+    <text x="379" y="275" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#57605D" text-anchor="middle">14:30</text>
+
+    <!-- booking slip strip -->
+    <rect x="84" y="304" width="400" height="36" rx="11" fill="#121615"/>
+    <text x="102" y="327" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">방문예약 접수증</text>
+    <text x="236" y="327" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#C9F24D">NEXT DAY · 09:00–18:00</text>
+  </g>
+
+  <!-- registration card -->
+  <g transform="rotate(5 610 330)" filter="url(#soft2)">
+    <rect x="500" y="238" width="252" height="160" rx="18" fill="url(#dark)"/>
+    <rect x="514" y="252" width="224" height="16" rx="6" fill="#C9F24D" opacity="0.9"/>
+    <circle cx="556" cy="322" r="28" fill="#3E4C48"/>
+    <circle cx="556" cy="313" r="10" fill="#C9F24D"/>
+    <path d="M536 338 a22 16 0 0 1 40 0 z" fill="#C9F24D"/>
+    <rect x="596" y="298" width="120" height="9" rx="4" fill="#FFFFFF" opacity="0.85"/>
+    <rect x="596" y="316" width="86" height="8" rx="4" fill="#FFFFFF" opacity="0.5"/>
+    <rect x="596" y="333" width="104" height="8" rx="4" fill="#FFFFFF" opacity="0.5"/>
+    <rect x="514" y="360" width="140" height="10" rx="4" fill="#C9F24D" opacity="0.75"/>
+    <text x="610" y="276" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" letter-spacing="1.2" fill="#FFFFFF" text-anchor="middle">ALIEN REGISTRATION CARD</text>
+  </g>
+
+  <!-- badges -->
+  <g filter="url(#soft2)">
+    <rect x="66" y="384" width="166" height="62" rx="18" fill="url(#lime)"/>
+    <text x="149" y="410" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615" text-anchor="middle">체류기간 연장</text>
+    <text x="149" y="434" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="20" fill="#121615" text-anchor="middle">60,000원</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="248" y="384" width="150" height="62" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <text x="323" y="410" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615" text-anchor="middle">체류지 변경신고</text>
+    <text x="323" y="434" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="20" fill="#121615" text-anchor="middle">15일 이내</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="414" y="384" width="150" height="62" rx="18" fill="url(#dark)"/>
+    <text x="489" y="410" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#C9F24D" text-anchor="middle">외국인종합안내</text>
+    <text x="489" y="434" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#FFFFFF" text-anchor="middle">1345</text>
+  </g>
+
+  <!-- stamp -->
+  <g transform="rotate(-12 690 150)" opacity="0.95">
+    <circle cx="690" cy="150" r="56" fill="none" stroke="#C9F24D" stroke-width="6"/>
+    <circle cx="690" cy="150" r="46" fill="none" stroke="#C9F24D" stroke-width="2"/>
+    <text x="690" y="145" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="15" fill="#7AA400" text-anchor="middle">방문예약</text>
+    <text x="690" y="168" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" letter-spacing="1" fill="#7AA400" text-anchor="middle">BOOKED</text>
+  </g>
+</svg>
