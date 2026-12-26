@@ -1,4 +1,4 @@
-/* WorldPeople — "🎁 친구 초대하기" floating chip + invite sheet (draft 2026-12-21)
+/* WorldPeople — "🎁 친구 초대하기" floating chip + invite sheet (v2 DRAFT 2026-12-26 · 친구초대 2,000P)
    ---------------------------------------------------------------------------
    What it does
      1) A lime floating chip "🎁 친구 초대하기" at the BOTTOM-LEFT of every page
@@ -58,7 +58,22 @@
 
   var SITE = "https://worldpeople365.com/";
   var K_REF = "wp-invite-ref";       /* { code, at } — friend who invited this visitor */
-  var K_NAME = "wp-invite-name";     /* my own name / phone tail (so the link stays stable) */
+  var K_NAME = "wp-invite-name";     /* legacy (v1) — v2 는 쓰지 않음 */
+
+  /* ── v2 초안 (2026-12-26) 친구초대 2,000P ────────────────────────────────
+     · 내 초대 링크 = 회원별 고유 코드 ?ref=WP-XXXXXX (GAS wallet_referral_code 가 발급)
+     · 링크를 연 날부터 30일 안에 친구가 첫 주문(15,000원 이상 · 결제 완료)하면 양쪽 2,000P
+     · ?ref= 코드와 연 시각(at)을 주문·문의에 referral_code · referral_at 으로 함께 보낸다 */
+  var GAS_URL = "https://script.google.com/macros/s/AKfycbyIPvWdcNWAoL95NptSfte1NaHc68bt3XLojuezWhTfJimzhIaYLJs3MHYalfC-8fl9/exec";
+  var GAS_TOKEN = "wp365-order-2026";
+  var K_ME = "wp-invite-me";        /* { code, name, at } — 내 초대 코드 (GAS 발급) */
+  var K_MEMBER = "wp-invite-member"; /* 내가 마지막에 적은 회원 번호·이메일 (입력칸 기억용) */
+  var REF_DAYS = 30;
+  var REF_MS = REF_DAYS * 86400000;
+  var CODE_RE = /^WP-[A-Z0-9]{6}$/;
+  var myCode = "";
+  var myName = "";
+  var meBusy = false;
 
   /* ---------- order / application form pages: no floating chip (2026-12-23) ----------
      The fixed bottom-left pill sat on top of form fields on order / application pages
@@ -322,6 +337,57 @@
     }
   };
 
+  /* ---------- v2 문구 (ko·en·th·vi 확정 · 나머지 8개 언어는 기존 2,000P 문구 유지) ---------- */
+  T.sub = {
+    ko: "친구가 내 링크로 첫 주문(15,000원 이상)하면 나도 2,000P · 친구도 2,000P",
+    en: "When a friend makes their first order (15,000 KRW+) from your link, you get 2,000P · they get 2,000P too",
+    th: "เมื่อเพื่อนสั่งซื้อครั้งแรก (15,000 วอนขึ้นไป) จากลิงก์ของคุณ คุณได้ 2,000P · เพื่อนก็ได้ 2,000P",
+    vi: "Bạn bè đặt đơn đầu tiên (từ 15.000 KRW) qua liên kết của bạn — bạn nhận 2,000P · bạn ấy cũng nhận 2,000P"
+  };
+  T.note = {
+    ko: "첫 주문 결제 완료 시 양쪽 적립 · 링크 연 날부터 30일 · 친구 1명당 1회 · 현금 환불 불가",
+    en: "Both get points after the first order is paid · 30 days from the link · once per friend · No cash refund",
+    th: "ได้ทั้งสองฝ่ายเมื่อคำสั่งซื้อแรกชำระครบ · ภายใน 30 วันนับจากวันที่เปิดลิงก์ · 1 เพื่อน 1 ครั้ง · ไม่คืนเป็นเงินสด",
+    vi: "Cả hai được cộng điểm khi đơn đầu tiên thanh toán xong · 30 ngày kể từ ngày mở liên kết · 1 lần mỗi bạn · Không hoàn tiền mặt"
+  };
+  T.welcome = {
+    ko: "🎁 친구 초대로 오셨어요! 첫 주문(15,000원 이상)하면 나도 2,000P · 친구도 2,000P",
+    en: "🎁 You're here by a friend's invite! First order (15,000 KRW+) → you get 2,000P · your friend gets 2,000P",
+    th: "🎁 คุณมาด้วยคำเชิญจากเพื่อน! สั่งซื้อครั้งแรก (15,000 วอนขึ้นไป) รับ 2,000P · คนที่ชวนก็ได้ 2,000P",
+    vi: "🎁 Bạn đến từ lời mời của bạn bè! Đơn đầu tiên (từ 15.000 KRW) — bạn nhận 2,000P · người mời cũng nhận 2,000P"
+  };
+  T.welcomeSub = {
+    ko: "초대 코드: {code} · 링크 연 날부터 30일 안 · 현금 환불 불가",
+    en: "Invite code: {code} · valid for 30 days from opening the link · No cash refund",
+    th: "รหัสเชิญ: {code} · ใช้ได้ภายใน 30 วันนับจากวันที่เปิดลิงก์ · ไม่คืนเป็นเงินสด",
+    vi: "Mã mời: {code} · hiệu lực 30 ngày kể từ ngày mở liên kết · Không hoàn tiền mặt"
+  };
+  T.memberLabel = {
+    ko: "내 회원 전화번호 또는 이메일", en: "My member phone or email",
+    th: "เบอร์โทรหรืออีเมลสมาชิกของฉัน", vi: "SĐT hoặc email thành viên của tôi"
+  };
+  T.memberPh = { ko: "예) 010-1234-5678 / name@example.com", en: "e.g. 010-1234-5678 / name@example.com",
+    th: "เช่น 010-1234-5678 / name@example.com", vi: "vd: 010-1234-5678 / name@example.com" };
+  T.memberNote = {
+    ko: "충전 머니 회원(전화번호·이메일)만 초대 코드를 받을 수 있어요.",
+    en: "Only top-up wallet members (phone or email) can get an invite code.",
+    th: "สมาชิกกระเป๋าเงิน (เบอร์โทรหรืออีเมล) เท่านั้นที่รับรหัสเชิญได้",
+    vi: "Chỉ thành viên ví (SĐT hoặc email) mới nhận được mã mời."
+  };
+  T.memberBtn = { ko: "초대 코드 받기", en: "Get my invite code", th: "รับรหัสเชิญ", vi: "Lấy mã mời" };
+  T.myCodeLabel = { ko: "내 초대 코드", en: "My invite code", th: "รหัสเชิญของฉัน", vi: "Mã mời của tôi" };
+  T.loading = { ko: "확인 중…", en: "Checking…", th: "กำลังตรวจสอบ…", vi: "Đang kiểm tra…" };
+  T.errNotMember = {
+    ko: "이 번호·이메일로는 충전 머니 회원을 찾을 수 없어요. 먼저 충전 머니를 충전해 주세요.",
+    en: "No top-up wallet member found for this phone/email. Please top up first.",
+    th: "ไม่พบสมาชิกกระเป๋าเงินสำหรับเบอร์/อีเมลนี้ กรุณาเติมเงินก่อน",
+    vi: "Không tìm thấy thành viên ví cho số/email này. Vui lòng nạp tiền trước."
+  };
+  T.errNet = { ko: "잠시 뒤 다시 시도해 주세요.", en: "Please try again in a moment.",
+    th: "กรุณาลองใหม่อีกครั้งในอีกสักครู่", vi: "Vui lòng thử lại sau ít phút." };
+  T.needCode = { ko: "먼저 내 초대 코드를 받아 주세요.", en: "Please get your invite code first.",
+    th: "กรุณารับรหัสเชิญของคุณก่อน", vi: "Vui lòng lấy mã mời của bạn trước." };
+
   /* ---------- invite message templates (named / plain) ---------- */
   var MSG = {
     ko: { named: "🎁 월드피플 초대장\n{name}님이 초대했어요!\n친구가 첫 주문하면 나도 2,000P · 친구도 2,000P\n👉 {link}",
@@ -349,6 +415,16 @@
     ru: { named: "🎁 Приглашение от WorldPeople!\n{name} приглашает вас.\nЗа первый заказ — вам 2 000P и пригласившему тоже 2 000P!\n👉 {link}",
           plain: "🎁 Приглашение от WorldPeople!\nЗа первый заказ — вам 2 000P и пригласившему тоже 2 000P!\n👉 {link}" }
   };
+
+  /* ---------- v2 초대 메시지 (ko·en·th·vi) ---------- */
+  MSG.ko = { named: "🎁 월드피플 초대장\n{name}님이 초대했어요!\n친구가 첫 주문(15,000원 이상)하면 나도 2,000P · 친구도 2,000P\n👉 {link}",
+             plain: "🎁 월드피플 초대장\n친구가 첫 주문(15,000원 이상)하면 나도 2,000P · 친구도 2,000P\n👉 {link}" };
+  MSG.en = { named: "🎁 You're invited to WorldPeople!\n{name} invited you.\nFirst order of 15,000 KRW or more — you get 2,000P and {name} gets 2,000P too!\n👉 {link}",
+             plain: "🎁 You're invited to WorldPeople!\nFirst order of 15,000 KRW or more — you get 2,000P and your friend gets 2,000P too!\n👉 {link}" };
+  MSG.th = { named: "🎁 คำเชิญจาก WorldPeople\n{name} เชิญคุณ!\nสั่งซื้อครั้งแรก 15,000 วอนขึ้นไป — คุณได้ 2,000P และคนที่ชวนก็ได้ 2,000P\n👉 {link}",
+             plain: "🎁 คำเชิญจาก WorldPeople\nสั่งซื้อครั้งแรก 15,000 วอนขึ้นไป — คุณได้ 2,000P และคนที่ชวนก็ได้ 2,000P\n👉 {link}" };
+  MSG.vi = { named: "🎁 Lời mời từ WorldPeople!\n{name} đã mời bạn.\nĐơn đầu tiên từ 15.000 KRW — bạn nhận 2,000P, người mời cũng nhận 2,000P!\n👉 {link}",
+             plain: "🎁 Lời mời từ WorldPeople!\nĐơn đầu tiên từ 15.000 KRW — bạn nhận 2,000P, người mời cũng nhận 2,000P!\n👉 {link}" };
 
   /* ---------- language ---------- */
   var lang = "ko";
@@ -417,8 +493,9 @@
 
   (function captureRef() {
     var q = getParam("ref");
-    var code = q ? sanitizeRef(q) : "";
-    if (code) {
+    var code = q ? sanitizeRef(q).toUpperCase() : "";
+    /* v2: 회원별 코드 WP-XXXXXX 형식만 기록한다 (옛 ?ref=이름·끝4자리 링크는 무시) */
+    if (code && CODE_RE.test(code)) {
       saveRef(code);
       refStored = readStoredRef();
       welcomeCode = code;
@@ -427,7 +504,13 @@
 
   function storedRefCode() {
     var r = readStoredRef();
-    return r ? r.code : "";
+    if (!r || !r.code || !CODE_RE.test(String(r.code).toUpperCase())) return "";
+    if (r.at && (Date.now() - Number(r.at)) > REF_MS) return "";   /* v2: 30일 지난 초대는 무시 */
+    return String(r.code).toUpperCase();
+  }
+  function storedRefAt() {
+    var r = readStoredRef();
+    return (r && r.at) ? Number(r.at) : 0;
   }
 
   /* ---------- attach referral to orders / inquiries ---------- */
@@ -435,13 +518,23 @@
   function refLine(code) {
     return "■ 추천인(친구 초대 코드): " + code;
   }
+  function attachRefJson(obj, code) {
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
+    var changed = false;
+    if (!obj.referral_code) { obj.referral_code = code; changed = true; }
+    if (!obj.referral_at) { obj.referral_at = storedRefAt(); changed = true; }
+    if (typeof obj.message === "string" && obj.message.indexOf(code) < 0) obj.message = obj.message + "\n\n" + refLine(code);
+    return changed;
+  }
   function wrapFetch() {
     if (origFetch || typeof window.fetch !== "function") return;
     origFetch = window.fetch;
     window.fetch = function (input, init) {
       try {
         var url = typeof input === "string" ? input : (input && input.url) || "";
-        if (/formsubmit\.co/i.test(url) && init && String(init.method || "GET").toUpperCase() === "POST") {
+        var isForm = /formsubmit\.co/i.test(url);
+        var isGas = url.indexOf(GAS_URL) === 0;
+        if ((isForm || isGas) && init && String(init.method || "GET").toUpperCase() === "POST") {
           var code = storedRefCode();
           if (code) {
             var body = init.body;
@@ -451,23 +544,46 @@
               if (typeof hdr.get === "function") ct = hdr.get("Content-Type") || hdr.get("content-type") || "";
               else ct = hdr["Content-Type"] || hdr["content-type"] || "";
             } catch (e) {}
-            if (typeof body === "string" && /json/i.test(ct)) {
+            /* GAS 웹훅은 Content-Type 없이 JSON 문자열(text/plain)로 보낸다 → 문자열이면 JSON 으로 본다 */
+            if (typeof body === "string" && (isGas ? /^\s*\{/.test(body) : /json/i.test(ct))) {
               var obj = JSON.parse(body);
               if (obj && typeof obj === "object" && !Array.isArray(obj)) {
-                obj.referral_code = code;
-                if (typeof obj.message === "string" && obj.message.indexOf(code) < 0) {
-                  obj.message = obj.message + "\n\n" + refLine(code);
-                }
-                init = Object.assign({}, init, { body: JSON.stringify(obj) });
+                var isWallet = String(obj.action || "").indexOf("wallet_") === 0;
+                if (!isWallet && attachRefJson(obj, code)) init = Object.assign({}, init, { body: JSON.stringify(obj) });
               }
             } else if (typeof FormData !== "undefined" && body instanceof FormData) {
-              try { body.append("referral_code", code); } catch (e) {}
+              try { if (!body.get("referral_code")) { body.append("referral_code", code); body.append("referral_at", String(storedRefAt())); } } catch (e) {}
             }
           }
         }
       } catch (e) {}
       return origFetch.call(this, input, init);
     };
+  }
+  /* v2: 스토어 사진 주문처럼 숨은 iframe <form action="formsubmit.co"> 로 보내는 경우에도 코드를 붙인다 */
+  function wrapFormSubmit() {
+    try {
+      if (!window.HTMLFormElement || !HTMLFormElement.prototype || !HTMLFormElement.prototype.submit || HTMLFormElement.prototype.__wpifWrapped) return;
+      var nativeSubmit = HTMLFormElement.prototype.submit;
+      HTMLFormElement.prototype.submit = function () {
+        try {
+          var form = this;
+          var action = form.getAttribute("action") || "";
+          var code = storedRefCode();
+          if (code && /formsubmit\.co/i.test(action)) {
+            function addHidden(nm, val) {
+              var inp = form.querySelector('input[type="hidden"][name="' + nm + '"]');
+              if (!inp) { inp = document.createElement("input"); inp.type = "hidden"; inp.name = nm; form.appendChild(inp); }
+              inp.value = String(val);
+            }
+            addHidden("referral_code", code);
+            addHidden("referral_at", storedRefAt());
+          }
+        } catch (e) {}
+        return nativeSubmit.apply(this, arguments);
+      };
+      HTMLFormElement.prototype.__wpifWrapped = true;
+    } catch (e) {}
   }
   function wrapInquiryMailto() {
     var W = window.WPInquiry;
@@ -535,6 +651,12 @@
     + ".wpif-f textarea{min-height:106px;resize:none;line-height:1.55;font-size:13.5px}"
     + ".wpif-f input:focus,.wpif-f textarea:focus{border-color:#121615;box-shadow:0 0 0 2px rgba(28,35,33,.14)}"
     + ".wpif-f input[readonly],.wpif-f textarea[readonly]{background:#F4F6F4;color:#333B39}"
+    + ".wpif-f input:disabled,.wpif-f textarea:disabled{background:#F4F6F4;color:#9AA39F}"
+    + ".wpif-btn:disabled{opacity:.45;cursor:not-allowed}"
+    + ".wpif-note2{margin:0 0 8px;font-size:11.5px;line-height:1.5;color:#57605D}"
+    + ".wpif-err{margin:0 0 8px;font-size:12.5px;line-height:1.5;font-weight:700;color:#B3261E}"
+    + ".wpif-mycode{margin:0 0 10px;padding:10px 13px;border-radius:13px;background:#F4FAD8;border:1px solid #C9F24D;font-size:14px;font-weight:800;color:#121615;letter-spacing:.02em}"
+    + ".wpif-me{margin:0 0 4px;padding:0 0 12px;border-bottom:1px dashed #DDE2E0}"
     + ".wpif-f input[readonly]{font-size:12.5px;font-weight:700}"
     + ".wpif-btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}"
     + ".wpif-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;border:0;padding:13px 18px;margin:0;"
@@ -594,8 +716,14 @@
         '<p class="wpif-sub" id="wpif-sub"></p>' +
         '<p class="wpif-note" id="wpif-note"></p>' +
         '<div class="wpif-body">' +
-          '<label class="wpif-f" for="wpif-name"><span id="wpif-l-name"></span>' +
-            '<input id="wpif-name" name="invite-name" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+          '<div class="wpif-me" id="wpif-me">' +
+            '<label class="wpif-f" for="wpif-member"><span id="wpif-l-member"></span>' +
+              '<input id="wpif-member" name="invite-member" type="text" maxlength="60" autocomplete="username" autocapitalize="off" spellcheck="false"></label>' +
+            '<p class="wpif-note2" id="wpif-member-note"></p>' +
+            '<p class="wpif-err" id="wpif-member-err" role="alert" hidden></p>' +
+            '<button type="button" class="wpif-btn s" id="wpif-getcode"></button>' +
+          '</div>' +
+          '<p class="wpif-mycode" id="wpif-mycode" hidden></p>' +
           '<label class="wpif-f" for="wpif-link"><span id="wpif-l-link"></span>' +
             '<input id="wpif-link" name="invite-link" type="text" readonly tabindex="0"></label>' +
           '<label class="wpif-f" for="wpif-msg"><span id="wpif-l-msg"></span>' +
@@ -634,11 +762,16 @@
       sub: veil.querySelector("#wpif-sub"),
       note: veil.querySelector("#wpif-note"),
       x: veil.querySelector("#wpif-x"),
-      lName: veil.querySelector("#wpif-l-name"),
+      me: veil.querySelector("#wpif-me"),
+      member: veil.querySelector("#wpif-member"),
+      memberNote: veil.querySelector("#wpif-member-note"),
+      memberErr: veil.querySelector("#wpif-member-err"),
+      lMember: veil.querySelector("#wpif-l-member"),
+      getcode: veil.querySelector("#wpif-getcode"),
+      mycode: veil.querySelector("#wpif-mycode"),
       lLink: veil.querySelector("#wpif-l-link"),
       lMsg: veil.querySelector("#wpif-l-msg"),
       lPhone: veil.querySelector("#wpif-l-phone"),
-      name: veil.querySelector("#wpif-name"),
       link: veil.querySelector("#wpif-link"),
       msg: veil.querySelector("#wpif-msg"),
       phone: veil.querySelector("#wpif-phone"),
@@ -650,15 +783,18 @@
       toastS: toast.querySelector("#wpif-toast-s")
     };
 
-    /* restore my own name from the last time (never the friend's phone number) */
-    try { els.name.value = localStorage.getItem(K_NAME) || ""; } catch (e) {}
+    /* v2: 내 회원 번호·이메일 기억 + 저장된 내 초대 코드 불러오기 */
+    try { els.member.value = localStorage.getItem(K_MEMBER) || ""; } catch (e) {}
+    loadMyCode();
 
     chip.addEventListener("click", openModal);
     els.x.addEventListener("click", closeModal);
     veil.addEventListener("click", function (e) { if (e.target === veil) closeModal(); });
-    els.name.addEventListener("input", function () {
-      try { localStorage.setItem(K_NAME, els.name.value.slice(0, 24)); } catch (e) {}
-      syncOutput();
+    els.getcode.addEventListener("click", fetchMyCode);
+    els.member.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); fetchMyCode(); } });
+    els.member.addEventListener("input", function () {
+      try { localStorage.setItem(K_MEMBER, els.member.value.slice(0, 60)); } catch (e) {}
+      els.memberErr.hidden = true;
     });
     els.link.addEventListener("focus", function () { try { els.link.select(); } catch (e) {} });
     els.msg.addEventListener("focus", function () { try { els.msg.setSelectionRange(0, els.msg.value.length); } catch (e) {} });
@@ -681,19 +817,55 @@
     });
   }
 
-  /* ---------- link + message ---------- */
+  /* ---------- link + message (v2) ---------- */
+  function loadMyCode() {
+    try {
+      var j = JSON.parse(localStorage.getItem(K_ME) || "null");
+      if (j && j.code && CODE_RE.test(String(j.code).toUpperCase())) {
+        myCode = String(j.code).toUpperCase();
+        myName = String(j.name || "").slice(0, 24);
+      }
+    } catch (e) {}
+  }
+  function fetchMyCode() {
+    if (!els || meBusy) return;
+    var v = String(els.member.value || "").trim();
+    if (!v) { try { els.member.focus(); } catch (e) {} return; }
+    meBusy = true;
+    els.getcode.disabled = true; els.getcode.textContent = t("loading");
+    els.memberErr.hidden = true;
+    try { localStorage.setItem(K_MEMBER, v.slice(0, 60)); } catch (e) {}
+    var done = function () { meBusy = false; els.getcode.disabled = false; els.getcode.textContent = t("memberBtn"); };
+    try {
+      fetch(GAS_URL, { method: "POST", body: JSON.stringify({ token: GAS_TOKEN, action: "wallet_referral_code", phone: v, email: v, language: lang }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          done();
+          if (j && j.ok && j.code && CODE_RE.test(String(j.code).toUpperCase())) {
+            myCode = String(j.code).toUpperCase();
+            myName = String(j.name || "").slice(0, 24);
+            try { localStorage.setItem(K_ME, JSON.stringify({ code: myCode, name: myName, at: Date.now() })); } catch (e) {}
+            els.memberErr.hidden = true;
+            syncOutput();
+          } else {
+            els.memberErr.textContent = (j && j.error === "not_member") ? t("errNotMember") : t("errNet");
+            els.memberErr.hidden = false;
+          }
+        })
+        .catch(function () { done(); els.memberErr.textContent = t("errNet"); els.memberErr.hidden = false; });
+    } catch (e) { done(); }
+  }
   function buildLink(raw) {
-    var code = codeFromInput(raw);
+    var code = (raw && CODE_RE.test(String(raw).toUpperCase())) ? String(raw).toUpperCase() : myCode;
     return code ? SITE + "?ref=" + encodeURIComponent(code) : SITE;
   }
   function buildMessage(raw, language) {
     var l = language || lang;
-    var code = codeFromInput(raw);
+    var code = (raw && CODE_RE.test(String(raw).toUpperCase())) ? String(raw).toUpperCase() : myCode;
     var link = code ? SITE + "?ref=" + encodeURIComponent(code) : SITE;
-    var named = code && !/^\d+$/.test(code) ? code : "";
     var row = MSG[l] || MSG.en;
-    var tpl = named ? row.named : row.plain;
-    return tpl.replace(/\{name\}/g, named).replace(/\{link\}/g, link);
+    var tpl = (code && myName) ? row.named : row.plain;
+    return tpl.replace(/\{name\}/g, myName || "").replace(/\{link\}/g, link);
   }
   function currentMsg() {
     return els ? els.msg.value : buildMessage("");
@@ -709,8 +881,17 @@
   }
   function syncOutput() {
     if (!els) return;
-    var link = buildLink(els.name.value);
-    var msg = buildMessage(els.name.value);
+    var has = !!myCode;
+    els.me.hidden = has;
+    els.mycode.hidden = !has;
+    els.mycode.textContent = has ? (t("myCodeLabel") + ": " + myCode) : "";
+    els.link.disabled = !has;
+    els.msg.disabled = !has;
+    els.share.disabled = !has;
+    els.sms.disabled = !has;
+    els.copy.disabled = !has;
+    var link = has ? buildLink() : "";
+    var msg = has ? buildMessage() : "";
     if (els.link.value !== link) els.link.value = link;
     if (els.msg.value !== msg) els.msg.value = msg;
     autosizeMsg();
@@ -823,7 +1004,9 @@
     els.title.textContent = t("chip");
     els.sub.textContent = t("sub");
     els.note.textContent = t("note");
-    els.lName.textContent = t("nameLabel");
+    els.lMember.textContent = t("memberLabel");
+    els.memberNote.textContent = t("memberNote");
+    els.getcode.textContent = t("memberBtn");
     els.lLink.textContent = t("linkLabel");
     els.lMsg.textContent = t("msgLabel");
     els.lPhone.textContent = t("phoneLabel");
@@ -831,7 +1014,7 @@
     els.sms.textContent = t("btnSms");
     els.copy.textContent = t("btnCopy");
     els.x.setAttribute("aria-label", t("close"));
-    els.name.placeholder = t("namePh");
+    els.member.placeholder = t("memberPh");
     els.phone.placeholder = t("phonePh");
     els.sheet.setAttribute("lang", lang);
     els.chip.setAttribute("lang", lang);
@@ -840,6 +1023,7 @@
       els.toastT.textContent = t("welcome");
       els.toastS.textContent = t("welcomeSub").replace(/\{code\}/g, welcomeCode);
     }
+    if (els.mycode && myCode) els.mycode.textContent = t("myCodeLabel") + ": " + myCode;
   }
   function watchLang() {
     function rescan() {
@@ -941,6 +1125,7 @@
     build();
     applyLang();
     wrapFetch();
+    wrapFormSubmit();
     wrapInquiryMailto();
     watchLang();
     watchLayout();
@@ -955,7 +1140,9 @@
     close: closeModal,
     lang: function () { return lang; },
     ref: storedRefCode,
-    link: function () { return buildLink(els ? els.name.value : ""); },
+    refAt: storedRefAt,
+    myCode: function () { return myCode; },
+    link: function () { return buildLink(); },
     message: function () { return currentMsg(); },
     buildLink: buildLink,
     buildMessage: buildMessage,
