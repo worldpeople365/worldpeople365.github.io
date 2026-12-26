@@ -77,8 +77,8 @@ a{color:var(--brand-d)}
 .btn-outline:hover{background:var(--bg-soft)}
 .btn:focus-visible{outline:3px solid #121615;outline-offset:2px}
 
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
-.seg button{min-height:52px;padding:10px 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:800;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0 0}
+.seg button{min-height:52px;padding:8px 4px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:14.5px;font-weight:800;line-height:1.25;cursor:pointer;word-break:keep-all}
 .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .pane{margin-top:12px}
 .photo-box{border:1.5px dashed #B9C4BF;border-radius:16px;background:var(--bg-soft);padding:12px;text-align:center}
@@ -101,6 +101,22 @@ a{color:var(--brand-d)}
 .urlnote{margin:8px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
 .submit-wrap{margin:14px 0 0}
 
+.voice-box{border:1.5px dashed #B9C4BF;border-radius:16px;background:var(--bg-soft);padding:14px 12px;text-align:center}
+.vbtn-rec{background:#E5484D;color:#fff;border:0;min-height:64px;font-size:19px;box-shadow:0 12px 24px -14px rgba(200,40,40,.7)}
+.vbtn-rec:hover{background:#D13A40}
+.recbox{display:none;align-items:center;justify-content:center;gap:8px}
+.recbox.on{display:flex}
+.recdot{width:12px;height:12px;border-radius:50%;background:#E5484D;animation:vpulse 1s infinite}
+@keyframes vpulse{50%{opacity:.25}}
+.rectime{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#B3261E}
+.reclbl{font-size:15px;font-weight:800;color:var(--muted)}
+.recbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.recbtns .btn{min-height:52px;font-size:16px;padding:8px 6px}
+.voice-play{width:100%;margin-top:8px}
+.vhint{margin:10px 2px 0;font-size:14px;line-height:1.5;color:var(--muted);font-weight:600}
+.floorhint{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-tint);border:1.5px solid #C9E37A;color:#3F5600;font-size:14px;font-weight:800;line-height:1.5;word-break:keep-all}
+.callrow{margin:14px 0 0}
+.callrow .btn{font-size:16.5px}
 .msg{margin:12px 0 0;padding:11px 13px;border-radius:12px;font-size:14.5px;line-height:1.5;font-weight:700;display:none}
 .msg[data-kind="err"]{display:block;background:var(--danger-bg);border:1px solid #F0D0CA;color:var(--danger)}
 .msg[data-kind="ok"]{display:block;background:var(--ok-bg);border:1px solid #D5E1C6;color:#3F5600}
@@ -168,6 +184,7 @@ a{color:var(--brand-d)}
       <p class="msg" id="gateOkMsg" data-kind="ok" data-t="gateOk"></p>
       <div class="seg" role="group" aria-label="input mode">
         <button type="button" id="tabPhoto" aria-pressed="true" data-t="modePhoto">📷 주소 사진 찍기</button>
+        <button type="button" id="tabVoice" aria-pressed="false" data-t="modeVoice">🎤 말로</button>
         <button type="button" id="tabText" aria-pressed="false" data-t="modeText">✍️ 직접 쓰기</button>
       </div>
 
@@ -190,6 +207,27 @@ a{color:var(--brand-d)}
         </label>
       </section>
 
+      <section class="pane" id="paneVoice" hidden>
+        <div class="voice-box">
+          <button type="button" class="btn vbtn-rec" id="voiceStartBtn" data-t="voiceStart">🔴 녹음 시작</button>
+          <div class="recbox" id="recBox">
+            <span class="recdot" aria-hidden="true"></span>
+            <span class="rectime" id="recTime">0:00</span>
+            <span class="reclbl" data-t="voiceRec">녹음 중…</span>
+          </div>
+          <div class="recbtns" id="recBtns" hidden>
+            <button type="button" class="btn btn-lime" id="voiceSendBtn" data-t="voiceStop">녹음 보내기</button>
+            <button type="button" class="btn btn-outline" id="voiceCancelBtn" data-t="voiceCancel">취소</button>
+          </div>
+          <div id="voiceDoneBox" hidden>
+            <p class="msg" id="voiceOkMsg" data-kind="ok" data-t="voiceDone"></p>
+            <audio id="voicePlay" class="voice-play" controls preload="metadata"></audio>
+            <button type="button" class="btn btn-outline" id="voiceAgainBtn" data-t="voiceStart">🔴 녹음 시작</button>
+          </div>
+          <p class="vhint" data-t="voiceHint">빨간 버튼을 누르고 주소를 말해 주세요. 다 말하면 [녹음 보내기]를 누르세요. (최대 60초)</p>
+        </div>
+      </section>
+
       <section class="pane" id="paneText" hidden>
         <label class="fld"><span data-t="nameL">받는 분 이름</span>
           <input type="text" id="recipient" maxlength="40" autocomplete="off" data-aph="namePh">
@@ -198,6 +236,8 @@ a{color:var(--brand-d)}
           <textarea id="address" maxlength="300" autocomplete="off" data-aph="addrPh"></textarea>
         </label>
       </section>
+
+      <p class="floorhint" id="floorHint" data-t="floorHint">🏠 건물 번호 뒤에 몇 층·몇 호(예: 2층 2호, 301호)도 꼭 적어 주세요! 호수가 없으면 1층에 놓여 분실될 수 있어요.</p>
 
       <div class="fld">
         <span data-t="memoL">배송 메모 (선택)</span>
@@ -233,6 +273,8 @@ a{color:var(--brand-d)}
       </ul>
     </section>
 
+    <p class="callrow"><a class="btn btn-outline" id="callLink" href="call.html" data-t="callBtn">📞 전화로 주소 알려주기</a></p>
+
     <p class="foot">WorldPeople · worldpeople365.com</p>
   </div>
 </main>
@@ -244,134 +286,8 @@ a{color:var(--brand-d)}
   var TOKEN = 'wp365-order-2026';
   var LANGS = ['ko', 'en', 'th', 'vi', 'id', 'km', 'my', 'lo', 'si', 'hi', 'uz', 'ru'];
 
-  var S = {
-    ko: {
-      title: '🔒 배송지 보내기 | WorldPeople',
-      skip: '본문으로 건너뛰기', back: '뒤로',
-      kick: '🔒 안전한 배송지 입력', h: '배송지, 사진 한 장이면 끝나요',
-      sub: '주소를 보내면 바로 주문할게요. 배송 목적으로만 쓰고, 화면에 그대로 다시 보여 드리지 않아요.',
-      badTitle: '문의번호를 확인해 주세요',
-      badBody: '링크가 올바르지 않아요. 1초 문의 답장의 [배송지 보내기] 버튼으로 다시 열어 주세요.',
-      s1: '1️⃣ 본인 확인', gateBody: '문의하실 때 적은 휴대폰 번호의 뒤 4자리만 넣어 주세요.',
-      gateLabel: '휴대폰 뒤 4자리', gateBtn: '확인하고 계속',
-      gateErr4: '뒤 4자리 숫자를 넣어 주세요.',
-      gateOk: '확인되었어요! 배송지를 보내 주세요.',
-      modePhoto: '📷 주소 사진 찍기', modeText: '✍️ 직접 쓰기',
-      photoCam: '📷 사진 찍기', photoGal: '🖼️ 앨범에서 고르기', photoClear: '빼기', photoAlt: '주소 사진 미리보기',
-      photoHint: '주소가 적힌 택배 송장·우편물·메모를 찍거나 앨범에서 골라 주세요. (1장)',
-      photoNeed: '주소 사진을 한 장 찍어 올려 주세요.',
-      nameL: '받는 분 이름', nameOpt: '받는 분 이름 (선택)', namePh: '예) 홍길동',
-      addrL: '도로명·지번 주소 + 동·호수', addrPh: '예) 대구 달성군 논공읍 …로 12, 101동 1004호',
-      nameNeed: '받는 분 이름을 적어 주세요.', addrNeed: '주소를 적어 주세요.',
-      memoL: '배송 메모 (선택)', memoPh: '예) 문 앞에 놓아 주세요',
-      memo1: '문 앞', memo2: '경비실', memo3: '택배함',
-      priv: '🔒 배송 목적으로만 사용되며 입력 정보는 암호화·비공개 처리됩니다',
-      urlNote: '이 주소에는 이름·전화번호·주소가 담기지 않아요.',
-      submit: '배송지 보내고 바로 주문하기', sending: '보내는 중…',
-      doneTitle: '배송지가 도착했어요!', doneSub: '확인되는 대로 바로 주문할게요. 따로 다시 보내지 않아도 돼요.',
-      doneMask: '받는 분', doneAddr: '주소', donePhone: '연락처', photoDone: '📷 주소 사진 1장 첨부됨',
-      already: '이미 제출되었습니다', alreadySub: '배송지는 이미 받았어요. 안심하고 기다려 주세요!',
-      errNet: '전송에 실패했어요. 잠시 뒤 다시 시도해 주세요.',
-      errLast4: '휴대폰 뒤 4자리가 맞지 않아요. 다시 확인해 주세요.',
-      errRate: '시도가 너무 많아요. 잠시 뒤 다시 시도해 주세요.',
-      errBad: '보내지 못했어요. 내용을 확인해 주세요.'
-    },
-    en: {
-      title: '🔒 Send delivery address | WorldPeople',
-      skip: 'Skip to content', back: 'Back',
-      kick: '🔒 Secure delivery address', h: 'Delivery address — one photo is enough',
-      sub: 'Send your address and we order right away. Used only for delivery, never shown back in full.',
-      badTitle: 'Please check the inquiry number',
-      badBody: 'This link is not valid. Please reopen it from the [Send address] button in the 1-second inquiry reply.',
-      s1: '1️⃣ Verify it’s you', gateBody: 'Enter only the last 4 digits of the phone number you used for the inquiry.',
-      gateLabel: 'Last 4 digits of your phone', gateBtn: 'Verify & continue',
-      gateErr4: 'Please enter the 4 digits.',
-      gateOk: 'Verified! Now send your delivery address.',
-      modePhoto: '📷 Photo of address', modeText: '✍️ Type it in',
-      photoCam: '📷 Take a photo', photoGal: '🖼️ Choose from gallery', photoClear: 'Remove', photoAlt: 'Address photo preview',
-      photoHint: 'Take a photo of the parcel label, mail or memo with the address — or pick one from your gallery. (1 photo)',
-      photoNeed: 'Please add one photo of the address.',
-      nameL: 'Recipient name', nameOpt: 'Recipient name (optional)', namePh: 'e.g. Hong Gil-dong',
-      addrL: 'Street address + building / unit', addrPh: 'e.g. 101-1004, 12 …-ro, Dalseong-gun, Daegu',
-      nameNeed: 'Please enter the recipient name.', addrNeed: 'Please enter the address.',
-      memoL: 'Delivery memo (optional)', memoPh: 'e.g. Leave at the front door',
-      memo1: 'Front door', memo2: 'Security office', memo3: 'Parcel box',
-      priv: '🔒 Used only for delivery. Your details are encrypted and kept private.',
-      urlNote: 'This link never contains your name, phone or address.',
-      submit: 'Send address & order now', sending: 'Sending…',
-      doneTitle: 'Your address has arrived!', doneSub: 'We will place the order as soon as we check it. No need to send it again.',
-      doneMask: 'Recipient', doneAddr: 'Address', donePhone: 'Phone', photoDone: '📷 1 address photo attached',
-      already: 'Already submitted', alreadySub: 'We already have your delivery address. Sit back and wait!',
-      errNet: 'Could not send. Please try again in a moment.',
-      errLast4: 'The last 4 digits do not match. Please check again.',
-      errRate: 'Too many attempts. Please try again shortly.',
-      errBad: 'Could not send. Please check the details.'
-    },
-    th: {
-      title: '🔒 ส่งที่อยู่จัดส่ง | WorldPeople',
-      skip: 'ข้ามไปเนื้อหา', back: 'ย้อนกลับ',
-      kick: '🔒 กรอกที่อยู่จัดส่งอย่างปลอดภัย', h: 'ที่อยู่จัดส่ง แค่ถ่ายรูปหนึ่งรูปก็พอ',
-      sub: 'ส่งที่อยู่มา แล้วเราจะสั่งซื้อให้ทันที ใช้เพื่อการจัดส่งเท่านั้น และจะไม่แสดงที่อยู่เต็มกลับมา',
-      badTitle: 'กรุณาตรวจสอบเลขที่คำถาม',
-      badBody: 'ลิงก์ไม่ถูกต้อง กรุณาเปิดใหม่จากปุ่ม [ส่งที่อยู่] ในคำตอบของสอบถาม 1 วินาที',
-      s1: '1️⃣ ยืนยันตัวตน', gateBody: 'กรอกแค่ 4 หลักท้ายของเบอร์โทรที่ใช้ตอนสอบถาม',
-      gateLabel: 'เบอร์โทร 4 หลักท้าย', gateBtn: 'ยืนยันแล้วไปต่อ',
-      gateErr4: 'กรุณากรอกตัวเลข 4 หลัก',
-      gateOk: 'ยืนยันแล้ว! ส่งที่อยู่จัดส่งได้เลย',
-      modePhoto: '📷 ถ่ายรูปที่อยู่', modeText: '✍️ พิมพ์เอง',
-      photoCam: '📷 ถ่ายรูป', photoGal: '🖼️ เลือกจากอัลบั้ม', photoClear: 'ลบรูป', photoAlt: 'ตัวอย่างรูปที่อยู่',
-      photoHint: 'ถ่ายรูปหรือเลือกรูปจากอัลบั้ม ป้ายพัสดุ จดหมาย หรือกระดาษที่เขียนที่อยู่ (1 รูป)',
-      photoNeed: 'กรุณาเพิ่มรูปที่อยู่ 1 รูป',
-      nameL: 'ชื่อผู้รับ', nameOpt: 'ชื่อผู้รับ (ไม่บังคับ)', namePh: 'เช่น สมชาย',
-      addrL: 'ที่อยู่ + อาคาร/ห้อง', addrPh: 'เช่น 101-1004 …-ro อ.ดัลซอง จ.แทกู',
-      nameNeed: 'กรุณากรอกชื่อผู้รับ', addrNeed: 'กรุณากรอกที่อยู่',
-      memoL: 'บันทึกการจัดส่ง (ไม่บังคับ)', memoPh: 'เช่น วางไว้หน้าประตู',
-      memo1: 'หน้าประตู', memo2: 'ป้อมยาม', memo3: 'ตู้พัสดุ',
-      priv: '🔒 ใช้เพื่อการจัดส่งเท่านั้น ข้อมูลถูกเข้ารหัสและเก็บเป็นความลับ',
-      urlNote: 'ลิงก์นี้ไม่มีชื่อ เบอร์โทร หรือที่อยู่ของคุณ',
-      submit: 'ส่งที่อยู่และสั่งซื้อทันที', sending: 'กำลังส่ง…',
-      doneTitle: 'ได้รับที่อยู่แล้ว!', doneSub: 'พอตรวจสอบแล้วจะสั่งซื้อให้ทันที ไม่ต้องส่งซ้ำ',
-      doneMask: 'ผู้รับ', doneAddr: 'ที่อยู่', donePhone: 'โทรศัพท์', photoDone: '📷 แนบรูปที่อยู่ 1 รูปแล้ว',
-      already: 'ส่งแล้ว', alreadySub: 'เราได้รับที่อยู่จัดส่งแล้ว รอสบาย ๆ ได้เลย!',
-      errNet: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
-      errLast4: '4 หลักท้ายไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง',
-      errRate: 'ลองหลายครั้งเกินไป กรุณาลองใหม่ภายหลัง',
-      errBad: 'ส่งไม่สำเร็จ กรุณาตรวจสอบข้อมูล'
-    },
-    vi: {
-      title: '🔒 Gửi địa chỉ giao hàng | WorldPeople',
-      skip: 'Đến nội dung', back: 'Quay lại',
-      kick: '🔒 Nhập địa chỉ an toàn', h: 'Địa chỉ giao hàng — chỉ cần một tấm ảnh',
-      sub: 'Gửi địa chỉ là chúng tôi đặt hàng ngay. Chỉ dùng để giao hàng và không hiển thị lại đầy đủ.',
-      badTitle: 'Vui lòng kiểm tra mã câu hỏi',
-      badBody: 'Liên kết không hợp lệ. Vui lòng mở lại từ nút [Gửi địa chỉ] trong trả lời Hỏi nhanh 1 giây.',
-      s1: '1️⃣ Xác minh', gateBody: 'Chỉ nhập 4 số cuối của số điện thoại bạn đã dùng khi hỏi.',
-      gateLabel: '4 số cuối điện thoại', gateBtn: 'Xác minh & tiếp tục',
-      gateErr4: 'Vui lòng nhập 4 chữ số.',
-      gateOk: 'Đã xác minh! Hãy gửi địa chỉ giao hàng.',
-      modePhoto: '📷 Chụp ảnh địa chỉ', modeText: '✍️ Tự nhập',
-      photoCam: '📷 Chụp ảnh', photoGal: '🖼️ Chọn từ thư viện', photoClear: 'Xoá', photoAlt: 'Xem trước ảnh địa chỉ',
-      photoHint: 'Chụp hoặc chọn từ thư viện ảnh: nhãn kiện hàng, thư hoặc tờ giấy có địa chỉ. (1 ảnh)',
-      photoNeed: 'Vui lòng thêm 1 ảnh địa chỉ.',
-      nameL: 'Tên người nhận', nameOpt: 'Tên người nhận (tùy chọn)', namePh: 'vd: Nguyễn Văn A',
-      addrL: 'Địa chỉ + tòa / phòng', addrPh: 'vd: 101-1004, 12 …-ro, huyện Dalseong, Daegu',
-      nameNeed: 'Vui lòng nhập tên người nhận.', addrNeed: 'Vui lòng nhập địa chỉ.',
-      memoL: 'Ghi chú giao hàng (tùy chọn)', memoPh: 'vd: Để trước cửa',
-      memo1: 'Trước cửa', memo2: 'Phòng bảo vệ', memo3: 'Tủ nhận hàng',
-      priv: '🔒 Chỉ dùng để giao hàng. Thông tin được mã hóa và giữ kín.',
-      urlNote: 'Liên kết này không chứa tên, số điện thoại hay địa chỉ của bạn.',
-      submit: 'Gửi địa chỉ & đặt hàng ngay', sending: 'Đang gửi…',
-      doneTitle: 'Đã nhận địa chỉ!', doneSub: 'Chúng tôi sẽ đặt hàng ngay khi kiểm tra xong. Không cần gửi lại.',
-      doneMask: 'Người nhận', doneAddr: 'Địa chỉ', donePhone: 'Điện thoại', photoDone: '📷 Đã đính kèm 1 ảnh địa chỉ',
-      already: 'Đã gửi rồi', alreadySub: 'Chúng tôi đã có địa chỉ giao hàng của bạn. Cứ yên tâm chờ nhé!',
-      errNet: 'Gửi không thành công. Vui lòng thử lại sau.',
-      errLast4: '4 số cuối không khớp. Vui lòng kiểm tra lại.',
-      errRate: 'Thử quá nhiều lần. Vui lòng thử lại sau ít phút.',
-      errBad: 'Không gửi được. Vui lòng kiểm tra lại.'
-    }
-  };
-
-  var LANG_MAP = { ko: 'ko', en: 'en', th: 'th', vi: 'vi', id: 'en', in: 'en', km: 'en', my: 'en', lo: 'en', si: 'en', hi: 'en', uz: 'en', ru: 'en' };
+  var S = {"th":{"title":"🔒 ส่งที่อยู่จัดส่ง | WorldPeople","skip":"ข้ามไปเนื้อหา","back":"ย้อนกลับ","kick":"🔒 กรอกที่อยู่จัดส่งอย่างปลอดภัย","h":"ที่อยู่จัดส่ง แค่ถ่ายรูปหนึ่งรูปก็พอ","sub":"ส่งที่อยู่มา แล้วเราจะสั่งซื้อให้ทันที ใช้เพื่อการจัดส่งเท่านั้น และจะไม่แสดงที่อยู่เต็มกลับมา","badTitle":"กรุณาตรวจสอบเลขที่คำถาม","badBody":"ลิงก์ไม่ถูกต้อง กรุณาเปิดใหม่จากปุ่ม [ส่งที่อยู่] ในคำตอบของสอบถาม 1 วินาที","s1":"1️⃣ ยืนยันตัวตน","gateBody":"กรอกแค่ 4 หลักท้ายของเบอร์โทรที่ใช้ตอนสอบถาม","gateLabel":"เบอร์โทร 4 หลักท้าย","gateBtn":"ยืนยันแล้วไปต่อ","gateErr4":"กรุณากรอกตัวเลข 4 หลัก","gateOk":"ยืนยันแล้ว! ส่งที่อยู่จัดส่งได้เลย","modePhoto":"📷 ถ่ายรูปที่อยู่","modeText":"✍️ พิมพ์เอง","photoCam":"📷 ถ่ายรูป","photoGal":"🖼️ เลือกจากอัลบั้ม","photoClear":"ลบรูป","photoAlt":"ตัวอย่างรูปที่อยู่","photoHint":"ถ่ายรูปหรือเลือกรูปจากอัลบั้ม ป้ายพัสดุ จดหมาย หรือกระดาษที่เขียนที่อยู่ (1 รูป)","photoNeed":"กรุณาเพิ่มรูปที่อยู่ 1 รูป","nameL":"ชื่อผู้รับ","nameOpt":"ชื่อผู้รับ (ไม่บังคับ)","namePh":"เช่น สมชาย","addrL":"ที่อยู่ + อาคาร/ห้อง","addrPh":"เช่น 101-1004 …-ro อ.ดัลซอง จ.แทกู","nameNeed":"กรุณากรอกชื่อผู้รับ","addrNeed":"กรุณากรอกที่อยู่","memoL":"บันทึกการจัดส่ง (ไม่บังคับ)","memoPh":"เช่น วางไว้หน้าประตู","memo1":"หน้าประตู","memo2":"ป้อมยาม","memo3":"ตู้พัสดุ","priv":"🔒 ใช้เพื่อการจัดส่งเท่านั้น ข้อมูลถูกเข้ารหัสและเก็บเป็นความลับ","urlNote":"ลิงก์นี้ไม่มีชื่อ เบอร์โทร หรือที่อยู่ของคุณ","submit":"ส่งที่อยู่และสั่งซื้อทันที","sending":"กำลังส่ง…","doneTitle":"ได้รับที่อยู่แล้ว!","doneSub":"พอตรวจสอบแล้วจะสั่งซื้อให้ทันที ไม่ต้องส่งซ้ำ","doneMask":"ผู้รับ","doneAddr":"ที่อยู่","donePhone":"โทรศัพท์","photoDone":"📷 แนบรูปที่อยู่ 1 รูปแล้ว","already":"ส่งแล้ว","alreadySub":"เราได้รับที่อยู่จัดส่งแล้ว รอสบาย ๆ ได้เลย!","errNet":"ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง","errLast4":"4 หลักท้ายไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง","errRate":"ลองหลายครั้งเกินไป กรุณาลองใหม่ภายหลัง","errBad":"ส่งไม่สำเร็จ กรุณาตรวจสอบข้อมูล","modeVoice":"🎤 พูด","voiceHint":"กดปุ่มสีแดงแล้วพูดที่อยู่ พอพูดเสร็จให้กด [ส่งเสียง] (ไม่เกิน 60 วินาที)","voiceStart":"🔴 เริ่มบันทึกเสียง","voiceStop":"ส่งเสียง","voiceCancel":"ยกเลิก","voiceRec":"กำลังบันทึก…","voiceDone":"✅ ได้รับเสียงแล้ว! เราจดที่อยู่ให้ทันที","voiceNeed":"กรุณาบันทึกที่อยู่ด้วยเสียงก่อน","voiceFail":"บันทึกเสียงไม่ได้ — กรุณาโทรบอกที่อยู่ด้านล่าง 📞","floorHint":"🏠 อย่าลืมระบุชั้น / เลขห้องด้วยนะ (เช่น ชั้น 2 ห้อง 2, ห้อง 301) ถ้าไม่มีเลขห้อง พัสดุอาจวางไว้ชั้น 1 แล้วหายได้","callBtn":"📞 โทรบอกที่อยู่"},"vi":{"title":"🔒 Gửi địa chỉ giao hàng | WorldPeople","skip":"Đến nội dung","back":"Quay lại","kick":"🔒 Nhập địa chỉ an toàn","h":"Địa chỉ giao hàng — chỉ cần một tấm ảnh","sub":"Gửi địa chỉ là chúng tôi đặt hàng ngay. Chỉ dùng để giao hàng và không hiển thị lại đầy đủ.","badTitle":"Vui lòng kiểm tra mã câu hỏi","badBody":"Liên kết không hợp lệ. Vui lòng mở lại từ nút [Gửi địa chỉ] trong trả lời Hỏi nhanh 1 giây.","s1":"1️⃣ Xác minh","gateBody":"Chỉ nhập 4 số cuối của số điện thoại bạn đã dùng khi hỏi.","gateLabel":"4 số cuối điện thoại","gateBtn":"Xác minh & tiếp tục","gateErr4":"Vui lòng nhập 4 chữ số.","gateOk":"Đã xác minh! Hãy gửi địa chỉ giao hàng.","modePhoto":"📷 Chụp ảnh địa chỉ","modeText":"✍️ Tự nhập","photoCam":"📷 Chụp ảnh","photoGal":"🖼️ Chọn từ thư viện","photoClear":"Xoá","photoAlt":"Xem trước ảnh địa chỉ","photoHint":"Chụp hoặc chọn từ thư viện ảnh: nhãn kiện hàng, thư hoặc tờ giấy có địa chỉ. (1 ảnh)","photoNeed":"Vui lòng thêm 1 ảnh địa chỉ.","nameL":"Tên người nhận","nameOpt":"Tên người nhận (tùy chọn)","namePh":"vd: Nguyễn Văn A","addrL":"Địa chỉ + tòa / phòng","addrPh":"vd: 101-1004, 12 …-ro, huyện Dalseong, Daegu","nameNeed":"Vui lòng nhập tên người nhận.","addrNeed":"Vui lòng nhập địa chỉ.","memoL":"Ghi chú giao hàng (tùy chọn)","memoPh":"vd: Để trước cửa","memo1":"Trước cửa","memo2":"Phòng bảo vệ","memo3":"Tủ nhận hàng","priv":"🔒 Chỉ dùng để giao hàng. Thông tin được mã hóa và giữ kín.","urlNote":"Liên kết này không chứa tên, số điện thoại hay địa chỉ của bạn.","submit":"Gửi địa chỉ & đặt hàng ngay","sending":"Đang gửi…","doneTitle":"Đã nhận địa chỉ!","doneSub":"Chúng tôi sẽ đặt hàng ngay khi kiểm tra xong. Không cần gửi lại.","doneMask":"Người nhận","doneAddr":"Địa chỉ","donePhone":"Điện thoại","photoDone":"📷 Đã đính kèm 1 ảnh địa chỉ","already":"Đã gửi rồi","alreadySub":"Chúng tôi đã có địa chỉ giao hàng của bạn. Cứ yên tâm chờ nhé!","errNet":"Gửi không thành công. Vui lòng thử lại sau.","errLast4":"4 số cuối không khớp. Vui lòng kiểm tra lại.","errRate":"Thử quá nhiều lần. Vui lòng thử lại sau ít phút.","errBad":"Không gửi được. Vui lòng kiểm tra lại.","modeVoice":"🎤 Nói địa chỉ","voiceHint":"Nhấn nút đỏ và nói địa chỉ. Nói xong, nhấn [Gửi giọng nói]. (tối đa 60 giây)","voiceStart":"🔴 Bắt đầu ghi âm","voiceStop":"Gửi giọng nói","voiceCancel":"Huỷ","voiceRec":"Đang ghi…","voiceDone":"✅ Đã nhận giọng nói! Chúng tôi ghi địa chỉ ngay.","voiceNeed":"Vui lòng ghi âm địa chỉ trước.","voiceFail":"Không ghi âm được — vui lòng gọi điện báo địa chỉ bên dưới 📞","floorHint":"🏠 Nhớ ghi thêm tầng / số phòng (VD: tầng 2 số 2, phòng 301) nhé! Thiếu số phòng, hàng có thể để ở tầng 1 và bị thất lạc.","callBtn":"📞 Gọi — đọc địa chỉ"},"en":{"title":"🔒 Send delivery address | WorldPeople","skip":"Skip to content","back":"Back","kick":"🔒 Secure delivery address","h":"Delivery address — one photo is enough","sub":"Send your address and we order right away. Used only for delivery, never shown back in full.","badTitle":"Please check the inquiry number","badBody":"This link is not valid. Please reopen it from the [Send address] button in the 1-second inquiry reply.","s1":"1️⃣ Verify it’s you","gateBody":"Enter only the last 4 digits of the phone number you used for the inquiry.","gateLabel":"Last 4 digits of your phone","gateBtn":"Verify & continue","gateErr4":"Please enter the 4 digits.","gateOk":"Verified! Now send your delivery address.","modePhoto":"📷 Photo of address","modeText":"✍️ Type it in","photoCam":"📷 Take a photo","photoGal":"🖼️ Choose from gallery","photoClear":"Remove","photoAlt":"Address photo preview","photoHint":"Take a photo of the parcel label, mail or memo with the address — or pick one from your gallery. (1 photo)","photoNeed":"Please add one photo of the address.","nameL":"Recipient name","nameOpt":"Recipient name (optional)","namePh":"e.g. Hong Gil-dong","addrL":"Street address + building / unit","addrPh":"e.g. 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"Please enter the recipient name.","addrNeed":"Please enter the address.","memoL":"Delivery memo (optional)","memoPh":"e.g. Leave at the front door","memo1":"Front door","memo2":"Security office","memo3":"Parcel box","priv":"🔒 Used only for delivery. Your details are encrypted and kept private.","urlNote":"This link never contains your name, phone or address.","submit":"Send address & order now","sending":"Sending…","doneTitle":"Your address has arrived!","doneSub":"We will place the order as soon as we check it. No need to send it again.","doneMask":"Recipient","doneAddr":"Address","donePhone":"Phone","photoDone":"📷 1 address photo attached","already":"Already submitted","alreadySub":"We already have your delivery address. Sit back and wait!","errNet":"Could not send. Please try again in a moment.","errLast4":"The last 4 digits do not match. Please check again.","errRate":"Too many attempts. Please try again shortly.","errBad":"Could not send. Please check the details.","modeVoice":"🎤 Say it","voiceHint":"Tap the red button and say your address. When you finish, tap [Send voice]. (up to 60 sec)","voiceStart":"🔴 Start recording","voiceStop":"Send voice","voiceCancel":"Cancel","voiceRec":"Recording…","voiceDone":"✅ Voice received! We'll write down your address.","voiceNeed":"Please record your address first.","voiceFail":"Could not record — please tell us by phone below 📞","floorHint":"🏠 Please add the floor / room number (e.g. 2F room 2, room 301)! Without a room number, parcels may be left on the 1st floor and get lost.","callBtn":"📞 Tell us the address by phone"},"id":{"title":"🔒 Kirim alamat pengiriman | WorldPeople","skip":"Ke konten","back":"Kembali","kick":"🔒 Alamat pengiriman aman","h":"Alamat pengiriman — satu foto cukup","sub":"Kirim alamat, kami langsung pesan. Hanya untuk pengiriman, tidak ditampilkan lengkap lagi.","badTitle":"Periksa nomor pertanyaan","badBody":"Tautan tidak valid. Silakan buka lagi dari tombol [Kirim alamat] di balasan Tanya Cepat 1 Detik.","s1":"1️⃣ Verifikasi","gateBody":"Masukkan hanya 4 digit terakhir nomor telepon yang Anda pakai saat bertanya.","gateLabel":"4 digit terakhir HP","gateBtn":"Verifikasi & lanjut","gateErr4":"Masukkan 4 digit angka.","gateOk":"Terverifikasi! Silakan kirim alamat pengiriman.","modePhoto":"📷 Foto alamat","modeText":"✍️ Ketik","photoCam":"📷 Ambil foto","photoGal":"🖼️ Pilih dari galeri","photoClear":"Hapus","photoAlt":"Pratinjau foto alamat","photoHint":"Ambil foto label paket, surat, atau catatan berisi alamat — atau pilih dari galeri. (1 foto)","photoNeed":"Tambahkan 1 foto alamat.","nameL":"Nama penerima","nameOpt":"Nama penerima (opsional)","namePh":"mis. Budi","addrL":"Alamat + gedung / unit","addrPh":"mis. 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"Masukkan nama penerima.","addrNeed":"Masukkan alamat.","memoL":"Catatan pengiriman (opsional)","memoPh":"mis. Taruh di depan pintu","memo1":"Depan pintu","memo2":"Pos keamanan","memo3":"Kotak paket","priv":"🔒 Hanya untuk pengiriman. Data dienkripsi dan dijaga kerahasiaannya.","urlNote":"Tautan ini tidak memuat nama, nomor telepon, atau alamat Anda.","submit":"Kirim alamat & pesan sekarang","sending":"Mengirim…","doneTitle":"Alamat sudah kami terima!","doneSub":"Kami pesan segera setelah dicek. Tidak perlu kirim lagi.","doneMask":"Penerima","doneAddr":"Alamat","donePhone":"Telepon","photoDone":"📷 1 foto alamat dilampirkan","already":"Sudah terkirim","alreadySub":"Kami sudah punya alamat pengiriman Anda. Tunggu saja dengan tenang!","errNet":"Gagal mengirim. Silakan coba lagi nanti.","errLast4":"4 digit terakhir tidak cocok. Periksa lagi.","errRate":"Terlalu banyak percobaan. Coba lagi sebentar.","errBad":"Gagal mengirim. Periksa isiannya.","modeVoice":"🎤 Bicara","voiceHint":"Tekan tombol merah dan sebutkan alamat Anda. Setelah selesai, tekan [Kirim suara]. (maks 60 detik)","voiceStart":"🔴 Mulai merekam","voiceStop":"Kirim suara","voiceCancel":"Batal","voiceRec":"Merekam…","voiceDone":"✅ Suara diterima! Kami tulis alamatnya.","voiceNeed":"Rekam alamat Anda dulu.","voiceFail":"Tidak bisa merekam — silakan telepon di bawah 📞","floorHint":"🏠 Tulis juga lantai / nomor kamar (mis. lantai 2 kamar 2, kamar 301)! Tanpa nomor kamar, paket bisa ditaruh di lantai 1 dan hilang.","callBtn":"📞 Telepon — sebut alamat"},"km":{"title":"🔒 ផ្ញើអាសយដ្ឋានដឹកជញ្ជូន | WorldPeople","skip":"រំលងទៅខ្លឹមសារ","back":"ត្រឡប់ក្រោយ","kick":"🔒 បញ្ចូលអាសយដ្ឋានដឹកជញ្ជូនដោយសុវត្ថិភាព","h":"អាសយដ្ឋានដឹកជញ្ជូន — រូបថតមួយគ្រប់គ្រាន់","sub":"ផ្ញើអាសយដ្ឋាន យើងនឹងកម្មង់ភ្លាម។ ប្រើសម្រាប់តែការដឹកជញ្ជូន ហើយមិនបង្ហាញពេញលេញវិញទេ។","badTitle":"សូមពិនិត្យលេខសំណួរ","badBody":"តំណមិនត្រឹមត្រូវ។ សូមបើកឡើងវិញពីប៊ូតុង [ផ្ញើអាសយដ្ឋាន] ក្នុងចម្លើយសំណួរ ១ វិនាទី។","s1":"1️⃣ ផ្ទៀងផ្ទាត់","gateBody":"បញ្ចូលតែ ៤ ខ្ទង់ចុងក្រោយនៃលេខទូរស័ព្ទដែលអ្នកប្រើពេលសួរ។","gateLabel":"៤ ខ្ទង់ចុងក្រោយ","gateBtn":"ផ្ទៀងផ្ទាត់ ហើយបន្ត","gateErr4":"សូមបញ្ចូលលេខ ៤ ខ្ទង់។","gateOk":"បានផ្ទៀងផ្ទាត់! សូមផ្ញើអាសយដ្ឋានដឹកជញ្ជូន។","modePhoto":"📷 រូបថតអាសយដ្ឋាន","modeText":"✍️ វាយអក្សរ","photoCam":"📷 ថតរូប","photoGal":"🖼️ ជ្រើសពីវិចិត្រសាល","photoClear":"លុប","photoAlt":"មើលរូបអាសយដ្ឋានជាមុន","photoHint":"ថត ឬជ្រើសរូបស្លាកកញ្ចប់ សំបុត្រ ឬក្រដាសសរសេរអាសយដ្ឋាន។ (១ រូប)","photoNeed":"សូមបន្ថែមរូបអាសយដ្ឋាន ១។","nameL":"ឈ្មោះអ្នកទទួល","nameOpt":"ឈ្មោះអ្នកទទួល (ស្រេចចិត្ត)","namePh":"ឧ. សុខា","addrL":"អាសយដ្ឋាន + អគារ / បន្ទប់","addrPh":"ឧ. 101-1004, 12 …-ro, ស្រុក Dalseong, Daegu","nameNeed":"សូមបញ្ចូលឈ្មោះអ្នកទទួល។","addrNeed":"សូមបញ្ចូលអាសយដ្ឋាន។","memoL":"កំណត់សម្គាល់ដឹកជញ្ជូន (ស្រេចចិត្ត)","memoPh":"ឧ. ដាក់នៅមុខទ្វារ","memo1":"មុខទ្វារ","memo2":"បន្ទប់សន្តិសុខ","memo3":"ទូទទួលឥវ៉ាន់","priv":"🔒 ប្រើសម្រាប់តែការដឹកជញ្ជូន។ ព័ត៌មានត្រូវបានអ៊ិនគ្រីប និងរក្សាជាការសម្ងាត់។","urlNote":"តំណនេះមិនមានឈ្មោះ លេខទូរស័ព្ទ ឬអាសយដ្ឋានរបស់អ្នកទេ។","submit":"ផ្ញើអាសយដ្ឋាន ហើយកម្មង់ភ្លាម","sending":"កំពុងផ្ញើ…","doneTitle":"បានទទួលអាសយដ្ឋានហើយ!","doneSub":"យើងនឹងកម្មង់ភ្លាមៗបន្ទាប់ពីពិនិត្យរួច។ មិនចាំបាច់ផ្ញើម្តងទៀតទេ។","doneMask":"អ្នកទទួល","doneAddr":"អាសយដ្ឋាន","donePhone":"ទូរស័ព្ទ","photoDone":"📷 បានភ្ជាប់រូបអាសយដ្ឋាន ១","already":"បានផ្ញើរួចហើយ","alreadySub":"យើងមានអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នកហើយ។ រង់ចាំដោយសុខចិត្ត!","errNet":"ផ្ញើមិនបាន។ សូមព្យាយាមម្តងទៀត។","errLast4":"៤ ខ្ទង់ចុងក្រោយមិនត្រូវគ្នា។ សូមពិនិត្យម្តងទៀត។","errRate":"សាកច្រើនដងពេក។ សូមព្យាយាមម្តងទៀតបន្តិចទៀត។","errBad":"ផ្ញើមិនបាន។ សូមពិនិត្យព័ត៌មាន។","modeVoice":"🎤 និយាយ","voiceHint":"ចុចប៊ូតុងក្រហម រួចនិយាយអាសយដ្ឋាន។ និយាយរួច ចុច [ផ្ញើសំឡេង]។ (អតិបរមា ៦០ វិនាទី)","voiceStart":"🔴 ចាប់ផ្តើមថតសំឡេង","voiceStop":"ផ្ញើសំឡេង","voiceCancel":"បោះបង់","voiceRec":"កំពុងថតសំឡេង…","voiceDone":"✅ បានទទួលសំឡេង! យើងកត់អាសយដ្ឋានភ្លាម","voiceNeed":"សូមថតសំឡេងអាសយដ្ឋានជាមុនសិន។","voiceFail":"ថតសំឡេងមិនបាន — សូមទូរស័ព្ទប្រាប់អាសយដ្ឋានខាងក្រោម 📞","floorHint":"🏠 សូមសរសេរជាន់ / លេខបន្ទប់បន្ថែម (ឧ. ជាន់ ២ បន្ទប់ ២, បន្ទប់ ៣០១)! បើគ្មានលេខបន្ទប់ ទំនិញអាចដាក់នៅជាន់ ១ ហើយបាត់បង់បាន។","callBtn":"📞 ទូរស័ព្ទប្រាប់អាសយដ្ឋាន"},"my":{"title":"🔒 ပို့ဆောင်ရေးလိပ်စာ ပို့ရန် | WorldPeople","skip":"အကြောင်းအရာသို့ ကျော်သွားရန်","back":"နောက်သို့","kick":"🔒 ပို့ဆောင်ရေးလိပ်စာ လုံခြုံစွာထည့်ရန်","h":"လိပ်စာ — ဓာတ်ပုံတစ်ပုံနှင့် ပြီးပါပြီ","sub":"လိပ်စာပို့လိုက်ရင် ကျွန်ုပ်တို့ ချက်ချင်းမှာယူပါမယ်။ ပို့ဆောင်ရေးအတွက်သာ သုံးပြီး အပြည့်အစုံ ပြန်မပြပါ။","badTitle":"မေးခွန်းနံပါတ်ကို စစ်ဆေးပါ","badBody":"လင့်ခ် မမှန်ကန်ပါ။ ၁ စက္ကန့် မေးခွန်း အဖြေရှိ [လိပ်စာပို့ရန်] ခလုတ်မှ ပြန်ဖွင့်ပါ။","s1":"1️⃣ အတည်ပြုရန်","gateBody":"မေးခွန်းမေးစဉ် သုံးခဲ့သော ဖုန်းနံပါတ်၏ နောက်ဆုံး ၄ လုံးကိုသာ ရိုက်ထည့်ပါ။","gateLabel":"ဖုန်းနံပါတ် နောက်ဆုံး ၄ လုံး","gateBtn":"အတည်ပြု၍ ဆက်လုပ်ရန်","gateErr4":"ဂဏန်း ၄ လုံး ရိုက်ထည့်ပါ။","gateOk":"အတည်ပြုပြီးပါပြီ! ပို့ဆောင်ရေးလိပ်စာကို ပို့ပါ။","modePhoto":"📷 လိပ်စာ ဓာတ်ပုံ","modeText":"✍️ ကိုယ်တိုင်ရိုက်ရန်","photoCam":"📷 ဓာတ်ပုံရိုက်ရန်","photoGal":"🖼️ အယ်လ်ဘမ်မှ ရွေးရန်","photoClear":"ဖယ်ရှားရန်","photoAlt":"လိပ်စာ ဓာတ်ပုံ အစမ်းမြင်ကွင်း","photoHint":"လိပ်စာပါသော ပစ္စည်းတွဲကြိုး၊ စာ သို့မဟုတ် မှတ်စုကို ဓာတ်ပုံရိုက်ပါ — သို့မဟုတ် အယ်လ်ဘမ်မှ ရွေးပါ။ (၁ ပုံ)","photoNeed":"လိပ်စာ ဓာတ်ပုံ ၁ ပုံ ထည့်ပါ။","nameL":"လက်ခံသူ အမည်","nameOpt":"လက်ခံသူ အမည် (ရွေးချယ်နိုင်)","namePh":"ဥပမာ အောင်မင်း","addrL":"လိပ်စာ + အဆောက်အဦ / အခန်း","addrPh":"ဥပမာ 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"လက်ခံသူအမည် ရိုက်ထည့်ပါ။","addrNeed":"လိပ်စာ ရိုက်ထည့်ပါ။","memoL":"ပို့ဆောင်ရေး မှတ်ချက် (ရွေးချယ်နိုင်)","memoPh":"ဥပမာ တံခါးရှေ့တွင် ထားပါ","memo1":"တံခါးရှေ့","memo2":"လုံခြုံရေးရုံး","memo3":"ပစ္စည်းထုတ်ပုံး","priv":"🔒 ပို့ဆောင်ရေးအတွက်သာ သုံးသည်။ ကိုယ်ရေးအချက်အလက်ကို စာဝှက်ပြီး လျှို့ဝှက်ထားသည်။","urlNote":"ဤလင့်ခ်တွင် အမည်၊ ဖုန်း သို့မဟုတ် လိပ်စာ မပါဝင်ပါ။","submit":"လိပ်စာပို့၍ ချက်ချင်းမှာယူရန်","sending":"ပို့နေသည်…","doneTitle":"လိပ်စာ ရောက်လာပါပြီ!","doneSub":"စစ်ဆေးပြီးတာနဲ့ ချက်ချင်းမှာယူပါမယ်။ ထပ်ပို့စရာ မလိုပါ။","doneMask":"လက်ခံသူ","doneAddr":"လိပ်စာ","donePhone":"ဖုန်း","photoDone":"📷 လိပ်စာ ဓာတ်ပုံ ၁ ပုံ ပါပြီ","already":"ပို့ပြီးသားပါ","alreadySub":"ပို့ဆောင်ရေးလိပ်စာ ရရှိပြီးသားပါ။ စိတ်အေးအေးနဲ့ စောင့်ပါ!","errNet":"ပို့မရပါ။ ခဏနေရင် ထပ်စမ်းပါ။","errLast4":"နောက်ဆုံး ၄ လုံး မကိုက်ညီပါ။ ပြန်စစ်ပါ။","errRate":"ကြိုးစားမှု များလွန်းပါသည်။ ခဏနေရင် ထပ်စမ်းပါ။","errBad":"ပို့မရပါ။ အချက်အလက်ကို ပြန်စစ်ပါ။","modeVoice":"🎤 ပြောပါ","voiceHint":"အနီရောင်ခလုတ်ကို နှိပ်ပြီး လိပ်စာကို ပြောပါ။ ပြီးရင် [အသံပို့ပါ] ကို နှိပ်ပါ။ (အများဆုံး ၆၀ စက္ကန့်)","voiceStart":"🔴 အသံသွင်းစတင်","voiceStop":"အသံပို့ပါ","voiceCancel":"ပယ်ဖျက်","voiceRec":"အသံသွင်းနေသည်…","voiceDone":"✅ အသံ ရပါပြီ! လိပ်စာ ချရေးပေးပါမည်။","voiceNeed":"အရင်ဆုံး လိပ်စာကို အသံသွင်းပါ။","voiceFail":"အသံ မသွင်းနိုင်ပါ — အောက်ပါနံပါတ်သို့ ဖုန်းဆက်ပါ 📞","floorHint":"🏠 အထပ် / အခန်းနံပါတ် (ဥပမာ ၂ လွှာ အခန်း ၂၊ အခန်း ၃၀၁) ကိုပါ ထည့်ရေးပါ! အခန်းနံပါတ်မရှိရင် ပစ္စည်းကို ၁ လွှာမှာ ချထားပြီး ပျောက်နိုင်ပါတယ်။","callBtn":"📞 ဖုန်းဆက် — လိပ်စာပြောပါ"},"lo":{"title":"🔒 ສົ່ງທີ່ຢູ່ຈັດສົ່ງ | WorldPeople","skip":"ຂ້າມໄປເນື້ອຫາ","back":"ກັບຄືນ","kick":"🔒 ປ້ອນທີ່ຢູ່ຈັດສົ່ງຢ່າງປອດໄພ","h":"ທີ່ຢູ່ຈັດສົ່ງ — ຖ່າຍຮູບດຽວກໍພໍ","sub":"ສົ່ງທີ່ຢູ່ແລ້ວ ເຮົາຈະສັ່ງຊື້ທັນທີ. ໃຊ້ພຽງເພື່ອການຈັດສົ່ງ ແລະ ຈະບໍ່ສະແດງເຕັມຄືນ.","badTitle":"ກະລຸນາກວດເລກຄຳຖາມ","badBody":"ລິ້ງບໍ່ຖືກຕ້ອງ. ກະລຸນາເປີດໃໝ່ຈາກປຸ່ມ [ສົ່ງທີ່ຢູ່] ໃນຄຳຕອບຂອງຄຳຖາມ 1 ວິນາທີ.","s1":"1️⃣ ຢືນຢັນຕົວຕົນ","gateBody":"ປ້ອນພຽງ 4 ຕົວເລກທ້າຍຂອງເບີໂທທີ່ໃຊ້ຕອນຖາມ.","gateLabel":"4 ຕົວເລກທ້າຍເບີໂທ","gateBtn":"ຢືນຢັນແລ້ວສືບຕໍ່","gateErr4":"ກະລຸນາປ້ອນຕົວເລກ 4 ຕົວ.","gateOk":"ຢືນຢັນແລ້ວ! ສົ່ງທີ່ຢູ່ຈັດສົ່ງໄດ້ເລີຍ.","modePhoto":"📷 ຖ່າຍຮູບທີ່ຢູ່","modeText":"✍️ ພິມເອງ","photoCam":"📷 ຖ່າຍຮູບ","photoGal":"🖼️ ເລືອກຈາກອາລະບັ້ມ","photoClear":"ເອົາອອກ","photoAlt":"ເບິ່ງຮູບທີ່ຢູ່ກ່ອນ","photoHint":"ຖ່າຍ ຫຼື ເລືອກຮູບປ້າຍພັດສະດຸ, ຈົດໝາຍ ຫຼື ເຈ້ຍທີ່ຂຽນທີ່ຢູ່. (1 ຮູບ)","photoNeed":"ກະລຸນາເພີ່ມຮູບທີ່ຢູ່ 1 ຮູບ.","nameL":"ຊື່ຜູ້ຮັບ","nameOpt":"ຊື່ຜູ້ຮັບ (ບໍ່ບັງຄັບ)","namePh":"ເຊັ່ນ ສົມສັກ","addrL":"ທີ່ຢູ່ + ອາຄານ / ຫ້ອງ","addrPh":"ເຊັ່ນ 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"ກະລຸນາປ້ອນຊື່ຜູ້ຮັບ.","addrNeed":"ກະລຸນາປ້ອນທີ່ຢູ່.","memoL":"ໝາຍເຫດການຈັດສົ່ງ (ບໍ່ບັງຄັບ)","memoPh":"ເຊັ່ນ ວາງໄວ້ໜ້າປະຕູ","memo1":"ໜ້າປະຕູ","memo2":"ຫ້ອງຍາມ","memo3":"ຕູ້ພັດສະດຸ","priv":"🔒 ໃຊ້ພຽງເພື່ອການຈັດສົ່ງ. ຂໍ້ມູນຖືກເຂົ້າລະຫັດ ແລະ ເກັບເປັນຄວາມລັບ.","urlNote":"ລິ້ງນີ້ບໍ່ມີຊື່, ເບີໂທ ຫຼື ທີ່ຢູ່ຂອງເຈົ້າ.","submit":"ສົ່ງທີ່ຢູ່ແລ້ວສັ່ງຊື້ທັນທີ","sending":"ກຳລັງສົ່ງ…","doneTitle":"ໄດ້ຮັບທີ່ຢູ່ແລ້ວ!","doneSub":"ກວດສອບແລ້ວ ເຮົາຈະສັ່ງຊື້ໃຫ້ທັນທີ. ບໍ່ຕ້ອງສົ່ງຊ້ຳ.","doneMask":"ຜູ້ຮັບ","doneAddr":"ທີ່ຢູ່","donePhone":"ໂທລະສັບ","photoDone":"📷 ແນບຮູບທີ່ຢູ່ 1 ຮູບແລ້ວ","already":"ສົ່ງແລ້ວ","alreadySub":"ເຮົາໄດ້ຮັບທີ່ຢູ່ຈັດສົ່ງແລ້ວ. ລໍຖ້າສະບາຍໆໄດ້ເລີຍ!","errNet":"ສົ່ງບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.","errLast4":"4 ຕົວເລກທ້າຍບໍ່ຕົງກັນ. ກະລຸນາກວດຄືນ.","errRate":"ລອງຫຼາຍເທື່ອເກີນໄປ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.","errBad":"ສົ່ງບໍ່ໄດ້. ກະລຸນາກວດຂໍ້ມູນ.","modeVoice":"🎤 ເວົ້າ","voiceHint":"ກົດປຸ່ມສີແດງແລ້ວເວົ້າທີ່ຢູ່. ເວົ້າແລ້ວ ກົດ [ສົ່ງສຽງ]. (ສູງສຸດ 60 ວິນາທີ)","voiceStart":"🔴 ເລີ່ມບັນທຶກສຽງ","voiceStop":"ສົ່ງສຽງ","voiceCancel":"ຍົກເລີກ","voiceRec":"ກຳລັງບັນທຶກ…","voiceDone":"✅ ໄດ້ຮັບສຽງແລ້ວ! ເຮົາຂຽນທີ່ຢູ່ໃຫ້","voiceNeed":"ກະລຸນາບັນທຶກທີ່ຢູ່ດ້ວຍສຽງກ່ອນ.","voiceFail":"ບັນທຶກສຽງບໍ່ໄດ້ — ກະລຸນາໂທບອກທີ່ຢູ່ຢູ່ລຸ່ມນີ້ 📞","floorHint":"🏠 ກະລຸນາເພີ່ມຊັ້ນ / ເລກຫ້ອງ (ເຊັ່ນ ຊັ້ນ 2 ຫ້ອງ 2, ຫ້ອງ 301)! ຖ້າບໍ່ມີເລກຫ້ອງ ສິນຄ້າອາດຖືກວາງໄວ້ຊັ້ນ 1 ແລ້ວຫາຍໄດ້.","callBtn":"📞 ໂທ — ບອກທີ່ຢູ່"},"si":{"title":"🔒 බෙදාහැරීමේ ලිපිනය යවන්න | WorldPeople","skip":"අන්තර්ගතයට යන්න","back":"ආපසු","kick":"🔒 ආරක්ෂිතව බෙදාහැරීමේ ලිපිනය ඇතුළත් කරන්න","h":"ලිපිනය — එක පින්තූරයක් ප්‍රමාණවත්","sub":"ලිපිනය එවන්න, අපි වහාම ඇණවුම් කරමු. බෙදාහැරීමට පමණක් භාවිතා කරන අතර සම්පූර්ණයෙන් නැවත නොපෙන්වයි.","badTitle":"විමසුම් අංකය පරීක්ෂා කරන්න","badBody":"සබැඳිය වැරදියි. තත්පර 1 විමසුමේ පිළිතුරේ [ලිපිනය යවන්න] බොත්තමෙන් නැවත විවෘත කරන්න.","s1":"1️⃣ ඔබව තහවුරු කරන්න","gateBody":"විමසීමේදී භාවිතා කළ දුරකථන අංකයේ අවසන් ඉලක්කම් 4 පමණක් ලියන්න.","gateLabel":"දුරකථනයේ අවසන් ඉලක්කම් 4","gateBtn":"තහවුරු කර ඉදිරියට","gateErr4":"ඉලක්කම් 4ක් ලියන්න.","gateOk":"තහවුරු විය! දැන් බෙදාහැරීමේ ලිපිනය එවන්න.","modePhoto":"📷 ලිපිනයේ ඡායාරූපය","modeText":"✍️ ටයිප් කරන්න","photoCam":"📷 ඡායාරූප ගන්න","photoGal":"🖼️ ගැලරියෙන් තෝරන්න","photoClear":"ඉවත් කරන්න","photoAlt":"ලිපින ඡායාරූප පෙරදසුන","photoHint":"ලිපිනය සහිත පාර්සල් ලේබලය, ලිපිය හෝ සටහන ඡායාරූප ගන්න — නැත්නම් ගැලරියෙන් තෝරන්න. (ඡායාරූප 1)","photoNeed":"ලිපින ඡායාරූපයක් එකතු කරන්න.","nameL":"ලබන්නාගේ නම","nameOpt":"ලබන්නාගේ නම (විකල්ප)","namePh":"උදා. කමල්","addrL":"ලිපිනය + ගොඩනැගිල්ල / ඒකකය","addrPh":"උදා. 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"ලබන්නාගේ නම ලියන්න.","addrNeed":"ලිපිනය ලියන්න.","memoL":"බෙදාහැරීමේ සටහන (විකල්ප)","memoPh":"උදා. දොරකඩ ඉදිරිපිට තබන්න","memo1":"දොරකඩ","memo2":"ආරක්ෂක කාර්යාලය","memo3":"පාර්සල් පෙට්ටිය","priv":"🔒 බෙදාහැරීමට පමණක් භාවිතා වේ. විස්තර සංකේතනය කර රහසිගතව තබා ගනී.","urlNote":"මෙම සබැඳියේ ඔබේ නම, දුරකථනය හෝ ලිපිනය නොමැත.","submit":"ලිපිනය එවා දැන්ම ඇණවුම් කරන්න","sending":"යවමින්…","doneTitle":"ලිපිනය ලැබුණි!","doneSub":"පරීක්ෂා කළ වහාම ඇණවුම් කරමු. නැවත යැවීමට අවශ්‍ය නැත.","doneMask":"ලබන්නා","doneAddr":"ලිපිනය","donePhone":"දුරකථනය","photoDone":"📷 ලිපින ඡායාරූප 1ක් අමුණා ඇත","already":"දැනටමත් යවා ඇත","alreadySub":"ඔබේ බෙදාහැරීමේ ලිපිනය අපට ඇත. නිදහසේ රැඳී සිටින්න!","errNet":"යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න.","errLast4":"අවසන් ඉලක්කම් 4 නොගැලපේ. නැවත පරීක්ෂා කරන්න.","errRate":"උත්සාහ ඉතා වැඩියි. ටිකකින් නැවත උත්සාහ කරන්න.","errBad":"යැවීමට නොහැකි විය. විස්තර පරීක්ෂා කරන්න.","modeVoice":"🎤 කතා කරන්න","voiceHint":"රතු බොත්තම ඔබා ලිපිනය කියන්න. අවසන් වූ පසු [හඬ යවන්න] ඔබන්න. (විනාඩියක් දක්වා)","voiceStart":"🔴 පටිගත කිරීම අරඹන්න","voiceStop":"හඬ යවන්න","voiceCancel":"අවලංගු","voiceRec":"පටිගත වෙමින්…","voiceDone":"✅ හඬ ලැබුණි! අපි ලිපිනය ලියාගන්නම්.","voiceNeed":"පළමුව ලිපිනය හඬින් පටිගත කරන්න.","voiceFail":"පටිගත කළ නොහැක — පහත අංකයට කතා කර ලිපිනය කියන්න 📞","floorHint":"🏠 මහල / කාමර අංකය (උදා. 2 වන මහල කාමර 2, කාමර 301) ද ලියන්න! කාමර අංකය නැත්නම් භාණ්ඩය 1 වන මහලේ තබා දැමීමෙන් නැති විය හැක.","callBtn":"📞 අමතන්න — ලිපිනය කියන්න"},"hi":{"title":"🔒 डिलीवरी पता भेजें | WorldPeople","skip":"मुख्य सामग्री पर जाएँ","back":"वापस","kick":"🔒 सुरक्षित डिलीवरी पता","h":"डिलीवरी पता — एक फ़ोटो ही काफ़ी है","sub":"पता भेजिए, हम तुरंत ऑर्डर कर देंगे। सिर्फ़ डिलीवरी के लिए इस्तेमाल होता है, पूरा पता दोबारा नहीं दिखाया जाता।","badTitle":"कृपया पूछताछ नंबर जाँचें","badBody":"यह लिंक सही नहीं है। 1-सेकंड पूछताछ के जवाब में [पता भेजें] बटन से दोबारा खोलें।","s1":"1️⃣ पुष्टि करें","gateBody":"पूछताछ के समय इस्तेमाल किए फ़ोन नंबर के सिर्फ़ आख़िरी 4 अंक लिखें।","gateLabel":"फ़ोन के आख़िरी 4 अंक","gateBtn":"पुष्टि करें और आगे बढ़ें","gateErr4":"कृपया 4 अंक लिखें।","gateOk":"पुष्टि हो गई! अब डिलीवरी पता भेजें।","modePhoto":"📷 पते की फ़ोटो","modeText":"✍️ ख़ुद लिखें","photoCam":"📷 फ़ोटो लें","photoGal":"🖼️ गैलरी से चुनें","photoClear":"हटाएँ","photoAlt":"पते की फ़ोटो का पूर्वावलोकन","photoHint":"पता लिखा पार्सल लेबल, चिट्ठी या नोट की फ़ोटो लें — या गैलरी से चुनें। (1 फ़ोटो)","photoNeed":"कृपया पते की 1 फ़ोटो जोड़ें।","nameL":"पाने वाले का नाम","nameOpt":"पाने वाले का नाम (वैकल्पिक)","namePh":"जैसे राहुल","addrL":"पता + बिल्डिंग / यूनिट","addrPh":"जैसे 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"कृपया पाने वाले का नाम लिखें।","addrNeed":"कृपया पता लिखें।","memoL":"डिलीवरी नोट (वैकल्पिक)","memoPh":"जैसे दरवाज़े के सामने रखें","memo1":"दरवाज़े के सामने","memo2":"सिक्योरिटी ऑफ़िस","memo3":"पार्सल बॉक्स","priv":"🔒 सिर्फ़ डिलीवरी के लिए। आपकी जानकारी एन्क्रिप्ट कर गोपनीय रखी जाती है।","urlNote":"इस लिंक में आपका नाम, फ़ोन या पता नहीं होता।","submit":"पता भेजें और अभी ऑर्डर करें","sending":"भेज रहे हैं…","doneTitle":"पता मिल गया!","doneSub":"जाँचते ही हम ऑर्डर कर देंगे। दोबारा भेजने की ज़रूरत नहीं।","doneMask":"पाने वाला","doneAddr":"पता","donePhone":"फ़ोन","photoDone":"📷 पते की 1 फ़ोटो जुड़ी है","already":"पहले ही भेज दिया गया है","alreadySub":"हमारे पास आपका डिलीवरी पता है। आराम से इंतज़ार करें!","errNet":"भेजा नहीं जा सका। थोड़ी देर बाद फिर कोशिश करें।","errLast4":"आख़िरी 4 अंक मेल नहीं खा रहे। फिर जाँचें।","errRate":"बहुत ज़्यादा कोशिशें हुईं। थोड़ी देर बाद कोशिश करें।","errBad":"भेजा नहीं जा सका। जानकारी जाँचें।","modeVoice":"🎤 बोलें","voiceHint":"लाल बटन दबाएँ और अपना पता बोलें। बोलने के बाद [आवाज़ भेजें] दबाएँ। (अधिकतम 60 सेकंड)","voiceStart":"🔴 रिकॉर्डिंग शुरू करें","voiceStop":"आवाज़ भेजें","voiceCancel":"रद्द करें","voiceRec":"रिकॉर्ड हो रहा है…","voiceDone":"✅ आवाज़ मिल गई! हम पता लिख लेंगे।","voiceNeed":"कृपया पहले पता बोलकर रिकॉर्ड करें।","voiceFail":"रिकॉर्ड नहीं हो पा रहा — कृपया नीचे दिए नंबर पर कॉल करके पता बताएँ 📞","floorHint":"🏠 मंज़िल / कमरा नंबर (जैसे 2वीं मंज़िल कमरा 2, कमरा 301) भी ज़रूर लिखें! कमरा नंबर न हो तो सामान 1ली मंज़िल पर छूटकर खो सकता है।","callBtn":"📞 कॉल करें — पता बताएँ"},"uz":{"title":"🔒 Yetkazib berish manzilini yuborish | WorldPeople","skip":"Kontentga o'tish","back":"Orqaga","kick":"🔒 Yetkazib berish manzili xavfsiz","h":"Manzil — bitta rasm kifoya","sub":"Manzilni yuboring, darhol buyurtma qilamiz. Faqat yetkazib berish uchun ishlatiladi, to'liq qayta ko'rsatilmaydi.","badTitle":"So'rov raqamini tekshiring","badBody":"Havola noto'g'ri. 1 soniyalik so'rov javobidagi [Manzilni yuborish] tugmasidan qayta oching.","s1":"1️⃣ Tasdiqlash","gateBody":"So'rovda ishlatgan telefon raqamingizning faqat oxirgi 4 raqamini kiriting.","gateLabel":"Telefonning oxirgi 4 raqami","gateBtn":"Tasdiqlash va davom etish","gateErr4":"4 ta raqam kiriting.","gateOk":"Tasdiqlandi! Endi yetkazib berish manzilini yuboring.","modePhoto":"📷 Manzil rasmi","modeText":"✍️ O'zingiz yozish","photoCam":"📷 Rasmga olish","photoGal":"🖼️ Galereyadan tanlash","photoClear":"Olib tashlash","photoAlt":"Manzil rasmi ko'rinishi","photoHint":"Manzilli posilka yorlig'i, xat yoki eslatma rasmini oling — yoki galereyadan tanlang. (1 rasm)","photoNeed":"Manzil rasmidan 1 tasini qo'shing.","nameL":"Qabul qiluvchi ismi","nameOpt":"Qabul qiluvchi ismi (ixtiyoriy)","namePh":"mas. Aziz","addrL":"Manzil + bino / xona","addrPh":"mas. 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"Qabul qiluvchi ismini kiriting.","addrNeed":"Manzilni kiriting.","memoL":"Yetkazib berish izohi (ixtiyoriy)","memoPh":"mas. Eshik oldiga qo'ying","memo1":"Eshik oldi","memo2":"Qorovulxona","memo3":"Posilka qutisi","priv":"🔒 Faqat yetkazib berish uchun. Ma'lumotlar shifrlanadi va maxfiy saqlanadi.","urlNote":"Ushbu havolada ism, telefon yoki manzil yo'q.","submit":"Manzilni yuborib darhol buyurtma qilish","sending":"Yuborilmoqda…","doneTitle":"Manzil qabul qilindi!","doneSub":"Tekshirgach darhol buyurtma qilamiz. Qayta yuborish shart emas.","doneMask":"Qabul qiluvchi","doneAddr":"Manzil","donePhone":"Telefon","photoDone":"📷 1 ta manzil rasmi biriktirildi","already":"Allaqachon yuborilgan","alreadySub":"Yetkazib berish manzilingiz bizda bor. Xotirjam kuting!","errNet":"Yuborilmadi. Birozdan so'ng qayta urinib ko'ring.","errLast4":"Oxirgi 4 raqam mos kelmadi. Qayta tekshiring.","errRate":"Juda ko'p urinish. Birozdan so'ng qayta urinib ko'ring.","errBad":"Yuborilmadi. Ma'lumotlarni tekshiring.","modeVoice":"🎤 Ayting","voiceHint":"Qizil tugmani bosib manzilni ayting. Tugatgach [Ovozni yuborish] ni bosing. (ko'pi bilan 60 soniya)","voiceStart":"🔴 Yozishni boshlash","voiceStop":"Ovozni yuborish","voiceCancel":"Bekor qilish","voiceRec":"Yozilmoqda…","voiceDone":"✅ Ovoz qabul qilindi! Manzilni yozib olamiz.","voiceNeed":"Avval manzilni ovoz bilan yozib oling.","voiceFail":"Yozib bo'lmadi — iltimos, pastdagi raqamga qo'ng'iroq qilib manzilni ayting 📞","floorHint":"🏠 Qavat / xona raqamini (mas. 2-qavat 2-xona, 301-xona) ham yozing! Xona raqami bo'lmasa, buyum 1-qavatda qolib ketishi mumkin.","callBtn":"📞 Qo'ng'iroq — manzilni ayting"},"ru":{"title":"🔒 Отправить адрес доставки | WorldPeople","skip":"Перейти к содержимому","back":"Назад","kick":"🔒 Безопасный ввод адреса доставки","h":"Адрес доставки — достаточно одной фотографии","sub":"Пришлите адрес, и мы сразу оформим заказ. Используется только для доставки и больше не показывается полностью.","badTitle":"Проверьте номер обращения","badBody":"Ссылка недействительна. Откройте её заново кнопкой [Отправить адрес] в ответе на быстрое обращение.","s1":"1️⃣ Подтверждение","gateBody":"Введите только последние 4 цифры телефона, который вы указали при обращении.","gateLabel":"Последние 4 цифры телефона","gateBtn":"Подтвердить и продолжить","gateErr4":"Введите 4 цифры.","gateOk":"Подтверждено! Теперь отправьте адрес доставки.","modePhoto":"📷 Фото адреса","modeText":"✍️ Ввести вручную","photoCam":"📷 Сфотографировать","photoGal":"🖼️ Выбрать из галереи","photoClear":"Убрать","photoAlt":"Предпросмотр фото адреса","photoHint":"Сфотографируйте этикетку посылки, письмо или записку с адресом — или выберите из галереи. (1 фото)","photoNeed":"Добавьте одну фотографию адреса.","nameL":"Имя получателя","nameOpt":"Имя получателя (необязательно)","namePh":"напр. Иван","addrL":"Адрес + здание / квартира","addrPh":"напр. 101-1004, 12 …-ro, Dalseong-gun, Daegu","nameNeed":"Введите имя получателя.","addrNeed":"Введите адрес.","memoL":"Комментарий к доставке (необязательно)","memoPh":"напр. Оставьте у двери","memo1":"У двери","memo2":"Охрана","memo3":"Почтовый ящик","priv":"🔒 Только для доставки. Данные шифруются и хранятся конфиденциально.","urlNote":"В этой ссылке нет вашего имени, телефона или адреса.","submit":"Отправить адрес и заказать сейчас","sending":"Отправка…","doneTitle":"Адрес получен!","doneSub":"Оформим заказ, как только проверим. Повторно отправлять не нужно.","doneMask":"Получатель","doneAddr":"Адрес","donePhone":"Телефон","photoDone":"📷 Прикреплено 1 фото адреса","already":"Уже отправлено","alreadySub":"Адрес доставки у нас уже есть. Спокойно ждите!","errNet":"Не удалось отправить. Попробуйте ещё раз.","errLast4":"Последние 4 цифры не совпадают. Проверьте ещё раз.","errRate":"Слишком много попыток. Попробуйте через минуту.","errBad":"Не удалось отправить. Проверьте данные.","modeVoice":"🎤 Голосом","voiceHint":"Нажмите красную кнопку и продиктуйте адрес. Закончили — нажмите [Отправить голос]. (до 60 секунд)","voiceStart":"🔴 Начать запись","voiceStop":"Отправить голос","voiceCancel":"Отмена","voiceRec":"Запись…","voiceDone":"✅ Голос получен! Мы запишем адрес.","voiceNeed":"Сначала запишите адрес голосом.","voiceFail":"Не удалось записать — позвоните и продиктуйте адрес по номеру ниже 📞","floorHint":"🏠 Обязательно укажите этаж и номер комнаты (напр. 2 этаж, комната 2; комната 301)! Без номера комнаты посылку могут оставить на 1 этаже, и она потеряется.","callBtn":"📞 Позвонить — скажу адрес"},"ko":{"title":"🔒 배송지 보내기 | WorldPeople","skip":"본문으로 건너뛰기","back":"뒤로","kick":"🔒 안전한 배송지 입력","h":"배송지, 사진 한 장이면 끝나요","sub":"주소를 보내면 바로 주문할게요. 배송 목적으로만 쓰고, 화면에 그대로 다시 보여 드리지 않아요.","badTitle":"문의번호를 확인해 주세요","badBody":"링크가 올바르지 않아요. 1초 문의 답장의 [배송지 보내기] 버튼으로 다시 열어 주세요.","s1":"1️⃣ 본인 확인","gateBody":"문의하실 때 적은 휴대폰 번호의 뒤 4자리만 넣어 주세요.","gateLabel":"휴대폰 뒤 4자리","gateBtn":"확인하고 계속","gateErr4":"뒤 4자리 숫자를 넣어 주세요.","gateOk":"확인되었어요! 배송지를 보내 주세요.","modePhoto":"📷 주소 사진 찍기","modeText":"✍️ 직접 쓰기","photoCam":"📷 사진 찍기","photoGal":"🖼️ 앨범에서 고르기","photoClear":"빼기","photoAlt":"주소 사진 미리보기","photoHint":"주소가 적힌 택배 송장·우편물·메모를 찍거나 앨범에서 골라 주세요. (1장)","photoNeed":"주소 사진을 한 장 찍어 올려 주세요.","nameL":"받는 분 이름","nameOpt":"받는 분 이름 (선택)","namePh":"예) 홍길동","addrL":"도로명·지번 주소 + 동·호수","addrPh":"예) 대구 달성군 논공읍 …로 12, 101동 1004호","nameNeed":"받는 분 이름을 적어 주세요.","addrNeed":"주소를 적어 주세요.","memoL":"배송 메모 (선택)","memoPh":"예) 문 앞에 놓아 주세요","memo1":"문 앞","memo2":"경비실","memo3":"택배함","priv":"🔒 배송 목적으로만 사용되며 입력 정보는 암호화·비공개 처리됩니다","urlNote":"이 주소에는 이름·전화번호·주소가 담기지 않아요.","submit":"배송지 보내고 바로 주문하기","sending":"보내는 중…","doneTitle":"배송지가 도착했어요!","doneSub":"확인되는 대로 바로 주문할게요. 따로 다시 보내지 않아도 돼요.","doneMask":"받는 분","doneAddr":"주소","donePhone":"연락처","photoDone":"📷 주소 사진 1장 첨부됨","already":"이미 제출되었습니다","alreadySub":"배송지는 이미 받았어요. 안심하고 기다려 주세요!","errNet":"전송에 실패했어요. 잠시 뒤 다시 시도해 주세요.","errLast4":"휴대폰 뒤 4자리가 맞지 않아요. 다시 확인해 주세요.","errRate":"시도가 너무 많아요. 잠시 뒤 다시 시도해 주세요.","errBad":"보내지 못했어요. 내용을 확인해 주세요.","modeVoice":"🎤 말로","voiceHint":"빨간 버튼을 누르고 주소를 말해 주세요. 다 말하면 [녹음 보내기]를 누르세요. (최대 60초)","voiceStart":"🔴 녹음 시작","voiceStop":"녹음 보내기","voiceCancel":"취소","voiceRec":"녹음 중…","voiceDone":"✅ 음성 도착! 바로 주소 적을게요.","voiceNeed":"먼저 주소를 말로 녹음해 주세요.","voiceFail":"녹음할 수 없어요 — 아래 📞 전화로 주소를 알려 주세요.","floorHint":"🏠 건물 번호 뒤에 몇 층·몇 호(예: 2층 2호, 301호)도 꼭 적어 주세요! 호수가 없으면 1층에 놓여 분실될 수 있어요.","callBtn":"📞 전화로 주소 알려주기"}};
+  var LANG_MAP = { ko: 'ko', en: 'en', th: 'th', vi: 'vi', id: 'id', in: 'id', km: 'km', my: 'my', lo: 'lo', si: 'si', hi: 'hi', uz: 'uz', ru: 'ru' };
   function normLang(v) { var c = String(v || '').toLowerCase().replace(/_/g, '-').split('-')[0]; return LANG_MAP[c] || ''; }
   /* 🛠️ 2026-12-26: ?lang=vi (&inq= 와 함께) · 짧은 ?l=vi · 링크 끝 #vi 모두 즉시 그 언어로.
      (GAS 문자 링크는 70자 1통 제한 때문에 주소 끝에 #vi 로만 붙일 수 있다 — life/address.html?inq=… #vi) */
@@ -406,6 +322,10 @@ a{color:var(--brand-d)}
   var $last4 = $('last4'), $gate = $('gateForm'), $gateMsg = $('gateMsg'), $gateBtn = $('gateBtn'), $gateOk = $('gateOkMsg');
   var $addr = $('addrForm'), $submit = $('submitBtn'), $errMsg = $('errMsg'), $bad = $('badCard'), $done = $('doneCard');
   var $tabPhoto = $('tabPhoto'), $tabText = $('tabText'), $panePhoto = $('panePhoto'), $paneText = $('paneText');
+  var $tabVoice = $('tabVoice'), $paneVoice = $('paneVoice');
+  var $voiceStartBtn = $('voiceStartBtn'), $voiceAgainBtn = $('voiceAgainBtn'), $recBox = $('recBox'), $recTime = $('recTime');
+  var $recBtns = $('recBtns'), $voiceSendBtn = $('voiceSendBtn'), $voiceCancelBtn = $('voiceCancelBtn'), $voiceDoneBox = $('voiceDoneBox');
+  var $voicePlay = $('voicePlay'), $callLink = $('callLink');
   var $camInput = $('camInput'), $galInput = $('galInput'), $photoCamBtn = $('photoCamBtn'), $photoGalBtn = $('photoGalBtn'), $thumbWrap = $('thumbWrap'), $thumb = $('thumb'), $photoClear = $('photoClear');
   var $recipient = $('recipient'), $recipientPhoto = $('recipientPhoto'), $address = $('address'), $memo = $('memo'), $honey = $('website');
   var $maskedList = $('maskedList'), $mL = $('mL'), $mA = $('mA'), $mP = $('mP'), $mVal = $('mVal'), $aVal = $('aVal'), $pVal = $('pVal');
@@ -439,6 +359,7 @@ a{color:var(--brand-d)}
     document.querySelectorAll('[data-memo]').forEach(function (el) { el.textContent = d[el.getAttribute('data-memo')] || ''; });
     var ls = $('langSelect'); if (ls) ls.value = LANGS.indexOf(lang) >= 0 ? lang : 'en';
     var bk = $('backLink'); if (bk) bk.setAttribute('title', d.back || '');
+    if ($callLink) $callLink.setAttribute('href', 'call.html?lang=' + encodeURIComponent(lang) + (INQ_OK ? ('&inq=' + encodeURIComponent(INQ)) : ''));
     if (photoData) $thumb.alt = d.photoAlt || '';
   }
   $('langSelect').addEventListener('change', function () {
@@ -473,15 +394,81 @@ a{color:var(--brand-d)}
 
   function setMode(m) {
     mode = m;
-    var isPhoto = m === 'photo';
-    $tabPhoto.setAttribute('aria-pressed', isPhoto ? 'true' : 'false');
-    $tabText.setAttribute('aria-pressed', isPhoto ? 'false' : 'true');
-    show($panePhoto, isPhoto);
-    show($paneText, !isPhoto);
+    $tabPhoto.setAttribute('aria-pressed', m === 'photo' ? 'true' : 'false');
+    $tabVoice.setAttribute('aria-pressed', m === 'voice' ? 'true' : 'false');
+    $tabText.setAttribute('aria-pressed', m === 'text' ? 'true' : 'false');
+    show($panePhoto, m === 'photo');
+    show($paneVoice, m === 'voice');
+    show($paneText, m === 'text');
     setMsg($errMsg, '', '');
   }
   $tabPhoto.addEventListener('click', function () { setMode('photo'); });
   $tabText.addEventListener('click', function () { setMode('text'); });
+
+  /* ── 🎤 말로 주소 보내기 (MediaRecorder → GAS v33 voice_data_url · 최대 60초) ── */
+  var V = { mr: null, stream: null, chunks: [], t0: 0, timer: null, cancelled: false, recording: false, data: '', sec: 0, url: '' };
+  function vFmt(sc) { return Math.floor(sc / 60) + ':' + ('0' + (sc % 60)).slice(-2); }
+  function vRefresh() {
+    $voiceStartBtn.hidden = V.recording || !!V.data;
+    $recBox.classList.toggle('on', V.recording);
+    $recBtns.hidden = !V.recording;
+    $voiceDoneBox.hidden = !(V.data && !V.recording);
+  }
+  function vTick() {
+    var sc = Math.max(0, Math.floor((Date.now() - V.t0) / 1000));
+    $recTime.textContent = vFmt(sc);
+    if (sc >= 60 && V.recording) vStop();
+  }
+  function vFail() {
+    V.recording = false;
+    try { if (V.stream) V.stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+    clearInterval(V.timer); V.timer = null;
+    setMsg($errMsg, 'err', t().voiceFail);
+    vRefresh();
+  }
+  function vStart() {
+    if (V.recording) return;
+    setMsg($errMsg, '', '');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { vFail(); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var mr;
+      try { mr = new MediaRecorder(stream); } catch (e) { vFail(); return; }
+      V.stream = stream; V.mr = mr; V.chunks = []; V.cancelled = false; V.t0 = Date.now();
+      mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) V.chunks.push(ev.data); };
+      mr.onstop = function () {
+        try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+        clearInterval(V.timer); V.timer = null;
+        V.recording = false;
+        if (V.cancelled) { vRefresh(); return; }
+        var blob = new Blob(V.chunks, { type: mr.mimeType || 'audio/webm' });
+        if (!blob.size || blob.size > 1.9 * 1024 * 1024) { vFail(); return; }
+        V.sec = Math.max(1, Math.min(60, Math.round((Date.now() - V.t0) / 1000)));
+        var fr = new FileReader();
+        fr.onload = function () {
+          V.data = String(fr.result || '');
+          try { if (V.url) URL.revokeObjectURL(V.url); V.url = URL.createObjectURL(blob); $voicePlay.src = V.url; } catch (e) {}
+          vRefresh();
+        };
+        fr.onerror = function () { vFail(); };
+        fr.readAsDataURL(blob);
+      };
+      V.recording = true;
+      V.timer = setInterval(vTick, 250); vTick();
+      try { mr.start(); } catch (e) { vFail(); return; }
+      vRefresh();
+    }).catch(function () { vFail(); });
+  }
+  function vStop() { if (V.mr && V.mr.state !== 'inactive') V.mr.stop(); }
+  function vCancel() {
+    V.cancelled = true;
+    if (V.mr && V.mr.state !== 'inactive') V.mr.stop();
+    else { V.recording = false; vRefresh(); }
+  }
+  $tabVoice.addEventListener('click', function () { setMode('voice'); });
+  $voiceStartBtn.addEventListener('click', vStart);
+  $voiceAgainBtn.addEventListener('click', function () { V.data = ''; V.sec = 0; vRefresh(); vStart(); });
+  $voiceSendBtn.addEventListener('click', vStop);
+  $voiceCancelBtn.addEventListener('click', vCancel);
 
   /* ── 주소 사진: 1장 · canvas 1280px JPEG 0.8 압축 ── */
   var MAX_RAW = 2 * 1024 * 1024;
@@ -586,6 +573,8 @@ a{color:var(--brand-d)}
     show($mP, true); $pVal.textContent = ph;
     if (mode === 'photo' && photoData) {
       $doneSub.textContent = t().doneSub + ' · ' + t().photoDone;
+    } else if (mode === 'voice' && V.data) {
+      $doneSub.textContent = t().doneSub + ' · ' + t().voiceDone;
     } else {
       $doneSub.textContent = t().doneSub;
     }
@@ -618,10 +607,11 @@ a{color:var(--brand-d)}
 
   function buildPayload() {
     var isPhoto = mode === 'photo';
-    var recipient = isPhoto ? String($recipientPhoto.value || '').trim() : String($recipient.value || '').trim();
-    var address = isPhoto ? '' : String($address.value || '').trim();
+    var isVoice = mode === 'voice';
+    var recipient = isPhoto ? String($recipientPhoto.value || '').trim() : (isVoice ? String($recipientPhoto.value || '').trim() : String($recipient.value || '').trim());
+    var address = (isPhoto || isVoice) ? '' : String($address.value || '').trim();
     var memo = String($memo.value || '').trim();
-    return {
+    var payload = {
       token: TOKEN,
       action: 'inquiry_address_submit',
       id: INQ,
@@ -634,6 +624,8 @@ a{color:var(--brand-d)}
       language: lang,
       _honey: String($honey.value || '')
     };
+    if (isVoice) { payload.voice_data_url = V.data; payload.voice_sec = V.sec; }
+    return payload;
   }
 
   $addr.addEventListener('submit', function (e) {
@@ -645,6 +637,8 @@ a{color:var(--brand-d)}
 
     if (mode === 'photo') {
       if (!photoData) { setMsg($errMsg, 'err', t().photoNeed); return; }
+    } else if (mode === 'voice') {
+      if (!V.data || V.recording) { setMsg($errMsg, 'err', t().voiceNeed); return; }
     } else {
       if (!String($recipient.value || '').trim()) { setMsg($errMsg, 'err', t().nameNeed); $recipient.focus(); return; }
       if (String($address.value || '').trim().length < 5) { setMsg($errMsg, 'err', t().addrNeed); $address.focus(); return; }
@@ -690,7 +684,7 @@ a{color:var(--brand-d)}
 
   init();
   /* 공개 API — GAS·테스트 확인용 */
-  window.WPAddress = { lang: function (l) { var n = normLang(l); if (n) { lang = n; applyLang(); } return lang; }, isSent: isSent, inq: INQ };
+  window.WPAddress = { lang: function (l) { var n = normLang(l); if (n) { lang = n; applyLang(); } return lang; }, isSent: isSent, inq: INQ, mode: function () { return mode; }, voice: function () { return { has: !!V.data, sec: V.sec, recording: V.recording }; } };
 })();
 </script>
 </body>

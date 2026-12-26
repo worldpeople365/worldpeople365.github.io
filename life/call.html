@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffffff">
+<title>📞 Ask us to call you | WorldPeople</title>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<style>
+:root{
+  --brand:#1C2321; --brand-d:#0E1211; --accent:#C9F24D; --accent-d:#5E7A00; --accent-tint:#EDF8CF;
+  --bg:#FFFFFF; --bg-soft:#F4F6F4; --ink:#121615; --ink-2:#333B39; --muted:#57605D; --line:#DDE2E0;
+  --danger:#B3261E; --danger-bg:#FFF3F1; --ok:#1F6B33; --ok-bg:#F1F6EA;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:"Noto Sans KR","Noto Sans CJK KR","Noto Sans Thai","Noto Sans Khmer","Noto Sans Myanmar","Noto Sans Lao","Noto Sans Sinhala","Noto Sans Devanagari",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,Arial,sans-serif;
+  font-size:17px;line-height:1.45;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;
+}
+body.lang-ko{word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── 상단 바 ── */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent-d)}
+.langpick select{
+  appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);border-radius:999px;background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2357605D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  padding:4px 26px 4px 11px;min-height:32px;font-size:13.5px;font-weight:800;color:var(--ink-2);cursor:pointer;
+}
+
+.wrap{max-width:480px;margin:0 auto;padding:10px 13px 12px}
+
+/* ── 히어로 ── */
+.hero{text-align:center;padding:8px 0 2px}
+.hero-ic{width:74px;height:74px;margin:4px auto 8px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;box-shadow:0 14px 26px -16px rgba(120,160,0,.75)}
+.hero h1{margin:2px 0 0;font-size:25px;font-weight:900;line-height:1.28;letter-spacing:-.02em;word-break:keep-all}
+.hero .lead{margin:7px 0 0;font-size:20px;font-weight:900;line-height:1.3;color:var(--accent-d);letter-spacing:-.01em}
+
+/* ── 카드 ── */
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:12px 14px 14px;margin:11px 0 0;box-shadow:0 16px 32px -28px rgba(12,18,16,.5)}
+.ct{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:19px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:900;line-height:1}
+
+#phone{
+  display:block;width:100%;min-height:62px;padding:8px 12px;border:1.5px solid #CBD4D0;border-radius:15px;background:#fff;
+  font-size:26px;font-weight:900;letter-spacing:.02em;text-align:center;line-height:1.25;outline:none;font-variant-numeric:tabular-nums;
+}
+#phone::placeholder{color:#9AA5A1;font-weight:800}
+#phone:focus{border-color:#9BC22B;outline:2px solid #D6EC9A;outline-offset:1px}
+.hint{margin:7px 0 0;font-size:13.5px;font-weight:700;line-height:1.36;color:var(--muted);text-align:center}
+
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reason{
+  display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px 6px;border:1.5px solid #CBD4D0;border-radius:15px;
+  background:#F7F9F6;font-size:18px;font-weight:900;line-height:1.2;color:var(--ink);text-align:center;cursor:pointer;
+}
+.reason:active{transform:scale(.99)}
+.reason[aria-pressed="true"]{background:var(--accent);border-color:#8FB51F;color:var(--ink);box-shadow:0 10px 18px -14px rgba(120,160,0,.85)}
+
+.msg{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:var(--danger-bg);border:1px solid #F0D0CA;color:var(--danger);font-size:14.5px;font-weight:800;line-height:1.35;text-align:center}
+
+.big{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:66px;margin:12px 0 0;padding:8px 12px;border:0;border-radius:18px;
+  font-size:22px;font-weight:900;line-height:1.2;letter-spacing:-.005em;text-align:center;cursor:pointer;text-decoration:none}
+.big:active{transform:scale(.99)}
+.big[disabled]{opacity:.62}
+.big-lime{background:var(--accent);color:var(--ink);box-shadow:0 12px 22px -14px rgba(120,160,0,.75)}
+.note{margin:8px 0 0;font-size:13px;font-weight:700;line-height:1.35;color:var(--muted);text-align:center}
+
+.foot{margin:14px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)}
+.foot a{color:var(--ink-2);text-decoration:none;font-weight:800}
+
+/* ── 접수 완료 ── */
+.done{background:#fff;border:1.5px solid var(--accent);border-radius:22px;padding:14px 14px 12px;margin:8px 0 0;text-align:center;box-shadow:0 18px 36px -28px rgba(120,160,0,.7)}
+.done-ic{width:60px;height:60px;margin:0 auto 4px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1}
+.done h2{margin:0;font-size:22px;font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.done-sub{margin:6px 0 0;font-size:16px;font-weight:800;line-height:1.4;color:var(--accent-d)}
+.dbox{margin:10px 0 0;padding:0;text-align:left}
+.dbox>div{display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:12px;background:var(--bg-soft);margin:0 0 6px}
+.dbox dt{flex:none;min-width:74px;font-size:13px;font-weight:800;color:var(--muted)}
+.dbox dd{margin:0;font-size:16px;font-weight:900;word-break:break-all}
+.again{display:block;width:100%;min-height:46px;margin:6px 0 0;padding:6px 10px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:15px;font-weight:900;color:var(--ink-2);cursor:pointer}
+.again:active{background:var(--bg-soft)}
+
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #121615;outline-offset:2px}
+</style>
+</head>
+<body class="lang-vi">
+<header class="bar">
+  <a class="brand" href="../" aria-label="WorldPeople">World<span>People</span></a>
+  <label class="langpick">
+    <span class="sr">Language</span>
+    <select id="langSel" aria-label="Language"><option value="th" lang="th">ไทย</option><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option><option value="id" lang="id">Bahasa Indonesia</option><option value="km" lang="km">ខ្មែរ</option><option value="my" lang="my">မြန်မာ</option><option value="lo" lang="lo">ລາວ</option><option value="si" lang="si">සිංහල</option><option value="hi" lang="hi">हिन्दी</option><option value="uz" lang="uz">O'zbekcha</option><option value="ru" lang="ru">Русский</option><option value="ko" lang="ko">한국어</option></select>
+  </label>
+</header>
+
+<main class="wrap" id="main">
+  <section class="hero" id="hero">
+    <div class="hero-ic" aria-hidden="true">📞</div>
+    <h1 id="heroH" data-i18n="h1"></h1>
+    <p class="lead" id="heroLead" data-i18n="lead"></p>
+  </section>
+
+  <form id="callForm" novalidate autocomplete="off">
+    <section class="card">
+      <h2 class="ct"><span class="num" aria-hidden="true">1</span><span data-i18n="s1"></span></h2>
+      <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" aria-label="phone" data-i18n-aria="s1">
+      <p class="hint" data-i18n="ph_hint"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="ct"><span class="num" aria-hidden="true">2</span><span data-i18n="s2"></span></h2>
+      <div class="reasons" role="group" id="reasons" aria-label="help">
+        <button type="button" class="reason" data-reason="address" aria-pressed="true"><span data-i18n="r_addr"></span></button>
+        <button type="button" class="reason" data-reason="deposit" aria-pressed="false"><span data-i18n="r_deposit"></span></button>
+        <button type="button" class="reason" data-reason="product" aria-pressed="false"><span data-i18n="r_product"></span></button>
+        <button type="button" class="reason" data-reason="other" aria-pressed="false"><span data-i18n="r_other"></span></button>
+      </div>
+    </section>
+
+    <p class="msg" id="err" role="alert" hidden></p>
+    <button type="submit" class="big big-lime" id="sendBtn"><span id="sendTxt" data-i18n="btn"></span></button>
+    <p class="note" data-i18n="note"></p>
+  </form>
+
+  <section class="done" id="done" hidden aria-live="polite">
+    <div class="done-ic" aria-hidden="true">✅</div>
+    <h2 data-i18n="done_h"></h2>
+    <p class="done-sub" data-i18n="done_sub"></p>
+    <dl class="dbox">
+      <div><dt data-i18n="done_no"></dt><dd id="doneNo"></dd></div>
+      <div><dt data-i18n="done_what"></dt><dd id="doneWhat"></dd></div>
+    </dl>
+    <a class="big big-lime" href="../" id="homeBtn"><span data-i18n="home"></span></a>
+    <button type="button" class="again" id="againBtn"><span data-i18n="again"></span></button>
+  </section>
+
+  <p class="foot"><a href="tel:+821039386464">☎️ 010-3938-6464</a> · WorldPeople</p>
+</main>
+
+<script id="i18n" type="application/json">{"doc":{"th":"📞 ขอให้โทรกลับ | WorldPeople","vi":"📞 Yêu cầu gọi lại | WorldPeople","en":"📞 Ask us to call you | WorldPeople","id":"📞 Minta ditelepon | WorldPeople","km":"📞 សុំឱ្យទូរស័ព្ទមកវិញ | WorldPeople","my":"📞 ဖုန်းပြန်ခေါ်ပါ | WorldPeople","lo":"📞 ຂໍໃຫ້ໂທກັບ | WorldPeople","si":"📞 අපට ඔබට කතා කරන්න කියන්න | WorldPeople","hi":"📞 हमें कॉल करने को कहें | WorldPeople","uz":"📞 Qayta qo'ng'iroq so'rash | WorldPeople","ru":"📞 Попросить перезвонить | WorldPeople","ko":"📞 전화로 연락 주세요 | WorldPeople"},"h1":{"th":"ติดขัดหรือไม่สะดวก? กดที่นี่","vi":"Bí rồi hay khó quá? Bấm vào đây","en":"Stuck or need help? Tap here","id":"Bingung atau kesulitan? Ketuk di sini","km":"ជាប់គាំង ឬពិបាក? ចុចទីនេះ","my":"အခက်အခဲရှိလား? ဒီမှာ နှိပ်ပါ","lo":"ຕິດຂັດ ຫຼື ຍາກ? ກົດບ່ອນນີ້","si":"අමාරුද හෝ සිරවී තිබේද? මෙතන ඔබන්න","hi":"अटक गए या मुश्किल है? यहाँ दबाएँ","uz":"Qiyinmi yoki tiqilib qoldingizmi? Shu yerni bosing","ru":"Застряли или трудно? Нажмите сюда","ko":"막히거나 어려우시면 여기 누르세요"},"lead":{"th":"เดี๋ยวเราโทรหาคุณทันที 📞","vi":"Tôi sẽ gọi cho bạn ngay 📞","en":"I'll call you right away 📞","id":"Saya akan menelepon Anda sebentar lagi 📞","km":"ខ្ញុំនឹងទូរស័ព្ទទៅអ្នកឥឡូវនេះ 📞","my":"ကျွန်တော် ချက်ချင်း ဖုန်းဆက်ပါမယ် 📞","lo":"ຂ້ອຍຈະໂທຫາເຈົ້າທັນທີ 📞","si":"මම ඉක්මනින් කතා කරමි 📞","hi":"मैं आपको तुरंत कॉल करूँगा 📞","uz":"Men sizga darhol qo'ng'iroq qilaman 📞","ru":"Я скоро вам перезвоню 📞","ko":"제가 곧 전화드립니다 📞"},"s1":{"th":"เบอร์โทรศัพท์","vi":"Số điện thoại","en":"Your phone number","id":"Nomor telepon","km":"លេខទូរស័ព្ទ","my":"ဖုန်းနံပါတ်","lo":"ເບີໂທລະສັບ","si":"දුරකථන අංකය","hi":"फ़ोन नंबर","uz":"Telefon raqam","ru":"Номер телефона","ko":"전화번호"},"ph_hint":{"th":"กรอกเบอร์เกาหลีที่จะให้เราโทรไป","vi":"Nhập số điện thoại Hàn Quốc để chúng tôi gọi.","en":"Enter the Korean number we should call.","id":"Masukkan nomor Korea yang bisa kami telepon.","km":"បញ្ចូលលេខកូរ៉េ ដែលយើងអាចទូរស័ព្ទទៅបាន។","my":"ဖုန်းဆက်ရမယ့် ကိုရီးယားနံပါတ်ကို ရိုက်ထည့်ပါ။","lo":"ປ້ອນເບີເກົາຫຼີທີ່ໃຫ້ເຮົາໂທໄປ.","si":"අපට කතා කළ යුතු කොරියානු අංකය ලියන්න.","hi":"वह कोरियाई नंबर लिखें जिस पर हम कॉल करें.","uz":"Qo'ng'iroq qiladigan Koreya raqamini yozing.","ru":"Укажите корейский номер, на который вам позвонить.","ko":"전화 받으실 한국 번호를 적어 주세요."},"s2":{"th":"ต้องการให้ช่วยเรื่องอะไร?","vi":"Bạn cần giúp gì?","en":"What do you need help with?","id":"Perlu bantuan apa?","km":"ត្រូវការជំនួយអ្វី?","my":"ဘာကူညီပေးရမလဲ?","lo":"ຕ້ອງການໃຫ້ຊ່ວຍເລື່ອງຫຍັງ?","si":"මොනවටද උදව් අවශ්‍ය?","hi":"किस चीज़ में मदद चाहिए?","uz":"Nimada yordam kerak?","ru":"С чем нужна помощь?","ko":"어떤 도움이 필요하세요?"},"r_addr":{"th":"🏠 ที่อยู่","vi":"🏠 Địa chỉ","en":"🏠 Address","id":"🏠 Alamat","km":"🏠 អាសយដ្ឋាន","my":"🏠 လိပ်စာ","lo":"🏠 ທີ່ຢູ່","si":"🏠 ලිපිනය","hi":"🏠 पता","uz":"🏠 Manzil","ru":"🏠 Адрес","ko":"🏠 주소"},"r_deposit":{"th":"💳 การโอนเงิน","vi":"💳 Nạp tiền","en":"💳 Payment","id":"💳 Pembayaran","km":"💳 ការផ្ទេរប្រាក់","my":"💳 ငွေလွှဲ","lo":"💳 ການໂອນເງິນ","si":"💳 මුදල් ගෙවීම","hi":"💳 पैसा जमा","uz":"💳 To'lov","ru":"💳 Оплата","ko":"💳 입금"},"r_product":{"th":"🛒 เลือกสินค้า","vi":"🛒 Chọn sản phẩm","en":"🛒 Choose items","id":"🛒 Pilih barang","km":"🛒 ជ្រើសទំនិញ","my":"🛒 ပစ္စည်းရွေးချယ်","lo":"🛒 ເລືອກສິນຄ້າ","si":"🛒 භාණ්ඩ තේරීම","hi":"🛒 सामान चुनना","uz":"🛒 Mahsulot tanlash","ru":"🛒 Выбор товара","ko":"🛒 상품 선택"},"r_other":{"th":"💬 อื่น ๆ","vi":"💬 Việc khác","en":"💬 Something else","id":"💬 Lainnya","km":"💬 ផ្សេងៗ","my":"💬 အခြား","lo":"💬 ອື່ນໆ","si":"💬 වෙනත්","hi":"💬 कुछ और","uz":"💬 Boshqa","ru":"💬 Другое","ko":"💬 기타"},"btn":{"th":"📞 โทรกลับหาฉัน","vi":"📞 Gọi lại cho tôi","en":"📞 Call me back","id":"📞 Telepon saya kembali","km":"📞 ទូរស័ព្ទមកខ្ញុំវិញ","my":"📞 ဖုန်းပြန်ဆက်ပါ","lo":"📞 ໂທກັບຂ້ອຍ","si":"📞 අපට කතා කරන්න","hi":"📞 मुझे कॉल करें","uz":"📞 Qayta qo'ng'iroq qiling","ru":"📞 Перезвоните мне","ko":"📞 전화로 연락 주세요"},"sending":{"th":"กำลังส่ง…","vi":"Đang gửi…","en":"Sending…","id":"Mengirim…","km":"កំពុងផ្ញើ…","my":"ပို့နေသည်…","lo":"ກຳລັງສົ່ງ…","si":"යවමින්…","hi":"भेज रहे हैं…","uz":"Yuborilmoqda…","ru":"Отправка…","ko":"보내는 중…"},"note":{"th":"เบอร์ใช้เพื่อโทรกลับหาคุณเท่านั้น","vi":"Số điện thoại chỉ dùng để gọi lại cho bạn.","en":"We only use your number to call you back.","id":"Nomor ini hanya kami pakai untuk menelepon balik.","km":"លេខនេះប្រើតែដើម្បីទូរស័ព្ទមកអ្នកវិញប៉ុណ្ណោះ។","my":"ဒီနံပါတ်ကို ဖုန်းပြန်ဆက်ရန်အတွက်သာ သုံးပါသည်။","lo":"ເບີນີ້ໃຊ້ພຽງເພື່ອໂທກັບເຈົ້າເທົ່ານັ້ນ.","si":"අංකය භාවිතා කරන්නේ නැවත කතා කිරීමට පමණි.","hi":"नंबर सिर्फ़ आपको कॉल करने के लिए इस्तेमाल होगा।","uz":"Raqam faqat sizga qo'ng'iroq qilish uchun ishlatiladi.","ru":"Номер используется только для звонка вам.","ko":"번호는 전화드리는 용도로만 쓰고, 다른 데 쓰지 않아요."},"err_phone":{"th":"กรุณากรอกเบอร์โทรให้ถูกต้อง (9–11 หลัก)","vi":"Vui lòng nhập đúng số điện thoại (9–11 chữ số).","en":"Please enter a valid phone number (9–11 digits).","id":"Masukkan nomor telepon yang benar (9–11 digit).","km":"សូមបញ្ចូលលេខទូរស័ព្ទឱ្យបានត្រឹមត្រូវ (9–11 ខ្ទង់)។","my":"ဖုန်းနံပါတ် မှန်ကန်အောင် ရိုက်ထည့်ပါ (ဂဏန်း ၉–၁၁ လုံး)။","lo":"ກະລຸນາປ້ອນເບີໂທໃຫ້ຖືກຕ້ອງ (9–11 ຕົວເລກ).","si":"දුරකථන අංකය නිවැරදිව ලියන්න (අංක 9–11).","hi":"कृपया सही फ़ोन नंबर लिखें (9–11 अंक)।","uz":"Telefon raqamni to'g'ri yozing (9–11 raqam).","ru":"Введите правильный номер телефона (9–11 цифр).","ko":"전화번호를 정확히 적어 주세요 (숫자 9~11자리)."},"err_net":{"th":"ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง","vi":"Gửi không thành công. Vui lòng thử lại sau.","en":"Could not send. Please try again in a moment.","id":"Gagal mengirim. Silakan coba lagi.","km":"ផ្ញើមិនបាន។ សូមព្យាយាមម្តងទៀត។","my":"ပို့မရပါ။ ထပ်စမ်းကြည့်ပါ။","lo":"ສົ່ງບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.","si":"යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න.","hi":"भेजा नहीं जा सका। फिर से कोशिश करें।","uz":"Yuborilmadi. Qayta urinib ko'ring.","ru":"Не удалось отправить. Попробуйте ещё раз.","ko":"전송에 실패했어요. 잠시 뒤 다시 시도해 주세요."},"err_fast":{"th":"คุณเพิ่งส่งคำขอ กรุณาลองใหม่ภายหลัง","vi":"Bạn vừa gửi yêu cầu. Vui lòng thử lại sau ít phút.","en":"You just asked. Please try again in a moment.","id":"Anda baru saja meminta. Silakan coba lagi sebentar.","km":"អ្នកទើបនឹងសុំ។ សូមព្យាយាមម្តងទៀតបន្តិចទៀត។","my":"ခုနက ပို့ပြီးသားပါ။ ခဏနေရင် ထပ်စမ်းပါ။","lo":"ເຈົ້າຫາກໍຂໍໄປ. ກະລຸນາລອງໃໝ່ອີກດ້ານ.","si":"ඔබ දැන්මම ඉල්ලුවා. ටිකකින් නැවත උත්සාහ කරන්න.","hi":"आपने अभी-अभी भेजा है। थोड़ी देर बाद कोशिश करें।","uz":"Siz hozir yubordingiz. Birozdan so'ng qayta urinib ko'ring.","ru":"Вы только что отправили заявку. Попробуйте через минуту.","ko":"방금 요청하셨어요. 잠시 뒤 다시 시도해 주세요."},"done_h":{"th":"ได้รับคำขอโทรกลับแล้ว!","vi":"Đã nhận yêu cầu gọi lại!","en":"Call request received!","id":"Permintaan telepon diterima!","km":"បានទទួលសំណើទូរស័ព្ទហើយ!","my":"ဖုန်းပြန်ခေါ်ရန် လက်ခံရရှိပါပြီ!","lo":"ໄດ້ຮັບຄຳຂໍໂທກັບແລ້ວ!","si":"දුරකථන ඉල්ලීම ලැබුණි!","hi":"कॉल का अनुरोध मिल गया!","uz":"Qo'ng'iroq so'rovi qabul qilindi!","ru":"Заявка на звонок принята!","ko":"전화 요청 접수 완료!"},"done_sub":{"th":"เดี๋ยวเราจะโทรไปที่เบอร์นี้ รอสักครู่นะ 📞","vi":"Chúng tôi sẽ gọi số này ngay. Vui lòng chờ một chút 📞","en":"We'll call this number shortly. Please wait a moment 📞","id":"Kami akan menelepon nomor ini segera. Mohon tunggu 📞","km":"យើងនឹងទូរស័ព្ទទៅលេខនេះឆាប់ៗ។ សូមរង់ចាំបន្តិច 📞","my":"ဒီနံပါတ်ကို မကြာမီ ဖုန်းဆက်ပါမယ်။ ခဏစောင့်ပါ 📞","lo":"ເຮົາຈະໂທຫາເບີນີ້ໃນໄວໆນີ້. ກະລຸນາລໍຖ້າສັກຄູ່ 📞","si":"ඉක්මනින්ම මෙම අංකයට කතා කරමු. මොහොතක් රැඳී සිටින්න 📞","hi":"हम इस नंबर पर जल्द ही कॉल करेंगे। ज़रा रुकें 📞","uz":"Tez orada shu raqamga qo'ng'iroq qilamiz. Biroz kuting 📞","ru":"Мы скоро позвоним на этот номер. Подождите немного 📞","ko":"곧 이 번호로 전화드리겠습니다. 잠시만 기다려 주세요 📞"},"done_no":{"th":"เลขที่คำขอ","vi":"Mã yêu cầu","en":"Request No.","id":"No. permintaan","km":"លេខសំណើ","my":"တောင်းဆိုမှုနံပါတ်","lo":"ເລກຄຳຂໍ","si":"ඉල්ලීම් අංකය","hi":"अनुरोध नंबर","uz":"So'rov raqami","ru":"Номер заявки","ko":"접수번호"},"done_what":{"th":"เรื่องที่ช่วย","vi":"Nội dung","en":"About","id":"Kebutuhan","km":"រឿងដែលត្រូវការជំនួយ","my":"ကူညီရမည့်အကြောင်း","lo":"ເລື່ອງທີ່ຕ້ອງການ","si":"අවශ්‍ය දේ","hi":"मदद का विषय","uz":"Mavzu","ru":"Тема","ko":"도움 내용"},"again":{"th":"🔄 ขออีกครั้ง","vi":"🔄 Yêu cầu lại","en":"🔄 Request again","id":"🔄 Minta lagi","km":"🔄 សុំម្តងទៀត","my":"🔄 ထပ်တောင်းဆိုမည်","lo":"🔄 ຂໍອີກຄັ້ງ","si":"🔄 නැවත ඉල්ලන්න","hi":"🔄 फिर से भेजें","uz":"🔄 Yana so'rash","ru":"🔄 Отправить снова","ko":"🔄 다시 요청하기"},"home":{"th":"🏠 หน้าแรก WorldPeople","vi":"🏠 Về trang chủ WorldPeople","en":"🏠 WorldPeople home","id":"🏠 Beranda WorldPeople","km":"🏠 ទំព័រដើម WorldPeople","my":"🏠 WorldPeople ပင်မစာမျက်နှာ","lo":"🏠 ໜ້າຫຼັກ WorldPeople","si":"🏠 WorldPeople මුල් පිටුව","hi":"🏠 WorldPeople होम","uz":"🏠 WorldPeople bosh sahifa","ru":"🏠 На главную WorldPeople","ko":"🏠 월드피플 홈으로"}}</script>
+<script>
+(function(){
+  'use strict';
+  var WEBHOOK = 'https://script.google.com/macros/s/AKfycbyIPvWdcNWAoL95NptSfte1NaHc68bt3XLojuezWhTfJimzhIaYLJs3MHYalfC-8fl9/exec';
+  var TOKEN = 'wp365-order-2026';
+  var LANGS = ['th','vi','en','id','km','my','lo','si','hi','uz','ru','ko'];
+  var LANG_LABELS = {"th":{"native":"ไทย","en":"Thai"},"vi":{"native":"Tiếng Việt","en":"Vietnamese"},"en":{"native":"English","en":"English"},"id":{"native":"Bahasa Indonesia","en":"Indonesian"},"km":{"native":"ខ្មែរ","en":"Khmer"},"my":{"native":"မြန်မာ","en":"Burmese"},"lo":{"native":"ລາວ","en":"Lao"},"si":{"native":"සිංහල","en":"Sinhala"},"hi":{"native":"हिन्दी","en":"Hindi"},"uz":{"native":"O'zbekcha","en":"Uzbek"},"ru":{"native":"Русский","en":"Russian"},"ko":{"native":"한국어","en":"Korean"}};
+  var DICT = JSON.parse(document.getElementById('i18n').textContent);
+  var $ = function(id){ return document.getElementById(id); };
+  var qsa = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function normLang(v){
+    var c = String(v || '').toLowerCase().replace(/_/g, '-').split('-')[0];
+    if (c === 'in') c = 'id';
+    return LANGS.indexOf(c) >= 0 ? c : '';
+  }
+  var QS = new URLSearchParams(location.search);
+  function hashLang(){ return normLang(String(location.hash || '').replace(/^#\/?/, '')); }
+  var lang = normLang(QS.get('lang') || QS.get('l')) || hashLang();
+  if (!lang) { try { lang = normLang(localStorage.getItem('wp-lang')); } catch (e) {} }
+  if (!lang) { lang = normLang(String(navigator.language || '').split('-')[0]) || 'en'; }
+  var INQ = String(QS.get('inq') || '').trim().toUpperCase();
+  if (!/^INQ-[0-9]{8}-[0-9]{6}-[A-Z0-9]{4}$/.test(INQ)) INQ = '';
+
+  var REASON_KO = { address: '주소', deposit: '입금', product: '상품 선택', other: '기타' };
+  var REASON_KEY = { address: 'r_addr', deposit: 'r_deposit', product: 'r_product', other: 'r_other' };
+  var reason = 'address';
+  var sending = false;
+
+  function t(k){ var d = DICT[k] || {}; return d[lang] !== undefined ? d[lang] : (d.en !== undefined ? d.en : (d.ko || '')); }
+
+  function applyLangOptions(){
+    var sel = $('langSel');
+    for (var i = 0; i < sel.options.length; i++) {
+      var c = sel.options[i].value;
+      var L = LANG_LABELS[c] || { native: c, en: c };
+      sel.options[i].textContent = (c === lang) ? L.native : L.en;
+    }
+  }
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.body.className = 'lang-' + lang;
+    document.title = t('doc');
+    qsa('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    qsa('[data-i18n-ph]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    qsa('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    if ($('doneNo').textContent) $('doneWhat').textContent = t(REASON_KEY[reason] || 'r_other');
+    if (sending) $('sendTxt').textContent = t('sending');
+    applyLangOptions();
+    $('langSel').value = lang;
+  }
+
+  /* ── 전화번호 입력: 숫자만 · 010-1234-5678 모양으로 ── */
+  var PHONE = $('phone');
+  function dg(s){ return String(s || '').replace(/\D/g, ''); }
+  function fmtPhone(d){
+    if (!d) return '';
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0,3) + '-' + d.slice(3);
+    return d.slice(0,3) + '-' + d.slice(3, d.length > 10 ? 7 : 6) + '-' + d.slice(d.length > 10 ? 7 : 6, 11);
+  }
+  PHONE.addEventListener('input', function(){
+    var d = dg(PHONE.value).slice(0, 11);
+    var f = fmtPhone(d);
+    if (f !== PHONE.value) PHONE.value = f;
+    $('err').hidden = true;
+  });
+
+  /* ── 도움 내용 선택 ── */
+  qsa('.reason').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      reason = btn.getAttribute('data-reason') || 'other';
+      qsa('.reason').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    });
+  });
+
+  function showErr(key){
+    var e = $('err');
+    e.textContent = t(key);
+    e.hidden = false;
+  }
+
+  function postCall(){
+    var digits = dg(PHONE.value);
+    var msg = '📞 전화 요청 — 사유: ' + REASON_KO[reason] + '\n언어: ' + lang + '\n페이지: /life/call.html?lang=' + lang;
+    if (INQ) msg += '\n문의번호: ' + INQ;
+    var payload = {
+      token: TOKEN,
+      action: 'inquiry_send',
+      name: '',
+      contact: digits,
+      inquiry_type: '📞 전화요청',
+      language: lang,
+      message: msg,
+      page: 'https://worldpeople365.com/life/call.html?lang=' + lang,
+      _honey: ''
+    };
+    sending = true;
+    $('sendBtn').disabled = true;
+    $('sendTxt').textContent = t('sending');
+    $('err').hidden = true;
+    fetch(WEBHOOK, { method: 'POST', body: JSON.stringify(payload), redirect: 'follow' })
+      .then(function(r){ return r.text().then(function(tx){ var j = {}; try { j = JSON.parse(tx); } catch (e) {} return { status: r.status, j: j }; }); })
+      .then(function(out){
+        sending = false;
+        $('sendBtn').disabled = false;
+        $('sendTxt').textContent = t('btn');
+        var j = out.j || {};
+        if (out.status >= 200 && out.status < 300 && j.ok === true && j.success !== false) {
+          showDone(j);
+          return;
+        }
+        if (j.error === 'too_fast' || j.error === 'duplicate_recent') { showErr('err_fast'); return; }
+        showErr('err_net');
+      })
+      .catch(function(){
+        sending = false;
+        $('sendBtn').disabled = false;
+        $('sendTxt').textContent = t('btn');
+        showErr('err_net');
+      });
+  }
+
+  function showDone(j){
+    $('callForm').hidden = true;
+    $('hero').hidden = true;
+    $('done').hidden = false;
+    $('doneNo').textContent = (j && j.id) || '—';
+    $('doneWhat').textContent = t(REASON_KEY[reason] || 'r_other');
+    try { localStorage.setItem('wp_call_req_v1', JSON.stringify({ id: (j && j.id) || '', at: Date.now(), reason: reason })); } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  $('callForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (sending) return;
+    var digits = dg(PHONE.value);
+    if (!(digits.length >= 9 && digits.length <= 11)) { showErr('err_phone'); try { PHONE.focus(); } catch (e) {} return; }
+    postCall();
+  });
+
+  $('againBtn').addEventListener('click', function(){
+    try { localStorage.removeItem('wp_call_req_v1'); } catch (e) {}
+    $('done').hidden = true;
+    $('hero').hidden = false;
+    $('callForm').hidden = false;
+    $('doneNo').textContent = '';
+    $('err').hidden = true;
+    try { PHONE.focus(); } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+  });
+
+  $('langSel').addEventListener('change', function(){
+    lang = normLang(this.value) || 'en';
+    try { localStorage.setItem('wp-lang', lang); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + '?lang=' + lang); } catch (e) {}
+    applyLang();
+  });
+
+  /* 이미 보낸 요청이 이 브라우저에 있으면 그대로 완료 화면 (10분 안) */
+  (function(){
+    try {
+      var last = JSON.parse(localStorage.getItem('wp_call_req_v1') || 'null');
+      if (last && last.at && Date.now() - Number(last.at) < 10 * 60 * 1000) {
+        reason = REASON_KEY[last.reason] ? last.reason : 'address';
+        qsa('.reason').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-reason') === reason ? 'true' : 'false'); });
+        applyLang();
+        $('callForm').hidden = true;
+        $('hero').hidden = true;
+        $('done').hidden = false;
+        $('doneNo').textContent = last.id || '—';
+        $('doneWhat').textContent = t(REASON_KEY[reason] || 'r_other');
+        return;
+      }
+    } catch (e) {}
+    applyLang();
+  })();
+
+  try { localStorage.setItem('wp-lang', lang); } catch (e) {}
+
+  window.WPCall = {
+    lang: function(){ return lang; },
+    reason: function(){ return reason; },
+    phone: function(){ return dg(PHONE.value); },
+    data: function(){ return { lang: lang, reason: reason, inq: INQ, sending: sending }; }
+  };
+})();
+</script>
+</body>
+</html>

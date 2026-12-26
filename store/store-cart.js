@@ -306,6 +306,8 @@
     foot.appendChild(el('p', 'wpc-total-note', unpriced
       ? '가격 확인 후 안내 상품 ' + unpriced + '종은 합계에서 빠져 있어요. 수수료·배송비는 별도예요.'
       : '수수료·배송비는 별도예요.'));
+    foot.appendChild(el('p', 'wpc-refund', '🛡️ 품절·취소·반품 시 100% 충전 머니(지갑)로 즉시 복구 — 원하시면 계좌로 환불해 드립니다.'));
+    foot.appendChild(el('p', 'wpc-unit', '💵 충전 머니는 1,000원 ~ 300,000원 · 10원 단위로 충전할 수 있어요.'));
 
     var order = el('button', 'wpc-primary', '주문 신청하기');
     order.type = 'button';
@@ -632,6 +634,8 @@
     box.appendChild(el('p', 'wpc-note',
       (u ? '가격 확인 후 안내 ' + u + '종은 합계에서 빠져 있어요. ' : '') +
       '주문 수수료 건당 2,000원 · 배송비 실비 · 계좌이체'));
+    box.appendChild(el('p', 'wpc-refund', '🛡️ 품절·취소·반품 시 100% 충전 머니(지갑)로 즉시 복구 — 원하시면 계좌로 환불해 드립니다.'));
+    box.appendChild(el('p', 'wpc-unit', '💵 충전 머니는 1,000원 ~ 300,000원 · 10원 단위로 충전할 수 있어요.'));
   }
 
   function setMsg(kind, text) {
