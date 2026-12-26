@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffffff">
+<title>Đặt hàng 1 trang | WorldPeople</title>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<style>
+:root{
+  --brand:#1C2321; --brand-d:#0E1211; --accent:#C9F24D; --accent-d:#5E7A00; --accent-tint:#EDF8CF;
+  --bg:#FFFFFF; --bg-soft:#F4F6F4; --ink:#121615; --ink-2:#333B39; --muted:#57605D; --line:#DDE2E0;
+  --danger:#B3261E; --ok:#1F6B33; --ok-bg:#F1F6EA;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:"Noto Sans KR","Noto Sans CJK KR","Noto Sans Thai","Noto Sans Khmer","Noto Sans Myanmar","Noto Sans Lao",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,Arial,sans-serif;
+  font-size:17px;line-height:1.45;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;
+}
+body.lang-ko{word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── 상단 바 ── */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.brand span{color:var(--accent-d)}
+.langpick select{
+  appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);border-radius:999px;background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2357605D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  padding:4px 26px 4px 11px;min-height:32px;font-size:13.5px;font-weight:800;color:var(--ink-2);cursor:pointer;
+}
+
+/* ── 본문 ── */
+.wrap{max-width:480px;margin:0 auto;padding:8px 13px 10px}
+
+/* ① 주문 요약 — 딱 3줄 */
+.sum{background:var(--brand);color:#fff;border-radius:20px;padding:9px 16px;box-shadow:0 16px 30px -22px rgba(12,18,16,.6)}
+.sum-item{margin:0;font-size:16.5px;font-weight:800;line-height:1.34;letter-spacing:-.005em}
+.sum-eta{margin:3px 0 0;font-size:14.5px;font-weight:700;line-height:1.35;color:#B7C7C2}
+.sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 0;padding-top:5px;border-top:1px solid rgba(255,255,255,.16)}
+.sum-total .lbl{font-size:14.5px;font-weight:800;color:#fff;opacity:.82;white-space:nowrap}
+.sum-total b{font-size:28px;line-height:1.05;font-weight:900;letter-spacing:-.01em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 카드 공통 */
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:9px 13px 10px;margin:6px 0 0;box-shadow:0 16px 32px -28px rgba(12,18,16,.5)}
+.ct{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:18px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;line-height:1}
+
+.big{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;padding:7px 12px;border:0;border-radius:16px;font-size:19px;font-weight:900;line-height:1.22;letter-spacing:-.005em;text-align:center;cursor:pointer}
+.big:active{transform:scale(.99)}
+.big[disabled]{opacity:.62}
+.big-lime{background:var(--accent);color:var(--ink);box-shadow:0 12px 22px -14px rgba(120,160,0,.75)}
+.big-dark{background:var(--brand);color:var(--accent);min-height:54px;font-size:19px}
+
+/* 1번 카드: 보조 방법 2개 (앨범·음성) */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.mid{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:5px 5px;border:1.5px solid #CBD4D0;border-radius:14px;background:#F7F9F6;font-size:14.5px;font-weight:900;line-height:1.2;color:var(--ink);text-align:center;cursor:pointer}
+.mid:active{background:var(--bg-soft)}
+
+.altbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:34px;margin:1px 0 0;padding:2px;border:0;background:none;color:#3F5600;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* 인식 실패 보완책: 안내 + 전화 버튼 */
+.fb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 5px;margin-top:2px;padding:2px 6px;border-radius:12px;background:var(--bg-soft);border:1px dashed #C7D0CC}
+.fbt{font-size:13px;font-weight:700;color:var(--muted)}
+.fbb{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:2px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-size:13.5px;font-weight:900;line-height:1.2;color:var(--ink);cursor:pointer}
+.fbb:active{background:var(--bg-soft)}
+.fb.attn{background:#FFF3F1;border-color:#E8B4AC}
+.fb.attn .fbt{color:var(--danger);font-weight:800}
+.fbb.attn{border-color:var(--danger);color:var(--danger);background:#FFF3F1}
+
+/* 음성 녹음 */
+.recbox{display:flex;align-items:center;gap:6px;margin-top:6px;padding:7px 8px;border:1.5px solid #F0C7C0;border-radius:14px;background:#FFF7F5}
+.recdot{flex:none;width:10px;height:10px;border-radius:50%;background:#E5484D;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.rectime{flex:none;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;color:#B3261E}
+.reclbl{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.25;color:var(--muted)}
+.recbtn{flex:none;min-height:40px;padding:4px 9px;border:1.5px solid #CBD4D0;border-radius:12px;background:#fff;font-size:13.5px;font-weight:900;cursor:pointer}
+.recsend{background:var(--accent);border-color:var(--accent)}
+
+/* 직접 입력 */
+.textform{margin-top:2px;padding-top:8px;border-top:1px dashed var(--line)}
+.fld{display:block;margin:6px 0 0}
+.fld>span{display:block;margin-bottom:4px;font-size:14.5px;font-weight:800;color:var(--ink-2)}
+.fld input{width:100%;min-height:48px;padding:9px 12px;border:1.5px solid #CBD4D0;border-radius:12px;background:#fff;font-size:17px;line-height:1.3;outline:none}
+.fld input:focus{border-color:#9BC22B;outline:2px solid #D6EC9A;outline-offset:1px}
+.btn-mid{min-height:52px;margin-top:8px;background:var(--accent);color:var(--ink);font-size:18px}
+.msg{margin:6px 0 0;font-size:14.5px;font-weight:800;color:var(--danger)}
+
+/* 층·호수 안내 (v33 2차) */
+.hint{margin:5px 0 0;padding:5px 9px;border-radius:10px;background:var(--accent-tint);border:1px solid #D6EC9A;font-size:13px;font-weight:700;line-height:1.36;color:#3F5600}
+.hint.donehint{margin-top:6px;text-align:center}
+
+/* 사진 상태 */
+.thumb{margin-top:2px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.thumb img{display:block;width:100%;height:auto;max-height:140px;object-fit:contain;background:var(--bg-soft)}
+.okmsg{margin:8px 0 0;padding:10px 12px;border-radius:13px;background:var(--ok-bg);border:1px solid #D5E1C6;color:var(--ok);font-size:16px;font-weight:800;line-height:1.35;text-align:center}
+
+/* ② 입금 */
+.bank{margin:0;font-size:15.5px;font-weight:800;line-height:1.35;color:var(--ink-2)}
+.acc{margin:1px 0 4px;font-size:27px;font-weight:900;line-height:1.2;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+
+.amtbox{margin-top:5px;padding:5px 12px 6px;border:1.5px solid #D6EC9A;border-radius:14px;background:var(--accent-tint)}
+.amtrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.albl{font-size:15px;font-weight:800;color:#3F5600;white-space:nowrap}
+.amtrow b{font-size:24px;font-weight:900;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.anote{margin:2px 0 0;font-size:13px;font-weight:700;line-height:1.36;color:#3F5600}
+
+.dep{margin:4px 0 0;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--muted);text-align:center}
+.paidbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:4px;padding:7px 10px;border:1.5px solid #CBD4D0;border-radius:14px;background:#fff;font-size:16px;font-weight:900;color:var(--ink);cursor:pointer}
+.paidbtn:active{background:var(--bg-soft)}
+.paidone{margin-top:7px;padding:11px 12px;border-radius:14px;background:var(--ok-bg);border:1px solid #D5E1C6;color:var(--ok);font-size:16px;font-weight:800;line-height:1.35;text-align:center}
+
+.callbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;margin-top:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-size:16.5px;font-weight:900;color:var(--ink);cursor:pointer}
+.callbtn:active{background:var(--bg-soft)}
+.callbtn.attn{border-color:#E8B4AC;background:#FFF3F1;color:var(--danger)}
+.paidbtn:disabled,.callbtn:disabled,.fbb:disabled{opacity:.6}
+.calldone{margin-top:10px;padding:12px;border-radius:16px;background:var(--ok-bg);border:1px solid #D5E1C6;color:var(--ok);font-size:16px;font-weight:800;line-height:1.35;text-align:center}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);max-width:90%;padding:10px 16px;border-radius:999px;background:rgba(18,22,21,.93);color:#fff;font-size:15.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #121615;outline-offset:2px}
+</style>
+</head>
+<body class="lang-vi">
+<header class="bar">
+  <span class="brand" aria-label="WorldPeople">World<span>People</span></span>
+  <label class="langpick">
+    <span class="sr">Language</span>
+    <select id="langSel" aria-label="Language"><option value="vi" lang="vi">Tiếng Việt</option><option value="th" lang="th">ไทย</option><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="id" lang="id">Bahasa Indonesia</option><option value="km" lang="km">ខ្មែរ</option><option value="my" lang="my">မြန်မာ</option><option value="lo" lang="lo">ລາວ</option><option value="si" lang="si">සිංහල</option><option value="hi" lang="hi">हिन्दी</option><option value="uz" lang="uz">O'zbekcha</option><option value="ru" lang="ru">Русский</option></select>
+  </label>
+</header>
+
+<main class="wrap" id="main">
+  <h1 class="sr" id="pageTitle">WorldPeople</h1>
+
+  <!-- ① 주문 요약: 상품명 · 도착 예정일 · 총액 (딱 3줄) -->
+  <section class="sum" aria-labelledby="sumItem">
+    <p class="sum-item" id="sumItem" data-i18n="item"></p>
+    <p class="sum-eta" id="sumEta" data-i18n="eta"></p>
+    <p class="sum-total"><span class="lbl" data-i18n="tot"></span><b id="sumTotal">87,300원</b></p>
+  </section>
+
+  <!-- 1번 카드: 주소 — 4가지 방법 (카메라 / 앨범 / 음성 / 직접 입력 + 전화 보완) -->
+  <section class="card" id="c1" aria-labelledby="h1t">
+    <h2 class="ct"><span class="num" aria-hidden="true">1</span><span id="h1t" data-i18n="s1t"></span></h2>
+
+    <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+    <input type="file" id="galIn" accept="image/*" hidden>
+
+    <button type="button" class="big big-lime" id="camBtn"><span id="camBtnTxt" data-i18n="s1b"></span></button>
+
+    <div class="two" id="twoRow">
+      <button type="button" class="mid" id="galBtn"><span data-i18n="s1gal"></span></button>
+      <button type="button" class="mid" id="voiBtn"><span data-i18n="s1voi"></span></button>
+    </div>
+
+    <button type="button" class="altbtn" id="altBtn" aria-expanded="false" aria-controls="textForm"><span data-i18n="s1a"></span></button>
+
+    <div class="fb" id="fbBox">
+      <span class="fbt" data-i18n="s1fb"></span>
+      <button type="button" class="fbb" id="addrCallBtn"><span data-i18n="s1fbb"></span></button>
+    </div>
+
+    <div class="recbox" id="recBox" hidden>
+      <span class="recdot" aria-hidden="true"></span>
+      <span class="rectime" id="recTime">0:00</span>
+      <span class="reclbl" data-i18n="rec"></span>
+      <button type="button" class="recbtn recsend" id="recSend"><span data-i18n="recsend"></span></button>
+      <button type="button" class="recbtn" id="recCancel"><span data-i18n="reccancel"></span></button>
+    </div>
+
+    <div class="textform" id="textForm" hidden>
+      <label class="fld" for="rName"><span data-i18n="nm"></span>
+        <input type="text" id="rName" maxlength="40" autocomplete="off">
+      </label>
+      <label class="fld" for="rAddr"><span data-i18n="ad"></span>
+        <input type="text" id="rAddr" maxlength="200" autocomplete="off" data-i18n-ph="adp">
+      </label>
+      <p class="hint" id="floorHint" data-i18n="flr"></p>
+      <button type="button" class="big btn-mid" id="sendText"><span data-i18n="sd"></span></button>
+      <p class="msg" id="textErr" role="alert" hidden></p>
+    </div>
+
+    <div class="thumb" id="thumbWrap" hidden><img id="thumb" alt=""></div>
+    <p class="okmsg" id="s1done" data-i18n="s1d" hidden></p>
+    <p class="okmsg" id="s1vdone" data-i18n="s1vdone" hidden></p>
+    <p class="okmsg" id="addrCallDone" data-i18n="clk" hidden></p>
+    <p class="hint donehint" id="doneHint" data-i18n="flr" hidden></p>
+  </section>
+
+  <!-- ②번 카드: 입금으로 끝 -->
+  <section class="card" id="c2" aria-labelledby="h2t">
+    <h2 class="ct"><span class="num" aria-hidden="true">2</span><span id="h2t" data-i18n="s2t"></span></h2>
+    <p class="bank"><span data-i18n="bnk"></span> · <span data-i18n="hd"></span></p>
+    <p class="acc" id="accNum">053-8888-8888</p>
+    <button type="button" class="big big-dark" id="copyBtn"><span data-i18n="cp"></span></button>
+    <div class="amtbox">
+      <div class="amtrow"><span class="albl" data-i18n="aml"></span><b id="amtVal">88,000원</b></div>
+      <p class="anote" id="amtNote"></p>
+    </div>
+    <p class="dep" id="depLine"></p>
+    <button type="button" class="paidbtn" id="paidBtn"><span data-i18n="pd"></span></button>
+    <p class="paidone" id="paidDone" data-i18n="pdk" hidden></p>
+  </section>
+
+  <button type="button" class="callbtn" id="callBtn"><span data-i18n="cl"></span></button>
+  <p class="calldone" id="callDone" data-i18n="clk" hidden></p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="i18n" type="application/json">{"doc":{"vi":"Đặt hàng 1 trang | WorldPeople","th":"สั่งง่าย 1 หน้า | WorldPeople","en":"Easy order — 1 page | WorldPeople","ko":"초간단 주문 1페이지 | WorldPeople","id":"Pesan mudah 1 halaman | WorldPeople","km":"បញ្ជាទិញងាយៗ ១ ទំព័រ | WorldPeople","my":"လွယ်ကူသော အော်ဒါ ၁ စာမျက်နှာ | WorldPeople","lo":"ສັ່ງງ່າຍໆ 1 ໜ້າ | WorldPeople","si":"පහසු ඇණවුම 1 පිටුව | WorldPeople","hi":"आसान ऑर्डर 1 पेज | WorldPeople","uz":"Oson buyurtma 1 sahifa | WorldPeople","ru":"Простой заказ, 1 страница | WorldPeople"},"item":{"vi":"2 lon sữa Hi-Milk high canxi (lon cam) + 2 bịch rong biển 500g","th":"นม Hi-Milk แคลเซียมสูง (กระป๋องส้ม) 2 กระป๋อง + สาหร่าย 500g 2 ห่อ","en":"2 cans Hi-Milk High Calcium (orange) + 2 packs of seaweed 500g","ko":"하이밀크 고칼슘 600g (주황) 2캔 + 참돌자반 500g 2봉","id":"2 kaleng Hi-Milk High Calcium (oranye) + 2 bungkus rumput laut 500g","km":"ទឹកដោះគោ Hi-Milk កាល់ស្យូមខ្ពស់ ២ កំប៉ុង + ស្ទើរសមុទ្រ ៥០០g ២ កញ្ចប់","my":"Hi-Milk ကယ်လ်ဆီယမ်မြင့် နို့ ၂ ဗူး + ပင်လယ်ရေမှော် ၅၀၀g ၂ ထုပ်","lo":"ນົມ Hi-Milk ແຄວຊຽມສູງ 2 ກະປ໋ອງ + ສາຫຼ່າຍ 500g 2 ຫໍ່","si":"Hi-Milk අධි කැල්සියම් 2 කෑන් + මුහුදු අල 500g 2 පැකට්","hi":"Hi-Milk हाई कैल्शियम 2 कैन + सीवीड 500g 2 पैक","uz":"Hi-Milk yuqori kalsiy 2 banka + dengiz karami 500g 2 paket","ru":"Hi-Milk с высоким кальцием 2 банки + водоросли 500 г, 2 упаковки"},"eta":{"vi":"🚚 Giao khoảng thứ Ba, 29/12","th":"🚚 จัดส่งประมาณวันอังคารที่ 29/12","en":"🚚 Arrives around Tuesday, Dec 29","ko":"🚚 12월 29일 (화) 도착 예정","id":"🚚 Tiba sekitar Selasa, 29/12","km":"🚚 ដឹក ~ថ្ងៃអង្គារ ២៩/១២","my":"🚚 အင်္ဂါနေ့ ၂၉/၁၂ ပတ်ဝန်းကျင် ရောက်မည်","lo":"🚚 ສົ່ງປະມານວັນອັງຄານ 29/12","si":"🚚 අඟහරුවාදා 29/12 පමණ ලැබේ","hi":"🚚 मंगलवार 29/12 के आसपास डिलीवरी","uz":"🚚 Seshanba 29/12 atrofida yetib keladi","ru":"🚚 Доставка ~ вт 29/12"},"tot":{"vi":"Tổng cộng","th":"รวมทั้งหมด","en":"Total","ko":"총액","id":"Total","km":"សរុប","my":"စုစုပေါင်း","lo":"ລວມທັງໝົດ","si":"මුළු එකතුව","hi":"कुल रकम","uz":"Jami","ru":"Итого"},"won":{"vi":" won","th":" วอน","en":" won","ko":"원","id":" KRW","km":" វ៉ុន","my":" ဝမ်","lo":" ວອນ","si":" වොන්","hi":" KRW","uz":" von","ru":" вон"},"s1t":{"vi":"Địa chỉ — 1 chạm là xong","th":"ที่อยู่ — แตะเดียวจบ","en":"Address — done in one tap","ko":"주소 — 한 번에 끝","id":"Alamat — sekali sentuh","km":"អាសយដ្ឋាន — ចុចតែម្តង","my":"လိပ်စာ — တစ်ချက်နှိပ်ရုံ","lo":"ທີ່ຢູ່ — ກົດດຽວກໍຈົບ","si":"ලිපිනය — එක තට්ටුවකින්","hi":"पता — एक टैप में","uz":"Manzil — bir bosishda","ru":"Адрес — в одно касание"},"s1b":{"vi":"📸 Chụp ảnh thư 1 tấm","th":"📸 ถ่ายรูปจดหมาย 1 รูป","en":"📸 Take 1 photo of your mail","ko":"📸 우편물 사진 1장 찍기","id":"📸 Ambil 1 foto surat","km":"📸 ថតរូបសំបុត្រ ១ សន្លឹក","my":"📸 စာတိုက်ဓာတ်ပုံ ၁ ပုံ ရိုက်ပါ","lo":"📸 ຖ່າຍຮູບຈົດໝາຍ 1 ຮູບ","si":"📸 තැපෑලේ පින්තූරයක් ගන්න","hi":"📸 डाक की 1 फ़ोटो लें","uz":"📸 Pochta rasmini 1 ta oling","ru":"📸 Фото почты — 1 кадр"},"s1a":{"vi":"✍️ hoặc nhập địa chỉ","th":"✍️ หรือพิมพ์ที่อยู่เอง","en":"✍️ or type the address","ko":"✍️ 또는 직접 입력","id":"✍️ atau ketik alamat","km":"✍️ ឬវាយបញ្ចូលអាសយដ្ឋាន","my":"✍️ သို့မဟုတ် လိပ်စာ ရိုက်ထည့်ပါ","lo":"✍️ ຫຼື ພິມທີ່ຢູ່ເອງ","si":"✍️ හෝ ලිපිනය ටයිප් කරන්න","hi":"✍️ या पता टाइप करें","uz":"✍️ yoki manzilni yozing","ru":"✍️ или ввести адрес"},"s1s":{"vi":"Đang gửi ảnh…","th":"กำลังส่งรูป…","en":"Sending photo…","ko":"사진 보내는 중…","id":"Mengirim foto…","km":"កំពុងផ្ញើរូបថត…","my":"ဓာတ်ပုံ ပို့နေသည်…","lo":"ກຳລັງສົ່ງຮູບ…","si":"පින්තූරය යවමින්…","hi":"फ़ोटो भेजी जा रही है…","uz":"Rasm yuborilmoqda…","ru":"Отправка фото…"},"s1d":{"vi":"✅ Đã nhận địa chỉ! Chúng tôi đặt hàng ngay.","th":"✅ ได้ที่อยู่แล้ว! เราสั่งให้ทันที","en":"✅ Address received! We order right away.","ko":"✅ 주소 도착! 바로 주문할게요.","id":"✅ Alamat diterima! Kami langsung pesan.","km":"✅ បានទទួលអាសយដ្ឋាន! យើងកម្ម៉ង់ភ្លាម","my":"✅ လိပ်စာ ရရှိပါပြီ! ချက်ချင်း မှာယူပေးပါမည်။","lo":"✅ ໄດ້ທີ່ຢູ່ແລ້ວ! ເຮົາສັ່ງໃຫ້ທັນທີ","si":"✅ ලිපිනය ලැබුණි! අපි වහාම ඇණවුම් කරමු.","hi":"✅ पता मिल गया! हम तुरंत ऑर्डर करेंगे।","uz":"✅ Manzil qabul qilindi! Darhol buyurtma qilamiz.","ru":"✅ Адрес получен! Мы сразу оформим заказ."},"s1r":{"vi":"Chụp lại","th":"ถ่ายใหม่","en":"Take again","ko":"다시 찍기","id":"Ambil ulang","km":"ថតម្តងទៀត","my":"ပြန်ရိုက်ပါ","lo":"ຖ່າຍໃໝ່","si":"නැවත ගන්න","hi":"फिर से लें","uz":"Qayta olish","ru":"Сфотографировать ещё"},"pa":{"vi":"Ảnh địa chỉ đã chọn","th":"รูปที่อยู่ที่เลือก","en":"Selected address photo","ko":"선택한 주소 사진","id":"Foto alamat yang dipilih","km":"រូបថតអាសយដ្ឋានដែលបានជ្រើស","my":"ရွေးထားသော လိပ်စာဓာတ်ပုံ","lo":"ຮູບທີ່ຢູ່ທີ່ເລືອກ","si":"තෝරාගත් ලිපින පින්තූරය","hi":"चुनी गई पता फ़ोटो","uz":"Tanlangan manzil rasmi","ru":"Выбранное фото адреса"},"nm":{"vi":"Tên người nhận","th":"ชื่อผู้รับ","en":"Recipient name","ko":"받는 분 이름","id":"Nama penerima","km":"ឈ្មោះអ្នកទទួល","my":"လက်ခံသူအမည်","lo":"ຊື່ຜູ້ຮັບ","si":"ලබන්නාගේ නම","hi":"पाने वाले का नाम","uz":"Qabul qiluvchining ismi","ru":"Имя получателя"},"ad":{"vi":"Địa chỉ + số phòng","th":"ที่อยู่ + เลขห้อง","en":"Address + room number","ko":"주소 + 동·호수","id":"Alamat + nomor kamar","km":"អាសយដ្ឋាន + លេខបន្ទប់","my":"လိပ်စာ + အခန်းနံပါတ်","lo":"ທີ່ຢູ່ + ເລກຫ້ອງ","si":"ලිපිනය + කාමර අංකය","hi":"पता + कमरा नंबर","uz":"Manzil + xona raqami","ru":"Адрес + номер комнаты"},"adp":{"vi":"vd: 101-1004, 12 …-ro, huyện Dalseong, Daegu","th":"เช่น 101-1004, 12 …-ro, อ.ดัลซอง จ.แทกู","en":"e.g. 101-1004, 12 …-ro, Dalseong-gun, Daegu","ko":"예) 대구 달성군 논공읍 …로 12, 101동 1004호","id":"mis. 101-1004, 12 …-ro, Dalseong-gun, Daegu","km":"ឧ. 101-1004, 12 …-ro, Dalseong-gun, Daegu","my":"ဥပမာ 101-1004, 12 …-ro, Dalseong-gun, Daegu","lo":"ເຊັ່ນ 101-1004, 12 …-ro, ເມືອງ Dalseong, Daegu","si":"උදා. 101-1004, 12 …-ro, Dalseong-gun, Daegu","hi":"जैसे 101-1004, 12 …-ro, Dalseong-gun, Daegu","uz":"mas. 101-1004, 12 …-ro, Dalseong-gun, Daegu","ru":"напр. 101-1004, 12 …-ro, Dalseong-gun, Daegu"},"sd":{"vi":"Gửi địa chỉ","th":"ส่งที่อยู่","en":"Send address","ko":"주소 보내기","id":"Kirim alamat","km":"ផ្ញើអាសយដ្ឋាន","my":"လိပ်စာ ပို့ပါ","lo":"ສົ່ງທີ່ຢູ່","si":"ලිපිනය යවන්න","hi":"पता भेजें","uz":"Manzilni yuborish","ru":"Отправить адрес"},"nmneed":{"vi":"Vui lòng nhập tên người nhận.","th":"กรุณากรอกชื่อผู้รับ","en":"Please enter the recipient name.","ko":"받는 분 이름을 적어 주세요.","id":"Silakan isi nama penerima.","km":"សូមបញ្ចូលឈ្មោះអ្នកទទួល។","my":"လက်ခံသူအမည် ရိုက်ထည့်ပါ။","lo":"ກະລຸນາປ້ອນຊື່ຜູ້ຮັບ.","si":"ලබන්නාගේ නම ඇතුළත් කරන්න.","hi":"पाने वाले का नाम लिखें।","uz":"Qabul qiluvchining ismini yozing.","ru":"Введите имя получателя."},"adneed":{"vi":"Vui lòng nhập địa chỉ.","th":"กรุณากรอกที่อยู่","en":"Please enter the address.","ko":"주소를 적어 주세요.","id":"Silakan isi alamat.","km":"សូមបញ្ចូលអាសយដ្ឋាន។","my":"လိပ်စာ ရိုက်ထည့်ပါ။","lo":"ກະລຸນາປ້ອນທີ່ຢູ່.","si":"ලිපිනය ඇතුළත් කරන්න.","hi":"पता लिखें।","uz":"Manzilni yozing.","ru":"Введите адрес."},"s2t":{"vi":"Chuyển khoản — xong","th":"โอนเงิน — เสร็จ","en":"Bank transfer — done","ko":"입금 — 여기까지","id":"Transfer bank — selesai","km":"ផ្ទេរប្រាក់ — រួចរាល់","my":"ငွေလွှဲ — ပြီးပါပြီ","lo":"ໂອນເງິນ — ສຳເລັດ","si":"බැංකු මාරුව — අවසන්","hi":"बैंक ट्रांसफ़र — बस","uz":"Bank o'tkazmasi — tayyor","ru":"Перевод — готово"},"bnk":{"vi":"Ngân hàng KEB Hana","th":"KEB Hana Bank","en":"KEB Hana Bank","ko":"KEB하나은행","id":"KEB Hana Bank","km":"KEB Hana Bank","my":"KEB Hana Bank","lo":"KEB Hana Bank","si":"KEB Hana Bank","hi":"KEB Hana Bank","uz":"KEB Hana Bank","ru":"KEB Hana Bank"},"hd":{"vi":"chủ TK: Park Jong-il","th":"ชื่อบัญชี: Park Jong-il","en":"holder: Park Jong-il","ko":"예금주 박종일","id":"pemilik: Park Jong-il","km":"ឈ្មោះគណនី: Park Jong-il","my":"ပိုင်ရှင်: Park Jong-il","lo":"ເຈົ້າບັນຊີ: Park Jong-il","si":"ගිණුම් හිමිකරු: Park Jong-il","hi":"खाताधारक: Park Jong-il","uz":"Hisob egasi: Park Jong-il","ru":"владелец: Park Jong-il"},"cp":{"vi":"📋 Sao chép số tài khoản","th":"📋 คัดลอกเลขบัญชี","en":"📋 Copy account number","ko":"📋 계좌번호 복사","id":"📋 Salin nomor rekening","km":"📋 ចម្លងលេខគណនី","my":"📋 အကောင့်နံပါတ် ကူးယူပါ","lo":"📋 ຄັດລອກເລກບັນຊີ","si":"📋 ගිණුම් අංකය පිටපත් කරන්න","hi":"📋 खाता नंबर कॉपी करें","uz":"📋 Hisob raqamini nusxalash","ru":"📋 Скопировать номер счёта"},"cok":{"vi":"✅ Đã sao chép số tài khoản!","th":"✅ คัดลอกเลขบัญชีแล้ว!","en":"✅ Account number copied!","ko":"✅ 계좌번호를 복사했어요!","id":"✅ Nomor rekening disalin!","km":"✅ បានចម្លងលេខគណនី!","my":"✅ အကောင့်နံပါတ် ကူးယူပြီး!","lo":"✅ ຄັດລອກເລກບັນຊີແລ້ວ!","si":"✅ ගිණුම් අංකය පිටපත් විය!","hi":"✅ खाता नंबर कॉपी हो गया!","uz":"✅ Hisob raqami nusxalandi!","ru":"✅ Номер счёта скопирован!"},"aml":{"vi":"Chuyển vào ví","th":"โอนเข้าเป๋าเงิน","en":"Send to wallet","ko":"입금 금액","id":"Transfer ke dompet","km":"ផ្ទេរចូលកាបូប","my":"ပိုက်ဆံအိတ်ထဲ ထည့်ငွေ","lo":"ໂອນເຂົ້າກະເປົ໋າເງິນ","si":"පසුම්බියට තැන්පත් කරන්න","hi":"वॉलेट में जमा","uz":"Hamyonga to'ldirish","ru":"Пополнить кошелёк"},"pd":{"vi":"Tôi đã chuyển khoản","th":"โอนแล้ว","en":"I have transferred","ko":"입금했어요","id":"Saya sudah transfer","km":"ខ្ញុំបានផ្ទេរប្រាក់ហើយ","my":"ငွေလွှဲပြီးပါပြီ","lo":"ຂ້ອຍໂອນເງິນແລ້ວ","si":"මම මුදල් මාරු කළා","hi":"मैंने पैसे भेज दिए","uz":"Men o'tkazdim","ru":"Я уже перевёл"},"pdk":{"vi":"✅ Đã ghi nhận! Chúng tôi kiểm tra và đặt hàng ngay.","th":"✅ รับทราบ! เราตรวจสอบแล้วสั่งให้ทันที","en":"✅ Got it! We will check and order right away.","ko":"✅ 확인할게요! 입금이 보이면 바로 주문할게요.","id":"✅ Diterima! Kami cek dan langsung pesan.","km":"✅ ទទួលបាន! យើងពិនិត្យ ហើយកម្ម៉ង់ភ្លាម","my":"✅ လက်ခံပြီး! စစ်ဆေးပြီး ချက်ချင်း မှာယူပေးပါမည်။","lo":"✅ ຮັບຊາບ! ເຮົາກວດແລ້ວສັ່ງໃຫ້ທັນທີ","si":"✅ ලැබුණි! අපි පරීක්ෂා කර වහාම ඇණවුම් කරමු.","hi":"✅ मिल गया! हम जाँचकर तुरंत ऑर्डर करेंगे।","uz":"✅ Qabul qilindi! Tekshirib, darhol buyurtma qilamiz.","ru":"✅ Принято! Проверим и сразу оформим заказ."},"dn":{"vi":"Tên người chuyển: {name} (tên của bạn)","th":"ชื่อผู้โอน: {name} (ชื่อของคุณเอง)","en":"Sender name: {name} (your name)","ko":"입금자명: {name} (본인 이름)","id":"Nama pengirim: {name} (nama Anda sendiri)","km":"ឈ្មោះអ្នកផ្ទេរ: {name} (ឈ្មោះរបស់អ្នក)","my":"လွှဲသူအမည်: {name} (သင့်အမည်)","lo":"ຊື່ຜູ້ໂອນ: {name} (ຊື່ຂອງທ່ານເອງ)","si":"මාරු කරන්නාගේ නම: {name} (ඔබේ නම)","hi":"भेजने वाले का नाम: {name} (आपका नाम)","uz":"Yuboruvchi ismi: {name} (o'z ismingiz)","ru":"Имя отправителя: {name} (ваше имя)"},"note":{"vi":"Đơn {total} · ví còn +{left} dùng cho lần sau (ví nhận bội số 10 won)","th":"ออเดอร์ {total} · เหลือ +{left} ไว้ใช้ครั้งหน้า (โอนเป็นทวีคูณของ 10 วอน)","en":"Order {total} · +{left} left in your wallet (10 won steps)","ko":"주문 {total} · 지갑 잔액 +{left} 다음 주문에 사용 (10원 단위 입금)","id":"Pesanan {total} · sisa +{left} di dompet untuk pesanan berikutnya (transfer kelipatan 10 KRW)","km":"កម្ម៉ង់ {total} · នៅសល់ +{left} ប្រើលើកក្រោយ (ដាក់ ១០ វ៉ុន)","my":"အော်ဒါ {total} · ပိုနေတဲ့ +{left} နောက်တစ်ခါ သုံးနိုင်ပါတယ် (၁၀ ဝမ် စနစ်)","lo":"ອໍເດີ {total} · ເຫຼືອ +{left} ເກັບໄວ້ໃຊ້ຄັ້ງຕໍ່ໄປ (ຝາກຄັ້ງລະ 10 ວອນ)","si":"ඇණවුම {total} · ඉතිරි +{left} ඊළඟ වතාවට ගිණුමේ (10 වොන් ඒකක)","hi":"ऑर्डर {total} · बचा +{left} अगली बार वॉलेट में (10 KRW के गुणक)","uz":"Buyurtma {total} · qolgan +{left} keyingi safarga hamyonda (10 von birlik)","ru":"Заказ {total} · остаток +{left} на счёте (кратно 10 вон)"},"cl":{"vi":"💬 Khó quá? Yêu cầu gọi lại","th":"💬 ยาก? ขอให้โทรกลับ","en":"💬 Hard? Ask us to call you","ko":"💬 어려우면 전화 요청","id":"💬 Sulit? Minta ditelepon","km":"💬 ពិបាក? សុំឱ្យយើងទូរស័ព្ទមក","my":"💬 ခက်နေလား? ဖုန်းပြန်ခေါ်ပါ","lo":"💬 ຍາກ? ຂໍໃຫ້ໂທກັບ","si":"💬 අමාරුද? අපට කතා කරන්න කියන්න","hi":"💬 मुश्किल है? कॉल बैक माँगें","uz":"💬 Qiyinmi? Qayta qo'ng'iroq so'rang","ru":"💬 Трудно? Попросите перезвонить"},"clk":{"vi":"✅ Đã nhận! Chúng tôi sẽ gọi lại cho bạn ngay.","th":"✅ ได้เลย! เดี๋ยวเราโทรกลับ","en":"✅ OK! We will call you right away.","ko":"✅ 알겠습니다! 곧 전화드릴게요.","id":"✅ Baik! Kami akan menelepon Anda.","km":"✅ បានហើយ! យើងនឹងទូរស័ព្ទមកវិញ","my":"✅ အိုကေ! ချက်ချင်း ဖုန်းဆက်ပါမည်။","lo":"✅ ໄດ້ເລີຍ! ເຮົາຈະໂທກັບທັນທີ","si":"✅ හරි! අපි වහාම ඔබට කතා කරමු.","hi":"✅ ठीक है! हम तुरंत कॉल करेंगे।","uz":"✅ Xo'p! Darhol qo'ng'iroq qilamiz.","ru":"✅ Хорошо! Мы вам перезвоним."},"err":{"vi":"Gửi không thành công. Vui lòng thử lại.","th":"ส่งไม่สำเร็จ กรุณาลองอีกครั้ง","en":"Could not send. Please try again.","ko":"전송에 실패했어요. 잠시 뒤 다시 시도해 주세요.","id":"Gagal mengirim. Silakan coba lagi.","km":"ផ្ញើមិនបាន។ សូមព្យាយាមម្តងទៀត។","my":"ပို့မရပါ။ ထပ်စမ်းကြည့်ပါ။","lo":"ສົ່ງບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.","si":"යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න.","hi":"भेजा नहीं जा सका। फिर से कोशिश करें।","uz":"Yuborilmadi. Qayta urinib ko'ring.","ru":"Не удалось отправить. Попробуйте ещё раз."},"flr":{"vi":"🏠 Nhớ ghi thêm tầng / số phòng (VD: tầng 2 số 2, phòng 301) nhé! Thiếu số phòng, hàng có thể để ở tầng 1 và bị thất lạc.","th":"🏠 อย่าลืมระบุชั้น / เลขห้องด้วยนะ (เช่น ชั้น 2 ห้อง 2, ห้อง 301) ถ้าไม่มีเลขห้อง พัสดุอาจวางไว้ชั้น 1 แล้วหายได้","en":"🏠 Please add the floor / room number (e.g. 2F room 2, room 301)! Without a room number, parcels may be left on the 1st floor and get lost.","ko":"🏠 건물 번호 뒤에 몇 층·몇 호(예: 2층 2호, 301호)도 꼭 적어 주세요! 호수가 없으면 1층에 놓여 분실될 수 있어요.","id":"🏠 Tulis juga lantai / nomor kamar (mis. lantai 2 kamar 2, kamar 301)! Tanpa nomor kamar, paket bisa ditaruh di lantai 1 dan hilang.","km":"🏠 សូមសរសេរជាន់ / លេខបន្ទប់បន្ថែម (ឧ. ជាន់ ២ បន្ទប់ ២, បន្ទប់ ៣០១)! បើគ្មានលេខបន្ទប់ ទំនិញអាចដាក់នៅជាន់ ១ ហើយបាត់បង់បាន។","my":"🏠 အထပ် / အခန်းနံပါတ် (ဥပမာ ၂ လွှာ အခန်း ၂၊ အခန်း ၃၀၁) ကိုပါ ထည့်ရေးပါ! အခန်းနံပါတ်မရှိရင် ပစ္စည်းကို ၁ လွှာမှာ ချထားပြီး ပျောက်နိုင်ပါတယ်။","lo":"🏠 ກະລຸນາເພີ່ມຊັ້ນ / ເລກຫ້ອງ (ເຊັ່ນ ຊັ້ນ 2 ຫ້ອງ 2, ຫ້ອງ 301)! ຖ້າບໍ່ມີເລກຫ້ອງ ສິນຄ້າອາດຖືກວາງໄວ້ຊັ້ນ 1 ແລ້ວຫາຍໄດ້.","si":"🏠 මහල / කාමර අංකය (උදා. 2 වන මහල කාමර 2, කාමර 301) ද ලියන්න! කාමර අංකය නැත්නම් භාණ්ඩය 1 වන මහලේ තබා දැමීමෙන් නැති විය හැක.","hi":"🏠 मंज़िल / कमरा नंबर (जैसे 2वीं मंज़िल कमरा 2, कमरा 301) भी ज़रूर लिखें! कमरा नंबर न हो तो सामान 1ली मंज़िल पर छूटकर खो सकता है।","uz":"🏠 Qavat / xona raqamini (mas. 2-qavat 2-xona, 301-xona) ham yozing! Xona raqami bo'lmasa, buyum 1-qavatda qolib ketishi mumkin.","ru":"🏠 Обязательно укажите этаж и номер комнаты (напр. 2 этаж, комната 2; комната 301)! Без номера комнаты посылку могут оставить на 1 этаже, и она потеряется."},"s1gal":{"vi":"🖼️ Thư viện ảnh","th":"🖼️ เลือกจากอัลบั้ม","en":"🖼️ Photo album","ko":"🖼️ 앨범에서 고르기","id":"🖼️ Galeri foto","km":"🖼️ ពីវិចិត្រសាល","my":"🖼️ အယ်လ်ဘမ်မှ ရွေးပါ","lo":"🖼️ ເລືອກຈາກອາລະບັ້ມ","si":"🖼️ ඇල්බමයෙන්","hi":"🖼️ एल्बम से","uz":"🖼️ Albomdan","ru":"🖼️ Из галереи"},"s1voi":{"vi":"🎤 Nói địa chỉ","th":"🎤 พูดที่อยู่","en":"🎤 Say your address","ko":"🎤 말로 주소 보내기","id":"🎤 Ucapkan alamat","km":"🎤 និយាយអាសយដ្ឋាន","my":"🎤 လိပ်စာကို ပြောပါ","lo":"🎤 ເວົ້າທີ່ຢູ່","si":"🎤 ලිපිනය කියන්න","hi":"🎤 पता बोलें","uz":"🎤 Manzilni ayting","ru":"🎤 Надиктовать адрес"},"s1fb":{"vi":"Không đọc được ảnh?","th":"อ่านไม่ออก?","en":"Can't read it?","ko":"인식이 안 되나요?","id":"Tidak terbaca?","km":"មិនអាន?","my":"မဖတ်နိုင်ဘူးလား?","lo":"ອ່ານບໍ່ໄດ້?","si":"කියවාගන්න බැරිද?","hi":"पढ़ा नहीं जा रहा?","uz":"O'qilmadimi?","ru":"Не читается?"},"s1fbb":{"vi":"📞 Gọi — đọc địa chỉ","th":"📞 โทรบอกที่อยู่","en":"📞 Tell us by phone","ko":"📞 전화로 주소 알려주기","id":"📞 Telepon — sebut alamat","km":"📞 ទូរស័ព្ទប្រាប់អាសយដ្ឋាន","my":"📞 ဖုန်းဆက် — လိပ်စာပြောပါ","lo":"📞 ໂທ — ບອກທີ່ຢູ່","si":"📞 අමතන්න — ලිපිනය කියන්න","hi":"📞 कॉल करें — पता बताएँ","uz":"📞 Qo'ng'iroq — manzilni ayting","ru":"📞 Позвонить — скажу адрес"},"rec":{"vi":"Đang ghi…","th":"กำลังบันทึก…","en":"Recording…","ko":"녹음 중…","id":"Merekam…","km":"កំពុងថតសំឡេង…","my":"အသံသွင်းနေသည်…","lo":"ກຳລັງບັນທຶກ…","si":"පටිගත වෙමින්…","hi":"रिकॉर्ड हो रहा है…","uz":"Yozilmoqda…","ru":"Запись…"},"recsend":{"vi":"Gửi giọng nói","th":"ส่งเสียง","en":"Send voice","ko":"녹음 보내기","id":"Kirim suara","km":"ផ្ញើសំឡេង","my":"အသံ ပို့ပါ","lo":"ສົ່ງສຽງ","si":"හඬ යවන්න","hi":"आवाज़ भेजें","uz":"Ovozni yuborish","ru":"Отправить голос"},"reccancel":{"vi":"Huỷ","th":"ยกเลิก","en":"Cancel","ko":"취소","id":"Batal","km":"បោះបង់","my":"ပယ်ဖျက်","lo":"ຍົກເລີກ","si":"අවලංගු","hi":"रद्द","uz":"Bekor qilish","ru":"Отмена"},"s1vdone":{"vi":"✅ Đã nhận giọng nói! Chúng tôi ghi địa chỉ ngay.","th":"✅ ได้รับเสียงแล้ว! เราจดที่อยู่ให้ทันที","en":"✅ Voice received! We'll write down your address.","ko":"✅ 음성 도착! 바로 주소 적을게요.","id":"✅ Suara diterima! Kami tulis alamatnya.","km":"✅ បានទទួលសំឡេង! យើងកត់អាសយដ្ឋានភ្លាម","my":"✅ အသံ ရပါပြီ! လိပ်စာ ချရေးပေးပါမည်။","lo":"✅ ໄດ້ຮັບສຽງແລ້ວ! ເຮົາຂຽນທີ່ຢູ່ໃຫ້","si":"✅ හඬ ලැබුණි! අපි ලිපිනය ලියාගන්නම්.","hi":"✅ आवाज़ मिल गई! हम पता लिख लेंगे।","uz":"✅ Ovoz qabul qilindi! Manzilni yozib olamiz.","ru":"✅ Голос получен! Мы запишем адрес."},"errrec":{"vi":"Không ghi âm được. Gọi cho chúng tôi nhé.","th":"บันทึกเสียงไม่ได้ — กรุณาโทรหาเรา","en":"Could not record — please call us.","ko":"녹음이 안 돼요. 전화로 알려 주세요.","id":"Tidak bisa merekam — silakan telepon kami.","km":"ថតសំឡេងមិនបាន — សូមទូរស័ព្ទមកយើង","my":"အသံ မသွင်းနိုင်ပါ — ဖုန်းဆက်ပါ","lo":"ບັນທຶກສຽງບໍ່ໄດ້ — ກະລຸນາໂທຫາເຮົາ","si":"පටිගත කළ නොහැක — අපට අමතන්න","hi":"रिकॉर्ड नहीं हो पा रहा — कृपया कॉल करें","uz":"Yozib bo'lmadi — iltimos, qo'ng'iroq qiling","ru":"Не удалось записать — позвоните нам"}}</script>
+<script>
+(function(){
+  'use strict';
+  var WEBHOOK = 'https://script.google.com/macros/s/AKfycbyIPvWdcNWAoL95NptSfte1NaHc68bt3XLojuezWhTfJimzhIaYLJs3MHYalfC-8fl9/exec';
+  var TOKEN = 'wp365-order-2026';
+  var LANGS = ['vi','th','en','ko','id','km','my','lo','si','hi','uz','ru'];
+  var LANG_LABELS = {"vi":{"native":"Tiếng Việt","en":"Vietnamese"},"th":{"native":"ไทย","en":"Thai"},"en":{"native":"English","en":"English"},"ko":{"native":"한국어","en":"Korean"},"id":{"native":"Bahasa Indonesia","en":"Indonesian"},"km":{"native":"ខ្មែរ","en":"Khmer"},"my":{"native":"မြန်မာ","en":"Burmese"},"lo":{"native":"ລາວ","en":"Lao"},"si":{"native":"සිංහල","en":"Sinhala"},"hi":{"native":"हिन्दी","en":"Hindi"},"uz":{"native":"O'zbekcha","en":"Uzbek"},"ru":{"native":"Русский","en":"Russian"}};
+  var DICT = JSON.parse(document.getElementById('i18n').textContent);
+  var $ = function(id){ return document.getElementById(id); };
+  var qsa = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function normLang(v){
+    var c = String(v || '').toLowerCase().replace(/_/g, '-').split('-')[0];
+    return LANGS.indexOf(c) >= 0 ? c : '';
+  }
+  function toNum(v){ var d = String(v == null ? '' : v).replace(/[^0-9]/g, ''); return d ? parseInt(d, 10) : 0; }
+  function fmt(n){ return Number(n || 0).toLocaleString('en-US'); }
+
+  var QS = new URLSearchParams(location.search);
+  function hashLang(){ return normLang(String(location.hash || '').replace(/^#\/?/, '')); }
+  var lang = normLang(QS.get('lang') || QS.get('l')) || hashLang();
+  if (!lang) { try { lang = normLang(localStorage.getItem('wp-easy-lang')); } catch (e) {} }
+  if (!lang) { lang = normLang(String(navigator.language || '').split('-')[0]) || 'en'; }
+
+  /* 주문 데이터 — 호앙(2XRE) 예시가 기본값. 링크의 ?need=&item=&eta=&name= 로 덮어쓴다 */
+  var TOTAL = toNum(QS.get('need') || QS.get('total') || QS.get('amt')) || 87300;
+  /* v33(2026-12-26): 지갑 10원 단위 입금 — 87,300 → 87,300 그대로 (끝자리가 10원 미만일 때만 올림: 87,305 → 87,310)
+     지갑 최소 충전액 1,000원보다 작으면 1,000원으로 */
+  var STEP = 10;
+  var DEPOSIT = Math.max(1000, Math.ceil(TOTAL / STEP) * STEP);
+  var LEFT = DEPOSIT - TOTAL;
+  var INQ = String(QS.get('inq') || '').trim().toUpperCase();
+  var L4 = String(QS.get('l4') || '').replace(/\D/g, '').slice(-4);
+  var NONCE = String(QS.get('k') || QS.get('nonce') || '').trim();
+  var CUST = String(QS.get('name') || '').trim() || 'Hoàng';
+  var ITEM = String(QS.get('item') || '').trim();
+  var ETA = String(QS.get('eta') || '').trim();
+  /* 실제 입금 계좌 — wallet.html 의 wl.acc.bank / #wlAccNum 과 동일 (임의값 아님) */
+  var ACC_DIGITS = '0538888888';
+  var ACC_SHOW = '053-8888-8888';
+
+  function t(k){ var d = DICT[k] || {}; return d[lang] !== undefined ? d[lang] : (d.en !== undefined ? d.en : (d.ko || '')); }
+  function money(n){ return fmt(n) + t('won'); }
+
+  var state = { sending:false, photoDone:false, textDone:false, voiceDone:false, textOpen:false, recording:false, paid:false, called:false, addrCalled:false, paidSending:false, cbSending:false, chargeNo:'' };
+  var photoData = '';
+  var toastTimer = null;
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2200);
+  }
+  function flagFallback(){ try { $('fbBox').classList.add('attn'); } catch (e) {} }
+  function attnCall(){ try { $('callBtn').classList.add('attn'); } catch (e) {} }
+  function attnEl(id){ try { $(id).classList.add('attn'); } catch (e) {} }
+
+  function refresh(){
+    var done = state.photoDone || state.textDone || state.voiceDone;
+    $('camBtn').hidden = done || state.recording;
+    $('twoRow').hidden = done || state.recording;
+    $('altBtn').hidden = done || state.recording || state.textOpen;
+    $('fbBox').hidden = done || state.recording || state.addrCalled;
+    $('recBox').hidden = !state.recording;
+    $('textForm').hidden = !(state.textOpen && !done);
+    $('thumbWrap').hidden = !(state.photoDone && !!photoData);
+    $('s1done').hidden = !(state.photoDone || state.textDone);
+    $('s1vdone').hidden = !state.voiceDone;
+    $('addrCallDone').hidden = !state.addrCalled;
+    $('doneHint').hidden = !done;
+    $('camBtn').disabled = !!state.sending;
+    $('camBtnTxt').textContent = state.sending ? t('s1s') : t('s1b');
+    $('altBtn').setAttribute('aria-expanded', state.textOpen ? 'true' : 'false');
+    $('paidBtn').hidden = !!state.paid;
+    $('paidBtn').disabled = !!state.paidSending;
+    $('paidDone').hidden = !state.paid;
+    $('callBtn').hidden = !!state.called;
+    $('callBtn').disabled = !!state.cbSending;
+    $('addrCallBtn').disabled = !!state.cbSending;
+    $('callDone').hidden = !state.called;
+  }
+
+  function applyLangOptions(){
+    var sel = $('langSel');
+    for (var i = 0; i < sel.options.length; i++) {
+      var c = sel.options[i].value;
+      var L = LANG_LABELS[c] || { native: c, en: c };
+      sel.options[i].textContent = (c === lang) ? L.native : L.en;
+    }
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.body.className = 'lang-' + lang;
+    document.title = t('doc');
+    $('pageTitle').textContent = t('doc').split('|')[0].trim();
+    qsa('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    qsa('[data-i18n-ph]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    $('sumItem').textContent = ITEM || t('item');
+    $('sumEta').textContent = ETA || t('eta');
+    $('sumTotal').textContent = money(TOTAL);
+    $('amtVal').textContent = money(DEPOSIT);
+    $('accNum').textContent = ACC_SHOW;
+    var note = $('amtNote');
+    if (LEFT > 0) {
+      note.textContent = t('note').replace('{total}', money(TOTAL)).replace('{left}', money(LEFT));
+      note.hidden = false;
+    } else {
+      note.textContent = '';
+      note.hidden = true;
+    }
+    $('depLine').textContent = t('dn').replace('{name}', CUST);
+    $('thumb').alt = t('pa');
+    applyLangOptions();
+    $('langSel').value = lang;
+    refresh();
+  }
+
+  /* ── GAS 전송 (기존 주소 제출 액션을 그대로 사용) ── */
+  function post(payload){
+    payload.token = TOKEN;
+    return fetch(WEBHOOK, { method: 'POST', body: JSON.stringify(payload), redirect: 'follow' })
+      .then(function(r){ return r.text().then(function(tx){ var j = {}; try { j = JSON.parse(tx); } catch (e) {} return { status: r.status, j: j }; }); });
+  }
+  function gasOk(out){ return out && out.status >= 200 && out.status < 300 && out.j && out.j.ok === true && out.j.success !== false; }
+
+  /* ── 1번 카드: 사진 1장 (카메라 직행 capture / 앨범 선택 capture 없음) ── */
+  function onPickImage(){
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type || '')) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1400;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var sc = Math.min(1, max / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var url = cv.toDataURL('image/jpeg', 0.82);
+        photoData = url;
+        $('thumb').src = url;
+        sendPhoto(url);
+      };
+      img.onerror = function(){ toast(t('err')); flagFallback(); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  }
+  $('camIn').addEventListener('change', onPickImage);
+  $('galIn').addEventListener('change', onPickImage);
+  $('camBtn').addEventListener('click', function(){ if (!state.sending) $('camIn').click(); });
+  $('galBtn').addEventListener('click', function(){ if (!state.sending) $('galIn').click(); });
+
+  function sendPhoto(dataUrl){
+    state.sending = true; refresh();
+    if (INQ && L4) {
+      post({ action:'inquiry_address_submit', id: INQ, nonce: NONCE, last4: L4, recipient:'', address:'', memo:'', photo_data_url: dataUrl, language: lang, _honey:'' })
+        .then(function(out){
+          state.sending = false;
+          if (gasOk(out)) { state.photoDone = true; }
+          else { photoData = ''; toast(t('err')); flagFallback(); }
+          refresh();
+        })
+        .catch(function(){ state.sending = false; photoData = ''; toast(t('err')); flagFallback(); refresh(); });
+    } else {
+      /* 시안 미리보기(링크 없음)에서는 전송 없이 화면 상태만 */
+      setTimeout(function(){ state.sending = false; state.photoDone = true; refresh(); }, 450);
+    }
+  }
+
+  /* ── 1번 카드: 말로 주소 보내기 (녹음 → 전송) ── */
+  var rec = { mr:null, stream:null, chunks:[], t0:0, timer:null, cancelled:false };
+
+  function recTick(){
+    var s = Math.max(0, Math.floor((Date.now() - rec.t0) / 1000));
+    $('recTime').textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    if (s >= 60 && state.recording) stopVoiceSend();   /* 최대 60초 — GAS v33 음성 상한(2MB·60초) */
+  }
+  function voiceFail(){
+    state.recording = false;
+    try { if (rec.stream) rec.stream.getTracks().forEach(function(tr){ tr.stop(); }); } catch (e) {}
+    clearInterval(rec.timer); rec.timer = null;
+    refresh(); toast(t('errrec')); flagFallback();
+  }
+  function startVoice(){
+    if (state.recording || state.sending) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { voiceFail(); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      var mr;
+      try { mr = new MediaRecorder(stream); } catch (e) { voiceFail(); return; }
+      rec.stream = stream; rec.mr = mr; rec.chunks = []; rec.cancelled = false; rec.t0 = Date.now();
+      mr.ondataavailable = function(ev){ if (ev.data && ev.data.size) rec.chunks.push(ev.data); };
+      mr.onstop = function(){
+        try { stream.getTracks().forEach(function(tr){ tr.stop(); }); } catch (e) {}
+        clearInterval(rec.timer); rec.timer = null;
+        state.recording = false;
+        if (rec.cancelled) { refresh(); return; }
+        var blob = new Blob(rec.chunks, { type: (mr.mimeType || 'audio/webm') });
+        if (!blob.size) { voiceFail(); return; }
+        sendVoice(blob, Math.max(1, Math.min(60, Math.round((Date.now() - rec.t0) / 1000))));
+      };
+      state.recording = true;
+      rec.timer = setInterval(recTick, 250); recTick();
+      try { mr.start(); } catch (e) { voiceFail(); return; }
+      refresh();
+    }).catch(function(){ voiceFail(); });
+  }
+  function stopVoiceSend(){ if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop(); }
+  function cancelVoice(){
+    rec.cancelled = true;
+    if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop();
+    else { state.recording = false; refresh(); }
+  }
+  function blobToDataUrl(blob, cb){
+    var fr = new FileReader();
+    fr.onload = function(){ cb(String(fr.result || '')); };
+    fr.onerror = function(){ cb(''); };
+    fr.readAsDataURL(blob);
+  }
+  function sendVoice(blob, dur){
+    state.sending = true; refresh();
+    blobToDataUrl(blob, function(dataUrl){
+      if (INQ && L4) {
+        /* GAS v33: inquiry_address_submit 가 voice_data_url(data:audio/...) 을 메일 첨부(≤2MB)로 저장 */
+        post({ action:'inquiry_address_submit', id: INQ, nonce: NONCE, last4: L4, recipient:'', address:'', memo:'[voice]', photo_data_url:'', voice_data_url: dataUrl, voice_sec: dur || '', language: lang, _honey:'' })
+          .then(function(out){
+            state.sending = false;
+            if (gasOk(out)) { state.voiceDone = true; }
+            else { toast(t('err')); flagFallback(); }
+            refresh();
+          })
+          .catch(function(){ state.sending = false; toast(t('err')); flagFallback(); refresh(); });
+      } else {
+        setTimeout(function(){ state.sending = false; state.voiceDone = true; refresh(); }, 450);
+      }
+    });
+  }
+  $('voiBtn').addEventListener('click', startVoice);
+  $('recSend').addEventListener('click', stopVoiceSend);
+  $('recCancel').addEventListener('click', cancelVoice);
+
+  /* ── 전화 요청 (GAS v33 easy_pay_callback_request) — 카드1 주소 도움 / 하단 어려움 도움 ── */
+  function authReady(){ return !!(INQ && (L4 || NONCE)); }
+  function requestCallback(reason, flag){
+    if (state[flag] || state.cbSending) return;
+    if (!authReady()) { state[flag] = true; refresh(); return; }   /* 링크 없는 미리보기 — 화면 상태만 */
+    state.cbSending = true; refresh();
+    post({ action:'easy_pay_callback_request', id: INQ, last4: L4, nonce: NONCE, reason: reason, language: lang, name: CUST, need: TOTAL, _honey:'' })
+      .then(function(out){
+        state.cbSending = false;
+        if (gasOk(out)) {
+          state[flag] = true;
+          try { if (reason === 'address_help') { $('fbBox').classList.remove('attn'); $('addrCallBtn').classList.remove('attn'); } else { $('callBtn').classList.remove('attn'); } } catch (e) {}
+        } else {
+          toast(t('err'));
+          if (reason === 'address_help') attnEl('addrCallBtn'); else attnCall();
+        }
+        refresh();
+      })
+      .catch(function(){ state.cbSending = false; toast(t('err')); if (reason === 'address_help') attnEl('addrCallBtn'); else attnCall(); refresh(); });
+  }
+
+  /* ── 1번 카드: 인식 실패 → 전화로 주소 알려주기 ── */
+  $('addrCallBtn').addEventListener('click', function(){ requestCallback('address_help', 'addrCalled'); });
+
+  /* ── 1번 카드: 직접 입력 토글 ── */
+  $('altBtn').addEventListener('click', function(){ state.textOpen = !state.textOpen; refresh(); if (state.textOpen) { try { $('rName').focus(); } catch (e) {} } });
+  function setTextErr(msg){ var e = $('textErr'); if (!msg) { e.hidden = true; e.textContent = ''; return; } e.textContent = msg; e.hidden = false; }
+  $('sendText').addEventListener('click', function(){
+    var n = String($('rName').value || '').trim();
+    var a = String($('rAddr').value || '').trim();
+    if (!n) { setTextErr(t('nmneed')); try { $('rName').focus(); } catch (e) {} return; }
+    if (a.length < 5) { setTextErr(t('adneed')); try { $('rAddr').focus(); } catch (e) {} return; }
+    setTextErr('');
+    state.sending = true; refresh();
+    if (INQ && L4) {
+      post({ action:'inquiry_address_submit', id: INQ, nonce: NONCE, last4: L4, recipient: n, address: a, memo:'', photo_data_url:'', language: lang, _honey:'' })
+        .then(function(out){
+          state.sending = false;
+          if (gasOk(out)) { state.textDone = true; } else { setTextErr(t('err')); flagFallback(); }
+          refresh();
+        })
+        .catch(function(){ state.sending = false; setTextErr(t('err')); flagFallback(); refresh(); });
+    } else {
+      setTimeout(function(){ state.sending = false; state.textDone = true; refresh(); }, 450);
+    }
+  });
+
+  /* ── 2번 카드: 계좌 복사 ── */
+  function fallbackCopy(txt){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  $('copyBtn').addEventListener('click', function(){
+    var okFn = function(){ toast(t('cok')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ACC_DIGITS).then(okFn, function(){ if (fallbackCopy(ACC_DIGITS)) okFn(); });
+    } else if (fallbackCopy(ACC_DIGITS)) { okFn(); }
+  });
+
+  /* ── 2번 카드: 입금했어요 → GAS v33 easy_pay_claim (충전신청 대기 · auto_order=1) ── */
+  $('paidBtn').addEventListener('click', function(){
+    if (state.paid || state.paidSending) return;
+    if (!authReady()) { state.paid = true; refresh(); return; }   /* 링크 없는 미리보기 */
+    state.paidSending = true; refresh();
+    post({ action:'easy_pay_claim', id: INQ, last4: L4, nonce: NONCE, need: TOTAL, amount: DEPOSIT, name: CUST, language: lang, item: ITEM, eta: ETA, _honey:'' })
+      .then(function(out){
+        state.paidSending = false;
+        if (gasOk(out)) { state.paid = true; state.chargeNo = out.j.charge_no || ''; try { $('callBtn').classList.remove('attn'); } catch (e) {} }
+        else { toast(t('err')); attnCall(); }
+        refresh();
+      })
+      .catch(function(){ state.paidSending = false; toast(t('err')); attnCall(); refresh(); });
+  });
+  $('callBtn').addEventListener('click', function(){ requestCallback('general_help', 'called'); });
+
+  $('langSel').addEventListener('change', function(){
+    lang = normLang(this.value) || 'en';
+    try { localStorage.setItem('wp-easy-lang', lang); } catch (e) {}
+    try {
+      var p = new URLSearchParams(location.search); p.set('lang', lang); p.delete('l');
+      history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+    } catch (e) {}
+    applyLang();
+  });
+
+  applyLang();
+
+  /* 테스트·확인용 공개 API */
+  window.WPEasyPay = {
+    t: t, lang: function(){ return lang; }, setLang: function(l){ var n = normLang(l); if (n) { lang = n; applyLang(); } return lang; },
+    data: function(){ return { total: TOTAL, deposit: DEPOSIT, left: LEFT, inq: INQ, l4: L4, acc: ACC_DIGITS }; },
+    state: function(){ return state; }
+  };
+})();
+</script>
+</body>
+</html>
