@@ -1,4 +1,10 @@
-/* WorldPeople — "🎁 친구 초대하기" floating chip + invite sheet (v2 DRAFT 2026-12-26 · 친구초대 2,000P)
+/* WorldPeople — "🎁 친구 초대하기" floating chip + invite sheet (v3 DRAFT 2026-12-26b · 친구초대 2,000P · 눈에 띄게 보완)
+   v3 (2026-12-26b · 라이브 6fff350 위에 얹음) what changed on top of v2:
+     · 초대 코드 화면 단순화 — 코드 크게(38px) + [📋 코드 복사] [🔗 링크 복사]
+       · 첫 화면은 회원번호 1칸 + 큰 [초대 코드 받기] 만 (링크·메시지·전화칸은 코드 받은 뒤에)
+     · 공유 — WhatsApp · LINE · 📩 문자 바로 보내기 (+ 기존 💬 카톡·문자 / 📋 메시지 복사)
+     · 조건 한 줄 — 첫 주문 15,000원 이상 · 링크 30일 · 친구 1명당 1회 · 현금 환불 불가
+     · 배너 — [data-wpif-promo] 자리에 홈·커뮤니티(짧은 배너) / 월렛 상단·주문 완료(큰 카드)를 그린다
    ---------------------------------------------------------------------------
    What it does
      1) A lime floating chip "🎁 친구 초대하기" at the BOTTOM-LEFT of every page
@@ -344,11 +350,12 @@
     th: "เมื่อเพื่อนสั่งซื้อครั้งแรก (15,000 วอนขึ้นไป) จากลิงก์ของคุณ คุณได้ 2,000P · เพื่อนก็ได้ 2,000P",
     vi: "Bạn bè đặt đơn đầu tiên (từ 15.000 KRW) qua liên kết của bạn — bạn nhận 2,000P · bạn ấy cũng nhận 2,000P"
   };
+  /* v3: 조건 한 줄 안내 (짧게 · "1명당 1회" 는 v2 말쓰임 그대로) */
   T.note = {
-    ko: "첫 주문 결제 완료 시 양쪽 적립 · 링크 연 날부터 30일 · 친구 1명당 1회 · 현금 환불 불가",
-    en: "Both get points after the first order is paid · 30 days from the link · once per friend · No cash refund",
-    th: "ได้ทั้งสองฝ่ายเมื่อคำสั่งซื้อแรกชำระครบ · ภายใน 30 วันนับจากวันที่เปิดลิงก์ · 1 เพื่อน 1 ครั้ง · ไม่คืนเป็นเงินสด",
-    vi: "Cả hai được cộng điểm khi đơn đầu tiên thanh toán xong · 30 ngày kể từ ngày mở liên kết · 1 lần mỗi bạn · Không hoàn tiền mặt"
+    ko: "첫 주문 15,000원 이상 · 링크 30일 · 친구 1명당 1회 · 현금 환불 불가",
+    en: "First order 15,000 KRW+ · link valid 30 days · once per friend · no cash refund",
+    th: "สั่งซื้อครั้งแรก 15,000 วอนขึ้นไป · ลิงก์ใช้ได้ 30 วัน · 1 เพื่อน 1 ครั้ง · ไม่คืนเป็นเงินสด",
+    vi: "Đơn đầu tiên từ 15.000 KRW · liên kết 30 ngày · 1 lần mỗi bạn · không hoàn tiền mặt"
   };
   T.welcome = {
     ko: "🎁 친구 초대로 오셨어요! 첫 주문(15,000원 이상)하면 나도 2,000P · 친구도 2,000P",
@@ -387,6 +394,25 @@
     th: "กรุณาลองใหม่อีกครั้งในอีกสักครู่", vi: "Vui lòng thử lại sau ít phút." };
   T.needCode = { ko: "먼저 내 초대 코드를 받아 주세요.", en: "Please get your invite code first.",
     th: "กรุณารับรหัสเชิญของคุณก่อน", vi: "Vui lòng lấy mã mời của bạn trước." };
+
+  /* ---------- v3 (2026-12-26b) 눈에 띄게 보완 — 복사 2개 · 공유 3개 · 배너 · 조건 한 줄 ---------- */
+  T.btnCopyCode = { ko: "📋 코드 복사", en: "📋 Copy code", th: "📋 คัดลอกโค้ด", vi: "📋 Sao chép mã" };
+  T.btnCopyLink = { ko: "🔗 링크 복사", en: "🔗 Copy link", th: "🔗 คัดลอกลิงก์", vi: "🔗 Sao chép liên kết" };
+  T.btnSmsShort = { ko: "📩 문자", en: "📩 SMS", th: "📩 SMS", vi: "📩 SMS" };
+  T.copiedCode = { ko: "코드를 복사했어요!", en: "Code copied!", th: "คัดลอกโค้ดแล้ว!", vi: "Đã sao chép mã!" };
+  T.copiedLink = { ko: "링크를 복사했어요!", en: "Link copied!", th: "คัดลอกลิงก์แล้ว!", vi: "Đã sao chép liên kết!" };
+  T.moreMsg = { ko: "초대 메시지 · 내 초대 링크 보기", en: "Show invite message · link", th: "ดูข้อความเชิญ · ลิงก์เชิญ", vi: "Xem tin nhắn mời · liên kết mời" };
+  T.promoTitle = { ko: "친구 초대하면 나도 2,000P · 친구도 2,000P",
+    en: "Invite a friend: you get 2,000P, they get 2,000P",
+    th: "ชวนเพื่อน: คุณได้ 2,000P · เพื่อนก็ได้ 2,000P",
+    vi: "Mời bạn bè: bạn nhận 2,000P · bạn ấy cũng nhận 2,000P" };
+  T.promoSub = { ko: "친구가 내 링크로 첫 주문(15,000원 이상)하면 둘 다 2,000P",
+    en: "Friend's first order (15,000 KRW+) through your link — both get 2,000P",
+    th: "เพื่อนสั่งซื้อครั้งแรก (15,000 วอนขึ้นไป) ผ่านลิงก์ของคุณ — ได้ทั้งคู่ 2,000P",
+    vi: "Bạn bè đặt đơn đầu tiên (từ 15.000 KRW) qua liên kết của bạn — cả hai nhận 2,000P" };
+  T.promoBtn = { ko: "🎁 초대 코드 받기 →", en: "🎁 Get my invite code →", th: "🎁 รับรหัสเชิญ →", vi: "🎁 Lấy mã mời →" };
+  T.promoGo = { ko: "초대 →", en: "Invite →", th: "ชวน →", vi: "Mời →" };
+  T.promoAria = { ko: "친구 초대하기 열기", en: "Open friend invite", th: "เปิดหน้าชวนเพื่อน", vi: "Mở mời bạn bè" };
 
   /* ---------- invite message templates (named / plain) ---------- */
   var MSG = {
@@ -679,7 +705,56 @@
     + ".wpif-toast-s{font-size:11.5px;font-weight:600;line-height:1.45;color:#DDE9B8;overflow-wrap:anywhere}"
     + ".wpif-toast-s:empty{display:none}"
     + "body.wpif-lock{overflow:hidden}"
-    + "@media (prefers-reduced-motion:reduce){.wpif-veil,.wpif-sheet,.wpif-chip,.wpif-toast,.wpif-btn{transition:none!important}}";
+    /* ---- v3 (2026-12-26b) 눈에 띄게 보완 ---- */
+    + ".wpif-promo-slot{margin:0}"
+    + ".wpif-promo-home{margin:10px 12px 0}"
+    + ".wpif-promo-community{margin:12px 0 0}"
+    + ".wpif-promo-wallet{margin:14px 0 0}"
+    + ".wpif-promo-order{margin:14px 0 0}"
+    + ".wpif-pb{position:relative;display:flex;align-items:center;gap:11px;width:100%;margin:0;padding:11px 12px 11px 12px;border:0;border-radius:18px;cursor:pointer;text-align:left;"
+    + "background:linear-gradient(135deg,#1C2321 0%,#101413 100%);color:#fff;box-shadow:0 16px 30px -18px rgba(18,22,21,.75);font-family:" + FONT + ";"
+    + "-webkit-tap-highlight-color:transparent;transition:transform .1s}"
+    + ".wpif-pb:active{transform:scale(.985)}"
+    + ".wpif-pb:focus-visible{outline:3px solid #121615;outline-offset:3px}"
+    + ".wpif-pb-ic{flex:none;width:44px;height:44px;border-radius:14px;background:#C9F24D;color:#121615;display:grid;place-items:center;font-size:24px;line-height:1}"
+    + ".wpif-pb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}"
+    + ".wpif-pb-t{font-size:17.5px;line-height:1.22;font-weight:900;letter-spacing:-.02em;color:#C9F24D;overflow-wrap:anywhere}"
+    + ".wpif-pb-s{font-size:12px;line-height:1.4;font-weight:700;color:#DDE9B8;overflow-wrap:anywhere}"
+    + ".wpif-pb-go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:999px;background:#C9F24D;color:#121615;font-size:14px;font-weight:900;white-space:nowrap}"
+    /* 월렛 상단 · 주문 완료 큰 카드 */
+    + ".wpif-pc{display:block;margin:0;padding:15px 15px 13px;border-radius:22px;background:linear-gradient(160deg,#F4FFD0 0%,#E4FA94 100%);border:2px solid #B5E43A;color:#121615;font-family:" + FONT + ";box-shadow:0 16px 30px -20px rgba(18,22,21,.45)}"
+    + ".wpif-pc-h{display:flex;align-items:center;gap:9px;margin:0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere}"
+    + ".wpif-pc-ic{flex:none;font-size:27px;line-height:1}"
+    + ".wpif-pc-s{margin:8px 0 0;font-size:15px;line-height:1.45;font-weight:800;color:#1C2321;overflow-wrap:anywhere}"
+    + ".wpif-pc-c{margin:6px 0 0;font-size:12.5px;line-height:1.5;font-weight:700;color:#3B4A22;overflow-wrap:anywhere}"
+    + ".wpif-pc-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin:12px 0 0;border:0;border-radius:999px;background:#1C2321;color:#C9F24D;font-family:inherit;font-size:19px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 14px 26px -16px rgba(12,18,16,.7);-webkit-tap-highlight-color:transparent}"
+    + ".wpif-pc-btn:active{transform:scale(.99)}"
+    /* 시트 v3 — 코드 크게 · 복사 2개 · 공유 3개 */
+    + ".wpif-btn-big{min-height:62px;font-size:19.5px}"
+    + ".wpif-code{margin:2px 0 0;padding:13px 14px 12px;border-radius:18px;background:#F4FFD0;border:2px solid #B5E43A;text-align:center}"
+    + ".wpif-code-l{display:block;font-size:13px;font-weight:800;color:#3B4A22;letter-spacing:.02em}"
+    + ".wpif-code-v{display:block;margin-top:2px;font-size:38px;line-height:1.12;font-weight:900;letter-spacing:.05em;color:#121615;word-break:break-all}"
+    + ".wpif-code-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 0}"
+    + ".wpif-cbtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:1.5px solid #121615;background:#fff;color:#121615;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;padding:6px 8px;-webkit-tap-highlight-color:transparent}"
+    + ".wpif-cbtn:active{background:#F4F6F4}"
+    + ".wpif-cbtn:disabled{opacity:.45}"
+    + ".wpif-share2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 0}"
+    + ".wpif-sh{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;padding:4px;-webkit-tap-highlight-color:transparent}"
+    + ".wpif-sh:disabled{opacity:.45}"
+    + ".wpif-sh-wa{background:#25D366;color:#05301A}"
+    + ".wpif-sh-line{background:#06C755;color:#fff}"
+    + ".wpif-sh-sms{background:#fff;border:1.5px solid #DDE2E0;color:#121615}"
+    + ".wpif-phonef{margin:12px 0 0}"
+    /* v3: 홈페이지들의 전역 details{...} 카드 스타일을 덮어쓴다 */
+    + ".wpif-me{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}"
+    + ".wpif-more{display:block;margin:14px 0 0!important;padding:10px 0 0!important;border:0!important;border-top:1px dashed #DDE2E0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}"
+    + ".wpif-more summary{display:block!important;cursor:pointer;font-size:13.5px;font-weight:800;color:#333B39;list-style:none;padding:0!important;margin:0!important}"
+    + ".wpif-more summary::-webkit-details-marker{display:none}"
+    + ".wpif-more summary::before{content:'▸';display:inline-block;margin-right:5px}"
+    + ".wpif-more[open] summary::before{content:'▾'}"
+    + ".wpif-more .wpif-f{margin-top:10px}"
+    + "@media (max-width:360px){.wpif-code-v{font-size:32px}.wpif-pb-t{font-size:16px}}"
+    + "@media (prefers-reduced-motion:reduce){.wpif-veil,.wpif-sheet,.wpif-chip,.wpif-toast,.wpif-btn,.wpif-pb,.wpif-pc-btn{transition:none!important}}";
 
   function ensureStyle() {
     if (document.getElementById("wpif-css")) return;
@@ -721,19 +796,32 @@
               '<input id="wpif-member" name="invite-member" type="text" maxlength="60" autocomplete="username" autocapitalize="off" spellcheck="false"></label>' +
             '<p class="wpif-note2" id="wpif-member-note"></p>' +
             '<p class="wpif-err" id="wpif-member-err" role="alert" hidden></p>' +
-            '<button type="button" class="wpif-btn s" id="wpif-getcode"></button>' +
+            '<button type="button" class="wpif-btn s wpif-btn-big" id="wpif-getcode"></button>' +
           '</div>' +
-          '<p class="wpif-mycode" id="wpif-mycode" hidden></p>' +
-          '<label class="wpif-f" for="wpif-link"><span id="wpif-l-link"></span>' +
-            '<input id="wpif-link" name="invite-link" type="text" readonly tabindex="0"></label>' +
-          '<label class="wpif-f" for="wpif-msg"><span id="wpif-l-msg"></span>' +
-            '<textarea id="wpif-msg" name="invite-msg" rows="4" readonly></textarea></label>' +
-          '<label class="wpif-f" for="wpif-phone"><span id="wpif-l-phone"></span>' +
-            '<input id="wpif-phone" name="invite-phone" type="tel" inputmode="tel" autocomplete="tel"></label>' +
-          '<div class="wpif-btns">' +
-            '<button type="button" class="wpif-btn p" id="wpif-share"></button>' +
-            '<button type="button" class="wpif-btn s" id="wpif-sms"></button>' +
-            '<button type="button" class="wpif-btn g" id="wpif-copy"></button>' +
+          '<div class="wpif-has" id="wpif-has" hidden>' +
+            '<div class="wpif-code" id="wpif-mycode" hidden></div>' +
+            '<div class="wpif-code-btns">' +
+              '<button type="button" class="wpif-cbtn" id="wpif-copycode"></button>' +
+              '<button type="button" class="wpif-cbtn" id="wpif-copylink"></button>' +
+            '</div>' +
+            '<div class="wpif-btns">' +
+              '<button type="button" class="wpif-btn p" id="wpif-share"></button>' +
+              '<button type="button" class="wpif-btn g" id="wpif-copy"></button>' +
+            '</div>' +
+            '<div class="wpif-share2">' +
+              '<button type="button" class="wpif-sh wpif-sh-wa" id="wpif-wa">WhatsApp</button>' +
+              '<button type="button" class="wpif-sh wpif-sh-line" id="wpif-line">LINE</button>' +
+              '<button type="button" class="wpif-sh wpif-sh-sms" id="wpif-sms"></button>' +
+            '</div>' +
+            '<label class="wpif-f wpif-phonef" for="wpif-phone"><span id="wpif-l-phone"></span>' +
+              '<input id="wpif-phone" name="invite-phone" type="tel" inputmode="tel" autocomplete="tel"></label>' +
+            '<details class="wpif-more" id="wpif-more">' +
+              '<summary id="wpif-more-s"></summary>' +
+              '<label class="wpif-f" for="wpif-link"><span id="wpif-l-link"></span>' +
+                '<input id="wpif-link" name="invite-link" type="text" readonly tabindex="0"></label>' +
+              '<label class="wpif-f" for="wpif-msg"><span id="wpif-l-msg"></span>' +
+                '<textarea id="wpif-msg" name="invite-msg" rows="4" readonly></textarea></label>' +
+            '</details>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -778,6 +866,12 @@
       share: veil.querySelector("#wpif-share"),
       sms: veil.querySelector("#wpif-sms"),
       copy: veil.querySelector("#wpif-copy"),
+      has: veil.querySelector("#wpif-has"),
+      copycode: veil.querySelector("#wpif-copycode"),
+      copylink: veil.querySelector("#wpif-copylink"),
+      wa: veil.querySelector("#wpif-wa"),
+      line: veil.querySelector("#wpif-line"),
+      moreS: veil.querySelector("#wpif-more-s"),
       toast: toast,
       toastT: toast.querySelector("#wpif-toast-t"),
       toastS: toast.querySelector("#wpif-toast-s")
@@ -801,6 +895,10 @@
     els.share.addEventListener("click", onShare);
     els.sms.addEventListener("click", onSms);
     els.copy.addEventListener("click", onCopy);
+    els.copycode.addEventListener("click", onCopyCode);
+    els.copylink.addEventListener("click", onCopyLink);
+    els.wa.addEventListener("click", onShareWa);
+    els.line.addEventListener("click", onShareLine);
     toast.addEventListener("click", hideToast);
 
     document.addEventListener("keydown", function (e) {
@@ -879,17 +977,30 @@
       ta.style.height = h + "px";
     } catch (e) {}
   }
+  /* v3: 초대 코드를 크게 — 라벨은 작게, 코드만 38px.
+     textContent 는 v2 와 같은 "내 초대 코드: WP-XXXXXX" 로 남긴다 (기존 테스트·화면읽기 호환). */
+  function paintCode() {
+    if (!els) return;
+    els.mycode.innerHTML = myCode
+      ? ('<span class="wpif-code-l">' + t("myCodeLabel") + ': </span><span class="wpif-code-v">' + myCode + '</span>')
+      : "";
+  }
   function syncOutput() {
     if (!els) return;
     var has = !!myCode;
     els.me.hidden = has;
+    els.has.hidden = !has;
     els.mycode.hidden = !has;
-    els.mycode.textContent = has ? (t("myCodeLabel") + ": " + myCode) : "";
+    paintCode();
     els.link.disabled = !has;
     els.msg.disabled = !has;
     els.share.disabled = !has;
     els.sms.disabled = !has;
     els.copy.disabled = !has;
+    els.copycode.disabled = !has;
+    els.copylink.disabled = !has;
+    els.wa.disabled = !has;
+    els.line.disabled = !has;
     var link = has ? buildLink() : "";
     var msg = has ? buildMessage() : "";
     if (els.link.value !== link) els.link.value = link;
@@ -973,10 +1084,11 @@
     /* Android / most: sms:<number>?body=…   iOS: sms:<number>&body=… (iOS wants &) */
     return "sms:" + num + (isIOS() ? "&" : "?") + "body=" + enc;
   }
-  function launch(url) {
+  function launch(url, newTab) {
     try {
       var a = document.createElement("a");
       a.href = url;
+      if (newTab) { a.target = "_blank"; a.rel = "noopener"; }   /* v3: wa.me · line.me https 링크 */
       a.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
       a.setAttribute("aria-hidden", "true");
       document.body.appendChild(a);
@@ -995,6 +1107,23 @@
       showToast(ok ? t("copied") : t("copyFail"), "", "plain", 2800);
     });
   }
+  /* v3: 코드 복사 · 링크 복사 · WhatsApp · LINE 바로 보내기 */
+  function onCopyCode() {
+    if (!myCode) { showToast(t("needCode"), "", "plain", 2400); return; }
+    copyText(myCode).then(function (ok) { showToast(ok ? t("copiedCode") : t("copyFail"), "", "plain", 2600); });
+  }
+  function onCopyLink() {
+    if (!myCode) { showToast(t("needCode"), "", "plain", 2400); return; }
+    copyText(buildLink()).then(function (ok) { showToast(ok ? t("copiedLink") : t("copyFail"), "", "plain", 2600); });
+  }
+  function onShareWa() {
+    if (!myCode) return;
+    launch("https://wa.me/?text=" + encodeURIComponent(currentMsg()), true);
+  }
+  function onShareLine() {
+    if (!myCode) return;
+    launch("https://line.me/R/msg/text/?" + encodeURIComponent(currentMsg()), true);
+  }
 
   /* ---------- language ---------- */
   function applyLang() {
@@ -1011,8 +1140,11 @@
     els.lMsg.textContent = t("msgLabel");
     els.lPhone.textContent = t("phoneLabel");
     els.share.textContent = t("btnShare");
-    els.sms.textContent = t("btnSms");
+    els.sms.textContent = t("btnSmsShort");
     els.copy.textContent = t("btnCopy");
+    els.copycode.textContent = t("btnCopyCode");
+    els.copylink.textContent = t("btnCopyLink");
+    els.moreS.textContent = t("moreMsg");
     els.x.setAttribute("aria-label", t("close"));
     els.member.placeholder = t("memberPh");
     els.phone.placeholder = t("phonePh");
@@ -1023,7 +1155,8 @@
       els.toastT.textContent = t("welcome");
       els.toastS.textContent = t("welcomeSub").replace(/\{code\}/g, welcomeCode);
     }
-    if (els.mycode && myCode) els.mycode.textContent = t("myCodeLabel") + ": " + myCode;
+    if (els.mycode && myCode) paintCode();
+    applyPromo();
   }
   function watchLang() {
     function rescan() {
@@ -1039,11 +1172,61 @@
     document.addEventListener("change", function () { setTimeout(rescan, 0); }, true);
   }
 
+  /* ---------- v3 promo banners: 홈·커뮤니티(짧은 배너) / 월렛 상단·주문 완료(큰 카드) ---------- */
+  function wpifEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; });
+  }
+  function promoBarHtml() {
+    return '<button type="button" class="wpif-pb" data-wpif-open aria-label="' + wpifEsc(t("promoAria")) + '">' +
+      '<span class="wpif-pb-ic" aria-hidden="true">🎁</span>' +
+      '<span class="wpif-pb-tx"><b class="wpif-pb-t">' + wpifEsc(t("promoTitle")) + '</b>' +
+      '<span class="wpif-pb-s">' + wpifEsc(t("promoSub")) + '</span></span>' +
+      '<span class="wpif-pb-go">' + wpifEsc(t("promoGo")) + '</span>' +
+      '</button>';
+  }
+  function promoCardHtml() {
+    return '<div class="wpif-pc">' +
+      '<p class="wpif-pc-h"><span class="wpif-pc-ic" aria-hidden="true">🎁</span><span>' + wpifEsc(t("promoTitle")) + '</span></p>' +
+      '<p class="wpif-pc-s">' + wpifEsc(t("promoSub")) + '</p>' +
+      '<p class="wpif-pc-c">' + wpifEsc(t("note")) + '</p>' +
+      '<button type="button" class="wpif-pc-btn" data-wpif-open>' + wpifEsc(t("promoBtn")) + '</button>' +
+      '</div>';
+  }
+  /* <div data-wpif-promo="home|community|wallet|order"> 자리에 배너를 그리고, 누르면 초대 시트를 연다. */
+  function applyPromo() {
+    var slots;
+    try { slots = document.querySelectorAll("[data-wpif-promo]"); } catch (e) { return; }
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      var kind = String(slot.getAttribute("data-wpif-promo") || "home");
+      slot.innerHTML = (kind === "wallet" || kind === "order") ? promoCardHtml() : promoBarHtml();
+      if (slot.getAttribute("data-wpif-wired") !== "1") {
+        slot.setAttribute("data-wpif-wired", "1");
+        slot.addEventListener("click", function (ev) {
+          var el = ev.target && ev.target.closest ? ev.target.closest("[data-wpif-open]") : null;
+          if (el) { ev.preventDefault(); openModal(); }
+        });
+      }
+    }
+  }
+  /* 월렛 잔액조회의 번호(ckId)·충전 화면의 전화/이메일(wlPhone·wlEmail)을 이미 적어 뒀으면 그대로 채워 준다 */
+  function fillMemberFromPage() {
+    if (!els || myCode) return;
+    if (String(els.member.value || "").trim()) return;
+    var ids = ["ckId", "wlPhone", "wlEmail"];
+    for (var i = 0; i < ids.length; i++) {
+      var e = null;
+      try { e = document.getElementById(ids[i]); } catch (e2) {}
+      if (e && e.value && String(e.value).trim()) { els.member.value = String(e.value).trim().slice(0, 60); return; }
+    }
+  }
+
   /* ---------- modal ---------- */
   function openModal() {
     build();
     applyLang();
     syncOutput();
+    fillMemberFromPage();
     lastFocus = document.activeElement;
     hideToast();
     els.veil.setAttribute("data-open", "1");
@@ -1150,7 +1333,8 @@
     lastSmsUrl: function () { return lastSmsUrl; },
     setLang: function (l) { var n = norm(l); if (n) { lang = n; applyLang(); } },
     place: queuePlace,
-    toast: showToast
+    toast: showToast,
+    promo: applyPromo
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

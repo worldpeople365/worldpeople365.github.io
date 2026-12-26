@@ -2404,6 +2404,8 @@ var ls=document.getElementById('langSelect');if(ls)ls.addEventListener('change',
         <p class="wpa-wait-sub" data-t="w.wait.sub">화면을 닫으셔도 접수번호로 언제든 다시 확인하실 수 있어요.</p>
       </div>
       <p class="order-at" id="orderAt" aria-live="polite"></p>
+      <!-- 2026-12-26b 친구초대 v3: 주문 완료 화면 초대 카드 (invite-friend.js 가 그리고, 누르면 초대 시트) -->
+      <div class="wpif-promo-slot wpif-promo-order" data-wpif-promo="order"></div>
       <p class="r-phone" id="resultPhone" data-t="r.phone">☎️ 확인 전화가 갈 수 있어요 — 발신 번호 010-3938-6464, 스팸이 아니니 꼭 받아 주세요.</p>
       <p class="r-inquiry" id="resultInquiry" data-t="r.inquiry">주문 확인 · 문의: 010-3938-6464</p>
       <a class="order-track" id="orderTrackLink" href="order.html"><span data-t="r.track">🔍 주문 현황 보기</span> <span aria-hidden="true">→</span></a>
@@ -8733,7 +8735,7 @@ body.lang-th .fg-meta,body.lang-lo .fg-meta,body.lang-km .fg-meta,body.lang-my .
 <script src="/assets/pwa-install.js?v=20261223b" defer></script>
 <!-- wppwa:end -->
 <!-- wpif:start (🎁 친구 초대하기 chip + invite sheet, draft 2026-12-21) -->
-<script src="/assets/invite-friend.js?v=20261226a" defer></script>
+<script src="/assets/invite-friend.js?v=20261226b" defer></script>
 <!-- wpif:end -->
 
 <!-- ==== 2026-12-21 상단 정리: 8개 메뉴 · 배송 빠른 선택 2버튼 · 카테고리 칩 균일 정렬 ==== -->
