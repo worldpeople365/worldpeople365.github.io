@@ -373,8 +373,24 @@ a{color:var(--brand-d)}
 
   var LANG_MAP = { ko: 'ko', en: 'en', th: 'th', vi: 'vi', id: 'en', in: 'en', km: 'en', my: 'en', lo: 'en', si: 'en', hi: 'en', uz: 'en', ru: 'en' };
   function normLang(v) { var c = String(v || '').toLowerCase().replace(/_/g, '-').split('-')[0]; return LANG_MAP[c] || ''; }
+  /* 🛠️ 2026-12-26: ?lang=vi (&inq= 와 함께) · 짧은 ?l=vi · 링크 끝 #vi 모두 즉시 그 언어로.
+     (GAS 문자 링크는 70자 1통 제한 때문에 주소 끝에 #vi 로만 붙일 수 있다 — life/address.html?inq=… #vi) */
+  function urlLangHint() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var q = normLang(sp.get('lang') || sp.get('l'));
+      if (q) return q;
+    } catch (e) {}
+    try {
+      var h = String(location.hash || '').replace(/^#\/?/, '').split(/[?&\/]/)[0];
+      var hq = normLang(h);
+      if (hq) return hq;
+    } catch (e) {}
+    return '';
+  }
   function pickLang() {
-    try { var q = normLang(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch (e) {}
+    var u = urlLangHint();
+    if (u) return u;
     try { var s = normLang(localStorage.getItem('wp-lang')); if (s) return s; } catch (e) {}
     try {
       var n = normLang((navigator.languages && navigator.languages[0]) || navigator.language);
@@ -383,6 +399,8 @@ a{color:var(--brand-d)}
     return 'ko';
   }
   var lang = pickLang();
+  /* 링크로 받은 언어는 저장해 둔다 — 뒤에 여는 다른 페이지(주문 조회·지갑 등)도 같은 언어로 */
+  try { var uLang0 = urlLangHint(); if (uLang0) localStorage.setItem('wp-lang', uLang0); } catch (eUL) {}
   function t() { return S[lang] || S.en; }
   function $(id) { return document.getElementById(id); }
   var $last4 = $('last4'), $gate = $('gateForm'), $gateMsg = $('gateMsg'), $gateBtn = $('gateBtn'), $gateOk = $('gateOkMsg');

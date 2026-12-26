@@ -1339,6 +1339,48 @@
   var lang = initialLang();
   var userPicked = false;   // true once a visitor picked a language in the modal / lang bar
   var pageChosen = false;   // true once the page itself calls WPInquiry.lang() (photo-id, study)
+  var langLock = '';        // 🛠️ 2026-12-26: 'inq' — set from the inquiry's own language (?inq= link), page sync must not undo it
+  function explicitUrlLang() {
+    try { return normLang(new URLSearchParams(location.search).get('lang')) || ''; } catch (e) { return ''; }
+  }
+  function saveSiteLang(l) {
+    if (!l) return;
+    try { localStorage.setItem('wp-lang', l); } catch (e) {}
+    try { localStorage.setItem('wpq-lang', l); } catch (e) {}
+  }
+  /* The sheet's lang column is normally filled; if it is empty, guess from the text script. */
+  function guessLangFromText(s) {
+    s = String(s || '');
+    if (/[\u0e00-\u0e7f]/.test(s)) return 'th';
+    if (/[\u1780-\u17ff]/.test(s)) return 'km';
+    if (/[\u1000-\u109f]/.test(s)) return 'my';
+    if (/[\u0e80-\u0eff]/.test(s)) return 'lo';
+    if (/[\u0d80-\u0dff]/.test(s)) return 'si';
+    if (/[\u0900-\u097f]/.test(s)) return 'hi';
+    if (/[\u0400-\u04ff]/.test(s)) return 'ru';
+    if (/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(s)) return 'vi';
+    return '';
+  }
+  function inquiryLangOf(info) {
+    if (!info) return '';
+    var l = normLang(info.lang);
+    if (l) return l;
+    return guessLangFromText(String(info.reply || '') + ' ' + String(info.message || ''));
+  }
+  /* 🛠️ 2026-12-26: 답장 카드(?inq= 링크)는 그 문의의 언어(예: vi)를 따라간다 — 한국어 폰의 베트남 고객도 버튼이 베트남어로.
+     URL 의 ?lang= 와 모달에서 직접 고른 언어(userPicked)가 언제나 우선한다. 언어를 바꿨으면 true. */
+  function applyInquiryLang(info) {
+    if (!info) return false;
+    if (explicitUrlLang() || userPicked || pageChosen) return false;
+    var l = inquiryLangOf(info);
+    if (!l) return false;
+    if (l === lang) { langLock = 'inq'; saveSiteLang(l); return false; }
+    lang = l;
+    langLock = 'inq';
+    saveSiteLang(l);
+    applyLang();
+    return true;
+  }
   function t() { return T[lang] || T.en; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1512,6 +1554,30 @@
     + '.wpq-lmsg[data-kind="err"]{display:block;color:#9A3427}'
     + '.wpq-lmsg[data-kind="sending"]{display:block;color:#57605D}'
     + '@media (max-width:600px){.wpq-obtn{min-height:60px;font-size:18px}.wpq-onote{font-size:14px}.wpq-chip{min-height:44px;font-size:14px;padding:10px 13px}.wpq-line-in{font-size:16px}.wpq-line-send{min-height:50px;font-size:16px;padding:0 18px}.wpq-lmsg{font-size:14px}}'
+    /* 🆕 2026-12-26: 답장 칸 🎤 말로 보내기 (입력칸 옆 마이크 · 녹음 줄 · 미리듣기 · 파일 고르기 폴백) */
+    + '.wpq-line{display:block;margin-top:8px}'
+    + '.wpq-line-row{display:flex;gap:6px;align-items:stretch}'
+    + '.wpq-line-mic{flex:none;width:48px;min-height:48px;padding:0;border:1.5px solid #CBD4D0;border-radius:12px;background:#F7FCE8;font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}'
+    + '.wpq-line-mic:hover{background:#EDF8CF;border-color:#9BC22B}'
+    + '.wpq-line-mic:active{transform:scale(.97)}'
+    + '.wpq-line-mic[disabled]{opacity:.5;cursor:progress}'
+    + '.wpq-lrec{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#FFF4F3;border:2px solid #E5484D;border-radius:12px;padding:9px 10px;margin-top:8px}'
+    + '.wpq-line[data-v="starting"] .wpq-lrec,.wpq-line[data-v="recording"] .wpq-lrec{display:flex}'
+    + '.wpq-lrec-time{font:800 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;color:#B3261E;font-variant-numeric:tabular-nums}'
+    + '.wpq-lrec-note{flex:1 1 auto;font-size:12px;font-weight:700;color:#7A2E27;text-align:right}'
+    + '.wpq-lrec-stop{flex:1 1 100%;min-height:48px;padding:11px 14px;border:0;border-radius:12px;background:#1C2321;color:#fff;font:800 16px/1.2 inherit;font-family:inherit;cursor:pointer}'
+    + '.wpq-lrec-stop:hover{background:#0E1211}'
+    + '.wpq-lvoice{display:none;background:#F7FCE8;border:2px solid #C9F24D;border-radius:12px;padding:8px 10px;margin-top:8px}'
+    + '.wpq-line[data-v="preview"] .wpq-lvoice{display:block}'
+    + '.wpq-lvoice .wpq-vaudio{height:40px;margin:0 0 6px}'
+    + '.wpq-lvoice .wpq-vact{flex:1 1 100px;min-height:44px;font-size:13.5px}'
+    + '.wpq-lvmsg{display:none;margin:6px 2px 0;font-size:12.5px;line-height:1.5;font-weight:700;color:#9A3427;word-break:keep-all}'
+    + '.wpq-line[data-v="error"] .wpq-lvmsg{display:block}'
+    + '.wpq-line .wpq-voice-pick{display:none;margin-top:6px}'
+    + '.wpq-line[data-v="error"] .wpq-voice-pick{display:inline-flex}'
+    + '.wpq-line[data-v="starting"] .wpq-line-mic,.wpq-line[data-v="recording"] .wpq-line-mic,.wpq-line[data-v="preview"] .wpq-line-mic{display:none}'
+    + '.wpq-line[data-v="preview"] .wpq-line-send{background:#3F5600}'
+    + '@media (max-width:600px){.wpq-line-mic{width:50px;min-height:50px;font-size:22px}.wpq-lrec-time{font-size:22px}.wpq-lrec-stop{min-height:52px;font-size:17px}.wpq-lvmsg{font-size:13.5px}.wpq-lvoice .wpq-vact{min-height:48px;font-size:15px}}'
     /* 🆕 v31: 접수 완료 확인(문자 발송 줄·안내) · 중복 접수 · 접수번호 확인 카드 */
     + '.wpq-done-sms{margin:10px 0 0;padding:8px 10px;border-radius:12px;background:#fff;border:1.5px solid #B9DE9E;color:#145A1F;font-size:14.5px;font-weight:800;line-height:1.45;word-break:keep-all}'
     + '.wpq-done-where{margin:8px 0 0;font-size:13px;line-height:1.5;font-weight:700;color:#2E4A22;word-break:keep-all}'
@@ -1565,6 +1631,10 @@
   /* 2026-12-24 초안: 문의별 한 줄 답장 입력 중인 글(재렌더에도 유지) · 1탭 주문 상태 */
   var replyDrafts = {};
   var orderUi = {};
+  /* 🆕 2026-12-26: 답장 카드 🎤 말로 보내기 — 대기 중인 음성 1개 · 녹음 중 상태 · 문의별 오류 키 */
+  var replyVoice = null;      /* { thId, name, mimeType, dataBase64, dataUrl, durationSec, bytes } */
+  var replyRec = null;        /* 녹음 중 { live, cancelled, thId, stream, mr, chunks, mime, t0, tick, durSec, done } */
+  var replyVoiceErr = {};     /* thId -> T key (voiceDenied 등) */
   /* 🆕 v31 (2026-12-25): 접수 확인 문자(ack_sms)·중복 접수 확인·접수번호 확인 상태 */
   var lastDoneSms = 0, lastDoneAdded = false, dupAck = false, focusInq = '';
 
@@ -1910,7 +1980,7 @@
   function open(opts) {
     build();
     // follow the page's own language until someone chooses one explicitly
-    if (!userPicked && !pageChosen) {
+    if (!userPicked && !pageChosen && !langLock) {
       var auto = initialLang();
       if (auto !== lang) { lang = auto; applyLang(); }
     }
@@ -1937,6 +2007,8 @@
   function close() {
     if (!built) return;
     abortRec();
+    abortLineRec();
+    try { veil.querySelectorAll('.wpq-lvoice audio').forEach(function (a) { try { a.pause(); } catch (eP) {} }); } catch (eL) {}
     try { if (voiceAudio && !voiceAudio.paused) voiceAudio.pause(); } catch (eA) {}
     veil.setAttribute('data-open', '0');
     document.body.classList.remove('wpq-lock');
@@ -2581,9 +2653,22 @@
       refreshBusy = false;
       if (currentTab === 'my') { for (var i = 0; i < list.length; i++) list[i].unseen = false; }
       saveThreads(list);
+      /* 🛠️ 2026-12-26: ?inq= 답장 링크 고객 — 불러온 문의의 언어로 전환 */
+      var switched = false;
+      if (focusInq) {
+        for (var fi2 = 0; fi2 < list.length; fi2++) {
+          if (String(list[fi2].id) === focusInq && list[fi2].info) { switched = applyInquiryLang(list[fi2].info); break; }
+        }
+      }
       var typing = false;
-      try { var aeT = document.activeElement; typing = !!(aeT && aeT.closest && (aeT.closest('.wpq-line') || aeT.closest('.wpq-chk'))); } catch (eT) {}
-      if (!typing) renderMy();
+      try {
+        var aeT = document.activeElement;
+        typing = !!(aeT && aeT.closest && (aeT.closest('.wpq-line') || aeT.closest('.wpq-chk')));
+        if (replyRec && replyRec.live) typing = true;
+        var auT = veil.querySelector('.wpq-lvoice audio');
+        if (auT && !auT.paused) typing = true;
+      } catch (eT) {}
+      if (!typing && !switched) renderMy();
       updateDot();
     }, function () { refreshBusy = false; });
   }
@@ -2602,21 +2687,244 @@
     } catch (e) { return ''; }
   }
 
-  /* 답장 글은 textContent 로만 그린다(XSS 방지). https:// 링크만 새 창 링크로. */
-  function appendLinkified(container, text) {
+  /* 답장 글은 textContent 로만 그린다(XSS 방지). https:// 링크만 새 창 링크로.
+     🛠️ 2026-12-26: life/address.html(배송지 입력) 링크에 &lang=<답장 언어> 를 붙여 베트남 고객이 누르면 바로 베트남어로 열리게. */
+  function appendLinkified(container, text, langHint) {
     var re = /(https:\/\/[^\s<>"']+)/g;
     var last = 0, m;
     while ((m = re.exec(text)) !== null) {
       if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var raw = m[1], trail = '';
+      var tp = raw.match(/[.,;:!?)\]]+$/);
+      if (tp) { trail = tp[0]; raw = raw.slice(0, -trail.length); }
+      var href = raw;
+      if (langHint && /^https:\/\/(www\.)?worldpeople365\.com\/life\/address\.html\?/i.test(raw) && !/[?&]lang=/i.test(raw)) {
+        href = raw.replace(/#.*$/, '') + '&lang=' + encodeURIComponent(langHint);
+      }
       var a = document.createElement('a');
-      a.href = m[1];
+      a.href = href;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = m[1];
+      a.textContent = raw;
       container.appendChild(a);
+      if (trail) container.appendChild(document.createTextNode(trail));
       last = m.index + m[1].length;
     }
     if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  /* ---------- 🎤 답장 카드 「말로 보내기」(2026-12-26) ----------
+     메인 1초 문의의 녹음 엔진(MediaRecorder · 최대 60초 · 32kbps · mp4/webm)을 그대로 재사용한다.
+     녹음 1개는 전역 replyVoice 하나 — 누르면 녹음 → ⏹ 멈추기 → 미리듣기(다시 녹음·삭제) → [보내기]로 전송.
+     브라우저가 녹음을 못 하면 메인과 같은 [📁 녹음 파일 고르기] 폴백. */
+  var lineUiByTh = {};   /* th.id -> { wrap, line, inp, mic, send, recTime, recNote, recStop, audio, meta, vmsg } */
+
+  function lineStateOf(thId) {
+    if (replyRec && replyRec.live && replyRec.thId === thId) return (replyRec.mr ? 'recording' : 'starting');
+    if (replyVoice && replyVoice.thId === thId) return 'preview';
+    if (replyVoiceErr[thId]) return 'error';
+    return 'idle';
+  }
+
+  function syncLineVoice(thId) {
+    var ui = lineUiByTh[thId];
+    if (!ui || !ui.line) return;
+    var st = lineStateOf(thId);
+    ui.line.setAttribute('data-v', st);
+    var live = (st === 'recording' || st === 'starting');
+    ui.inp.disabled = live;
+    ui.mic.disabled = live;
+    ui.send.disabled = live || (ui.wrap.getAttribute('data-busy') === '1');
+    ui.mic.setAttribute('aria-label', t().voiceBtn);
+    ui.mic.title = t().voiceBtn;
+    ui.recNote.textContent = t().voiceMax;
+    ui.recStop.textContent = t().voiceStop;
+    ui.again.textContent = t().voiceAgain;
+    ui.del.textContent = t().voiceDelete;
+    ui.pick.textContent = t().voicePick;
+    if (st === 'preview' && replyVoice) {
+      var v = replyVoice;
+      if (ui.audio.getAttribute('src') !== v.dataUrl) ui.audio.src = v.dataUrl;
+      var bits = [t().voiceReady];
+      if (v.durationSec > 0) bits.push(t().voiceSec.replace('{s}', String(v.durationSec)));
+      bits.push(Math.max(1, Math.round(v.bytes / 1024)) + 'KB');
+      ui.meta.textContent = bits.join(' · ');
+    } else if (ui.audio.hasAttribute('src')) {
+      try { ui.audio.pause(); } catch (eP) {}
+      ui.audio.removeAttribute('src');
+      try { ui.audio.load(); } catch (eL) {}
+      ui.meta.textContent = '';
+    }
+    ui.vmsg.textContent = (st === 'error') ? (t()[replyVoiceErr[thId]] || '') : '';
+  }
+
+  function lineVoiceFail(thId, key) {
+    replyVoiceErr[thId] = String(key || 'voiceFail');
+    syncLineVoice(thId);
+  }
+
+  function startLineRec(thId) {
+    if (replyRec && replyRec.live) return;
+    if (!lineUiByTh[thId]) return;
+    if (replyVoice && replyVoice.thId === thId) replyVoice = null;
+    delete replyVoiceErr[thId];
+    var md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') { lineVoiceFail(thId, 'voiceUnsupported'); return; }
+    var st = { live: true, cancelled: false, thId: thId, stream: null, mr: null, chunks: [], mime: '', t0: 0, tick: 0, durSec: 0, done: false };
+    replyRec = st;
+    syncLineVoice(thId);
+
+    function failed(err) {
+      if (st.cancelled) return;
+      st.live = false; st.done = true;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      stopTracks(st.stream);
+      if (replyRec === st) replyRec = null;
+      var nm = (err && err.name) || '';
+      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError' || nm === 'SecurityError') lineVoiceFail(thId, 'voiceDenied');
+      else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError' || nm === 'OverconstrainedError') lineVoiceFail(thId, 'voiceNoMic');
+      else lineVoiceFail(thId, 'voiceUnsupported');
+    }
+
+    function got(stream) {
+      st.stream = stream;
+      if (!st.live || st.cancelled) { stopTracks(stream); return; }
+      var mt = recMime();
+      var mr;
+      try {
+        var opts = {};
+        if (mt) { opts.mimeType = mt; try { opts.audioBitsPerSecond = 32000; } catch (e1) {} }
+        mr = new MediaRecorder(stream, opts);
+      } catch (e2) {
+        try { mr = new MediaRecorder(stream); } catch (e3) { failed(e3); return; }
+      }
+      st.mr = mr;
+      st.mime = mt || (mr.mimeType || '');
+      mr.ondataavailable = function (ev) { if (ev && ev.data && ev.data.size) st.chunks.push(ev.data); };
+      mr.onerror = function () { if (st.live) finishLineRec(st); };
+      mr.onstop = function () { finishLineRec(st); };
+      try { mr.start(250); } catch (e4) { failed(e4); return; }
+      st.t0 = Date.now();
+      syncLineVoice(thId);
+      st.tick = setInterval(function () {
+        if (!st.live) return;
+        var ui = lineUiByTh[thId];
+        var sec = Math.floor((Date.now() - st.t0) / 1000);
+        if (sec >= MAX_VOICE_SEC) { st.durSec = MAX_VOICE_SEC; if (ui) ui.recTime.textContent = fmtRecTime(MAX_VOICE_SEC); stopLineRec(true); return; }
+        if (ui) ui.recTime.textContent = fmtRecTime(sec);
+      }, 200);
+    }
+
+    var constraints = { audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } };
+    try {
+      var pr = md.getUserMedia(constraints);
+      if (pr && pr.then) pr.then(got, failed); else failed(new Error('no getUserMedia promise'));
+    } catch (e0) { failed(e0); }
+  }
+
+  function stopLineRec(auto) {
+    var st = replyRec;
+    if (!st || !st.live) return;
+    if (!st.mr || st.mr.state === 'inactive') {
+      /* 마이크 권한 창을 아직 기다리는 중 → 취소 */
+      st.cancelled = true; st.live = false; st.done = true;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      stopTracks(st.stream);
+      if (replyRec === st) replyRec = null;
+      syncLineVoice(st.thId);
+      return;
+    }
+    if (!st.durSec) st.durSec = Math.max(1, Math.min(MAX_VOICE_SEC, Math.round((Date.now() - st.t0) / 1000)));
+    if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+    st.live = false;
+    try { st.mr.stop(); } catch (e) { finishLineRec(st); }
+  }
+
+  function abortLineRec() {
+    var st = replyRec;
+    if (!st) return;
+    st.cancelled = true;
+    if (st.mr && st.mr.state !== 'inactive') {
+      st.live = false;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      try { st.mr.stop(); } catch (e) {}
+    } else {
+      st.live = false; st.done = true;
+      if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+      stopTracks(st.stream);
+      if (replyRec === st) replyRec = null;
+      syncLineVoice(st.thId);
+    }
+  }
+
+  function finishLineRec(st) {
+    if (!st || st.done) return;
+    st.done = true;
+    if (st.tick) { clearInterval(st.tick); st.tick = 0; }
+    stopTracks(st.stream);
+    if (replyRec === st) replyRec = null;
+    var thId = st.thId;
+    if (st.cancelled) { syncLineVoice(thId); return; }
+    var mt = shortMime(st.mime || (st.mr && st.mr.mimeType) || 'audio/webm');
+    var blob = null;
+    try { blob = new Blob(st.chunks, { type: mt }); } catch (e) {}
+    if (!blob || !blob.size) { lineVoiceFail(thId, 'voiceFail'); return; }
+    if (blob.size > MAX_VOICE_BYTES) { lineVoiceFail(thId, 'voiceBig'); return; }
+    var dur = st.durSec || Math.max(1, Math.min(MAX_VOICE_SEC, Math.round((Date.now() - (st.t0 || Date.now())) / 1000)));
+    if (dur > MAX_VOICE_SEC) dur = MAX_VOICE_SEC;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var du = String(fr.result || '');
+      var i = du.indexOf(',');
+      if (i < 0) { lineVoiceFail(thId, 'voiceFail'); return; }
+      replyVoice = { thId: thId, name: voiceStampName(mt), mimeType: mt, dataBase64: du.slice(i + 1), dataUrl: du, durationSec: dur, bytes: blob.size };
+      delete replyVoiceErr[thId];
+      syncLineVoice(thId);
+    };
+    fr.onerror = function () { lineVoiceFail(thId, 'voiceFail'); };
+    try { fr.readAsDataURL(blob); } catch (e2) { lineVoiceFail(thId, 'voiceFail'); }
+  }
+
+  function onLineVoicePick(e, thId) {
+    var src = e && e.target;
+    if (!src) return;
+    var files = Array.prototype.slice.call(src.files || []);
+    try { src.value = ''; } catch (e0) {}
+    if (!files.length) return;
+    var file = files[0];
+    if (file.size > MAX_VOICE_BYTES) { lineVoiceFail(thId, 'voiceBig'); return; }
+    var mt = shortMime(file.type || 'audio/webm');
+    var fr = new FileReader();
+    fr.onload = function () {
+      var du = String(fr.result || '');
+      var i = du.indexOf(',');
+      if (i < 0) { lineVoiceFail(thId, 'voiceFail'); return; }
+      var name = String(file.name || '').replace(/[\\/:*?"<>|\r\n\t]+/g, '_').slice(-80) || voiceStampName(mt);
+      if (name.indexOf('.') < 0) name += '.' + voiceExt(mt);
+      var b64 = du.slice(i + 1);
+      replyVoice = { thId: thId, name: name, mimeType: mt, dataBase64: b64, dataUrl: 'data:' + mt + ';base64,' + b64, durationSec: 0, bytes: file.size };
+      delete replyVoiceErr[thId];
+      syncLineVoice(thId);
+      try {
+        var probe = new Audio();
+        var done = false;
+        var fin = function (d) {
+          if (done) return;
+          done = true;
+          if (replyVoice && replyVoice.thId === thId) {
+            replyVoice.durationSec = Math.max(0, Math.min(600, Math.round(d || 0)));
+            syncLineVoice(thId);
+          }
+        };
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = function () { fin(isFinite(probe.duration) ? probe.duration : 0); };
+        probe.onerror = function () { fin(0); };
+        probe.src = replyVoice.dataUrl;
+        setTimeout(function () { fin(0); }, 1500);
+      } catch (e1) {}
+    };
+    fr.onerror = function () { lineVoiceFail(thId, 'voiceFail'); };
+    fr.readAsDataURL(file);
   }
 
   /* ---------- 2026-12-24 v28 초안: 1탭 「충전하면 자동 주문」 패널 + 한 줄 답장 ----------
@@ -2661,8 +2969,9 @@
     return 'https://worldpeople365.com/life/wallet.html?need=' + encodeURIComponent(String(need)) +
       '&inq=' + encodeURIComponent(String(id)) + '&auto_order=1';
   }
-  /* POST action:'inquiry_customer_reply' — GAS v28 계약: { token, action, id, key, kind, text, language } */
-  function sendCustomerReply(th, kind, text) {
+  /* POST action:'inquiry_customer_reply' — GAS v28 계약: { token, action, id, key, kind, text, language }
+     🆕 2026-12-26 (GAS v32): voice:{ name, mimeType, dataBase64, durationSec } — 🎤 말로 보내기 첨부 */
+  function sendCustomerReply(th, kind, text, voiceObj) {
     var payload = {
       token: GAS_TOKEN,
       action: 'inquiry_customer_reply',
@@ -2672,6 +2981,14 @@
       text: String(text || ''),
       language: lang
     };
+    if (voiceObj && voiceObj.dataBase64) {
+      payload.voice = {
+        name: String(voiceObj.name || 'voice.webm'),
+        mimeType: String(voiceObj.mimeType || 'audio/webm'),
+        dataBase64: String(voiceObj.dataBase64),
+        durationSec: Number(voiceObj.durationSec) || 0
+      };
+    }
     return postGAS(payload).then(function (out) {
       var j = out.raw || {};
       var ok = out.status >= 200 && out.status < 300 && j.ok === true && j.success !== false;
@@ -2780,10 +3097,13 @@
     });
     wrap.appendChild(chips);
 
-    /* 한 줄 답장 칸 */
+    /* 한 줄 답장 칸 + 🎤 말로 보내기 (2026-12-26 — 메인 1초 문의 녹음 엔진 재사용) */
     var line = document.createElement('form');
     line.className = 'wpq-line';
     line.setAttribute('data-wpq-line', '');
+    line.setAttribute('data-v', 'idle');
+    var lrow = document.createElement('div');
+    lrow.className = 'wpq-line-row';
     var inp = document.createElement('input');
     inp.type = 'text';
     inp.className = 'wpq-line-in';
@@ -2793,36 +3113,138 @@
     inp.setAttribute('aria-label', t().replyPh);
     inp.value = replyDrafts[th.id] || '';
     inp.addEventListener('input', function () { replyDrafts[th.id] = inp.value; });
+    var mic = document.createElement('button');
+    mic.type = 'button';
+    mic.className = 'wpq-line-mic';
+    mic.setAttribute('data-wpq-line-mic', '');
+    mic.setAttribute('aria-label', t().voiceBtn);
+    mic.title = t().voiceBtn;
+    mic.innerHTML = '<span aria-hidden="true">🎤</span>';
     var send = document.createElement('button');
     send.type = 'submit';
     send.className = 'wpq-line-send';
     send.textContent = t().replySend;
-    line.appendChild(inp);
-    line.appendChild(send);
+    lrow.appendChild(inp);
+    lrow.appendChild(mic);
+    lrow.appendChild(send);
+    line.appendChild(lrow);
+
+    /* 녹음 중 줄 — ● 00:00 · 최대 60초 · [⏹ 멈추기] */
+    var lrec = document.createElement('div');
+    lrec.className = 'wpq-lrec';
+    lrec.setAttribute('role', 'status');
+    lrec.setAttribute('aria-live', 'polite');
+    lrec.innerHTML = '<span class="wpq-rec-dot" aria-hidden="true"></span>'
+      + '<span class="wpq-lrec-time" data-wpq-lrec-time>00:00</span>'
+      + '<span class="wpq-lrec-note"></span>';
+    var recTime = lrec.querySelector('[data-wpq-lrec-time]');
+    var recNote = lrec.querySelector('.wpq-lrec-note');
+    recNote.textContent = t().voiceMax;
+    var recStop = document.createElement('button');
+    recStop.type = 'button';
+    recStop.className = 'wpq-lrec-stop';
+    recStop.setAttribute('data-wpq-lrec-stop', '');
+    recStop.textContent = t().voiceStop;
+    lrec.appendChild(recStop);
+    line.appendChild(lrec);
+
+    /* 녹음 미리듣기 — <audio controls> · 🔄 다시 녹음 · 🗑️ 삭제 */
+    var lvbox = document.createElement('div');
+    lvbox.className = 'wpq-lvoice';
+    lvbox.setAttribute('data-wpq-lvoice', '');
+    var lvmeta = document.createElement('div');
+    lvmeta.className = 'wpq-vmeta';
+    var lvaudio = document.createElement('audio');
+    lvaudio.className = 'wpq-vaudio';
+    lvaudio.controls = true;
+    lvaudio.preload = 'metadata';
+    lvaudio.setAttribute('data-wpq-lvoice-audio', '');
+    var lvacts = document.createElement('div');
+    lvacts.className = 'wpq-vacts';
+    var lvagain = document.createElement('button');
+    lvagain.type = 'button';
+    lvagain.className = 'wpq-vact';
+    lvagain.setAttribute('data-wpq-lvoice-again', '');
+    lvagain.textContent = t().voiceAgain;
+    var lvdel = document.createElement('button');
+    lvdel.type = 'button';
+    lvdel.className = 'wpq-vact wpq-vdel';
+    lvdel.setAttribute('data-wpq-lvoice-del', '');
+    lvdel.textContent = t().voiceDelete;
+    lvacts.appendChild(lvagain);
+    lvacts.appendChild(lvdel);
+    lvbox.appendChild(lvmeta);
+    lvbox.appendChild(lvaudio);
+    lvbox.appendChild(lvacts);
+    line.appendChild(lvbox);
+
+    /* 오류 문구 + 폴백 [📁 녹음 파일 고르기] (메인의 voiceUnsupported 와 같은 UX) */
+    var lvmsg = document.createElement('p');
+    lvmsg.className = 'wpq-lvmsg';
+    lvmsg.setAttribute('role', 'status');
+    lvmsg.setAttribute('aria-live', 'polite');
+    line.appendChild(lvmsg);
+    var lvpick = document.createElement('button');
+    lvpick.type = 'button';
+    lvpick.className = 'wpq-voice-pick';
+    lvpick.setAttribute('data-wpq-lvoice-pick', '');
+    lvpick.textContent = t().voicePick;
+    line.appendChild(lvpick);
+    var lvfile = document.createElement('input');
+    lvfile.type = 'file';
+    lvfile.accept = 'audio/*';
+    lvfile.hidden = true;
+    lvfile.className = 'wpq-voice-input';
+    line.appendChild(lvfile);
+
+    lineUiByTh[th.id] = { wrap: wrap, line: line, inp: inp, mic: mic, send: send,
+      recTime: recTime, recNote: recNote, recStop: recStop,
+      audio: lvaudio, meta: lvmeta, vmsg: lvmsg, again: lvagain, del: lvdel, pick: lvpick };
+
+    mic.addEventListener('click', function () { startLineRec(th.id); });
+    recStop.addEventListener('click', function () { stopLineRec(false); });
+    lvagain.addEventListener('click', function () {
+      if (replyVoice && replyVoice.thId === th.id) replyVoice = null;
+      delete replyVoiceErr[th.id];
+      startLineRec(th.id);
+    });
+    lvdel.addEventListener('click', function () {
+      if (replyVoice && replyVoice.thId === th.id) replyVoice = null;
+      delete replyVoiceErr[th.id];
+      syncLineVoice(th.id);
+    });
+    lvpick.addEventListener('click', function () { lvfile.click(); });
+    lvfile.addEventListener('change', function (e) { onLineVoicePick(e, th.id); });
+
     line.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (replyRec && replyRec.live && replyRec.thId === th.id) return;
       var txt = String(inp.value || '').trim();
-      if (!txt) { try { inp.focus(); } catch (e0) {} return; }
+      var pv = (replyVoice && replyVoice.thId === th.id) ? replyVoice : null;
+      if (!txt && !pv) { try { inp.focus(); } catch (e0) {} return; }
       if (wrap.getAttribute('data-busy') === '1') return;
       wrap.setAttribute('data-busy', '1');
       send.disabled = true;
+      mic.disabled = true;
       send.textContent = t().replySending;
       setLmsg(wrap, 'sending', '');
-      sendCustomerReply(th, 'note', txt).then(function (res) {
+      sendCustomerReply(th, 'note', txt, pv).then(function (res) {
         wrap.removeAttribute('data-busy');
-        send.disabled = false;
         send.textContent = t().replySend;
         if (res.ok) {
           replyDrafts[th.id] = '';
           inp.value = '';
+          if (pv) replyVoice = null;
           orderUi[th.id] = { noteSent: true };
           setLmsg(wrap, 'ok', '✅ ' + t().replySent);
         } else {
           setLmsg(wrap, 'err', t().replyFail);
         }
+        syncLineVoice(th.id);
       });
     });
     wrap.appendChild(line);
+    syncLineVoice(th.id);
 
     var lm = document.createElement('div');
     lm.className = 'wpq-lmsg';
@@ -2876,7 +3298,7 @@
       r.appendChild(rl);
       var rt = document.createElement('div');
       rt.className = 'wpq-rtext';
-      appendLinkified(rt, String(info.reply));
+      appendLinkified(rt, String(info.reply), inquiryLangOf(info) || lang);
       r.appendChild(rt);
       card.appendChild(r);
       card.appendChild(buildOrderPanel(th));
@@ -2976,7 +3398,7 @@
           saveThreads(list);
           focusInq = '';
           msg.setAttribute('data-kind', 'ok');
-          renderMy();
+          if (!applyInquiryLang(info)) renderMy();
           try {
             var first = veil.querySelector('[data-wpq-threads] .wpq-thread');
             if (first && first.scrollIntoView) first.scrollIntoView({ block: 'nearest' });
@@ -2997,8 +3419,18 @@
     if (!built) return;
     var box = veil.querySelector('[data-wpq-threads]');
     if (!box) return;
-    while (box.firstChild) box.removeChild(box.firstChild);
     var list = loadThreads();
+    /* 🛠️ 2026-12-26: ?inq= 딥링크 고객은 그 문의의 언어(예: vi)로 모달 전체를 전환한 뒤 다시 그린다 */
+    if (focusInq) {
+      for (var fli = 0; fli < list.length; fli++) {
+        if (String(list[fli].id) === focusInq && list[fli].info) {
+          if (applyInquiryLang(list[fli].info)) return;   /* applyLang 이 renderMy 를 다시 부른다 */
+          break;
+        }
+      }
+    }
+    if (replyRec && replyRec.live) abortLineRec();
+    while (box.firstChild) box.removeChild(box.firstChild);
     /* 🆕 v31: ?inq= 로 들어왔는데 이 브라우저에 없으면 확인 카드를 먼저 */
     var focusMissing = false;
     if (focusInq) {
@@ -3040,6 +3472,7 @@
     if (pn) pn.hidden = name !== 'new';
     if (pm) pm.hidden = name !== 'my';
     if (name !== 'new') abortRec();
+    if (name !== 'my') { abortLineRec(); replyVoice = null; }
     if (name === 'new') focusInq = '';
     if (name === 'my') {
       try { if (window.WPWaitAlert && window.WPWaitAlert.markInquirySeen) window.WPWaitAlert.markInquirySeen(); } catch (e) {}
@@ -3156,7 +3589,7 @@
     if (form) form.addEventListener('input', updateMailto);
     // follow the page's own language switches (store banner, home/life selectors, <html lang>)
     var syncFromPage = function () {
-      if (userPicked || pageChosen) return;
+      if (userPicked || pageChosen || langLock) return;
       var auto = initialLang();
       if (auto !== lang) { lang = auto; applyLang(); }
     };
