@@ -529,18 +529,18 @@
       ru: "Открыть в Safari"
     },
     "inapp.ios1.s": {
-      ko: "오른쪽 위 {dots} 메뉴(또는 공유)를 눌러 'Safari에서 열기'를 선택하세요.",
-      en: "Tap the {dots} menu (or Share) at the top right, then choose 'Open in Safari'.",
-      th: "แตะเมนู {dots} (หรือแชร์) ที่มุมขวาบน แล้วเลือก 'เปิดใน Safari'",
-      vi: "Nhấn menu {dots} (hoặc Chia sẻ) ở góc trên bên phải rồi chọn 'Mở trong Safari'.",
-      id: "Ketuk menu {dots} (atau Bagikan) di kanan atas, lalu pilih 'Buka di Safari'.",
-      km: "ចុចម៉ឺនុយ {dots} (ឬចែករំលែក) នៅខាងស្តាំខាងលើ រួចជ្រើស 'បើកក្នុង Safari'",
-      my: "ညာဘက်အပေါ်ရှိ {dots} မီနူး (သို့မဟုတ် မျှဝေရန်) ကို နှိပ်ပြီး 'Safari ဖြင့် ဖွင့်ရန်' ကို ရွေးပါ",
-      lo: "ແຕະເມນູ {dots} (ຫຼືແບ່ງປັນ) ຢູ່ມຸມຂວາເທິງ ແລ້ວເລືອກ 'ເປີດໃນ Safari'",
-      si: "ඉහළ දකුණේ {dots} මෙනුව (හෝ බෙදාගන්න) ඔබා 'Safari හි විවෘත කරන්න' තෝරන්න",
-      hi: "ऊपर दाएँ {dots} मेन्यू (या शेयर) दबाएँ, फिर 'Safari में खोलें' चुनें।",
-      uz: "Yuqori o'ngdagi {dots} menyuni (yoki Ulashish) bosib, 'Safari'da ochish'ni tanlang.",
-      ru: "Нажмите меню {dots} (или «Поделиться») справа вверху и выберите «Открыть в Safari»."
+      ko: "아래 오른쪽 공유 버튼 [↑](또는 위 오른쪽 {dots} 메뉴)을 눌러 'Safari에서 열기'를 선택하세요.",
+      en: "Tap the Share button [↑] at the bottom right (or the {dots} menu at the top right), then choose 'Open in Safari'.",
+      th: "แตะปุ่มแชร์ [↑] ที่มุมขวาล่าง (หรือเมนู {dots} ที่มุมขวาบน) แล้วเลือก 'เปิดใน Safari'",
+      vi: "Nhấn nút Chia sẻ [↑] ở góc dưới bên phải (hoặc menu {dots} ở góc trên bên phải) rồi chọn 'Mở trong Safari'.",
+      id: "Ketuk tombol Bagikan [↑] di kanan bawah (atau menu {dots} di kanan atas), lalu pilih 'Buka di Safari'.",
+      km: "ចុចប៊ូតុងចែករំលែក [↑] នៅខាងស្តាំខាងក្រោម (ឬម៉ឺនុយ {dots} នៅខាងស្តាំខាងលើ) រួចជ្រើស 'បើកក្នុង Safari'",
+      my: "ညာဘက်အောက်ရှိ မျှဝေခလုတ် [↑] (သို့မဟုတ် ညာဘက်အပေါ်ရှိ {dots} မီနူး) ကို နှိပ်ပြီး 'Safari ဖြင့် ဖွင့်ရန်' ကို ရွေးပါ",
+      lo: "ແຕະປຸ່ມແບ່ງປັນ [↑] ຢູ່ລຸ່ມຂວາ (ຫຼືເມນູ {dots} ຢູ່ມຸມຂວາເທິງ) ແລ້ວເລືອກ 'ເປີດໃນ Safari'",
+      si: "පහළ දකුණේ බෙදාගන්නා බොත්තම [↑] (හෝ ඉහළ දකුණේ {dots} මෙනුව) ඔබා 'Safari හි විවෘත කරන්න' තෝරන්න",
+      hi: "नीचे दाएँ शेयर बटन [↑] (या ऊपर दाएँ {dots} मेन्यू) दबाएँ, फिर 'Safari में खोलें' चुनें।",
+      uz: "Pastki o'ngdagi Ulashish tugmasi [↑] (yoki yuqori o'ngdagi {dots} menyu) ni bosib, 'Safari'da ochish'ni tanlang.",
+      ru: "Нажмите кнопку «Поделиться» [↑] внизу справа (или меню {dots} справа вверху) и выберите «Открыть в Safari»."
     }
   };
 
@@ -617,7 +617,7 @@
   }
 
   /* ---------- in-app browser detection & shared ?install=1 link ---------- */
-  var IN_APP_RE = /KAKAOTALK|Line\/|FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|NAVER\(|NAVER inapp|NAVER\/|DaumApps|BAND\/|WhatsApp|MicroMessenger|; wv\)| wv;|GSA\//i;
+  var IN_APP_RE = /KAKAOTALK|Line\/|FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|NAVER\(|NAVER inapp|NAVER\/|DaumApps|BAND\/|WhatsApp|MicroMessenger|; wv\)| wv;|GSA\/|Zalo|Telegram|BytedanceWebview|musical_ly|TikTok|Twitter|Threads|Shopee|Grab\//i;
   function inApp() {
     try { return IN_APP_RE.test(navigator.userAgent || ""); } catch (e) { return false; }
   }
@@ -934,9 +934,12 @@
     if (!isStandalone()) return;
     try { localStorage.setItem(K_OPENED_FROM_ICON, "1"); } catch (e) {}
   }
+  function iosInApp() { return platform() === "ios" && inApp(); }
   function refresh() {
     if (!els) return;
-    var show = !isStandalone() && !isOpenedFromIcon() && !isJustInstalled() && !isDismissed();
+    /* iOS in-app browser (Facebook/Messenger/Instagram/KakaoTalk …) has no Add-to-Home-Screen at all →
+       never show the install bar there (the guide was a dead end). Safari on iOS still shows the guide. */
+    var show = !isStandalone() && !isOpenedFromIcon() && !isJustInstalled() && !isDismissed() && !iosInApp();
     els.bar.hidden = !show;
   }
   function dismiss() {
@@ -1024,6 +1027,7 @@
     if (autoOpened || !isInstallLink()) return;
     autoOpened = true;
     if (isStandalone() || isOpenedFromIcon() || isJustInstalled()) return;
+    if (iosInApp()) return; /* ?install=1 link opened inside an iPhone app → do not cover the page */
     if (inApp()) { openModal(); return; }
     if (firePrompt()) return;
     var tries = 0;
