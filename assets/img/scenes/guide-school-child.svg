@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 자녀 학교·유치원·학부모 생활 — 아동수당 월 10만 원, 부모급여 0세 100만 원, 초등 취학통지서 12월, 달빛어린이병원 157곳, 다누리 1577-1366">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3532"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4F8EC"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="724" cy="72" r="116" fill="#C9F24D" opacity="0.36"/>
+  <circle cx="76" cy="448" r="94" fill="#C9F24D" opacity="0.26"/>
+  <path d="M0 396 C 150 356, 260 438, 410 402 C 550 368, 668 420, 800 382 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- school building with flag -->
+  <g filter="url(#soft)">
+    <rect x="58" y="86" width="276" height="322" rx="30" fill="url(#dark)"/>
+    <rect x="74" y="102" width="244" height="290" rx="22" fill="#FFFFFF"/>
+    <!-- flag -->
+    <rect x="182" y="112" width="4" height="40" rx="2" fill="#121615"/>
+    <path d="M186 114 L224 124 L186 136 Z" fill="url(#lime)"/>
+    <!-- roof -->
+    <path d="M92 178 L196 136 L300 178 Z" fill="url(#dark)"/>
+    <!-- windows -->
+    <rect x="104" y="192" width="44" height="34" rx="7" fill="#EAF1E4"/>
+    <rect x="174" y="192" width="44" height="34" rx="7" fill="#EAF1E4"/>
+    <rect x="244" y="192" width="44" height="34" rx="7" fill="#EAF1E4"/>
+    <!-- door -->
+    <rect x="166" y="300" width="60" height="92" rx="10" fill="url(#lime)"/>
+    <rect x="204" y="340" width="6" height="14" rx="3" fill="#121615"/>
+    <!-- child figure with backpack -->
+    <circle cx="132" cy="330" r="14" fill="#121615"/>
+    <path d="M118 346 h28 a8 8 0 0 1 8 8 v38 h-44 v-38 a8 8 0 0 1 8 -8 z" fill="#121615"/>
+    <rect x="108" y="350" width="14" height="30" rx="6" fill="url(#lime)" stroke="#121615" stroke-width="2"/>
+    <!-- chalk line -->
+    <rect x="104" y="368" width="184" height="8" rx="4" fill="#EDF1EA"/>
+  </g>
+
+  <!-- allowance card -->
+  <g transform="rotate(3 590 140)" filter="url(#soft2)">
+    <rect x="404" y="46" width="336" height="170" rx="22" fill="url(#card)" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="404" y="46" width="336" height="40" rx="22" fill="url(#dark)"/>
+    <rect x="404" y="66" width="336" height="20" fill="url(#dark)"/>
+    <text x="426" y="73" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#C9F24D" letter-spacing="1">2026 · 아동수당 · 부모급여</text>
+    <text x="426" y="126" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="31" fill="#121615">월 10만 · 100만 원</text>
+    <text x="426" y="152" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">아동수당 만 9세 미만 · 부모급여 0세 100만 / 1세 50만</text>
+    <rect x="426" y="168" width="140" height="30" rx="15" fill="url(#lime)"/>
+    <text x="496" y="188" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615" text-anchor="middle">보육료 0세 58.4만</text>
+    <rect x="576" y="168" width="146" height="30" rx="15" fill="#121615"/>
+    <text x="649" y="188" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#C9F24D" text-anchor="middle">4~5세 +2~11만</text>
+  </g>
+
+  <!-- enrollment notice card -->
+  <g transform="rotate(-3 560 290)" filter="url(#soft2)">
+    <rect x="412" y="234" width="320" height="100" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="430" y="250" width="116" height="24" rx="8" fill="url(#dark)"/>
+    <text x="488" y="267" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11" fill="#C9F24D" text-anchor="middle">취학통지서 12월</text>
+    <text x="556" y="267" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615">예비소집 · 초등 입학</text>
+    <rect x="430" y="286" width="190" height="8" rx="4" fill="#EDF1EA"/>
+    <rect x="430" y="302" width="250" height="8" rx="4" fill="#EDF1EA"/>
+  </g>
+
+  <!-- badges -->
+  <g filter="url(#soft2)">
+    <rect x="60" y="404" width="170" height="62" rx="18" fill="url(#lime)"/>
+    <text x="145" y="430" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615" text-anchor="middle">다문화·육아 상담</text>
+    <text x="145" y="454" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="21" fill="#121615" text-anchor="middle">1577-1366</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="244" y="404" width="170" height="62" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <text x="329" y="430" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615" text-anchor="middle">달빛어린이병원</text>
+    <text x="329" y="454" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#121615" text-anchor="middle">157곳</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="428" y="404" width="170" height="62" rx="18" fill="url(#dark)"/>
+    <text x="513" y="430" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#C9F24D" text-anchor="middle">온동네 돌봄</text>
+    <text x="513" y="454" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="20" fill="#FFFFFF" text-anchor="middle">2시간 무상 · 초3</text>
+  </g>
+
+  <!-- stamp -->
+  <g transform="rotate(-10 716 396)" opacity="0.95">
+    <circle cx="716" cy="396" r="50" fill="none" stroke="#C9F24D" stroke-width="6"/>
+    <circle cx="716" cy="396" r="41" fill="none" stroke="#C9F24D" stroke-width="2"/>
+    <text x="716" y="391" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="14" fill="#7AA400" text-anchor="middle">입학 준비</text>
+    <text x="716" y="411" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#7AA400" text-anchor="middle">SCHOOL</text>
+  </g>
+</svg>
