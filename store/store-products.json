@@ -213,6 +213,12 @@
    "reordered_count": 50,
    "rule": "역마진 14종 = G마켓 국내배송 총액 × 1.10 → 100원 올림. pop_rank = 추천순위(정상·저마진 → 미검색 → 가격 인상 14종).",
    "report": "work/asianmart-gmarket-audit-2026-12-24/SUMMARY.md · PRICE_RANK_UPDATE_LOG.md"
+  },
+  "reprice_2026_12_28": {
+   "date": "2026-12-28",
+   "basis": "work/asianmart-reprice-1228/REPORT.md · prices_compare.csv (실측 최저가 + 안정 보통가 중앙값 ×1.10~1.15)",
+   "changed": 26,
+   "rule": "단품 1개 순마진 = 판매가 − 보통가 + 2,000원(주문 수수료) · 배송비 실비 상계"
   }
  },
  "slots": [
@@ -282,8 +288,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 10500,
-   "price_checked": "2026-12-24",
+   "price": 3700,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -302,8 +308,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 3900,
-   "price_checked": "2026-12-20",
+   "price": 3300,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -312,8 +318,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 3900,
-   "price_checked": "2026-12-20",
+   "price": 3300,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -322,8 +328,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 6900,
-   "price_checked": "2026-12-24",
+   "price": 3100,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -372,8 +378,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 6100,
-   "price_checked": "2026-12-20",
+   "price": 3200,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -392,8 +398,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 10500,
-   "price_checked": "2026-12-20",
+   "price": 2700,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -402,8 +408,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 18600,
-   "price_checked": "2026-12-24",
+   "price": 5800,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -442,8 +448,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 6500,
-   "price_checked": "2026-12-20",
+   "price": 4300,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -452,8 +458,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 13700,
-   "price_checked": "2026-12-20",
+   "price": 3400,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -462,8 +468,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 5300,
-   "price_checked": "2026-12-24",
+   "price": 2500,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -1532,8 +1538,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 21300,
-   "price_checked": "2026-12-24",
+   "price": 7900,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -1552,8 +1558,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 6000,
-   "price_checked": "2026-12-24",
+   "price": 3100,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -1562,8 +1568,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 5200,
-   "price_checked": "2026-12-20",
+   "price": 3700,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -1572,8 +1578,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 7000,
-   "price_checked": "2026-12-24",
+   "price": 4500,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -1582,8 +1588,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 5200,
-   "price_checked": "2026-12-20",
+   "price": 4100,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -4342,8 +4348,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 8500,
-   "price_checked": "2026-12-24",
+   "price": 8300,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -4352,8 +4358,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 11900,
-   "price_checked": "2026-12-24",
+   "price": 4400,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -5162,8 +5168,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 16500,
-   "price_checked": "2026-12-24",
+   "price": 6900,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -10462,8 +10468,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 1200,
-   "price_checked": "2026-12-21",
+   "price": 700,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -10472,8 +10478,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 2600,
-   "price_checked": "2026-12-24",
+   "price": 1400,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -10482,8 +10488,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 3900,
-   "price_checked": "2026-12-24",
+   "price": 2100,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -10542,8 +10548,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 1200,
-   "price_checked": "2026-12-21",
+   "price": 700,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -10552,8 +10558,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 2000,
-   "price_checked": "2026-12-21",
+   "price": 1400,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -10562,8 +10568,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 2800,
-   "price_checked": "2026-12-21",
+   "price": 2100,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -10582,8 +10588,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 2800,
-   "price_checked": "2026-12-24",
+   "price": 1200,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -17602,8 +17608,8 @@
    "label": "쿠팡 파트너스",
    "url": null,
    "status": "pending",
-   "price": 10500,
-   "price_checked": "2026-12-24",
+   "price": 3700,
+   "price_checked": "2026-12-28",
    "image": null
   },
   {
@@ -59951,7 +59957,7 @@
       "label": "쿠팡 파트너스"
      },
      "spicy": "medium",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 9,470원 × 1.10 = 10,417원 → 100원 올림 10,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 3,300원 + 마진 400원 = 3,700원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Indomie mi goreng (8888000009696) · CC BY-SA 3.0",
@@ -59960,7 +59966,7 @@
      "bulk": false,
      "unit_count": 5,
      "unit_label": "입",
-     "unit_price": 2100,
+     "unit_price": 740,
      "photo_status": "real_open_license",
      "real_photo_key": "real-indomie",
      "real_source_url": "https://world.openfoodfacts.org/product/8888000009696",
@@ -59990,7 +59996,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-24 G마켓 국내배송 총액 6,200원 × 1.10 = 6,820원 → 100원 올림 6,900원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 2,700원 + 마진 400원 = 3,100원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Pexels — https://www.pexels.com/photo/4294735/",
      "image_credit": "사진: Pexels #4294735 (작가 미표기) · Pexels License (상업 이용 가능·출처 표기 불필요) · https://www.pexels.com/photo/4294735/",
@@ -60021,7 +60027,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-20 시중 참고가 3,900원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 2,900원 + 마진 400원 = 3,300원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Wikimedia Commons — Brühwürfel-1.jpg (https://commons.wikimedia.org/wiki/File:Br%C3%BChw%C3%BCrfel-1.jpg)",
      "image_credit": "사진: Rainer Z ... · CC BY-SA 3.0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Br%C3%BChw%C3%BCrfel-1.jpg",
@@ -60052,7 +60058,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-20 시중 참고가 3,900원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 2,900원 + 마진 400원 = 3,300원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Wikimedia Commons — Bouilloncubesdried.JPG (https://commons.wikimedia.org/wiki/File:Bouilloncubesdried.JPG)",
      "image_credit": "사진: Selinarif · CC BY-SA 3.0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Bouilloncubesdried.JPG",
@@ -60537,8 +60543,8 @@
      "slot": "slot-coupang-139",
      "image": "../assets/img/store/p-halal-dates.jpg",
      "name": {
-      "ko": "대추야자 (메줄) 500g",
-      "en": "Dates — Medjool 500 g"
+      "ko": "대추야자 500g",
+      "en": "Dates 500 g"
      },
      "spec": "500 g (1팩)",
      "spec_status": "unit",
@@ -60548,7 +60554,7 @@
      },
      "keywords": {
       "ko": "대추야자 500g",
-      "en": "dates medjool 500 g"
+      "en": "dates 500 g"
      },
      "halal": "certified",
      "affiliate": {
@@ -60863,7 +60869,7 @@
       "차"
      ],
      "description": "그대로 떠 먹거나 차·요구르트에 타는 천연 벌꿀입니다. 라마단·겨울철 건강 관리에 자주 찾습니다.",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 19,350원 × 1.10 = 21,285원 → 100원 올림 21,300원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 7,000원 + 마진 900원 = 7,900원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Wikimedia Commons — Antique Glass Honey Jar With Rusted Metal Cap (31009798197).jpg (https://commons.wikimedia.org/wiki/File:Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_(31009798197).jpg)",
      "image_credit": "사진: Cindy Shebley · CC BY 2.0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_(31009798197).jpg",
@@ -61373,7 +61379,7 @@
      },
      "tags": [],
      "description": "할랄 인증 라인으로 확인한 할랄 미고렝입니다. 85 g × 5입 구성 그대로 주문해 드려요.",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 9,470원 × 1.10 = 10,417원 → 100원 올림 10,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 3,300원 + 마진 400원 = 3,700원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 4300,
      "corner": "noodle",
@@ -61383,7 +61389,7 @@
      "bulk": false,
      "unit_count": 5,
      "unit_label": "입",
-     "unit_price": 2100,
+     "unit_price": 740,
      "deal": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-indomie",
@@ -68382,7 +68388,7 @@
       "label": "쿠팡 파트너스"
      },
      "spicy": "medium",
-     "price_note": "2026-12-20 시중 참고가 5,500원 + 마진 600원 = 6,100원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 2,800원 + 마진 400원 = 3,200원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — MAMA Mama shrimp creamy tom yum flavor (8850987150623) · CC BY-SA 3.0",
@@ -68393,7 +68399,7 @@
      "bulk": false,
      "unit_count": 5,
      "unit_label": "입",
-     "unit_price": 1220,
+     "unit_price": 640,
      "real_photo_key": "real-mama-bag",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
      "real_license": "CC BY-SA 3.0",
@@ -68423,7 +68429,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-20 시중 참고가 9,900원 + 마진 600원 = 10,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 2,400원 + 마진 300원 = 2,700원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Pichai Fish-Sauce Co.  Ltd. Nam pla (8850213102006) · CC BY-SA 3.0",
@@ -68461,7 +68467,7 @@
       "label": "쿠팡 파트너스"
      },
      "spicy": "hot",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 16,860원 × 1.10 = 18,546원 → 100원 올림 18,600원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 5,100원 + 마진 700원 = 5,800원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Sriracha (0011210698055) · CC BY-SA 3.0",
@@ -68509,7 +68515,7 @@
       "생선"
      ],
      "base_price": 5900,
-     "price_note": "2026-12-24 G마켓 국내배송 총액 10,760원 × 1.10 = 11,836원 → 100원 올림 11,900원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 3,900원 + 마진 500원 = 4,400원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — A Taste of Thai Pad Thai Sauce (0070650800213) · CC BY-SA 3.0",
@@ -68596,7 +68602,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-20 시중 참고가 5,900원 + 마진 600원 = 6,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 3,800원 + 마진 500원 = 4,300원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Fortune Pho Noodles (rice Noodles) (0070492031196) · CC BY-SA 3.0",
@@ -68633,7 +68639,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-24 G마켓 국내배송 총액 4,800원 × 1.10 = 5,280원 → 100원 올림 5,300원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 2,200원 + 마진 300원 = 2,500원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Shirakiku Rice Paper (0074410361372) · CC BY-SA 3.0",
@@ -68670,7 +68676,7 @@
       "status": "pending",
       "label": "쿠팡 파트너스"
      },
-     "price_note": "2026-12-20 시중 참고가 12,900원 + 마진 800원 = 13,700원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 3,000원 + 마진 400원 = 3,400원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Roll’s Nuoc Mam (9322335003527) · CC BY-SA 3.0",
@@ -68753,7 +68759,7 @@
       "베트남"
      ],
      "description": "베트남 커피(카페 스어 다)에 넣는 달콤한 연유입니다. 커피·빵·과일에 두루 쓰고, 캔이라 보관이 쉽습니다.",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 5,450원 × 1.10 = 5,995원 → 100원 올림 6,000원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 2,700원 + 마진 400원 = 3,100원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Vinamilk Ông Thọ Cao Cấp Sweetened Condensed Milk (8934673208369) · CC BY-SA 3.0",
@@ -68903,7 +68909,7 @@
       "새우"
      ],
      "base_price": 5900,
-     "price_note": "2026-12-24 G마켓 국내배송 총액 7,640원 × 1.10 = 8,404원 → 100원 올림 8,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 7,400원 + 마진 900원 = 8,300원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Mae Ploy Green Curry Paste (0044738102353) · CC BY-SA 3.0",
@@ -69028,7 +69034,7 @@
       "구이"
      ],
      "description": "달짝지근한 중국식 구이 소스입니다. 고기·두부 구이에 바르거나 월남쌈 소스로 씁니다.",
-     "price_note": "2026-12-20 시중 참고가 4,900원 + 마진 300원 = 5,200원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 3,260원 + 마진 440원 = 3,700원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Lee Kum Kee lee kum kee hoisin sauce (18206579) · CC BY-SA 3.0",
@@ -69078,7 +69084,7 @@
       "볶음"
      ],
      "description": "중국·태국·베트남 볶음 요리의 기본 소스입니다. 채소볶음에 한 숟가락이면 감칠맛이 나고, 한국 음식에도 잘 어울립니다.",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 6,343원 × 1.10 = 6,977원 → 100원 올림 7,000원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 4,000원 + 마진 500원 = 4,500원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "image_credit": "Open Food Facts — Lee Kum Kee Oyster Sauce (0078895129960) · CC BY-SA 3.0",
@@ -69176,13 +69182,13 @@
      "spec_basis": "시판 판매 단위(브랜드·판매처에 따라 용량이 다를 수 있음)",
      "base_price": 5500,
      "spicy": "medium",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 15,000원 × 1.10 = 16,500원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 6,160원 + 마진 740원 = 6,900원. 실제 판매처 화면 가격이 우선합니다.",
      "corner": "th",
      "photo_status": "real_open_license",
      "bulk": false,
      "unit_count": 6,
      "unit_label": "개",
-     "unit_price": 2750,
+     "unit_price": 1150,
      "deal": true,
      "real_photo_key": "real-mama-cup",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987128400",
@@ -69220,7 +69226,7 @@
       "태국"
      ],
      "description": "태국·인도 요리의 신맛을 내는 타마린드 농축액입니다. 팟타이·톰얌·삼발에 쓰며 식초와는 다른 과일 신맛을 냅니다.",
-     "price_note": "2026-12-20 시중 참고가 4,900원 + 마진 300원 = 5,200원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 3,600원 + 마진 500원 = 4,100원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "image_source": "WorldPeople Studio AI (검수 전 연출 컷)",
      "image_credit": "WorldPeople Studio (AI 생성·보정, 800×800, 로고·상표 없음)",
@@ -69261,7 +69267,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 똠얌꿍맛입니다. 55 g (1개) 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-21 시중 참고가 900원 + 마진 300원 = 1,200원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 594원 + 마진 106원 = 700원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 900,
      "corner": "th",
@@ -69303,7 +69309,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 똠얌꿍맛입니다. 55 g × 2입 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 2,320원 × 1.10 = 2,552원 → 100원 올림 2,600원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 1,188원 + 마진 212원 = 1,400원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 1700,
      "corner": "th",
@@ -69313,7 +69319,7 @@
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
-     "unit_price": 1300,
+     "unit_price": 700,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-mama-bag",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
@@ -69347,7 +69353,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 똠얌꿍맛입니다. 55 g × 3입 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 3,480원 × 1.10 = 3,828원 → 100원 올림 3,900원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 1,782원 + 마진 318원 = 2,100원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 2500,
      "corner": "th",
@@ -69357,7 +69363,7 @@
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
-     "unit_price": 1300,
+     "unit_price": 700,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-mama-bag",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
@@ -69521,7 +69527,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 돼지고기맛입니다. 55 g (1개) 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-21 시중 참고가 900원 + 마진 300원 = 1,200원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 600원 + 마진 100원 = 700원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 900,
      "corner": "th",
@@ -69563,7 +69569,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 돼지고기맛입니다. 55 g × 2입 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-21 시중 참고가 1,700원 + 마진 300원 = 2,000원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 1,200원 + 마진 200원 = 1,400원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 1700,
      "corner": "th",
@@ -69573,7 +69579,7 @@
      "bulk": false,
      "unit_count": 2,
      "unit_label": "입",
-     "unit_price": 1000,
+     "unit_price": 700,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-mama-bag",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
@@ -69607,7 +69613,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 라면 돼지고기맛입니다. 55 g × 3입 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-21 시중 참고가 2,500원 + 마진 300원 = 2,800원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 1,800원 + 마진 300원 = 2,100원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 2500,
      "corner": "th",
@@ -69617,7 +69623,7 @@
      "bulk": false,
      "unit_count": 3,
      "unit_label": "입",
-     "unit_price": 933,
+     "unit_price": 700,
      "image_source": "Open Food Facts 실사 사진 (CC BY-SA 3.0)",
      "real_photo_key": "real-mama-bag",
      "real_source_url": "https://world.openfoodfacts.org/product/8850987150623",
@@ -69651,7 +69657,7 @@
      },
      "tags": [],
      "description": "고향 마트에서 익숙하게 보던 마마 컵라면 똠얌꿍입니다. 55 g (1개) 구성으로 소포장부터 준비했어요.",
-     "price_note": "2026-12-24 G마켓 국내배송 총액 2,500원 × 1.10 = 2,750원 → 100원 올림 2,800원. 실제 판매처 화면 가격이 우선합니다.",
+     "price_note": "2026-12-28 실측 시중 보통가 1,027원 + 마진 173원 = 1,200원. 실제 판매처 화면 가격이 우선합니다.",
      "proxy_fallback": true,
      "base_price": 1200,
      "corner": "th",
