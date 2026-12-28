@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 주민센터·정부24 외국인 서류 발급 가이드 — 외국인등록사실증명 방문 2,000원·정부24 무료, 체류지 변경 15일, 인감증명 600원·본인서명 무료, 무인민원발급기 지문 인식">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3532"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4F8EC"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="724" cy="72" r="116" fill="#C9F24D" opacity="0.36"/>
+  <circle cx="76" cy="448" r="94" fill="#C9F24D" opacity="0.26"/>
+  <path d="M0 396 C 150 356, 260 438, 410 402 C 550 368, 668 420, 800 382 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- certificate sheet -->
+  <g transform="rotate(-4 200 250)" filter="url(#soft)">
+    <rect x="52" y="92" width="300" height="326" rx="24" fill="url(#paper)" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="52" y="92" width="300" height="46" rx="24" fill="url(#dark)"/>
+    <rect x="52" y="116" width="300" height="22" fill="url(#dark)"/>
+    <text x="74" y="121" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D" letter-spacing="1">KOREA · 2026</text>
+    <text x="74" y="188" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#121615">외국인등록사실증명</text>
+    <text x="74" y="212" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12" fill="#57605D">Certificate of Alien Registration</text>
+
+    <rect x="74" y="238" width="120" height="8" rx="4" fill="#E3E9DC"/>
+    <rect x="74" y="258" width="220" height="8" rx="4" fill="#EDF1EA"/>
+    <rect x="74" y="278" width="190" height="8" rx="4" fill="#EDF1EA"/>
+    <rect x="74" y="298" width="240" height="8" rx="4" fill="#EDF1EA"/>
+    <rect x="74" y="318" width="150" height="8" rx="4" fill="#EDF1EA"/>
+
+    <!-- lime badge -->
+    <rect x="74" y="346" width="126" height="30" rx="15" fill="url(#lime)"/>
+    <text x="137" y="366" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#121615" text-anchor="middle">정부24 무료</text>
+    <!-- stamp -->
+    <g transform="rotate(-12 300 352)" opacity="0.95">
+      <circle cx="300" cy="352" r="38" fill="none" stroke="#7AA400" stroke-width="4"/>
+      <circle cx="300" cy="352" r="31" fill="none" stroke="#7AA400" stroke-width="1.5"/>
+      <text x="300" y="349" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="13" fill="#7AA400" text-anchor="middle">발급</text>
+      <text x="300" y="365" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="9.5" fill="#7AA400" text-anchor="middle">ISSUED</text>
+    </g>
+  </g>
+
+  <!-- fee card -->
+  <g transform="rotate(2 600 100)" filter="url(#soft2)">
+    <rect x="392" y="34" width="356" height="118" rx="20" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="392" y="34" width="356" height="34" rx="20" fill="url(#dark)"/>
+    <rect x="392" y="50" width="356" height="18" fill="url(#dark)"/>
+    <text x="414" y="57" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D" letter-spacing="1">어디서 · 얼마</text>
+    <text x="414" y="106" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#121615">2,000원 · 0원</text>
+    <text x="414" y="131" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">주민센터 창구 2,000원 · 정부24 무료 · 즉시(3시간 내)</text>
+  </g>
+
+  <!-- address card -->
+  <g transform="rotate(-2 590 196)" filter="url(#soft2)">
+    <rect x="404" y="170" width="344" height="86" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="422" y="182" width="140" height="26" rx="9" fill="url(#dark)"/>
+    <text x="492" y="200" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#C9F24D" text-anchor="middle">체류지 변경 15일</text>
+    <text x="574" y="200" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#121615">무료</text>
+    <text x="422" y="238" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12" fill="#57605D">늦으면 과태료 100만원 이하 · 하이코리아</text>
+  </g>
+
+  <!-- seal card -->
+  <g transform="rotate(1 590 290)" filter="url(#soft2)">
+    <rect x="416" y="262" width="320" height="76" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <text x="434" y="294" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#121615">인감증명 600원  ·  본인서명 무료</text>
+    <text x="434" y="318" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">외국인도 인감신고 OK · 2028.12.31까지 면제</text>
+  </g>
+
+  <!-- badges -->
+  <g filter="url(#soft2)">
+    <rect x="56" y="432" width="196" height="54" rx="16" fill="url(#lime)"/>
+    <text x="154" y="455" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#121615" text-anchor="middle">무인민원발급기</text>
+    <text x="154" y="476" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="17" fill="#121615" text-anchor="middle">지문 인식 · 기기별</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="264" y="432" width="190" height="54" rx="16" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <text x="359" y="455" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#121615" text-anchor="middle">정부24 외국인</text>
+    <text x="359" y="476" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="16" fill="#121615" text-anchor="middle">회원 · 간편인증</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="466" y="432" width="196" height="54" rx="16" fill="url(#dark)"/>
+    <text x="564" y="455" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#C9F24D" text-anchor="middle">건강보험 · 소득 · 세금</text>
+    <text x="564" y="476" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="17" fill="#FFFFFF" text-anchor="middle">자격득실확인서 무료</text>
+  </g>
+
+  <!-- stamp -->
+  <g transform="rotate(-10 720 396)" opacity="0.95">
+    <circle cx="720" cy="396" r="46" fill="none" stroke="#C9F24D" stroke-width="6"/>
+    <circle cx="720" cy="396" r="37" fill="none" stroke="#C9F24D" stroke-width="2"/>
+    <text x="720" y="392" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="13" fill="#7AA400" text-anchor="middle">주민센터</text>
+    <text x="720" y="409" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="10.5" letter-spacing="1" fill="#7AA400" text-anchor="middle">CIVIL</text>
+  </g>
+</svg>
