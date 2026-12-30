@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>World Phone — LG SIM 17,600 KRW/month</title>
+  <meta name="robots" content="index,follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;800&family=Noto+Sans+Khmer:wght@600;800&family=Noto+Sans+SC:wght@600;800&family=Noto+Sans+Thai:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --navy: #0f2544;
+      --blue: #1d5ed7;
+      --blue-dark: #1546a5;
+      --green: #0f9d58;
+      --yellow: #ffd84d;
+      --text: #142033;
+      --muted: #5a6a80;
+      --line: #e2e8f0;
+      --warn-bg: #fff8e6;
+      --warn-line: #f3d27a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Thai", "Noto Sans Khmer",
+        "Noto Sans Devanagari", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.48;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 14px 96px;
+    }
+    .langs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+    .langs::-webkit-scrollbar { display: none; }
+    .lang-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: #24364f;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lang-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .hero {
+      background: linear-gradient(145deg, #0d2240 0%, #194384 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 12px 28px rgba(15, 37, 68, 0.18);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: #142033;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.22;
+      font-weight: 800;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 6px 0 12px;
+    }
+    .price {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: -0.5px;
+    }
+    .price-unit {
+      font-size: 16px;
+      font-weight: 700;
+      color: #dbe8ff;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .spec {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f4f8ff;
+    }
+    .gift {
+      margin-top: 12px;
+      background: #fff3c4;
+      color: #1f2937;
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .gift .ic { font-size: 20px; line-height: 1.1; }
+    .cta-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-msg {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(29, 94, 215, 0.28);
+    }
+    .btn-call {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(15, 157, 88, 0.24);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-sub {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--line);
+      font-size: 14px;
+      padding: 12px 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 15px;
+      margin-top: 12px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 14px;
+    }
+    .list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .terms {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #4a3b14;
+      line-height: 1.55;
+    }
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px 12px;
+      z-index: 20;
+    }
+    .sticky-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sticky .btn {
+      padding: 13px 10px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="langs" id="langBar" aria-label="Language"></nav>
+
+    <section class="hero">
+      <div class="badge" id="tBadge"></div>
+      <h1 id="tTitle"></h1>
+      <div class="price-row">
+        <span class="price" id="tPrice"></span>
+        <span class="price-unit" id="tPriceUnit"></span>
+      </div>
+      <div class="specs" id="tSpecs"></div>
+      <div class="gift">
+        <span class="ic">🎁</span>
+        <div id="tGift"></div>
+      </div>
+    </section>
+
+    <section class="cta-stack">
+      <a class="btn btn-msg" id="btnMsg" href="https://m.me/216563285830989?ref=store_visit" target="_blank" rel="noopener"></a>
+      <a class="btn btn-call" id="btnCall" href="tel:01066669081"></a>
+      <div class="btn-row">
+        <a class="btn btn-sub" id="btnMap" href="https://maps.app.goo.gl/NX9ZApGSmkHPQMrNA" target="_blank" rel="noopener"></a>
+        <a class="btn btn-sub" id="btnAllPlans" href="https://worldpeople.kr/?cat=mvno" target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="tNeedTitle"></h2>
+      <ul class="list" id="tNeedList"></ul>
+    </section>
+
+    <section class="card">
+      <h2 id="tStoreTitle"></h2>
+      <ul class="list" id="tStoreList"></ul>
+    </section>
+
+    <section class="terms" id="tTerms"></section>
+  </main>
+
+  <div class="sticky">
+    <div class="sticky-inner">
+      <a class="btn btn-msg" id="sMsg" href="https://m.me/216563285830989?ref=store_visit" target="_blank" rel="noopener"></a>
+      <a class="btn btn-call" id="sCall" href="tel:01066669081"></a>
+    </div>
+  </div>
+
+  <script>
+    const D = {
+      th: {
+        label: "ไทย",
+        badge: "World Phone · Nongong",
+        title: "ซิม LG รายเดือน",
+        price: "17,600",
+        unit: "วอน / เดือน",
+        specs: ["📶 เน็ต 7GB + 1Mbps ไม่จำกัด", "📞 โทรไม่จำกัด", "💬 SMS ไม่จำกัด", "➕ โทรเพิ่มเติม 300 นาที"],
+        gift: "เปิดซิมใช้งานจริงด้วยตัวเอง รับบัตรของขวัญ emart24 50,000 วอน (1 คน 1 สิทธิ์)",
+        msg: "💬 แชท Messenger เลย",
+        call: "📞 โทร 010-6666-9081",
+        map: "📍 ดูแผนที่ร้าน",
+        all: "📋 ดูแพ็กเกจทั้งหมด",
+        needTitle: "เตรียมแค่ 2 อย่าง เปิดซิมได้ทันที",
+        needs: ["🪪 บัตร ARC (บัตรต่างชาติ)", "🏦 บัญชีธนาคารสำหรับหักอัตโนมัติ"],
+        storeTitle: "ข้อมูลร้าน World Phone",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 เปิดทุกวัน 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 รถบัส 600 · 655 · 665"
+        ],
+        terms: "เงื่อนไข: ต้องใช้งานต่อเนื่อง 8 เดือนหลังเปิดซิม (ไม่คงอยู่/เปิดไม่เหมาะสม = ยกเลิกสิทธิ์) · ใช้งานจริงโดยเจ้าของ 1 คน 1 สิทธิ์ · ห้ามเปิดแทน/ใช้ชื่อผู้อื่น/เปิดหลายเลข · ให้ผู้อื่นใช้ซิมหรือชื่อของตน = ผิดกฎหมายเกาหลี (มีโทษ) · แลกหรือโอนเป็นเงินสดไม่ได้ · รวม VAT · อาจสิ้นสุดหรือเปลี่ยนแปลงก่อนกำหนด"
+      },
+      vi: {
+        label: "Tiếng Việt",
+        badge: "World Phone · Nongong",
+        title: "SIM LG trả sau",
+        price: "17.600",
+        unit: "won / tháng",
+        specs: ["📶 7GB + 1Mbps không giới hạn", "📞 Gọi không giới hạn", "💬 SMS không giới hạn", "➕ 300 phút gọi thêm"],
+        gift: "Mở SIM sử dụng chính chủ nhận phiếu quà tặng emart24 50.000 won (1 lần/người)",
+        msg: "💬 Nhắn Messenger ngay",
+        call: "📞 Gọi 010-6666-9081",
+        map: "📍 Xem bản đồ",
+        all: "📋 Xem tất cả gói",
+        needTitle: "Chỉ cần chuẩn bị 2 thứ",
+        needs: ["🪪 Thẻ ARC (thẻ người nước ngoài)", "🏦 Tài khoản thanh toán tự động"],
+        storeTitle: "Thông tin cửa hàng World Phone",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 Mở cửa hằng ngày 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 Xe buýt 600 · 655 · 665"
+        ],
+        terms: "Điều kiện: duy trì 8 tháng sau khi mở SIM (không duy trì/mở không đúng quy định sẽ thu hồi) · Chỉ chính chủ sử dụng thực tế, 1 lần/người · Không mở hộ/mượn danh tính/mở nhiều số · Cho người khác dùng SIM hoặc tên của mình là vi phạm pháp luật Hàn Quốc (bị xử phạt) · Không đổi/chuyển nhượng thành tiền mặt · Đã gồm VAT · Có thể kết thúc hoặc thay đổi trước hạn"
+      },
+      id: {
+        label: "Indonesia",
+        badge: "World Phone · Nongong",
+        title: "SIM LG pascabayar",
+        price: "17.600",
+        unit: "won / bulan",
+        specs: ["📶 7GB + 1Mbps tanpa batas", "📞 Telepon tanpa batas", "💬 SMS tanpa batas", "➕ 300 menit tambahan"],
+        gift: "Daftar untuk dipakai sendiri, dapat voucher emart24 50.000 won (1 kali/orang)",
+        msg: "💬 Chat Messenger",
+        call: "📞 Telp 010-6666-9081",
+        map: "📍 Lihat peta",
+        all: "📋 Semua paket",
+        needTitle: "Cukup siapkan 2 hal",
+        needs: ["🪪 Kartu ARC (identitas asing)", "🏦 Rekening autodebit"],
+        storeTitle: "Info toko World Phone",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 Buka setiap hari 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 Bus 600 · 655 · 665"
+        ],
+        terms: "Syarat: wajib aktif 8 bulan setelah daftar (tidak aktif/pendaftaran tidak sesuai = hadiah batal) · Hanya pemakaian sendiri, 1 kali per orang · Tidak boleh diwakilkan/memakai identitas orang lain/daftar banyak nomor · Memberi SIM atau identitas ke orang lain melanggar hukum Korea (dipidana) · Tidak bisa ditukar/dialihkan ke uang tunai · Sudah termasuk PPN · Dapat berakhir/berubah sewaktu-waktu"
+      },
+      km: {
+        label: "ខ្មែរ",
+        badge: "World Phone · Nongong",
+        title: "ស៊ីម LG ប្រចាំខែ",
+        price: "១៧,៦០០",
+        unit: "វ៉ុន / ខែ",
+        specs: ["📶 7GB + 1Mbps គ្មានកំណត់", "📞 ហៅគ្មានកំណត់", "💬 SMS គ្មានកំណត់", "➕ ហៅបន្ថែម ៣០០ នាទី"],
+        gift: "បើកស៊ីមប្រើដោយខ្លួនឯង ទទួលបានប័ណ្ណអំណោយ emart24 ៥០,០០០ វ៉ុន (១ នាក់ ១ ដង)",
+        msg: "💬 ឆាត Messenger",
+        call: "📞 ទូរស័ព្ទ 010-6666-9081",
+        map: "📍 មើលផែនទី",
+        all: "📋 កញ្ចប់ទាំងអស់",
+        needTitle: "ត្រូវការតែ ២ យ៉ាងប៉ុណ្ណោះ",
+        needs: ["🪪 កាត ARC", "🏦 ការកាត់ប្រាក់ស្វ័យប្រវត្តិ"],
+        storeTitle: "ព័ត៌មានហាង World Phone",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 បើករាល់ថ្ងៃ 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 ឡានក្រុង 600 · 655 · 665"
+        ],
+        terms: "លក្ខខណ្ឌ៖ ត្រូវប្រើបន្ត ៨ ខែក្រោយបើកស៊ីម (មិនបន្ត/បើកមិនត្រឹមត្រូវ = លុបចោល) · ប្រើពិតដោយខ្លួនឯង ១ នាក់ ១ ដង · មិនអាចបើកជំនួស/ប្រើឈ្មោះអ្នកផ្សេង/បើកច្រើនលេខ · ផ្តល់ស៊ីម ឬឈ្មោះខ្លួនឱ្យអ្នកផ្សេង = បំពានច្បាប់កូរ៉េ (ត្រូវទោស) · មិនអាចប្តូរ/ផ្ទេរជាប្រាក់សុទ្ធ · រួមពន្ធលើតម្លៃបន្ថែម · អាចបញ្ចប់ ឬផ្លាស់ប្តូរមុនកំណត់"
+      },
+      ru: {
+        label: "Русский",
+        badge: "World Phone · Нонгон",
+        title: "SIM-карта LG с постоплатой",
+        price: "17 600",
+        unit: "вон / мес",
+        specs: ["📶 7 ГБ + 1 Мбит/с без лимита", "📞 Звонки без лимита", "💬 SMS без лимита", "➕ Ещё 300 мин звонков"],
+        gift: "Оформите SIM на себя — подарочная карта emart24 50 000 вон (1 раз на человека)",
+        msg: "💬 Написать в Messenger",
+        call: "📞 Позвонить 010-6666-9081",
+        map: "📍 Карта магазина",
+        all: "📋 Все тарифы",
+        needTitle: "Нужны только 2 вещи",
+        needs: ["🪪 Карта ARC", "🏦 Автоплатёж (счёт в банке)"],
+        storeTitle: "О магазине World Phone",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 Ежедневно 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 Автобусы 600 · 655 · 665"
+        ],
+        terms: "Условия: пользоваться 8 месяцев после подключения (при несоблюдении/некорректном оформлении — отмена) · Только личное использование, 1 раз на человека · Без оформления за других/чужого имени/нескольких номеров · Передача SIM или имени другому — нарушение закона Кореи (наказание) · Нельзя обменять/передать за наличные · С НДС · Может быть досрочно прекращено или изменено"
+      },
+      zh: {
+        label: "中文",
+        badge: "World Phone · 论工店",
+        title: "LG 后付费 SIM 卡",
+        price: "17,600",
+        unit: "韩元 / 月",
+        specs: ["📶 7GB + 1Mbps 不限量", "📞 通话不限量", "💬 短信不限量", "➕ 额外 300 分钟"],
+        gift: "本人开通自用送 50,000 韩元 emart24 礼品卡（每人 1 次）",
+        msg: "💬 立即 Messenger 咨询",
+        call: "📞 拨打 010-6666-9081",
+        map: "📍 查看地图",
+        all: "📋 查看全部套餐",
+        needTitle: "只需准备 2 项",
+        needs: ["🪪 ARC 外国人登录证", "🏦 自动扣款银行账户"],
+        storeTitle: "World Phone 门店信息",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F（大邱 论工）",
+          "🕒 每天 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 公交 600 · 655 · 665"
+        ],
+        terms: "条件：开通后须保持使用 8 个月（未保持/非正常开通将取消）· 仅限本人实际使用，每人 1 次 · 不可代办/冒用他人身份/多号码 · 将 SIM 或身份给他人使用违反韩国法律（可被处罚）· 不可兑换或转让现金 · 已含增值税 · 可能提前结束或变更"
+      },
+      ne: {
+        label: "नेपाली",
+        badge: "World Phone · नोङ्गोङ",
+        title: "LG पोस्टपेड सिम",
+        price: "१७,६००",
+        unit: "वोन / महिना",
+        specs: ["📶 7GB + 1Mbps असीमित", "📞 कल असीमित", "💬 SMS असीमित", "➕ थप ३०० मिनेट"],
+        gift: "आफैं प्रयोग गर्न सिम खोल्नुहोस् — ५०,००० वोनको emart24 गिफ्ट कार्ड (१ जनालाई १ पटक)",
+        msg: "💬 Messenger मा सन्देश",
+        call: "📞 फोन 010-6666-9081",
+        map: "📍 नक्सा हेर्नुहोस्",
+        all: "📋 सबै प्याकेज",
+        needTitle: "२ कुरा भए पुग्छ",
+        needs: ["🪪 ARC कार्ड", "🏦 अटो पेमेन्ट बैंक खाता"],
+        storeTitle: "World Phone पसल जानकारी",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 दैनिक 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 बस 600 · 655 · 665"
+        ],
+        terms: "सर्त: सिम खोलेपछि ८ महिना निरन्तर प्रयोग गर्नुपर्छ (नगरे/अनुचित खोले रद्द) · आफ्नै वास्तविक प्रयोग, १ जनालाई १ पटक · अरूको नाममा/अन्यको परिचय/धेरै नम्बर खोल्न निषेध · अरूलाई सिम वा नाम दिएमा कोरियाली कानून उल्लंघन (दण्डनीय) · नगदमा साट्न/हस्तान्तरण मिल्दैन · मूल्य अभिवृद्धि कर सहित · समय पूर्व समाप्त/परिवर्तन हुन सक्छ"
+      },
+      uz: {
+        label: "O‘zbekcha",
+        badge: "World Phone · Nongong",
+        title: "LG keyin to‘lovli SIM",
+        price: "17 600",
+        unit: "von / oy",
+        specs: ["📶 7GB + 1Mbps cheksiz", "📞 Qo‘ng‘iroq cheksiz", "💬 SMS cheksiz", "➕ Qo‘shimcha 300 daqiqa"],
+        gift: "O‘zingiz foydalanishga SIM ochsangiz — 50 000 vonlik emart24 sovg‘a kartasi (1 kishiga 1 marta)",
+        msg: "💬 Messenger’da yozish",
+        call: "📞 Qo‘ng‘iroq 010-6666-9081",
+        map: "📍 Xaritada ko‘rish",
+        all: "📋 Barcha tariflar",
+        needTitle: "Faqat 2 narsa kifoya",
+        needs: ["🪪 ARC karta", "🏦 Avtomatik to‘lov hisobi"],
+        storeTitle: "World Phone do‘koni",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 Har kuni 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 Avtobus 600 · 655 · 665"
+        ],
+        terms: "Shartlar: SIM ochilgach 8 oy davomida saqlash (saqlanmasa/noto‘g‘ri ochilsa — bekor qilinadi) · Faqat o‘zingiz haqiqiy foydalanishingiz uchun, 1 kishiga 1 marta · Boshqa shaxs nomidan yoki uning ma’lumotlari bilan/ko‘p raqam ochish mumkin emas · SIM yoki nomni boshqaga berish — Koreya qonunini buzish (jazolanadi) · Naqdga almashtirish/o‘tkazish mumkin emas · QQS kiritilgan · Muddatidan oldin tugashi/o‘zgarishi mumkin"
+      },
+      mn: {
+        label: "Монгол",
+        badge: "World Phone · Нонгон",
+        title: "LG дараа төлбөртэй SIM",
+        price: "17,600",
+        unit: "вон / сар",
+        specs: ["📶 7GB + 1Mbps хязгааргүй", "📞 Дуудлага хязгааргүй", "💬 SMS хязгааргүй", "➕ Нэмэлт 300 минут"],
+        gift: "Өөрөө ашиглахаар SIM нээвэл — 50,000 воны emart24 бэлгийн карт (1 хүнд 1 удаа)",
+        msg: "💬 Messenger-ээр бичих",
+        call: "📞 Залгах 010-6666-9081",
+        map: "📍 Газрын зураг",
+        all: "📋 Бүх багц",
+        needTitle: "Зөвхөн 2 зүйл хэрэгтэй",
+        needs: ["🪪 ARC үнэмлэх", "🏦 Автомат төлбөрийн данс"],
+        storeTitle: "World Phone дэлгүүр",
+        store: [
+          "📍 17 Nongongjungang-ro 28-gil, 1F (Nongong, Daegu)",
+          "🕒 Өдөр бүр 10:00–20:00",
+          "📞 010-6666-9081",
+          "🚌 Автобус 600 · 655 · 665"
+        ],
+        terms: "Нөхцөл: SIM нээсний дараа 8 сар хадгалах (хадгалаагүй/буруу нээсэн бол цуцална) · Зөвхөн өөрөө бодитоор ашиглах, 1 хүнд 1 удаа · Бусдын нэрээр/бусдын мэдээллээр/олон дугаар нээхгүй · SIM эсвэл нэрээ бусдад өгөх нь Солонгосын хууль зөрчинө (шийтгэнэ) · Бэлнээр солих/шилжүүлэхгүй · НӨАТ орсон · Хугацаанаас өмнө дуусгах/өөрчлөх боломжтой"
+      }
+    };
+
+    const ORDER = ["th", "vi", "id", "km", "ru", "zh", "ne", "uz", "mn"];
+    const bar = document.getElementById("langBar");
+
+    function render(code) {
+      const lang = D[code] ? code : "th";
+      const t = D[lang];
+      document.documentElement.lang = lang;
+      document.title = t.title + " — " + t.price + " " + t.unit;
+      document.getElementById("tBadge").textContent = t.badge;
+      document.getElementById("tTitle").textContent = t.title;
+      document.getElementById("tPrice").textContent = t.price;
+      document.getElementById("tPriceUnit").textContent = t.unit;
+      document.getElementById("tSpecs").innerHTML = t.specs.map(s => `<div class="spec">${s}</div>`).join("");
+      document.getElementById("tGift").textContent = t.gift;
+      document.getElementById("btnMsg").textContent = t.msg;
+      document.getElementById("btnCall").textContent = t.call;
+      document.getElementById("btnMap").textContent = t.map;
+      document.getElementById("btnAllPlans").textContent = t.all;
+      document.getElementById("tNeedTitle").textContent = t.needTitle;
+      document.getElementById("tNeedList").innerHTML = t.needs.map(n => `<li><span>${n}</span></li>`).join("");
+      document.getElementById("tStoreTitle").textContent = t.storeTitle;
+      document.getElementById("tStoreList").innerHTML = t.store.map(s => `<li><span>${s}</span></li>`).join("");
+      document.getElementById("tTerms").textContent = t.terms;
+      document.getElementById("sMsg").textContent = "💬 Messenger";
+      document.getElementById("sCall").textContent = "📞 010-6666-9081";
+      [...bar.children].forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
+    ORDER.forEach(code => {
+      const btn = document.createElement("button");
+      btn.className = "lang-btn";
+      btn.dataset.lang = code;
+      btn.textContent = D[code].label;
+      btn.onclick = () => {
+        const u = new URL(location.href);
+        u.searchParams.set("lang", code);
+        history.replaceState({}, "", u.toString());
+        render(code);
+      };
+      bar.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(location.search);
+    const req = (params.get("lang") || "").toLowerCase();
+    render(D[req] ? req : "th");
+  </script>
+</body>
+</html>
