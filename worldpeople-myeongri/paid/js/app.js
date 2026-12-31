@@ -894,7 +894,11 @@
         var ok = out.status >= 200 && out.status < 300 && out.raw && out.raw.ok !== false;
         if (ok) {
           track('saju_order_complete', Object.assign({ value_krw: selNow.krw, value_usd: selNow.usd, currency: method === 'payhip' ? 'USD' : 'KRW', gas_status: out.status }, evParams));
-          showResult(t('modal.gl.after') === '' ? '' : (mstate.tab === 'gl' ? t('modal.done.gl') : t('modal.done.kr')), JSON.stringify(out.raw, null, 2));
+          var refNo = (out.raw && (out.raw.id || out.raw.order_id || out.raw.no)) || '';
+          var refAt = (out.raw && out.raw.at) || '';
+          var noteTxt = mstate.tab === 'gl' ? t('modal.sent.gl') : t('modal.sent.kr');
+          var detailTxt = refNo ? (t('modal.sent.ref') + ' ' + refNo + (refAt ? ' · ' + refAt : '')) : JSON.stringify(out.raw, null, 2);
+          showResult(noteTxt, detailTxt);
         } else {
           track('saju_order_fail', Object.assign({ gas_status: out.status, reason: 'gas_not_ok' }, evParams));
           mErr.textContent = t('modal.err.contact');
