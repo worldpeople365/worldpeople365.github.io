@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="2026년 12월 소득세 개편 발표 가이드 — 6% 과표구간 1,400→1,500만 원, 15% 구간 5,000→5,300만 원, 식대 비과세 월 20→25만 원, 2년 주기 물가연동 (국회 통과 전 추진안)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3532"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4F8EC"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="724" cy="72" r="116" fill="#C9F24D" opacity="0.36"/>
+  <circle cx="76" cy="448" r="94" fill="#C9F24D" opacity="0.26"/>
+  <path d="M0 396 C 150 356, 260 438, 410 402 C 550 368, 668 420, 800 382 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- bracket sheet -->
+  <g transform="rotate(-3 210 250)" filter="url(#soft)">
+    <rect x="44" y="74" width="352" height="352" rx="24" fill="url(#paper)" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="44" y="74" width="352" height="46" rx="24" fill="url(#dark)"/>
+    <rect x="44" y="98" width="352" height="22" fill="url(#dark)"/>
+    <text x="68" y="103" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D" letter-spacing="1">KOREA · 2026-12-29 발표</text>
+    <text x="68" y="158" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="24" fill="#121615">소득세 과표구간 상향</text>
+    <text x="68" y="180" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">하위 2개 구간을 6~7% 올린다</text>
+
+    <!-- 6% row -->
+    <rect x="68" y="200" width="304" height="62" rx="14" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="1.5"/>
+    <rect x="80" y="211" width="46" height="40" rx="10" fill="url(#dark)"/>
+    <text x="103" y="237" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="16" fill="#C9F24D" text-anchor="middle">6%</text>
+    <text x="140" y="226" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">과세표준 1,400만 원 이하</text>
+    <text x="140" y="250" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="18" fill="#121615">1,500만 원 이하 →</text>
+
+    <!-- 15% row -->
+    <rect x="68" y="272" width="304" height="62" rx="14" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="1.5"/>
+    <rect x="80" y="283" width="46" height="40" rx="10" fill="url(#dark)"/>
+    <text x="103" y="309" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="15" fill="#C9F24D" text-anchor="middle">15%</text>
+    <text x="140" y="298" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">과세표준 5,000만 원 이하</text>
+    <text x="140" y="322" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="18" fill="#121615">5,300만 원 이하 →</text>
+
+    <!-- badge -->
+    <rect x="68" y="350" width="246" height="30" rx="15" fill="url(#lime)"/>
+    <text x="191" y="370" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#121615" text-anchor="middle">2년 주기 물가연동 · 국회 통과 전</text>
+
+    <!-- stamp -->
+    <g transform="rotate(-12 356 376)" opacity="0.95">
+      <circle cx="356" cy="376" r="36" fill="none" stroke="#7AA400" stroke-width="4"/>
+      <circle cx="356" cy="376" r="29" fill="none" stroke="#7AA400" stroke-width="1.5"/>
+      <text x="356" y="373" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="12.5" fill="#7AA400" text-anchor="middle">추진안</text>
+      <text x="356" y="388" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="9" fill="#7AA400" text-anchor="middle">PROPOSAL</text>
+    </g>
+  </g>
+
+  <!-- meal allowance card -->
+  <g transform="rotate(2 600 100)" filter="url(#soft2)">
+    <rect x="412" y="34" width="344" height="118" rx="20" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="412" y="34" width="344" height="34" rx="20" fill="url(#dark)"/>
+    <rect x="412" y="50" width="344" height="18" fill="url(#dark)"/>
+    <text x="434" y="57" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D" letter-spacing="1">식대 비과세</text>
+    <text x="434" y="104" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#121615">월 20 → 25만 원</text>
+    <text x="434" y="129" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">연 60만 원 더 비과세 · 2027년부터 지급하는 식대</text>
+  </g>
+
+  <!-- saving card -->
+  <g transform="rotate(-1.5 590 196)" filter="url(#soft2)">
+    <rect x="424" y="170" width="332" height="86" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="442" y="182" width="152" height="26" rx="9" fill="url(#dark)"/>
+    <text x="518" y="200" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#C9F24D" text-anchor="middle">지방소득세 포함 절감</text>
+    <text x="606" y="200" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#121615">정부 추산</text>
+    <text x="442" y="238" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12" fill="#57605D">총급여 5,000만 원 연 19만 원 · 1억 원 연 55만 원</text>
+  </g>
+
+  <!-- already-confirmed card -->
+  <g transform="rotate(1 590 290)" filter="url(#soft2)">
+    <rect x="436" y="262" width="316" height="76" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <text x="454" y="294" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#121615">2026년 귀속 연말정산은 그대로 확정</text>
+    <text x="454" y="318" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">2027년 1~2월 · 간소화 서비스 1월 15일 개통</text>
+  </g>
+
+  <!-- bottom badges -->
+  <g filter="url(#soft2)">
+    <rect x="56" y="432" width="196" height="54" rx="16" fill="url(#lime)"/>
+    <text x="154" y="455" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#121615" text-anchor="middle">과세표준 5,000만 원</text>
+    <text x="154" y="476" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="17" fill="#121615" text-anchor="middle">세금 9만 원 감소</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="264" y="432" width="190" height="54" rx="16" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <text x="359" y="455" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#121615" text-anchor="middle">세수 감소</text>
+    <text x="359" y="476" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="16" fill="#121615" text-anchor="middle">연 2.74조 원</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="466" y="432" width="196" height="54" rx="16" fill="url(#dark)"/>
+    <text x="564" y="455" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#C9F24D" text-anchor="middle">면세자 32.5%</text>
+    <text x="564" y="476" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="17" fill="#FFFFFF" text-anchor="middle">과표 조정 혜택 없음</text>
+  </g>
+</svg>
