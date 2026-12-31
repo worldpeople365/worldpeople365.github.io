@@ -39,7 +39,7 @@ window.WP_SAJU_CONFIG = {
   /* ---------------- 해외 결제 (Payhip · USD) ---------------- */
   payhip: {
     productUrlPattern: 'https://payhip.com/b/{id}',
-    storeUrl: 'https://payhip.com/worldpeople',   // 스토어 대표 주소(미리보기용)
+    storeUrl: 'https://payhip.com/WorldPeopleMyeongri',   // 실제 Payhip 스토어 주소(2026-12-31 확인)
     /* ★ 실제 Payhip 상품을 만든 뒤 아래 ID만 교체하세요. 그 즉시 버튼이 열립니다. */
     products: {
       tier_light: 'PAYHIP_ID_TIER_LIGHT',
