@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국 아르바이트·최저임금 2027 가이드 — 시급 10,700원, 주휴수당, 5인 미만 차이, 근로계약서, 1350 임금체불">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3532"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="726" cy="72" r="118" fill="#C9F24D" opacity="0.34"/>
+  <circle cx="64" cy="456" r="96" fill="#C9F24D" opacity="0.24"/>
+  <path d="M0 404 C 150 366, 270 444, 420 410 C 560 378, 672 426, 800 388 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- left: wage card -->
+  <g filter="url(#soft)">
+    <rect x="40" y="58" width="300" height="352" rx="26" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="40" y="58" width="300" height="46" rx="26" fill="url(#dark)"/>
+    <rect x="40" y="82" width="300" height="22" fill="url(#dark)"/>
+    <text x="62" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D" letter-spacing="1.2">KOREA · 2027</text>
+
+    <text x="62" y="152" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="26" fill="#121615">아르바이트</text>
+    <text x="62" y="182" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="26" fill="#121615">최저임금</text>
+    <text x="62" y="206" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#57605D">Part-time · Minimum wage</text>
+
+    <rect x="58" y="224" width="264" height="104" rx="18" fill="url(#dark)"/>
+    <text x="76" y="250" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12" fill="#C7D3CE">2027 최저시급</text>
+    <text x="76" y="294" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="40" fill="#C9F24D">10,700원</text>
+    <text x="76" y="315" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#D5DFDB">월 2,236,300원 (209시간)</text>
+
+    <!-- coins -->
+    <g>
+      <circle cx="78" cy="366" r="20" fill="#C9F24D" stroke="#121615" stroke-width="3"/>
+      <text x="78" y="372" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="14" fill="#121615">₩</text>
+      <circle cx="112" cy="374" r="15" fill="#FFFFFF" stroke="#121615" stroke-width="3"/>
+      <text x="112" y="379" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="11" fill="#121615">₩</text>
+    </g>
+    <text x="142" y="366" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#121615">주휴 1.2배</text>
+    <text x="142" y="384" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#57605D">실질 시급 12,840원</text>
+  </g>
+
+  <!-- right top: payslip -->
+  <g filter="url(#soft2)">
+    <rect x="366" y="58" width="394" height="176" rx="22" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="366" y="58" width="394" height="40" rx="22" fill="#EEF6DC"/>
+    <rect x="366" y="80" width="394" height="18" fill="#EEF6DC"/>
+    <text x="388" y="85" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#121615" letter-spacing=".4">급여명세서 PAYSLIP</text>
+    <text x="740" y="85" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#57605D">2027.01</text>
+
+    <text x="388" y="132" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#57605D">시급</text>
+    <text x="742" y="132" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="14" fill="#121615">10,700원</text>
+    <line x1="388" y1="146" x2="738" y2="146" stroke="#E3EAD9" stroke-width="1.5"/>
+
+    <text x="388" y="170" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#57605D">주휴수당 (주 15시간)</text>
+    <text x="742" y="170" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="14" fill="#121615">32,100원</text>
+    <line x1="388" y1="184" x2="738" y2="184" stroke="#E3EAD9" stroke-width="1.5"/>
+
+    <text x="388" y="208" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#57605D">야간·휴일 가산 (5인 이상)</text>
+    <text x="742" y="208" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="14" fill="#121615">1.5배 16,050원</text>
+  </g>
+
+  <!-- right bottom: three chips -->
+  <g filter="url(#soft2)">
+    <rect x="366" y="258" width="188" height="66" rx="18" fill="url(#dark)"/>
+    <circle cx="392" cy="291" r="12" fill="#C9F24D"/>
+    <text x="392" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="13" fill="#121615">✓</text>
+    <text x="414" y="286" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" fill="#FFFFFF">주휴수당</text>
+    <text x="414" y="305" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#C7D3CE">15시간 · 개근</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="572" y="258" width="188" height="66" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <circle cx="598" cy="291" r="12" fill="#C9F24D"/>
+    <text x="598" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="13" fill="#121615">✓</text>
+    <text x="620" y="286" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" fill="#121615">휴게시간</text>
+    <text x="620" y="305" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">4시간 → 30분</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="366" y="340" width="188" height="70" rx="18" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <circle cx="392" cy="375" r="12" fill="#121615"/>
+    <text x="392" y="380" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="12" fill="#C9F24D">5</text>
+    <text x="414" y="370" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" fill="#121615">5인 미만</text>
+    <text x="414" y="389" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11.5" fill="#57605D">가산·연차 없음</text>
+  </g>
+  <g filter="url(#soft2)">
+    <rect x="572" y="340" width="188" height="70" rx="18" fill="url(#lime)"/>
+    <circle cx="598" cy="375" r="12" fill="#121615"/>
+    <text x="598" y="380" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="11.5" fill="#C9F24D">☎</text>
+    <text x="620" y="370" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="16" fill="#121615">1350</text>
+    <text x="620" y="389" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="#2B3532">임금체불 진정</text>
+  </g>
+
+  <!-- bottom strip -->
+  <g>
+    <rect x="366" y="424" width="394" height="40" rx="14" fill="#121615" opacity="0.94"/>
+    <text x="386" y="450" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D">근로계약서</text>
+    <text x="466" y="450" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#FFFFFF">서면 필수 · 500만원 벌금</text>
+    <text x="742" y="450" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D">D-2·D-4</text>
+  </g>
+</svg>
