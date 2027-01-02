@@ -185,6 +185,27 @@
 .wpt-resident .wpt-points{margin:0}
 .wpt-resident-cta{display:flex;flex-direction:column;gap:8px;min-width:0}
 
+/* limited-time campaign banner (Traveloka TH · Universal Studio Japan B1G1) — C theme charcoal + lime */
+.wpt-camp{margin:18px 0 0;position:relative;overflow:hidden;display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr);gap:24px;align-items:center;
+  border-radius:22px;padding:26px 28px 24px;color:#fff;
+  background:linear-gradient(150deg,#26302D 0%,#1C2321 55%,#0E1211 100%);
+  box-shadow:0 24px 50px -34px rgba(12,18,16,.65)}
+.wpt-camp::before{content:"";position:absolute;right:-90px;top:-120px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,242,77,.28),transparent 68%);pointer-events:none}
+.wpt-camp > *{position:relative;z-index:1;min-width:0}
+.wpt-camp-kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:5px 13px;border-radius:999px;
+  background:var(--accent,#C9F24D);color:#121615;font-size:12px;font-weight:800;line-height:1.6}
+.wpt-camp h3.wpt-camp-title{margin:0 0 8px;font-size:20px;line-height:1.5;font-weight:800;color:#fff;letter-spacing:0}
+.wpt-camp-lead{margin:0 0 10px;font-size:14px;line-height:1.85;color:#D5DFDB}
+.wpt-camp-points{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.wpt-camp-points li{position:relative;margin:0;padding:0 0 0 18px;font-size:13px;line-height:1.7;color:#C7D3CE}
+.wpt-camp-points li::before{content:"✓";position:absolute;left:0;top:0;font-size:11.5px;font-weight:800;line-height:1.9;color:var(--accent,#C9F24D)}
+.wpt-camp-cta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wpt-camp .wpt-camp-btn{background:var(--accent,#C9F24D);border-color:var(--accent,#C9F24D);color:#121615;font-weight:800;box-shadow:0 16px 30px -18px rgba(0,0,0,.55)}
+.wpt-camp .wpt-camp-btn:hover{background:#DCFF6A;border-color:#DCFF6A;color:#121615}
+.wpt-camp .wpt-aff-note{color:#C7D3CE}
+
 /* footnote */
 .wpt-updated{margin:20px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted,#57605D)}
 
@@ -197,6 +218,7 @@
   .wpt-prep{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wpt-grid{grid-template-columns:1fr;gap:14px}
   .wpt-resident{grid-template-columns:1fr;gap:16px;padding:20px 18px}
+  .wpt-camp{grid-template-columns:1fr;gap:16px;padding:22px 20px 20px}
 }
 @media (max-width:860px){
   .wpt-sec{padding:36px 0 34px}
@@ -213,6 +235,8 @@
   .wpt-resident-head{gap:10px}
   .wpt-ico{width:38px;height:38px;font-size:19px;border-radius:12px}
   .wpt-sec .wpt-resident h3{font-size:16.5px}
+  .wpt-camp{padding:20px 16px 18px;border-radius:20px}
+  .wpt-camp h3.wpt-camp-title{font-size:17px}
 }
 </style>
 <script type="application/ld+json">
@@ -354,6 +378,25 @@
 
     </div>
 
+    <!-- ⑤ Traveloka TH · Campaign TH - Universal Studio Japan B1G1 (2026-12-31 ~ 2027-02-15) · https://invl.me/cloh8hw
+         ⚠ Direct Linking 금지: 이 페이지 버튼으로만 노출. YouTube/SNS 직링크 금지 -->
+    <aside class="wpt-camp" id="wpt-usj-b1g1" aria-labelledby="wpt-usj-title">
+      <div>
+        <span class="wpt-camp-kicker">🎢 โปรพิเศษ · จำนวนจำกัด</span>
+        <h3 class="wpt-camp-title" id="wpt-usj-title">ซื้อ 1 แถม 1 ตั๋วเข้าชม 1 วัน Universal Studios Japan</h3>
+        <p class="wpt-camp-lead">แคมเปญพิเศษจาก Traveloka สำหรับทริปญี่ปุ่นช่วงต้นปีนี้ — ตั๋วเข้าชม 1 วัน Universal Studios Japan แบบซื้อ 1 ใบ แถม 1 ใบ จำนวนจำกัด ตั้งแต่วันที่ 31 ธันวาคม 2569 ถึง 15 กุมภาพันธ์ 2570</p>
+        <ul class="wpt-camp-points">
+          <li>ตั๋วเข้าชม 1 วัน Universal Studios Japan (1-Day Studio Pass) — ซื้อ 1 แถม 1</li>
+          <li>ระยะเวลาแคมเปญ 31 ธ.ค. 2569 – 15 ก.พ. 2570</li>
+          <li>จำนวนจำกัด · เงื่อนไขเป็นไปตามที่บริษัทกำหนด</li>
+        </ul>
+      </div>
+      <div class="wpt-camp-cta">
+        <a class="btn btn-primary wpt-btn wpt-camp-btn" id="wpt-usj-btn" href="https://invl.me/cloh8hw" target="_blank" rel="sponsored noopener" data-affiliate="traveloka-th" data-page-only="true">ดูโปรซื้อ 1 แถม 1 (Traveloka) →</a>
+        <p class="wpt-aff-note">ลิงก์นี้เป็นลิงก์แนะนำ (Affiliate) เราอาจได้รับค่าคอมมิชชั่นเล็กน้อยโดยไม่เพิ่มราคาของคุณ</p>
+      </div>
+    </aside>
+
     <!-- ④ 장기 거주자 구분 안내 · 월드폰 후불 유심(worldpeople.kr) — 제휴 링크 아님 -->
     <div class="wpt-resident" id="wpt-worldphone">
       <div>
@@ -378,7 +421,7 @@
       </div>
     </div>
 
-    <p class="wpt-updated">อัปเดต 2 มกราคม 2027 · ลิงก์แนะนำ (Affiliate) ทุกปุ่มมีข้อความแจ้งค่าคอมมิชชั่นอยู่ใต้ปุ่ม · ราคาและแพ็กเกจอาจเปลี่ยนแปลง โปรดตรวจสอบอีกครั้งก่อนซื้อ</p>
+    <p class="wpt-updated">อัปเดต 2 มกราคม 2027 · ลิงก์แนะนำ (Affiliate) ทุกปุ่มมีข้อความแจ้งค่าคอมมิชชั่นอยู่ใต้ปุ่ม · ราคา แพ็กเกจ และเงื่อนไขแคมเปญอาจเปลี่ยนแปลง โปรดตรวจสอบอีกครั้งก่อนซื้อ</p>
 
   </div>
 </section>
