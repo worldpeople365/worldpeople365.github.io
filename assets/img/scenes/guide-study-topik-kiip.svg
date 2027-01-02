@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="한국어 공부·TOPIK·사회통합프로그램(KIIP) 2027 가이드 — TOPIK 응시료 Ⅰ 40,000원·Ⅱ 55,000원, KIIP 0~5단계 수강료 50만 원, 사전평가 38,000원, 무료 학습법">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F8E4"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA6A"/>
+      <stop offset="1" stop-color="#C9F24D"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3532"/>
+      <stop offset="1" stop-color="#121615"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#14224A" flood-opacity="0.16"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14224A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="726" cy="72" r="118" fill="#C9F24D" opacity="0.34"/>
+  <circle cx="64" cy="456" r="96" fill="#C9F24D" opacity="0.24"/>
+  <path d="M0 410 C 150 372, 270 448, 420 414 C 560 382, 672 430, 800 392 L 800 500 L 0 500 Z" fill="#FFFFFF" opacity="0.72"/>
+
+  <!-- left: TOPIK card -->
+  <g filter="url(#soft)">
+    <rect x="40" y="58" width="300" height="358" rx="26" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <rect x="40" y="58" width="300" height="46" rx="26" fill="url(#dark)"/>
+    <rect x="40" y="82" width="300" height="22" fill="url(#dark)"/>
+    <text x="62" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D" letter-spacing="1.2">KOREA · 2027</text>
+
+    <text x="62" y="150" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#121615">한국어 공부</text>
+    <text x="62" y="180" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#121615">TOPIK · KIIP</text>
+    <text x="62" y="204" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#57605D">Korean study · TOPIK · KIIP</text>
+
+    <rect x="58" y="222" width="264" height="112" rx="18" fill="url(#dark)"/>
+    <text x="76" y="248" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12" fill="#C7D3CE">TOPIK 응시료 (PBT · 국내)</text>
+    <text x="76" y="286" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#C9F24D">Ⅰ 40,000원</text>
+    <text x="76" y="318" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#FFFFFF">Ⅱ 55,000원</text>
+
+    <rect x="58" y="346" width="126" height="28" rx="14" fill="#EAF1E4"/>
+    <text x="121" y="365" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615">IBT Ⅰ 70,000</text>
+    <rect x="194" y="346" width="128" height="28" rx="14" fill="#EAF1E4"/>
+    <text x="258" y="365" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" fill="#121615">IBT Ⅱ 95,000</text>
+
+    <text x="62" y="398" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12" fill="#57605D">시험 15회 · 성적 2년 · 말하기 80,000원</text>
+  </g>
+
+  <!-- right: KIIP card -->
+  <g filter="url(#soft2)">
+    <rect x="366" y="58" width="394" height="176" rx="24" fill="#FFFFFF" stroke="#DCE5D2" stroke-width="2"/>
+    <text x="392" y="94" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#121615">사회통합프로그램 KIIP</text>
+    <text x="392" y="118" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#57605D">0 ~ 5단계 · 영주(F-5) · 귀화 · F-2-7 점수</text>
+
+    <rect x="392" y="134" width="76" height="34" rx="12" fill="url(#lime)"/>
+    <text x="430" y="156" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#121615">0단계 무료</text>
+    <rect x="476" y="134" width="122" height="34" rx="12" fill="#EAF1E4"/>
+    <text x="537" y="156" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#121615">1~4단계 각 10만 원</text>
+    <rect x="606" y="134" width="132" height="34" rx="12" fill="#EAF1E4"/>
+    <text x="672" y="156" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#121615">5단계 7만 · 3만 원</text>
+
+    <text x="392" y="198" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#57605D">사전평가 38,000원 · 평가마다 38,000원 · 교재 10,000원</text>
+    <text x="392" y="218" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#121615">1단계~심화 수강료 합계 500,000원</text>
+  </g>
+
+  <!-- right bottom: TOPIK link + free study -->
+  <g filter="url(#soft2)">
+    <rect x="366" y="250" width="394" height="166" rx="24" fill="url(#dark)"/>
+    <circle cx="716" cy="286" r="46" fill="#C9F24D" opacity="0.28"/>
+    <text x="392" y="286" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#C9F24D" letter-spacing="1">TOPIK → KIIP 단계배정</text>
+    <text x="392" y="322" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#FFFFFF">1급 → 2단계 · 2급 → 3단계</text>
+    <text x="392" y="354" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#C9F24D">3급 → 4단계 · 4~6급 → 5단계</text>
+    <text x="392" y="390" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12.5" fill="#D5DFDB">무료: 온라인 세종학당 · 누리 세종학당 · 기출 12회분</text>
+  </g>
+
+  <!-- bottom chips -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="#121615">
+    <rect x="40" y="434" width="118" height="34" rx="17" fill="#FFFFFF" stroke="#121615" stroke-width="2"/>
+    <text x="99" y="456" text-anchor="middle">PBT · IBT 안내</text>
+    <rect x="168" y="434" width="132" height="34" rx="17" fill="url(#lime)" stroke="#121615" stroke-width="2"/>
+    <text x="234" y="456" text-anchor="middle">환불 · 신분증 규정</text>
+    <rect x="310" y="434" width="150" height="34" rx="17" fill="#FFFFFF" stroke="#121615" stroke-width="2"/>
+    <text x="385" y="456" text-anchor="middle">종합평가 60점 · 귀화 면접</text>
+    <rect x="470" y="434" width="120" height="34" rx="17" fill="#FFFFFF" stroke="#121615" stroke-width="2"/>
+    <text x="530" y="456" text-anchor="middle">6개월 공부 플랜</text>
+    <rect x="600" y="434" width="160" height="34" rx="17" fill="#121615"/>
+    <text x="680" y="456" text-anchor="middle" fill="#C9F24D">한국어 · EN · ไทย · VI</text>
+  </g>
+</svg>
